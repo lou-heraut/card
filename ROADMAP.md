@@ -8,7 +8,15 @@
 
 # Feuille de route de card (mise à jour 2026-12-06)
 
-## Des adresses stables pour le thésaurus (en cours depuis le 2026-12-06)
+## Une nomenclature qui tienne (en cours depuis le 2026-12-06)
+
+Une adresse fige un nom, donc les noms se règlent avant les adresses.
+`QJ` désigne à la fois la série journalière et le régime moyen, et la
+question revient sans cesse. Une seule famille de variables, des séries
+de base nommées par la grammaire, des règles écrites pour durer :
+`dev/plans/2026-12-06_nomenclature.md`.
+
+## Des adresses stables pour le thésaurus (attend la nomenclature)
 
 C'est ce qui bloque les modules `get-data-*` du lab. Ils publieront des
 observations dont la grandeur est nommée par un concept de card, et ne
@@ -16,6 +24,17 @@ peuvent pas citer une adresse qui changera
 (`dev/messages/2026-12-06_card-api-lab.md`). Les décisions sont prises,
 et la mise en œuvre est suivie dans
 `dev/plans/2026-12-06_stable-identifiers.md`.
+
+## Repartir d'une variable intermédiaire (après la nomenclature)
+
+Demandé par Lou le 2026-12-06 : calculer `QMNA-5` depuis une table de
+`QMNA` déjà calculés, sans repasser par le débit journalier. card connaît
+déjà la chaîne de colonnes qu'une fiche déclare (`src/card/method.py`).
+Une piste : commencer au premier process dont toutes les entrées sont
+présentes dans les données. Elle suppose que les colonnes intermédiaires
+portent le nom de la variable qu'elles sont, ce que la nomenclature doit
+établir. La forme exacte, dans la fiche et dans l'appel, reste à
+concevoir.
 
 ## Relier les données aux fiches par grandeur (après les adresses)
 
@@ -27,14 +46,15 @@ numérique répond à une seule entrée (`_check_input_vars`,
 `src/card/extraction.py`), et c'est pourquoi card-api n'accepte que les
 fiches dont l'entrée est `Q`.
 
-- Une grandeur qui ne répond qu'à une entrée s'y relie d'elle-même.
-- Deux entrées de même grandeur (`Q_obs` et `Q_sim`) se remplissent
-  selon ce que dit la demande.
+- Une variable qui ne répond qu'à une place de la fiche s'y relie
+  d'elle-même.
+- Deux places qui prennent la même variable (aujourd'hui `Q_obs` et
+  `Q_sim`) se remplissent selon ce que dit la demande.
 - Une liaison ambiguë s'arrête, avec un message qui dit quoi préciser.
 
 card remet en colonnes pour stase tant que stase ne lit pas le format
-long. Dépend de l'étape 1 du plan des adresses, où chaque entrée dit la
-grandeur qu'elle attend.
+long. Dépend de la nomenclature et des adresses : une fiche dit quelles
+variables elle prend, et les données citent ces variables.
 
 ## Deux alignements CF à revoir (relevés par le lab le 2026-12-06)
 

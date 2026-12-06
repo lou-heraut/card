@@ -118,7 +118,9 @@ publieront des observations dont la grandeur est nommée par un concept
 de card, et ils ne peuvent pas citer une adresse qui changera. Jusque-là,
 la base d'adresses attendait une réponse de Theia/OZCAR à un courriel
 jamais parti. La mise en œuvre est suivie dans
-`dev/plans/2026-12-06_stable-identifiers.md`.
+`dev/plans/2026-12-06_stable-identifiers.md`, et attend la nomenclature
+(dernier point de cette liste). Revu le même jour : une première version
+séparait les entrées des variables, abandonnée pour une seule famille.
 
 - **card a sa propre base, `https://w3id.org/card/`**, et s'aligne sur
   Theia/OZCAR, CF ou d'autres sans en dépendre. w3id est un service de
@@ -128,31 +130,35 @@ jamais parti. La mise en œuvre est suivie dans
   contraire les réorganisations. Mesuré le 2026-12-06, `www.irstea.fr`
   répond avec un certificat invalide et `irstea.fr` ne se résout plus.
 - **Seules les adresses qui finissent par un nom choisi sont garanties.**
-  Ce sont `variable/`, `card/`, `input/`, les facettes de `topics.yaml`,
+  Ce sont `variable/`, `card/`, les facettes de `topics.yaml`,
   `constraint/`, `constraint-family/`, `unit/`, `notation/` et
   `scheme/`, ainsi que `period/` et `measure/`, qui se déduisent toujours
   de la même façon de leurs paramètres. Pas `array/`, dont la clé est
   fabriquée depuis le classement des membres, et qui disparaît quand un
   tableau tombe à un membre. Personne n'indexe une donnée avec un tableau
   (`dev/plans/2026-08-14_thesaurus.md`).
-- **Une entrée de fiche n'est pas une grandeur.** `Q_obs`, `Q_sim` et
-  `Q_lim` sont trois entrées qui attendent toutes du débit. Chaque entrée
-  dit la grandeur qu'elle attend, et une donnée cite une grandeur, jamais
-  une entrée. Observé ou simulé est un rôle dans une comparaison. La même
-  série FYRE remplit `Q` pour QMNA et `Q_sim` pour KGE, et quand on
-  compare deux modèles, l'un des deux joue `Q_obs` sans être observé.
-  C'est la procédure qui le porte, dans le format long du lab.
-- **L'ETP est une seule grandeur, la formule est la procédure.**
+- **Une seule famille de variables.** Tout ce qui est une grandeur, série
+  mesurée ou valeur calculée, est une `variable/`. Une fiche dit quelles
+  variables elle prend et lesquelles elle produit, et une donnée cite une
+  variable. Être une entrée est un rôle, pas une nature : le débit
+  journalier est produit par une station ou un modèle, QMNA est produit
+  par une fiche et pris par `delta-QMNA_H` (Lou, 2026-12-06). Observé ou
+  simulé est aussi un rôle, dans une comparaison : la même série FYRE
+  nourrit QMNA et sert de série évaluée pour KGE, et quand on compare deux
+  modèles, l'un des deux sert de référence sans être observé. Ces rôles
+  (`Q_obs`, `Q_sim`) et les paramètres (`Q_lim`, `S`) sont des noms de
+  place dans une fiche, et la procédure porte l'origine dans le format
+  long du lab.
+- **L'ETP est une seule variable, la formule est la procédure.**
   Penman-Monteith FAO-56 chez SAFRAN (README de safran-fairy), Oudin ou
-  une autre ailleurs. `ET0_obs`, l'entrée de `RAT_ET0`, attend l'ETP,
-  qui est la série qu'on y a toujours mise. Deux grandeurs auraient
-  réservé la série de SAFRAN à une seule fiche. L'évapotranspiration
-  réelle d'un modèle, celle d'ORCHIDEE par exemple, serait une autre
-  grandeur, à ajouter le jour où une fiche l'emploie.
-- **Le thésaurus ne publie que les entrées qu'une fiche emploie.** C'est
-  la limite posée avec le lab, il s'arrête à ce que ses fiches prennent
-  et produisent. `S` attend la fiche `Rc`. Ajouter une adresse ne coûte
-  rien, en retirer une coûte toujours.
+  une autre ailleurs. `RAT_ET0` prend cette série, qui est celle qu'on y
+  a toujours mise. Deux variables auraient réservé la série de SAFRAN à
+  une seule fiche. L'évapotranspiration réelle d'un modèle, celle
+  d'ORCHIDEE par exemple, serait une autre variable, à ajouter le jour
+  où une fiche l'emploie.
+- **Le thésaurus ne publie que les variables qu'une fiche prend ou
+  produit.** C'est la limite posée avec le lab. `S` attend la fiche `Rc`.
+  Ajouter une adresse ne coûte rien, en retirer une coûte toujours.
 - **Une adresse publiée ne disparaît jamais.** Un nom retiré reste,
   déprécié, avec un renvoi vers son remplaçant, tiré d'une liste lisible
   par une machine. Un test compare chaque génération au `card.ttl`
@@ -168,3 +174,12 @@ jamais parti. La mise en œuvre est suivie dans
   `dev/plans/2026-08-14_self-sufficiency.md`, accompagne l'annonce du
   vocabulaire (site, dépôt sur un Skosmos, courriel à Theia), pas
   l'existence des adresses.
+- **La nomenclature d'abord.** Une adresse fige un nom, donc les noms se
+  règlent avant. Les séries de base prennent leur sigle dans la grammaire
+  d'Oberlin : le débit journalier est `QJ`, comme dans `QJXA` et chez le
+  SCHAPI, et non plus `Q`. Les régimes qui occupent ces sigles (`QJ`,
+  `QM` et leur famille) changent de nom. Les règles, et ce qu'elles
+  doivent prévoir, se fixent dans `dev/plans/2026-12-06_nomenclature.md`.
+  Validé par Lou le 2026-12-06, qui veut une solution une fois pour
+  toutes : la question revient sans cesse, et elle bloque le lab et les
+  services.
