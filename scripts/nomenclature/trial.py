@@ -44,13 +44,10 @@ FIXED = {
     "R_sim": "RJ_sim", "T_obs": "TJ_ref", "ET0_obs": "ETPJ_ref",
     # régimes : une réduction par position dans l'année
     "QJ": "mean-QJ_yearday", "QJD": "median-QJ_yearday",
-    "QJC10": "mean-Q10J_yearday", "QJDC10": "median-Q10J_yearday",
+    "QJC10": "mean-VC10_yearday", "QJDC10": "median-VC10_yearday",
     "QM": "mean-QJ_month", "BFA": "mean-BFJ_yearday",
-    # quantiles sur la chronique, en non-dépassement
-    "Q10": "p90-QJ", "Q50": "median-QJ", "Q90": "p10-QJ",
-    # fenêtres glissantes
-    "VC3": "Q3J", "VC10": "Q10J", "VC30": "Q30J", "RC5": "R5J",
-    "RCXA1": "RJXA", "RCXA5": "R5JXA",
+    # fenêtres glissantes : VC reste pour le débit, nJ pour les autres
+    "RC5": "R5J", "RCXA1": "RJXA", "RCXA5": "R5JXA",
     # débit de base (Wallingford par défaut), débit rapide
     "BF-LH": "BFJ-LH", "BF-Wal": "BFJ", "BFI-Wal": "BFI",
     "delta-BFI-Wal": "delta-BFI", "dQ": "QrJ", "dQXA": "QrJXA",
@@ -73,15 +70,6 @@ def convert(old):
         return old
     n = re.sub(r"^((?:\w+-)*)RSA-mean", r"\1RS", old)
     n = re.sub(r"(^|-)QNA", r"\1QJNA", n)
-
-    def quantile(m):
-        p = 100 - int(m.group(2))
-        return f"{m.group(1)}QJ{'D' if p == 50 else f'P{p:02d}'}A"
-
-    n = re.sub(r"(^|-)Q(\d\d)A(?=$|_|-)", quantile, n)
-    n = re.sub(r"^((?:\w+-)*)fQ(\d\d)A(.*)$",
-               lambda m: f"{m.group(1)}fQJ_gtP{100 - int(m.group(2)):02d}"
-                         f"{m.group(3)}", n)
     for q in ("ETP", "Q", "T", "R"):
         n = re.sub(rf"(^|-){q}([MS])A(l|s)?(?=_|$|-)",
                    lambda m, q=q: f"{m.group(1)}{q}{m.group(3) or ''}{m.group(2)}",
@@ -90,7 +78,7 @@ def convert(old):
     n = re.sub(r"^dtR[MS]?A(\d\d)mm(.*)$",
                lambda m: f"dtRJ_ge{int(m.group(1))}mm{m.group(2)}", n)
     n = re.sub(r"^dt(CDD|CWD)[MS]?A(.*)$", r"dt\1\2", n)
-    return n
+    return re.sub(r"_obs(?=_|$)", "_ref", n)
 
 
 def convert_in_card(col, entry):
@@ -98,29 +86,30 @@ def convert_in_card(col, entry):
     if col == "upLim":
         return "max-" + convert(entry["cols"][0])
     if col == "lowLim" and entry["fn_name"] == "exceedance_quantile":
-        return f"p{100 - round(entry['kwargs']['p'] * 100):02d}-QJ"
+        return f"Q{round(entry['kwargs']['p'] * 100):02d}"
     return convert(col)
 
 
 BEYOND = """
 QIXA QIXA-100 QINA QIXJ QHXA Q6HXA QJXA_winter QJXA_season QJXA_month
 tQJXA_month QMXA QMXA-10 QSNA_JJASO QMNA_month VCN3_month VCN7 VCN7-10 tVCN3
-VCX30 QJNA-5 QJP05A QJP95A_summer p05-QJ p95-QJ p10-QJ_month p90-QJ_season
-min-QJ max-QJ mean-QJ_yearday median-QJ_yearday p10-QJ_yearday mean-QM_month
-median-QM_month mean-QS_season mean-Q30J_yearday mean-RJ_yearday
-mean-TJ_yearday mean-ETPM_month sd-QA cv-QA cv-QMNA cv-VCN10 alpha-QM_month
-alpha-QJNA alpha-TA hyp-alpha-RA alpha-dtCDD delta-mean-QJ_month dtQJ_ltlim
-dtQJ_ltlim_summer fQJ_ltlim startQJ_ltlim vQJ_ltlim dtQJ_gtP90 dtQ10J_ltlim
-dtRJ_ge10mm dtRJ_lt1mm_season TJ TA TxJ TnJ TxA TnA TxJXA TnJNA TnJXA TxJNA
-T7JXA dtTxJ_gt25C dtTnJ_lt0C dtTnJ_gt20C mean-TxA delta-TxJXA TM_month
-RJXA-10 R3JXA RJXA_season RlA RsA fRsA mean-fRsA RsM_month dtCDD_summer
-startCDD tCDD RJP95A ETPJ ETPA ETPS_JJASO mean-ETPA HJ HIXA TwJ TwJXA
-dtTwJ_gt25C SWEJ SWEJXA tSWEJXA BFJ-LH BFA-LH mean-BFJ_yearday QrJ QrJXA
-tQrJXA BFI QJ_obs QJ_sim QJ_ref RA_ref mean-RA_sim KGE_season NSE_DJF
+VCX30 QJNA-5 Q95A Q05A_summer Q95 Q05 Q90_month Q10_season min-QJ max-QJ
+mean-QJ_yearday median-QJ_yearday Q90_yearday mean-QM_month median-QM_month
+mean-QS_season mean-VC30_yearday mean-RJ_yearday mean-TJ_yearday
+mean-ETPM_month sd-QA cv-QA cv-QMNA cv-VCN10 alpha-QM_month alpha-QJNA
+alpha-TA hyp-alpha-RA alpha-dtCDD delta-mean-QJ_month dtQJ_ltlim
+dtQJ_ltlim_summer fQJ_ltlim startQJ_ltlim vQJ_ltlim dtQ10A dtQJ_ltQ90
+dtVC10_ltlim dtRJ_ge10mm dtRJ_lt1mm_season TJ TA TxJ TnJ TxA TnA TxJXA TnJNA
+TnJXA TxJNA T7JXA dtTxJ_gt25C dtTnJ_lt0C dtTnJ_gt20C mean-TxA delta-TxJXA
+TM_month T90pA Tx90pA fTx90pA R95pA RJXA-10 R3JXA RJXA_season RlA RsA fRsA
+mean-fRsA RsM_month dtCDD_summer startCDD tCDD ETPJ ETPA ETPS_JJASO mean-ETPA
+HJ HIXA TwJ TwJXA dtTwJ_gt25C SWEJ SWEJXA tSWEJXA BFJ-LH BFA-LH
+mean-BFJ_yearday QrJ QrJXA tQrJXA BFI QJ_obs QJ_sim QJ_ref RA_ref mean-RA_sim
+KGE_season NSE_DJF
 """.split()
 INVALID = """
-QJD QM QNA Q10A Q90 QA_jan Q10JNA VCX1 p50-QJ QJP50A QJP00A dtQJ QJX QSA
-mean-alpha-QA mean-QMNA-5 QAXA SM
+QJD QNA QA_jan Q10J Q10JNA VCX1 Q10p T90A Q00 Q50_yearday median-QJ dtQJ_gtQ10
+dtQJ QJX QSA mean-alpha-QA mean-QMNA-5 QAXA SM
 """.split()
 
 

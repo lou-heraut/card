@@ -46,6 +46,24 @@ diffèrent que par le poids des mois incomplets, et la proposition donne
 - Les séries de base prennent leur sigle dans la grammaire : `QJ` pour le
   débit journalier.
 - Les régimes qui occupent ces sigles changent de nom.
+- `QM` redevient le débit mensuel, et `QM_jan` le débit de janvier de
+  chaque année, comme l'entendent les hydrologues (Lou, 2026-12-06). Le
+  régime mensuel actuel prend un autre nom.
+- Le sens d'un quantile suit sa discipline, et le nom le montre (Lou,
+  2026-12-06). En hydrologie, `Q90` est l'étiage, débit dépassé 90 % du
+  temps, et les noms des débits classés restent (`Q90`, `Q10A`, `fQ01A`).
+  Pour les grandeurs dont la discipline parle en centiles (température,
+  pluie), le nombre est suivi de `p` (`T90pA`, centile 90, chaud). Le
+  registre fixe le sens de chaque grandeur, si bien qu'un même chiffre
+  n'a qu'une écriture (`Q10p` est refusé, c'est `Q90`). La notation du
+  SCHAPI, en non-dépassement (`QJ0,1`), reste une correspondance.
+- La moyenne glissante du débit garde le nom `VC10`, qui se lit dans sa
+  famille (`VC10`, son minimum annuel `VCN10`, sa date `tVCN10`). `Q10J`,
+  proposé d'abord, se confondait avec `Q10` (Lou, 2026-12-06).
+- Les quantiles non entiers (le `DCE` du Sandre, 2,74 %) restent une
+  limite acceptée : la courbe `FDC` les donne tous, et une écriture comme
+  `Q2.74` ou en jours par an pourra venir si le besoin se présente (Lou,
+  2026-12-06).
 
 ## Ce que les règles doivent prévoir
 
@@ -149,17 +167,29 @@ droite, de l'extérieur vers l'intérieur, comme aujourd'hui.
   le linter confronte au calcul. `Tn` et `Tx`, températures minimale et
   maximale du jour, sont les grandeurs de la météorologie, et elles
   évitent d'empiler deux statistiques (`TnJXA` est le `TNx` de l'ETCCDI).
+  Leur indice est en minuscule, comme celui de `Rl` et `Rs` et selon la
+  règle d'Oberlin pour les indices, ce qui le sépare du `X` de maximum
+  dans `TxJXA`.
 - **Le pas de temps**, toujours écrit : `I` instantané, `H` heure, `J`
   jour, `M` mois, `S` saison (qui exige une saison nommée), `A` année. Et
-  `nJ` (ou `nH`) pour une fenêtre glissante centrée de n jours, la
-  notation du SCHAPI (`Q10J`), qui est le `kj` d'Oberlin.
+  `nJ` (ou `nH`) pour une fenêtre glissante centrée de n jours ou
+  heures, le `kj` d'Oberlin (`R5J`), sauf pour le débit en jours (`VC`,
+  plus bas).
 - **La statistique et sa saison**, facultatives et toujours ensemble :
-  `N` minimum, `X` maximum, `D` médiane, `Pnn` quantile, suivis de `A`
-  (une valeur par an) ou de `J` (une valeur par jour, depuis l'instantané
-  ou l'horaire, comme le `QIXJ` du SCHAPI).
-- **`VCNd` et `VCXd`** restent la seule écriture d'un extrême de débit
-  sur une fenêtre glissante, la saison `A` sous-entendue. `Q10JNA` est
-  refusé : c'est `VCN10`.
+  `N` minimum, `X` maximum, suivis de `A` (une valeur par an) ou de `J`
+  (une valeur par jour, depuis l'instantané ou l'horaire, comme le `QIXJ`
+  du SCHAPI).
+- **Les quantiles** forment une famille à part, sur la série journalière
+  sous-entendue comme dans les débits classés : un nombre seul pour le
+  sens "dépassé" (`Q90`), suivi de `p` pour un centile (`T90p`), selon
+  ce que le registre fixe pour la grandeur. Sans lettre, sur toute la
+  chronique (`Q90`), avec `A`, année par année (`Q90A`). La médiane est
+  le quantile 50 (`Q50`). Le jeton `D` proposé en juillet pour la
+  médiane disparaît.
+- **La moyenne glissante du débit s'écrit `VC`** : `VC10` est la série,
+  `VCN10` et `VCX10` ses extrêmes annuels, la saison `A` sous-entendue.
+  `Q10J` est refusé. Pour les autres grandeurs, `nJ` dit la fenêtre
+  glissante (`R5J`, `T7J`), comme dans la notation du SCHAPI.
 
 Ce qui en découle pour le corpus :
 
@@ -170,8 +200,8 @@ Ce qui en découle pour le corpus :
   déjà, et la série mensuelle reprend le nom d'Oberlin. De même
   `QS_season`, `RM_month`, `TS_season`, `ETPM_month`, `QS_JJASO`
 - l'indice suit la grandeur : `RlA`, `RsM_month`
-- `VC10` devient `Q10J`, `RC5` devient `R5J`, `RCXA1` devient `RJXA`,
-  `RCXA5` devient `R5JXA`
+- `RC5` devient `R5J`, `RCXA1` devient `RJXA`, `RCXA5` devient `R5JXA`
+- les quantiles du débit ne changent pas
 
 ### Les préfixes : ce qui se calcule sur toute la chronique
 
@@ -179,26 +209,28 @@ Un préfixe porte sur toutes les valeurs de la série, sur la chronique ou
 sur la période.
 
 - Réductions : `mean-`, `median-`, `min-`, `max-`, `sd-` (écart-type),
-  `cv-` (coefficient de variation), `pnn-` (quantile).
+  `cv-` (coefficient de variation).
 - Tendance et changement : `alpha-`, `hyp-alpha-`, `delta-`.
 - Seuils : `n-`, `rp-`. Un niveau de retour reste un suffixe, `-T`
   (`QMNA-5`).
 
 Une seule réduction par nom, sauf `hyp-alpha-`, et `delta-` ou `n-`
-devant un niveau de retour (`delta-QJXA-10`, `n-VCN10-5`). `p50-` est
-refusé au profit de `median-`, comme `P50` l'est au profit de `D`.
+devant un niveau de retour (`delta-QJXA-10`, `n-VCN10-5`). `median-QJ`
+est refusé au profit de `Q50` : la médiane des débits journaliers est un
+débit classé.
 
 **Les régimes en sortent sans jeton nouveau** : un régime est une
 réduction faite pour chaque position dans l'année. `mean-QJ_yearday` est
 le régime journalier moyen (aujourd'hui `QJ`), `median-QJ_yearday` le
 médian (`QJD`), `mean-QJ_month` le régime mensuel actuel (`QM`), et
 `mean-QM_month` la moyenne des débits mensuels, le pendant de
-`mean-RMA_month`.
+`mean-RMA_month`. Un régime des débits classés s'écrit avec le quantile
+(`Q90_yearday`), sauf la médiane, qui garde le préfixe de sa famille
+(`median-QJ_yearday`, `Q50_yearday` étant refusé).
 
-**Les valeurs sur toute la chronique aussi** : `p10-QJ` est le débit
-journalier dépassé 90 % du temps (aujourd'hui `Q90`), `median-QJ` le
-débit médian (`Q50`), `min-QJ` le plus faible débit journalier de la
-chronique (le `QJ(Min)` du SCHAPI, `src/card/alignments.yaml`).
+**Les extrêmes sur toute la chronique aussi** : `min-QJ` est le plus
+faible débit journalier de la chronique (le `QJ(Min)` du SCHAPI,
+`src/card/alignments.yaml`).
 
 ### Les soudés, les épisodes et les seuils
 
@@ -206,18 +238,21 @@ Un soudé (`t`, `start`, `center`, `end`, `dt`, `v`, `f`) mesure un objet
 de l'année et donne une valeur par an. Il s'applique à trois choses :
 
 - un cœur à statistique : `tQJXA`, date du maximum annuel
+- un quantile, pour compter les jours qui le dépassent : `fQ01A` (part
+  des jours au-dessus du `Q01`, inchangé), `dtQ10A` (leur nombre),
+  `fTx90pA` (part des jours au-dessus du centile 90 de la température
+  maximale, le `TX90p` de l'ETCCDI)
 - un épisode du registre : `dtLF`, `startLF`, `dtFlood`, et `dtCDD`, la
   plus longue suite de jours secs (le `CDD` de l'ETCCDI). `t` y est
   refusé, puisqu'il ne dirait pas si c'est le début, le centre ou la fin
 - une condition, ce qui est nouveau : `dtRJ_ge20mm`, nombre de jours de
-  pluie d'au moins 20 mm (aujourd'hui `dtRA20mm`), `fQJ_gtP99`, part des
-  jours au-dessus du quantile 99 % de la chronique (aujourd'hui `fQ01A`),
-  `dtQJ_ltlim`, nombre de jours sous un seuil fourni, qui n'existe pas
-  encore
+  pluie d'au moins 20 mm (aujourd'hui `dtRA20mm`), `dtQJ_ltlim`, nombre
+  de jours sous un seuil fourni, qui n'existe pas encore
 
 Une condition s'écrit `_lt`, `_le`, `_gt` ou `_ge`, suivi d'un nombre et
-de son unité (`20mm`, `0C`), de `lim` (un seuil fourni en colonne), ou de
-`Pnn` (un quantile de la même série sur la chronique).
+de son unité (`20mm`, `0C`), de `lim` (un seuil fourni en colonne), ou
+d'un quantile de la même série, en dessous seulement (`dtQJ_ltQ90`) :
+au-dessus, c'est la forme courte `dtQ10A`.
 
 `dt` mesure toujours une durée : celle d'un épisode, continu par
 définition, ou le cumul des jours d'une condition. L'audit relevait deux
@@ -256,7 +291,7 @@ grammaire saurait lire.
   rôle : `QJ_ref`, `QJ_sim`. Une place qui reçoit un paramètre porte la
   grandeur et son rôle : `Q_lim`. `S` reste.
 - Une colonne intermédiaire porte le nom grammatical de ce qu'elle est
-  (`QM` dans `QMNA`, `Q10J` dans `VCN10`, `max-VCN10` pour l'actuel
+  (`QM` dans `QMNA`, `VC10` dans `VCN10`, `max-VCN10` pour l'actuel
   `upLim`), ou un nom local que la grammaire refuse de lire (`lowLim`
   dans `dtFlood`). Jamais un nom grammatical pour autre chose.
 
@@ -264,12 +299,14 @@ grammaire saurait lire.
 
 1. Chaque variable se lit, par la grammaire ou par le registre
    d'indices. Sinon, le linter refuse la fiche.
-2. Les facettes lues s'accordent avec la classification : domaine,
+2. Le sens d'un quantile est celui que le registre fixe pour sa
+   grandeur : `p` pour un centile, rien pour "dépassé".
+3. Les facettes lues s'accordent avec la classification : domaine,
    statistique, saison, et forme (un préfixe sans éclatement donne un
    `scalar`, l'éclatement `_yearday` une `curve`).
-3. Deux colonnes homonymes du corpus ont le même calcul. C'est la
+4. Deux colonnes homonymes du corpus ont le même calcul. C'est la
    signature de l'audit, devenue un test.
-4. Les registres ne se recouvrent pas : aucune grandeur ne s'écrit comme
+5. Les registres ne se recouvrent pas : aucune grandeur ne s'écrit comme
    une autre suivie d'un pas de temps, aucun indice ne se lit par la
    grammaire. Un exemple que l'épreuve a trouvé : l'humidité du sol
    `SM` se lirait `S` puis `M` si la surface `S` entrait au registre des
@@ -287,25 +324,28 @@ le refuse avec sa raison ou en tire une glose en français.
 pour la correspondance glosée, `--beyond` pour les noms hors corpus).
 Mesuré le 2026-12-06 :
 
-- **Le corpus renommé**, soit ses 505 noms. Tous se lisent. 85 fiches
-  changent de sortie, 93 autres seulement d'intermédiaires, et toutes
+- **Le corpus renommé**, soit ses 505 noms. Tous se lisent. 58 fiches
+  changent de sortie, 58 autres seulement d'intermédiaires, et toutes
   changent d'entrée (`Q` devient `QJ`).
-- **112 noms hors du corpus**, choisis pour éprouver l'extension.
+- **116 noms hors du corpus**, choisis pour éprouver l'extension.
   Instantané et horaire (`QIXA`, `QIXJ`, `Q6HXA`), extrêmes mensuels
   (`QMXA`, `VCN3_month`, le `Q3J-N` mois par mois du SCHAPI), `VCN7-10`
   (le `7Q10` américain), régimes de toute grandeur (`mean-TJ_yearday`,
-  `p10-QJ_month`), variabilité (`cv-QA`), tendances mensuelles
+  `Q90_month`), variabilité (`cv-QA`), tendances mensuelles
   (`alpha-QM_month`), jours sous un seuil fourni (`dtQJ_ltlim_summer`,
   `vQJ_ltlim`), températures (`TxJXA`, `TnJNA`, `dtTnJ_lt0C` pour les
-  jours de gel), neige et eau (`tSWEJXA`, `dtTwJ_gt25C`). 108 se lisent.
+  jours de gel, `fTx90pA`), neige et eau (`tSWEJXA`, `dtTwJ_gt25C`). 112
+  se lisent.
   4 sont refusés à raison : `QMNA_month` et `QSNA_JJASO` sont des
   synonymes, `delta-mean-QJ_month` empile deux réductions (et
   `delta-QM_month` dit déjà le changement du régime), `tCDD` ne dit pas
   quelle date.
-- **18 noms fautifs**. 17 sont refusés avec leur raison. Le dix-huitième
-  est `QM`, qui se lit désormais comme le débit mensuel : une table
-  produite avant le renommage porte un `QM` qui est un régime. Le message
-  de l'étape 6 doit le dire, pour `QM` comme pour `QJ`.
+- **19 noms fautifs**, tous refusés avec leur raison (`Q10J`, `Q10p`,
+  `T90A`, `median-QJ`…).
+
+`QM` et `QJ` se lisent désormais comme le débit mensuel et le débit
+journalier : une table produite avant le renommage porte un `QM` ou un
+`QJ` qui est un régime. Le message de l'étape 6 doit le dire.
 
 Ce que la grammaire ne dit pas bien :
 
@@ -313,7 +353,7 @@ Ce que la grammaire ne dit pas bien :
   réduction sur l'éclatement. Oberlin en fait une variate spécialisée, le
   registre d'indices peut faire de même
 - le `DCE` du Sandre, débit non atteint 10 jours par an, est un quantile
-  en jours par an, que `Pnn` n'écrit pas
+  non entier (limite acceptée, voir "Ce qui est décidé")
 - un quantile des seuls jours de pluie demanderait une condition sur une
   statistique
 - un seuil négatif (−5 °C) n'a pas d'écriture
@@ -351,32 +391,11 @@ Deux questions en dépendent :
   membres partout pour `_month` et `_season`, donc douze variables pour
   le régime mensuel du débit comme pour celui de la pluie.
 - **Les régimes lissés.** `QJC10` lisse le régime, quand le nom
-  `mean-Q10J_yearday` décrit le régime de la moyenne glissante.
+  `mean-VC10_yearday` décrit le régime de la moyenne glissante.
   Recommandé : calculer ce que dit le nom. Les valeurs sont quasi
   identiques pour `QJC10`, différentes pour `QJDC10`, la médiane ne
   commutant pas avec la moyenne glissante. L'autre voie est une notation
   de lissage posée après le préfixe, qui n'aurait pas d'autre emploi.
-
-#### Les quantiles : par la probabilité de non-dépassement
-
-Le corpus écrit des pourcentages de dépassement (`Q90`, débit dépassé
-90 % du temps). Le §4 et le SCHAPI écrivent la probabilité de
-non-dépassement (l'audit le détaille).
-
-- **Le non-dépassement partout** (recommandé) : `Pnn` en position 3,
-  `pnn-` en préfixe. `Q90` devient `p10-QJ`, `Q10A` devient `QJP90A`,
-  `Q50A` devient `QJDA`. C'est la convention des statistiques, du SCHAPI
-  et du §4. Elle vaut pour la température et la pluie, où le dépassement
-  n'a pas cours (le `TX90p` de l'ETCCDI se réfère au 90e centile). Et
-  `N`, `D`, `X` y sont `P00`, `P50`, `P100`, ce qui ordonne la suite. Le
-  coût : les hydrologues lisent `Q90` depuis longtemps. `Q90` resterait
-  une notation du concept, affichée au catalogue, et le `name` continue
-  de dire "dépassé 90 % du temps".
-- Le dépassement partout, avec un jeton qui le dise (`E10`) : fidèle aux
-  débits classés, contraire à tout le reste.
-- Les débits classés en famille à part (`Q90`, `Q10A`), et `Pnn` pour
-  les autres grandeurs : deux conventions dans un même système, ce que
-  la grammaire devait éviter.
 
 #### Les autres points
 
@@ -441,11 +460,8 @@ Q_obs, Q_sim, R_obs, T_obs          QJ_ref, QJ_sim, RJ_ref, TJ_ref           poi
 ET0_obs                             ETPJ_ref                                 points 6 et 9
 QJ                                  mean-QJ_yearday                          régimes
 QJD                                 median-QJ_yearday                        régimes
-QJC10, QJDC10                       mean-Q10J_yearday, median-Q10J_yearday   régimes
+QJC10, QJDC10                       mean-VC10_yearday, median-VC10_yearday   régimes
 QM                                  mean-QJ_month                            régimes
-Q10, Q50, Q90                       p90-QJ, median-QJ, p10-QJ                quantiles
-Q01A … Q99A                         QJP99A … QJP01A, et QJDA pour Q50A       quantiles
-fQ01A, fQ05A, fQ10A                 fQJ_gtP99, fQJ_gtP95, fQJ_gtP90          quantiles
 QNA, QNA_summer, QNA_winter         QJNA, QJNA_summer, QJNA_winter
 QMA_month, QSA_season               QM_month, QS_season                      point 1
 QSA_JJASO                           QS_JJASO                                 point 1
@@ -466,10 +482,10 @@ Et pour les intermédiaires :
 
 ```
 intermédiaire             proposé
-VC3, VC10, VC30, RC5      Q3J, Q10J, Q30J, R5J
+RC5                       R5J
 QMA, QSA, RSA, TSA        QM, QS, RS, TS
 upLim                     max-VCN10, max-VCN10_summer, max-VCN10_winter
-lowLim (fQ01A …)          p99-QJ, p95-QJ, p90-QJ
+lowLim (fQ01A …)          Q01, Q05, Q10
 lowLim (dtFlood)          reste local
 BF-Wal, BF-LH, BFA        BFJ, BFJ-LH, mean-BFJ_yearday
 dQ, dQXA                  QrJ, QrJXA
@@ -477,7 +493,8 @@ RA-mean, RSA-mean, ET0A   RA, RS, ETPA (point 5)
 Qlim, QlimM               restent locaux
 ```
 
-Ne changent pas : `QA`, `QMNA`, `QJXA`, les `VCN` et `VCX`, `tQJXA`,
+Ne changent pas : `QA`, `QMNA`, `QJXA`, les `VCN` et `VCX`, `VC10`,
+les débits classés (`Q90`, `Q10A`, `fQ01A`…), `tQJXA`,
 `tVCN10`, les niveaux de retour, les épisodes `LF` et `Flood`, la saison
 des écoulements lents, `mean-QA`, les tendances, les scores, les
 élasticités, `CR`, `QR_ratio`, `FDC`, `a-FDC`, `BFM`, `BFI-LH`.

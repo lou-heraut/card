@@ -10,7 +10,7 @@
 
 """Prototype de la grammaire proposée pour nommer une variable.
 
-    python scripts/nomenclature/grammar.py QMNA-5 mean-QJ_yearday Q10A
+    python scripts/nomenclature/grammar.py QMNA-5 mean-QJ_yearday Q90
 
 Lit un nom, le décompose en facettes, le refuse avec sa raison ou en
 tire une glose en français. Les règles sont celles de la section "La
@@ -27,31 +27,35 @@ sans ambiguïté. Elle ne remplit jamais le `name` d'une fiche, qui reste
 import re
 import sys
 
-# Grandeurs : libellé, article, intégrale sur un pas de temps. L'ordre
-# compte : on essaie les jetons les plus longs d'abord.
+# Grandeurs : libellé, article, intégrale sur un pas de temps, et sens
+# de leurs quantiles. L'ordre compte : les jetons longs d'abord.
+#   exceed : nombre seul, "dépassé n % du temps" (débits classés, Q90)
+#   centile : nombre suivi de p, "non dépassé n % du temps" (T90p)
 QUANTITY = {
-    "ETP": ("évapotranspiration potentielle", "de l'", "sum"),
-    "SWE": ("équivalent en eau du manteau neigeux", "de l'", "mean"),
-    "BF": ("débit de base", "du ", "mean"),
-    "Qr": ("débit rapide", "du ", "mean"),
-    "Rl": ("précipitations liquides", "des ", "sum"),
-    "Rs": ("précipitations solides", "des ", "sum"),
-    "Tn": ("température minimale journalière de l'air", "de la ", "mean"),
-    "Tx": ("température maximale journalière de l'air", "de la ", "mean"),
-    "Tw": ("température de l'eau", "de la ", "mean"),
-    "Q": ("débit", "du ", "mean"),
-    "R": ("précipitations", "des ", "sum"),
-    "T": ("température de l'air", "de la ", "mean"),
-    "H": ("hauteur d'eau", "de la ", "mean"),
+    "ETP": ("évapotranspiration potentielle", "de l'", "sum", "centile"),
+    "SWE": ("équivalent en eau du manteau neigeux", "de l'", "mean",
+            "centile"),
+    "BF": ("débit de base", "du ", "mean", "exceed"),
+    "Qr": ("débit rapide", "du ", "mean", "exceed"),
+    "Rl": ("précipitations liquides", "des ", "sum", "centile"),
+    "Rs": ("précipitations solides", "des ", "sum", "centile"),
+    "Tn": ("température minimale de l'air", "de la ", "mean", "centile"),
+    "Tx": ("température maximale de l'air", "de la ", "mean", "centile"),
+    "Tw": ("température de l'eau", "de la ", "mean", "centile"),
+    "Q": ("débit", "du ", "mean", "exceed"),
+    "R": ("précipitations", "des ", "sum", "centile"),
+    "T": ("température de l'air", "de la ", "mean", "centile"),
+    "H": ("hauteur d'eau", "de la ", "mean", "exceed"),
 }
 DAILY = {"Tn", "Tx"}              # grandeurs journalières par définition
 PARENT = {"Rl": "R", "Rs": "R"}   # pour le soudé f d'une grandeur partielle
 STEP = {"I": "instantané", "H": "horaire", "J": "journalier",
         "M": "mensuel", "S": "saisonnier", "A": "annuel"}
-STAT = {"N": "minimum", "X": "maximum", "D": "médiane"}
+STAT = {"N": "minimum", "X": "maximum"}
 SEASON = {"A": "de l'année", "J": "du jour"}
 WELD = {"start": "début", "center": "centre", "end": "fin",
-        "dt": "durée", "t": "date", "v": "volume", "f": "fraction"}
+        "dt": "nombre de jours", "t": "date", "v": "volume",
+        "f": "fraction des jours"}
 EPISODE = {"LF": "l'épisode de basses eaux",
            "Flood": "la crue annuelle",
            "CDD": "la plus longue suite de jours secs",
@@ -81,6 +85,7 @@ SPLIT = {"month": "chaque mois calendaire", "season": "chaque saison",
 ROLE = {"obs": "observé", "sim": "simulé", "ref": "de référence",
         "lim": "seuil"}
 COMPARE = {"lt": "<", "le": "≤", "gt": ">", "ge": "≥"}
+QUANTILE = r"(\d\d)(p?)"
 
 
 class Refused(ValueError):
@@ -96,10 +101,8 @@ def parse(name):
     """Facettes d'un nom, ou `Refused` avec la raison."""
     f = {"name": name, "prefixes": []}
     s = name
-    while m := re.match(r"(mean|median|min|max|sd|cv|alpha|hyp|delta|n|rp"
-                        r"|p(\d\d))-", s):
-        if m.group(2) and int(m.group(2)) in (0, 50):
-            raise Refused("p00- et p50- s'écrivent min- et median-")
+    while m := re.match(r"(mean|median|min|max|sd|cv|alpha|hyp|delta|n|rp)-",
+                        s):
         f["prefixes"].append(m.group(1))
         s = s[m.end():]
     reductions = [p for p in f["prefixes"] if p != "hyp"]
@@ -116,7 +119,7 @@ def parse(name):
     f["window"] = m and m.group(1)
     s, m = _cut(r"_(obs|sim|ref|lim)", s)
     f["role"] = m and m.group(1)
-    s, m = _cut(r"_(lt|le|gt|ge)(\d+(?:mm|C)|lim|P\d\d)", s)
+    s, m = _cut(r"_(lt|le|gt|ge)(\d+(?:mm|C)|lim|Q\d\d|\d\dp)", s)
     f["condition"] = m and (m.group(1), m.group(2))
     s, m = _cut(r"-(\d+)", s)
     f["T"] = m and int(m.group(1))
@@ -126,6 +129,9 @@ def parse(name):
         raise Refused("une fenêtre et un éclatement à la fois")
     if f["T"] and f["prefixes"] and f["prefixes"][0] not in ("delta", "n"):
         raise Refused("seuls delta- et n- s'appliquent à un niveau de retour")
+    if f["condition"] and f["condition"][0] in ("gt", "ge") and re.fullmatch(
+            r"Q\d\d|\d\dp", f["condition"][1]):
+        raise Refused("au-dessus d'un quantile : écrire fQ01A ou dtQ10A")
 
     if s in INDEX:
         f["kind"] = "index"
@@ -139,31 +145,50 @@ def parse(name):
         f["kind"] = "episode"
         f["episode"] = body
         return f
-    m = re.fullmatch(r"VC([NX])(\d+)", body)
+    f.update(kind="core", quantity=None, step=None, stat=None, season=None,
+             quantile=None, vc=False)
+    m = re.fullmatch(r"VC([NX]?)(\d+)", body)
     if m:
         if int(m.group(2)) < 2:
-            raise Refused("VC sur un jour : c'est QJNA ou QJXA")
-        f.update(kind="core", quantity="Q", step=f"{m.group(2)}J",
-                 stat=m.group(1), season="A", vc=True)
+            raise Refused("VC sur un jour : c'est QJ, QJNA ou QJXA")
+        f.update(quantity="Q", step=f"{m.group(2)}J", vc=True,
+                 stat=m.group(1) or None, season="A" if m.group(1) else None)
         return _check(f)
     for q in QUANTITY:
-        if body.startswith(q):
-            m = re.fullmatch(r"(\d+J|\d+H|I|H|J|M|S|A)"
-                             r"(?:(N|X|D|P\d\d)(A|J))?(A)?", body[len(q):])
-            if m:
-                f.update(kind="core", quantity=q, step=m.group(1),
-                         stat=m.group(2), season=m.group(3) or m.group(4),
-                         vc=False)
-                return _check(f)
+        if not body.startswith(q):
+            continue
+        rest = body[len(q):]
+        m = re.fullmatch(QUANTILE + r"(A?)", rest)
+        if m:
+            f.update(quantity=q, step="J", quantile=(int(m.group(1)),
+                     bool(m.group(2))), season=m.group(3) or None)
+            return _check(f)
+        m = re.fullmatch(r"(\d+J|\d+H|I|H|J|M|S|A)(?:([NX])(A|J))?(A)?", rest)
+        if m:
+            f.update(quantity=q, step=m.group(1), stat=m.group(2),
+                     season=m.group(3) or m.group(4))
+            return _check(f)
     raise Refused(f"cœur illisible : {body!r}")
 
 
 def _check(f):
-    step, stat, season = f["step"], f["stat"], f["season"]
-    moving = step[0].isdigit()
-    if stat and stat.startswith("P") and int(stat[1:]) in (0, 50):
-        raise Refused("P00 et P50 s'écrivent N et D")
-    if season and not stat and not f["weld"]:
+    step, stat, season, q = f["step"], f["stat"], f["season"], f["quantity"]
+    if f["quantile"]:
+        n, centile = f["quantile"]
+        sense = QUANTITY[q][3]
+        if centile and sense == "exceed":
+            raise Refused(f"quantile de {q} en sens dépassé : Q{100 - n:02d}")
+        if not centile and sense == "centile":
+            raise Refused(f"quantile de {q} en centile : {q}{n:02d}p")
+        if n == 0:
+            raise Refused("quantile 0 : c'est un minimum ou un maximum")
+        if n == 50 and f["split"]:
+            raise Refused("médiane d'un régime : écrire median-…_" + f["split"])
+    if (q in QUANTITY and "median" in f["prefixes"] and step == "J"
+            and not f["quantile"] and not f["split"] and not f["window"]
+            and not stat):
+        raise Refused("médiane des valeurs journalières : c'est le quantile 50")
+    if season and not stat and not f["weld"] and not f["quantile"]:
         raise Refused("saison sans statistique")
     if season == "J" and step not in ("I", "H") and not step.endswith("H"):
         raise Refused("saison J sur un pas de temps qui n'est pas infra-journalier")
@@ -177,16 +202,25 @@ def _check(f):
         raise Refused("statistique sur un seul bloc : c'est la série elle-même")
     if step == "A" and f["window"]:
         raise Refused("pas de temps annuel restreint : écrire QM_jan ou QS_JJASO")
-    if (not f["vc"] and f["quantity"] == "Q" and moving
-            and step.endswith("J") and stat in ("N", "X")):
-        raise Refused("s'écrit VCN ou VCX")
-    if f["weld"] == "f" and not f["condition"] and f["quantity"] not in PARENT:
-        raise Refused("f sans condition ni grandeur partielle")
-    if f["weld"] == "dt" and not f["condition"]:
-        raise Refused("dt sur une série sans condition")
-    if f["condition"] and not f["weld"]:
+    if not f["vc"] and q == "Q" and step[0].isdigit() and step.endswith("J"):
+        raise Refused("moyenne glissante du débit en jours : VC, VCN ou VCX")
+    weld, cond = f["weld"], f["condition"]
+    if weld == "f" and not (cond or f["quantile"] or q in PARENT):
+        raise Refused("f sans condition, quantile ni grandeur partielle")
+    if weld == "dt" and not (cond or f["quantile"]):
+        raise Refused("dt sur une série sans condition ni quantile")
+    if weld in ("f", "dt") and f["quantile"] and f["season"] != "A":
+        raise Refused("fréquence d'un quantile : par an, donc …A")
+    if cond and not weld:
         raise Refused("condition sans soudé")
     return f
+
+
+def _quantile_text(f, label):
+    n, centile = f["quantile"]
+    if centile:
+        return f"{label} journalière non dépassée {n} % du temps (centile {n})"
+    return f"{label} journalier dépassé {n} % du temps"
 
 
 def gloss(f):
@@ -196,35 +230,42 @@ def gloss(f):
     elif f["kind"] == "episode":
         text = f"{WELD[f['weld']]} de {EPISODE[f['episode']]}, chaque année"
     else:
-        label, article, kind = QUANTITY[f["quantity"]]
+        label, article, kind, _ = QUANTITY[f["quantity"]]
         step = f["step"]
-        if step[0].isdigit():
+        if f["quantile"]:
+            series = _quantile_text(f, label)
+        elif step[0].isdigit():
             how = "moyen" if kind == "mean" else "cumulé"
             unit = "jours" if step.endswith("J") else "heures"
             series = f"{label} {how} sur {step[:-1]} {unit} glissants"
         elif step == "J" and f["quantity"] in DAILY:
-            series = label
+            series = label + " du jour"
         else:
             series = f"{label} {STEP[step]}"
         if f["stat"]:
-            st = STAT.get(f["stat"]) or (
-                f"quantile non dépassé {int(f['stat'][1:])} % du temps")
-            text = f"{st} {SEASON[f['season']]} {article}{series}"
+            text = f"{STAT[f['stat']]} {SEASON[f['season']]} {article}{series}"
+        elif f["quantile"] and not f["weld"]:
+            where = "chaque année" if f["season"] else (
+                "sur la chronique" if not f["split"] else "")
+            text = f"{series}, {where}".rstrip(", ")
         else:
             text = series
-        if f["weld"] == "f" and not f["condition"]:
+        if f["weld"] == "f" and not (f["condition"] or f["quantile"]):
             text = (f"part des {QUANTITY[PARENT[f['quantity']]][0]} "
                     f"sous forme de {label}, chaque année")
-        elif f["weld"] == "dt":
-            text = f"nombre de jours où le {series}"
+        elif f["weld"] in ("f", "dt") and f["quantile"]:
+            text = (f"{WELD[f['weld']]} au-dessus du "
+                    f"{_quantile_text(f, label)} sur la chronique, chaque année")
+        elif f["weld"] in ("f", "dt"):
+            text = f"{WELD[f['weld']]} où le {series}"
         elif f["weld"]:
             text = f"{WELD[f['weld']]} : {text}"
         if f["condition"]:
             op, value = f["condition"]
             if value == "lim":
                 value = "le seuil fourni"
-            elif value.startswith("P"):
-                value = f"son quantile {int(value[1:])} % sur la chronique"
+            elif value.startswith("Q") or value.endswith("p"):
+                value = f"son {value} sur la chronique"
             text += f" {COMPARE[op]} {value}, chaque année"
     if f.get("variant"):
         text += f" ({VARIANT[f['variant']]})"
@@ -235,8 +276,7 @@ def gloss(f):
     if f.get("window"):
         text += f", {WINDOW[f['window']]}"
     for p in reversed(f["prefixes"]):
-        word = PREFIX.get(p) or f"quantile non dépassé {int(p[1:])} %"
-        text = f"{word} ({text})"
+        text = f"{PREFIX[p]} ({text})"
     if f.get("split"):
         text += f", pour {SPLIT[f['split']]}"
     return text
