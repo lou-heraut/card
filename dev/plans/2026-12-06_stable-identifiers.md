@@ -66,10 +66,11 @@ c'est modifier ce fichier, et les adresses ne bougent pas.
 ## Ce qui reste ouvert
 
 - **Un second mainteneur** de l'espace w3id, pour que les adresses ne
-  dépendent pas d'un seul compte : Jean-Philippe Vidal, comme référent
-  scientifique (Lou, 2026-12-06). À confirmer avec lui avant d'écrire son
-  nom dans un dépôt public, avec ses coordonnées et son compte GitHub
-  s'il en a un.
+  dépendent pas d'un seul compte : Jean-Philippe Vidal, référent
+  scientifique, déjà mainteneur de card et d'accord (Lou, 2026-12-06).
+  Ses coordonnées sont dans `AUTHORS`. Il n'a pas de compte GitHub : il
+  figure comme contact dans le `.htaccess`, et w3id accepte aussi les
+  demandes par courriel (README de `perma-id/w3id.org`).
 - **La page que reçoit un navigateur** : le catalogue actuel, ou une page
   par concept engendrée depuis `card.ttl`. Réversible, elle se change
   dans le `.htaccess`.
