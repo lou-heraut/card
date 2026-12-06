@@ -48,7 +48,9 @@ c'est modifier ce fichier, et les adresses ne bougent pas.
    par le générateur (`owl:deprecated`, `dcterms:isReplacedBy`) et le
    test qui compare la génération au `card.ttl` committé. Le test compare
    les chemins et non les adresses entières, sans quoi le changement de
-   base de l'étape 6 le ferait échouer.
+   base de l'étape 6 le ferait échouer. Il lit le fichier d'avant la
+   régénération, puisque le test de fraîcheur de `tests/test_skos.py`
+   réécrit `card.ttl` en place.
 5. [ ] **La promesse écrite** : quelles adresses sont garanties, dans la
    description du vocabulaire et sur le site.
 6. [ ] **La base** : `BASE = "https://w3id.org/card/"` dans
