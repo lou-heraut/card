@@ -66,7 +66,10 @@ c'est modifier ce fichier, et les adresses ne bougent pas.
 ## Ce qui reste ouvert
 
 - **Un second mainteneur** de l'espace w3id, pour que les adresses ne
-  dépendent pas d'un seul compte.
+  dépendent pas d'un seul compte : Jean-Philippe Vidal, comme référent
+  scientifique (Lou, 2026-12-06). À confirmer avec lui avant d'écrire son
+  nom dans un dépôt public, avec ses coordonnées et son compte GitHub
+  s'il en a un.
 - **La page que reçoit un navigateur** : le catalogue actuel, ou une page
   par concept engendrée depuis `card.ttl`. Réversible, elle se change
   dans le `.htaccess`.
