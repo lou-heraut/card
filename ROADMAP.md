@@ -14,7 +14,8 @@ Une adresse fige un nom, donc les noms se règlent avant les adresses.
 `QJ` désigne à la fois la série journalière et le régime moyen, et la
 question revient sans cesse. Une seule famille de variables, des séries
 de base nommées par la grammaire, des règles écrites pour durer :
-`dev/plans/2026-12-06_nomenclature.md`.
+`dev/plans/2026-12-06_nomenclature.md`. Les règles y sont proposées et
+attendent les réponses de Lou.
 
 ## Des adresses stables pour le thésaurus (attend la nomenclature)
 

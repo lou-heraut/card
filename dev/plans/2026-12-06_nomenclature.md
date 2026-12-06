@@ -2,10 +2,11 @@
 > les règles qui nomment une variable de card, avant que les adresses du
 > thésaurus ne figent les noms : `dev/plans/2026-12-06_stable-identifiers.md`
 > attend ce plan. La direction est validée par Lou le 2026-12-06
-> (`dev/decisions.md`, "La nomenclature d'abord"). Les règles elles-mêmes
-> restent à proposer et à valider. La norme en vigueur reste
-> `dev/nomenclature.md` jusqu'à sa révision. Ce fichier reste en place une
-> fois terminé, avec son état ici.
+> (`dev/decisions.md`, "La nomenclature d'abord"). L'inventaire est fait
+> (`dev/audits/2026-12-06_nomenclature.md`). Les règles sont proposées
+> plus bas et attendent les réponses de Lou ("Ce que Lou doit trancher").
+> La norme en vigueur reste `dev/nomenclature.md` jusqu'à sa révision. Ce
+> fichier reste en place une fois terminé, avec son état ici.
 
 # Une nomenclature qui tienne
 
@@ -34,7 +35,9 @@ D'où vient l'état actuel :
 
 Lou doute que le parallèle avec `mean-RMA_month`, le régime mensuel des
 pluies nommé par un préfixe, soit la bonne incohérence à corriger. À
-vérifier, pas à présumer.
+vérifier, pas à présumer. L'inventaire y répond : les deux calculs ne
+diffèrent que par le poids des mois incomplets, et la proposition donne
+à chacun son nom (`mean-QJ_month` et `mean-QM_month`).
 
 ## Ce qui est décidé
 
@@ -71,14 +74,14 @@ Voir large, pour ne plus y revenir.
 
 ## La méthode
 
-1. [ ] **Un inventaire mécanique** : chaque variable et chaque colonne
+1. [x] **Un inventaire mécanique** : chaque variable et chaque colonne
    intermédiaire du corpus, lue dans la grammaire, avec ses collisions et
-   ses exceptions. Un script, pas une lecture à la main. Cette étape se
-   fait en autonomie (Lou, 2026-12-06), et son résultat est un état des
-   lieux daté dans `dev/audits/`. Rien n'est renommé avant l'étape 3.
+   ses exceptions. Fait le 2026-12-06 :
+   `dev/audits/2026-12-06_nomenclature.md`.
 2. [ ] **Les règles proposées**, peu nombreuses et écrites pour durer,
    avec pour chaque cas litigieux deux ou trois options et une
-   recommandation. Validation par Lou.
+   recommandation. Proposées le 2026-12-06 (section suivante),
+   validation par Lou.
 3. [ ] **La table de renommage** qui en découle, présentée en entier, avec
    un niveau de confiance par ligne. Validation par Lou.
 4. [ ] **L'application par un script** : fiches, `inputs.yaml`, tests,
@@ -92,6 +95,392 @@ Voir large, pour ne plus y revenir.
 
 Faire simple : le but est que ce qui est calculé soit juste et testé,
 pas que chaque étape interne soit retraçable (Lou, 2026-12-06).
+
+## La proposition (étape 2)
+
+Lou a demandé le 2026-12-06 un système lisible par un humain et fiable
+pour une machine, éprouvé en nommant bien plus que le corpus, et a
+autorisé tout changement justifié. Le lien avec les anciens noms vient
+après.
+
+### Ce qu'un nom doit tenir
+
+1. **Un nom, un calcul.** Le même nom désigne le même calcul partout :
+   sortie d'une fiche, colonne intermédiaire, donnée venue d'ailleurs.
+   C'est ce qui permettra de repartir d'une variable intermédiaire. La
+   procédure reste hors du nom : le début de l'année hydrologique, la
+   période, les seuils de lacunes, la formule de l'ETP, la loi ajustée.
+   Une fenêtre partielle, un seuil ou une période de retour font partie
+   du nom.
+2. **Un nom se lit par une grammaire et des registres.** Chaque jeton a
+   une entrée dans un registre lisible par une machine, avec son sens en
+   français et en anglais. Un analyseur décompose le nom en facettes, et
+   le linter refuse un nom qu'il ne lit pas, un synonyme, ou un nom qui
+   contredit le calcul.
+3. **Les sigles qui ont cours restent.** `QA`, `QMNA`, `QJXA`, `VCN10`,
+   `VCX3`, `tVCN10`, `QMNA-5` sont ceux du Sandre et du SCHAPI, et la
+   grammaire les produit tels quels.
+4. **Une seule écriture par calcul.** Quand deux écritures seraient
+   possibles, la grammaire en interdit une et dit laquelle employer.
+
+### La forme d'un nom
+
+```
+préfixe  soudé  cœur  variante  retour  condition  rôle  fenêtre ou éclatement
+                QMNA            -5
+delta-          QMNA                                     _summer
+         t      QJXA
+mean-           QJ                                       _yearday
+         dt     RJ                      _ge20mm          _month
+                BFJ   -LH
+                QJ                                 _ref
+```
+
+Le cœur dit ce qui se passe dans l'année, les préfixes ce qui se calcule
+sur toute la chronique, les suffixes précisent. On lit de gauche à
+droite, de l'extérieur vers l'intérieur, comme aujourd'hui.
+
+### Le cœur : la variate d'Oberlin
+
+- **La grandeur**, d'un registre fermé : `Q`, `BF`, `Qr` (débit rapide),
+  `R`, `Rl`, `Rs`, `T`, `Tn`, `Tx`, `ETP`. Chaque grandeur dit comment
+  elle s'intègre sur un pas de temps, par moyenne (`Q`, `T`) ou par somme
+  (`R`, `ETP`) : la règle de la case vide du §4 devient une donnée, que
+  le linter confronte au calcul. `Tn` et `Tx`, températures minimale et
+  maximale du jour, sont les grandeurs de la météorologie, et elles
+  évitent d'empiler deux statistiques (`TnJXA` est le `TNx` de l'ETCCDI).
+- **Le pas de temps**, toujours écrit : `I` instantané, `H` heure, `J`
+  jour, `M` mois, `S` saison (qui exige une saison nommée), `A` année. Et
+  `nJ` (ou `nH`) pour une fenêtre glissante centrée de n jours, la
+  notation du SCHAPI (`Q10J`), qui est le `kj` d'Oberlin.
+- **La statistique et sa saison**, facultatives et toujours ensemble :
+  `N` minimum, `X` maximum, `D` médiane, `Pnn` quantile, suivis de `A`
+  (une valeur par an) ou de `J` (une valeur par jour, depuis l'instantané
+  ou l'horaire, comme le `QIXJ` du SCHAPI).
+- **`VCNd` et `VCXd`** restent la seule écriture d'un extrême de débit
+  sur une fenêtre glissante, la saison `A` sous-entendue. `Q10JNA` est
+  refusé : c'est `VCN10`.
+
+Ce qui en découle pour le corpus :
+
+- la série de base prend son pas de temps : `QJ`, `RJ`, `TJ`, `ETPJ`
+- `QNA` devient `QJNA`, comme `QJXA` et le `QJ-N` du SCHAPI
+- `QMA_month` devient `QM_month` : sans statistique, la lettre `A`
+  n'avait plus que le sens "une valeur par an", que la fenêtre porte
+  déjà, et la série mensuelle reprend le nom d'Oberlin. De même
+  `QS_season`, `RM_month`, `TS_season`, `ETPM_month`, `QS_JJASO`
+- l'indice suit la grandeur : `RlA`, `RsM_month`
+- `VC10` devient `Q10J`, `RC5` devient `R5J`, `RCXA1` devient `RJXA`,
+  `RCXA5` devient `R5JXA`
+
+### Les préfixes : ce qui se calcule sur toute la chronique
+
+Un préfixe porte sur toutes les valeurs de la série, sur la chronique ou
+sur la période.
+
+- Réductions : `mean-`, `median-`, `min-`, `max-`, `sd-` (écart-type),
+  `cv-` (coefficient de variation), `pnn-` (quantile).
+- Tendance et changement : `alpha-`, `hyp-alpha-`, `delta-`.
+- Seuils : `n-`, `rp-`. Un niveau de retour reste un suffixe, `-T`
+  (`QMNA-5`).
+
+Une seule réduction par nom, sauf `hyp-alpha-`, et `delta-` ou `n-`
+devant un niveau de retour (`delta-QJXA-10`, `n-VCN10-5`). `p50-` est
+refusé au profit de `median-`, comme `P50` l'est au profit de `D`.
+
+**Les régimes en sortent sans jeton nouveau** : un régime est une
+réduction faite pour chaque position dans l'année. `mean-QJ_yearday` est
+le régime journalier moyen (aujourd'hui `QJ`), `median-QJ_yearday` le
+médian (`QJD`), `mean-QJ_month` le régime mensuel actuel (`QM`), et
+`mean-QM_month` la moyenne des débits mensuels, le pendant de
+`mean-RMA_month`.
+
+**Les valeurs sur toute la chronique aussi** : `p10-QJ` est le débit
+journalier dépassé 90 % du temps (aujourd'hui `Q90`), `median-QJ` le
+débit médian (`Q50`), `min-QJ` le plus faible débit journalier de la
+chronique (le `QJ(Min)` du SCHAPI, `src/card/alignments.yaml`).
+
+### Les soudés, les épisodes et les seuils
+
+Un soudé (`t`, `start`, `center`, `end`, `dt`, `v`, `f`) mesure un objet
+de l'année et donne une valeur par an. Il s'applique à trois choses :
+
+- un cœur à statistique : `tQJXA`, date du maximum annuel
+- un épisode du registre : `dtLF`, `startLF`, `dtFlood`, et `dtCDD`, la
+  plus longue suite de jours secs (le `CDD` de l'ETCCDI). `t` y est
+  refusé, puisqu'il ne dirait pas si c'est le début, le centre ou la fin
+- une condition, ce qui est nouveau : `dtRJ_ge20mm`, nombre de jours de
+  pluie d'au moins 20 mm (aujourd'hui `dtRA20mm`), `fQJ_gtP99`, part des
+  jours au-dessus du quantile 99 % de la chronique (aujourd'hui `fQ01A`),
+  `dtQJ_ltlim`, nombre de jours sous un seuil fourni, qui n'existe pas
+  encore
+
+Une condition s'écrit `_lt`, `_le`, `_gt` ou `_ge`, suivi d'un nombre et
+de son unité (`20mm`, `0C`), de `lim` (un seuil fourni en colonne), ou de
+`Pnn` (un quantile de la même série sur la chronique).
+
+`dt` mesure toujours une durée : celle d'un épisode, continu par
+définition, ou le cumul des jours d'une condition. L'audit relevait deux
+sens de `dt`, la forme du nom les sépare.
+
+Devant une grandeur partielle, `f` donne sa part dans la grandeur mère :
+`fRsA` est la part solide des précipitations de l'année (aujourd'hui
+`RAs_ratio`).
+
+### Les suffixes
+
+Dans cet ordre : `-variante` (`BFJ-LH`), `-T`, `_condition`, `_rôle`,
+puis une `_fenêtre` (`_summer`, `_jan`, `_DJF`, `_JJASO`) ou un
+`_éclatement` (`_month`, `_season`, `_yearday`), jamais les deux. Une
+fenêtre restreint l'année avant tout calcul. Un éclatement, ce sont
+toutes les fenêtres d'une partition de l'année.
+
+- Une statistique sur un seul bloc est refusée : `QMNA_month` serait
+  `QM_month`.
+- `_H` n'entre pas dans le nom d'une variable. Il marque l'identifiant
+  d'une fiche, comme le thésaurus le fait déjà (`variable/delta-QA` pour
+  la fiche `delta-QA_H`).
+
+### Les indices
+
+Ce que la grammaire ne décompose pas, et qui a un nom établi, vit dans un
+registre d'indices : `KGE`, `NSE` et leurs variantes, `Bias`,
+`STD_ratio`, `BFI`, `BFM`, `FDC`, `a-FDC`, `epsilon_R`, `RAT_R`, `CR`,
+`QR_ratio`. Un indice accepte une fenêtre, un éclatement, un rôle ou une
+variante (`Bias_season`, `BFI-LH`). Le registre refuse un indice que la
+grammaire saurait lire.
+
+### Les places et les noms locaux
+
+- Une place qui reçoit une série porte le nom de la variable et son
+  rôle : `QJ_ref`, `QJ_sim`. Une place qui reçoit un paramètre porte la
+  grandeur et son rôle : `Q_lim`. `S` reste.
+- Une colonne intermédiaire porte le nom grammatical de ce qu'elle est
+  (`QM` dans `QMNA`, `Q10J` dans `VCN10`, `max-VCN10` pour l'actuel
+  `upLim`), ou un nom local que la grammaire refuse de lire (`lowLim`
+  dans `dtFlood`). Jamais un nom grammatical pour autre chose.
+
+### Ce qu'une machine vérifie
+
+1. Chaque variable se lit, par la grammaire ou par le registre
+   d'indices. Sinon, le linter refuse la fiche.
+2. Les facettes lues s'accordent avec la classification : domaine,
+   statistique, saison, et forme (un préfixe sans éclatement donne un
+   `scalar`, l'éclatement `_yearday` une `curve`).
+3. Deux colonnes homonymes du corpus ont le même calcul. C'est la
+   signature de l'audit, devenue un test.
+4. Les registres ne se recouvrent pas : aucune grandeur ne s'écrit comme
+   une autre suivie d'un pas de temps, aucun indice ne se lit par la
+   grammaire. Un exemple que l'épreuve a trouvé : l'humidité du sol
+   `SM` se lirait `S` puis `M` si la surface `S` entrait au registre des
+   grandeurs.
+
+Les phrases (`name`, `description`) restent écrites à la main. La glose
+que l'analyseur tire d'un nom sert à éprouver la grammaire, jamais à
+remplir une fiche.
+
+### L'épreuve
+
+Un prototype d'analyseur, `scripts/nomenclature/grammar.py`, lit un nom,
+le refuse avec sa raison ou en tire une glose en français.
+`scripts/nomenclature/trial.py` lui fait lire trois listes (`--table`
+pour la correspondance glosée, `--beyond` pour les noms hors corpus).
+Mesuré le 2026-12-06 :
+
+- **Le corpus renommé**, soit ses 505 noms. Tous se lisent. 85 fiches
+  changent de sortie, 93 autres seulement d'intermédiaires, et toutes
+  changent d'entrée (`Q` devient `QJ`).
+- **112 noms hors du corpus**, choisis pour éprouver l'extension.
+  Instantané et horaire (`QIXA`, `QIXJ`, `Q6HXA`), extrêmes mensuels
+  (`QMXA`, `VCN3_month`, le `Q3J-N` mois par mois du SCHAPI), `VCN7-10`
+  (le `7Q10` américain), régimes de toute grandeur (`mean-TJ_yearday`,
+  `p10-QJ_month`), variabilité (`cv-QA`), tendances mensuelles
+  (`alpha-QM_month`), jours sous un seuil fourni (`dtQJ_ltlim_summer`,
+  `vQJ_ltlim`), températures (`TxJXA`, `TnJNA`, `dtTnJ_lt0C` pour les
+  jours de gel), neige et eau (`tSWEJXA`, `dtTwJ_gt25C`). 108 se lisent.
+  4 sont refusés à raison : `QMNA_month` et `QSNA_JJASO` sont des
+  synonymes, `delta-mean-QJ_month` empile deux réductions (et
+  `delta-QM_month` dit déjà le changement du régime), `tCDD` ne dit pas
+  quelle date.
+- **18 noms fautifs**. 17 sont refusés avec leur raison. Le dix-huitième
+  est `QM`, qui se lit désormais comme le débit mensuel : une table
+  produite avant le renommage porte un `QM` qui est un régime. Le message
+  de l'étape 6 doit le dire, pour `QM` comme pour `QJ`.
+
+Ce que la grammaire ne dit pas bien :
+
+- le `QME` d'Oberlin, débit du mois le plus sec du régime, demande une
+  réduction sur l'éclatement. Oberlin en fait une variate spécialisée, le
+  registre d'indices peut faire de même
+- le `DCE` du Sandre, débit non atteint 10 jours par an, est un quantile
+  en jours par an, que `Pnn` n'écrit pas
+- un quantile des seuls jours de pluie demanderait une condition sur une
+  statistique
+- un seuil négatif (−5 °C) n'a pas d'écriture
+- une grandeur composée (`R` moins `ETP`) demande une entrée de registre
+
+### Ce que Lou doit trancher
+
+#### Les régimes : un préfixe et un éclatement
+
+La proposition revient sur la décision du 2026-07-23 (`dev/renaming.md`),
+qui avait retiré `median-` des régimes. Un préfixe réduisait une série à
+un scalaire, et `median-QJ` se lisait "médiane du régime moyen". Cette
+lecture venait de ce que `QJ` était le régime. Une fois `QJ` rendu à la
+série, `median-QJ_yearday` se lit "médiane des débits journaliers, pour
+chaque jour de l'année", ce qui est la définition, et la règle de juillet
+tient membre par membre. Le préfixe rend aussi à la moyenne
+inter-annuelle le mot qu'Oberlin lui réserve : sa règle complémentaire
+tait la moyenne dans le pas de temps et fait dire la moyenne statistique.
+Le régime `QJ` faisait l'inverse.
+
+Les options :
+
+- **un préfixe et un éclatement** (recommandé), sans jeton nouveau
+- un jeton de régime en position 4 (`QJR`, par exemple) : un jeton de
+  plus, qui ne dit ni la statistique ni le grain, et laisse la moyenne
+  inter-annuelle muette
+- garder les régimes sous leurs noms et nommer la série autrement :
+  écarté par la décision du 2026-12-06
+
+Deux questions en dépendent :
+
+- **La forme.** `_yearday` donne une courbe, 365 membres n'ayant pas de
+  nom utile. `_month` et `_season` donnent aujourd'hui des membres
+  (`mean-RMA_jan` …), sauf `QM`, qui est une courbe. Recommandé : des
+  membres partout pour `_month` et `_season`, donc douze variables pour
+  le régime mensuel du débit comme pour celui de la pluie.
+- **Les régimes lissés.** `QJC10` lisse le régime, quand le nom
+  `mean-Q10J_yearday` décrit le régime de la moyenne glissante.
+  Recommandé : calculer ce que dit le nom. Les valeurs sont quasi
+  identiques pour `QJC10`, différentes pour `QJDC10`, la médiane ne
+  commutant pas avec la moyenne glissante. L'autre voie est une notation
+  de lissage posée après le préfixe, qui n'aurait pas d'autre emploi.
+
+#### Les quantiles : par la probabilité de non-dépassement
+
+Le corpus écrit des pourcentages de dépassement (`Q90`, débit dépassé
+90 % du temps). Le §4 et le SCHAPI écrivent la probabilité de
+non-dépassement (l'audit le détaille).
+
+- **Le non-dépassement partout** (recommandé) : `Pnn` en position 3,
+  `pnn-` en préfixe. `Q90` devient `p10-QJ`, `Q10A` devient `QJP90A`,
+  `Q50A` devient `QJDA`. C'est la convention des statistiques, du SCHAPI
+  et du §4. Elle vaut pour la température et la pluie, où le dépassement
+  n'a pas cours (le `TX90p` de l'ETCCDI se réfère au 90e centile). Et
+  `N`, `D`, `X` y sont `P00`, `P50`, `P100`, ce qui ordonne la suite. Le
+  coût : les hydrologues lisent `Q90` depuis longtemps. `Q90` resterait
+  une notation du concept, affichée au catalogue, et le `name` continue
+  de dire "dépassé 90 % du temps".
+- Le dépassement partout, avec un jeton qui le dise (`E10`) : fidèle aux
+  débits classés, contraire à tout le reste.
+- Les débits classés en famille à part (`Q90`, `Q10A`), et `Pnn` pour
+  les autres grandeurs : deux conventions dans un même système, ce que
+  la grammaire devait éviter.
+
+#### Les autres points
+
+1. **Le `A` des séries éclatées** (`QMA_month` devient `QM_month`).
+   Recommandé : il ne disait plus que "une valeur par an", ce que fait
+   la fenêtre.
+2. **Les codes étrangers en notations.** `Rx1day`, `Rx5day`, `R20mm`
+   (ETCCDI) s'afficheraient comme notations du concept, ce que
+   `alignments.yaml` fait déjà pour le SCHAPI, et le nom suivrait la
+   grammaire. Recommandé. Cela remplace la règle du §8 de garder les
+   sigles internationaux tels quels, que le corpus ne suivait pas.
+3. **Les épisodes.** `LF`, `Flood`, `CDD`, `CWD` et la saison des
+   écoulements lents gardent leur nom, définis au registre. Deux
+   homonymies restent, sûres pour la machine mais pas pour un lecteur :
+   `BF` est une grandeur et une saison, `center` donne la date du
+   minimum (`centerLF`) ou du demi-cumul (`centerBF`). Recommandé : les
+   garder, et renommer si un lecteur s'y trompe. `Flood` pourrait aussi
+   devenir `HF`, symétrique de `LF`.
+4. **Les parts.** `Rl_ratio`, sortie de la fiche `RA_ratio`, est un
+   rapport de moyennes. Le nom `mean-fRlA` désignerait une moyenne de
+   rapports, aux valeurs proches mais pas égales. Recommandé : calculer
+   ce que dit le nom.
+5. **Deux intermédiaires qui fusionnent.** `RA-mean` devient `RA`, et
+   `ET0A` devient `ETPA`, une somme au lieu d'une moyenne. Les fonctions
+   qui les lisent (`elasticity`, la corrélation de Spearman de `RAT`) ne
+   voient pas l'échelle, mais une année bissextile ou une lacune change
+   le rapport entre somme et moyenne : des valeurs peuvent bouger à la
+   marge. Recommandé.
+6. **Les rôles** : `_obs` et `_sim`, ou `_ref` et `_sim` ? La décision du
+   2026-12-06 note que la référence n'est pas toujours observée.
+   Recommandé : `_ref` et `_sim`.
+7. **L'estimateur du débit de base.** Le corpus en a deux. Recommandé :
+   Wallingford par défaut (`BFJ`, `BFI`), Lyne-Hollick en variante
+   (`BFJ-LH`, `BFI-LH`). Les minima lissés de `baseflow.py` (blocs de 5
+   jours, facteur 0,9) sont la méthode de l'Institute of Hydrology de
+   Wallingford, d'où vient le BFI (de mémoire, Low Flow Studies, 1980 :
+   à vérifier). Les fiches de la saison des écoulements lents, qui
+   n'emploient que Wallingford, ne changent pas.
+8. **Les fenêtres `_summer` et `_winter`** couvrent toutes deux novembre,
+   et "summer" dure sept mois. Recommandé : les définir telles quelles au
+   registre maintenant, et poser à part la question de leurs dates, qui
+   change des valeurs.
+9. **`RAT_ET0` devient `RAT_ETP`**, et son entrée `ET0_obs` devient
+   `ETPJ_ref`, par la décision sur l'ETP. Ce que sa description doit dire
+   reste dans `ROADMAP.md`.
+10. **Le registre** serait un fichier à côté de `topics.yaml`, lu par
+    l'analyseur et par le linter : `topics.yaml` classe les variables, le
+    registre les nomme. `inputs.yaml` s'y fondrait, l'unité de `QJ`
+    venant de la grandeur `Q`. Recommandé.
+
+### Brouillon de la table, par familles
+
+L'étape 3 donnera la table entière, membres compris, avec la confiance
+par ligne, une fois ces points tranchés. Ce brouillon suit les
+recommandations. Les formes préfixées suivent leur base (`delta-QNA`
+devient `delta-QJNA`).
+
+```
+aujourd'hui                         proposé
+Q, R, Rl, Rs, T, ETP                QJ, RJ, RlJ, RsJ, TJ, ETPJ
+Q_obs, Q_sim, R_obs, T_obs          QJ_ref, QJ_sim, RJ_ref, TJ_ref           point 6
+ET0_obs                             ETPJ_ref                                 points 6 et 9
+QJ                                  mean-QJ_yearday                          régimes
+QJD                                 median-QJ_yearday                        régimes
+QJC10, QJDC10                       mean-Q10J_yearday, median-Q10J_yearday   régimes
+QM                                  mean-QJ_month                            régimes
+Q10, Q50, Q90                       p90-QJ, median-QJ, p10-QJ                quantiles
+Q01A … Q99A                         QJP99A … QJP01A, et QJDA pour Q50A       quantiles
+fQ01A, fQ05A, fQ10A                 fQJ_gtP99, fQJ_gtP95, fQJ_gtP90          quantiles
+QNA, QNA_summer, QNA_winter         QJNA, QJNA_summer, QJNA_winter
+QMA_month, QSA_season               QM_month, QS_season                      point 1
+QSA_JJASO                           QS_JJASO                                 point 1
+RMA_month, RSA_season               RM_month, RS_season                      point 1
+TMA_month, TSA_season               TM_month, TS_season                      point 1
+ETPMA_month, ETPSA_season           ETPM_month, ETPS_season                  point 1
+RAl, RAs, RMAl_month, RSAs_season   RlA, RsA, RlM_month, RsS_season
+RCXA1, RCXA5                        RJXA, R5JXA                              point 2
+dtRA20mm, dtRMA20mm_month           dtRJ_ge20mm, dtRJ_ge20mm_month           point 2
+dtCDDA, dtCDDMA_month               dtCDD, dtCDD_month                       point 3
+RAl_ratio, RAs_ratio                fRlA, fRsA
+Rl_ratio, Rs_ratio                  mean-fRlA, mean-fRsA                     point 4
+BFI-Wal, delta-BFI-Wal              BFI, delta-BFI                           point 7
+RAT_ET0                             RAT_ETP                                  point 9
+```
+
+Et pour les intermédiaires :
+
+```
+intermédiaire             proposé
+VC3, VC10, VC30, RC5      Q3J, Q10J, Q30J, R5J
+QMA, QSA, RSA, TSA        QM, QS, RS, TS
+upLim                     max-VCN10, max-VCN10_summer, max-VCN10_winter
+lowLim (fQ01A …)          p99-QJ, p95-QJ, p90-QJ
+lowLim (dtFlood)          reste local
+BF-Wal, BF-LH, BFA        BFJ, BFJ-LH, mean-BFJ_yearday
+dQ, dQXA                  QrJ, QrJXA
+RA-mean, RSA-mean, ET0A   RA, RS, ETPA (point 5)
+Qlim, QlimM               restent locaux
+```
+
+Ne changent pas : `QA`, `QMNA`, `QJXA`, les `VCN` et `VCX`, `tQJXA`,
+`tVCN10`, les niveaux de retour, les épisodes `LF` et `Flood`, la saison
+des écoulements lents, `mean-QA`, les tendances, les scores, les
+élasticités, `CR`, `QR_ratio`, `FDC`, `a-FDC`, `BFM`, `BFI-LH`.
 
 ## Ce que la famille unique permettra ensuite
 

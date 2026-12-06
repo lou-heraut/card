@@ -120,6 +120,9 @@ scripts/verifie_alignements.py # résout les URIs externes, sur le réseau,
                               #   donc hors de la suite de tests
 scripts/analyse_classification.py  # à lancer AVANT d'ajouter, retirer ou
                               #   fusionner une facette
+scripts/nomenclature/         # chantier de nomenclature : inventaire,
+                              #   prototype de grammaire, épreuve. Banc
+                              #   d'essai, pas une norme ; part avec le plan
 ```
 
 Env : venv `.python_env/` ; `tests/conftest.py` rend card, stase et
