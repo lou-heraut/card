@@ -73,7 +73,9 @@ Voir large, pour ne plus y revenir.
 
 1. [ ] **Un inventaire mécanique** : chaque variable et chaque colonne
    intermédiaire du corpus, lue dans la grammaire, avec ses collisions et
-   ses exceptions. Un script, pas une lecture à la main.
+   ses exceptions. Un script, pas une lecture à la main. Cette étape se
+   fait en autonomie (Lou, 2026-12-06), et son résultat est un état des
+   lieux daté dans `dev/audits/`. Rien n'est renommé avant l'étape 3.
 2. [ ] **Les règles proposées**, peu nombreuses et écrites pour durer,
    avec pour chaque cas litigieux deux ou trois options et une
    recommandation. Validation par Lou.

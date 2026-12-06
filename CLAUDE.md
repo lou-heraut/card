@@ -27,7 +27,8 @@ ne jamais recopier d'un fichier à l'autre, renvoyer.
   (principes documentaires, cadrage des placeholders, et ce qu'a coûté le
   silence d'une fiche).
 - Normes en vigueur : `dev/nomenclature.md` (nommage, règles R1-R7,
-  Oberlin), `dev/topics.md` (classification à facettes),
+  Oberlin ; en révision, `dev/plans/2026-12-06_nomenclature.md`, ne pas
+  créer de sigle avant), `dev/topics.md` (classification à facettes),
   `dev/renaming.md` (noms R vers Python, et sorties modifiées
   volontairement), `dev/r-origin.md` (origine, validation croisée,
   divergences assumées). La source d'Oberlin est dans `dev/references/`.
