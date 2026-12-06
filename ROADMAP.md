@@ -6,7 +6,55 @@
 > fichier renvoie tant qu'il est en cours. Les sections portent des titres
 > et non des numéros : un numéro ne se cite pas durablement.
 
-# Feuille de route de card (mise à jour 2026-11-06)
+# Feuille de route de card (mise à jour 2026-12-06)
+
+## Des adresses stables pour le thésaurus (en cours depuis le 2026-12-06)
+
+C'est ce qui bloque les modules `get-data-*` du lab. Ils publieront des
+observations dont la grandeur est nommée par un concept de card, et ne
+peuvent pas citer une adresse qui changera
+(`dev/messages/2026-12-06_card-api-lab.md`). Les décisions sont prises,
+et la mise en œuvre est suivie dans
+`dev/plans/2026-12-06_stable-identifiers.md`.
+
+## Relier les données aux fiches par grandeur (après les adresses)
+
+Demandé par le lab le 2026-12-06. card accepterait des observations en
+format long (entité, grandeur, procédure, date, valeur) et relierait
+chaque grandeur à l'entrée d'une fiche, sans deviner. Aujourd'hui la
+liaison se fait par nom de colonne, ou d'office quand une seule colonne
+numérique répond à une seule entrée (`_check_input_vars`,
+`src/card/extraction.py`), et c'est pourquoi card-api n'accepte que les
+fiches dont l'entrée est `Q`.
+
+- Une grandeur qui ne répond qu'à une entrée s'y relie d'elle-même.
+- Deux entrées de même grandeur (`Q_obs` et `Q_sim`) se remplissent
+  selon ce que dit la demande.
+- Une liaison ambiguë s'arrête, avec un message qui dit quoi préciser.
+
+card remet en colonnes pour stase tant que stase ne lit pas le format
+long. Dépend de l'étape 1 du plan des adresses, où chaque entrée dit la
+grandeur qu'elle attend.
+
+## Deux alignements CF à revoir (relevés par le lab le 2026-12-06)
+
+CF demande qu'une variable soit dans une unité physiquement équivalente à
+l'unité canonique de son nom standard (conventions CF 1.12, section 3.3).
+
+- `R` est aligné sur `precipitation_amount`, en kg m-2, et compte en mm.
+  Le nom en lame d'eau est `lwe_thickness_of_precipitation_amount`, en m.
+- `ETP` est aligné sur `water_potential_evaporation_amount`. La table 95
+  a aussi `water_potential_evapotranspiration_amount`, dont la
+  définition est celle de l'ETP. Tous deux sont en kg m-2.
+
+Changer l'alignement, ou écrire pourquoi le nom actuel est préféré.
+
+## `RAT_ET0` parle d'évapotranspiration de référence (2026-12-06)
+
+Sa description et sa méthode disent "reference evapotranspiration", et la
+série qu'on y a mise est l'ETP (Lou). Depuis le 2026-12-06, son entrée
+`ET0_obs` attend la grandeur ETP (`dev/decisions.md`). Reste une question
+scientifique, qui ne bloque rien : ce que la fiche doit dire.
 
 ## Rendre le thésaurus autoportant (plan arrêté le 2026-08-14)
 
@@ -277,23 +325,25 @@ il en reste deux publications, chacune dans son document :
 - `dev/plans/2026-08-11_site-skos.md` : ce qui a été construit, l'audit des vocabulaires
   qui reste la référence du modèle, et les trois bascules du jour où le
   site part en ligne ;
-- `dev/plans/2026-08-14_thesaurus.md` : la question restée ouverte, à côté de
-  Theia/OZCAR ou dedans, avec la mesure de leur thésaurus et ce qu'il
-  faut leur demander.
+- `dev/plans/2026-08-14_thesaurus.md` : la mesure de leur thésaurus et
+  la forme du nôtre. La question "à côté de Theia/OZCAR ou dedans" est
+  tranchée depuis le 2026-12-06, à côté et avec nos propres adresses
+  (`dev/decisions.md`).
 
 Ne rien noter ici de ce qui les regarde. La piste d'un `GET /v1/concepts`
 côté service vit dans les décisions de card-api.
 
-## Unités machine-lisibles (UCUM) (différé)
+## Exposer les codes d'unité UCUM
 
-Les unités sont des chaînes LaTeX-ish (`m^{3}.s^{-1}`, `hm^{3}`, `jour de
-l'année`, `sans unité`). Lisibles pour un humain, mais pas
-interopérables : un client ne peut pas convertir ni comparer sans parser.
-Piste : ajouter un code **UCUM** (`m3/s`, `Cel`, `mm`…) à côté de chaque
-unité, dans `inputs.yaml` pour les entrées et dans un registre pour les
-sorties, exposé tel quel par card-api. Amélioration FAIR-Interopérabilité,
-sans urgence (même famille que l'export SKOS). Noté depuis la revue FAIR
-de card-api du 2026-07-24.
+Chaque unité des fiches a son code UCUM depuis le chantier SKOS, dans
+`src/card/alignments.yaml`, section `units`, que le linter tient et que
+`card.ttl` publie. Un client ne le voit pourtant nulle part ailleurs : ni
+`card.info`, ni le registre des entrées, ni card-api ne l'exposent. Et la
+surface `S` (`km^{2}`) n'est pas dans la table, aucune fiche ne
+l'employant encore. Le lab en a besoin pour vérifier qu'un module publie
+une grandeur dans l'unité de son concept
+(`dev/messages/2026-12-06_card-api-lab.md`). Ce qui reste : lire le code
+dans cette table partout où une unité s'affiche, sans le recopier.
 
 ## Tendance des régimes mensuels et saisonniers (limite structurelle)
 

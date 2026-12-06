@@ -2,8 +2,10 @@
 > a sa forme définitive depuis le 2026-08-14 : un arbre thématique, des
 > tableaux de thésaurus, une soudure vers Theia/OZCAR et les deux
 > notations officielles françaises, celle du SCHAPI et celle du Sandre.
-> **Rien n'est publié**, la base d'URI reste manifestement fausse, et la
-> seule chose qui manque est une réponse de Theia.
+> **Rien n'est publié**, et la base d'URI reste manifestement fausse.
+> Depuis le 2026-12-06, elle n'attend plus Theia : card a ses propres
+> adresses (`dev/decisions.md`), que fixe
+> `dev/plans/2026-12-06_stable-identifiers.md`.
 > Ce document porte la mesure de LEUR thésaurus faite sur le graphe
 > entier, la forme retenue chez nous et POURQUOI, et la liste de ce qui
 > reste ouvert, en fin de document et à un seul endroit.
@@ -527,9 +529,9 @@ bloque quoi que ce soit : le vocabulaire est complet et se régénère.
 ### Ce qui attend une action de l'utilisateur
 
 **Le courriel à Theia/OZCAR.** Son contenu est dans `dev/theia-questions.md`
-et nulle part ailleurs. Tant qu'il n'est pas parti, la base d'URI,
-l'hébergement et la publication restent différés, et c'est la seule
-décision irréversible du chantier.
+et nulle part ailleurs. Il n'est plus un préalable depuis le 2026-12-06 :
+la base d'URI est décidée sans eux (`dev/decisions.md`). Il reste utile
+pour l'hébergement et pour les quatre `narrowMatch` réciproques.
 
 **Le retour au SCHAPI**, si tu veux le faire. Son contenu est dans
 `dev/schapi-feedback.md` et nulle part ailleurs. Rien n'en dépend chez nous :

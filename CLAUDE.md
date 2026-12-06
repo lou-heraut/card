@@ -36,8 +36,9 @@ ne jamais recopier d'un fichier à l'autre, renvoyer.
   (l'audit des vocabulaires, référence du MODÈLE) et
   `2026-08-14_thesaurus.md` (la forme du vocabulaire, et ce qui reste
   ouvert sur elle) ; `2026-08-14_self-sufficiency.md` en porte le
-  contenu, arrêté et pas encore implémenté. **Rien n'est publié** tant
-  que Theia n'a pas répondu. Les plans terminés servent à comprendre
+  contenu, arrêté et pas encore implémenté. **Rien n'est publié** : les
+  adresses se fixent dans `2026-12-06_stable-identifiers.md`, sans
+  attendre Theia (`dev/decisions.md`). Les plans terminés servent à comprendre
   POURQUOI une décision a été prise, jamais à savoir où en est le corpus.
 - `dev/audits/` : états des lieux datés, figés.
 - `dev/theia-questions.md`, `dev/schapi-feedback.md` : brouillons de
@@ -388,7 +389,9 @@ Doctrine complète : « Versions, en cinq phrases », en tête de
 - **SWHID** : `swh:1:rev:<hash du commit>` EST l'identifiant Software
   Heritage d'une révision git, calculable sans aucun appel d'API. Il ne
   résout que si le dépôt est archivé : fait le 2026-07-22 pour les trois,
-  et SWH revisite tout seul ensuite. Rien à refaire par version.
+  et depuis le 2026-12-03 un webhook GitHub demande une visite à chaque
+  push de card, au plus une par heure
+  (`dev/messages/2026-12-03_card-api.md`). Rien à refaire par version.
 - **Ne pas confondre** avec la version d'une FICHE (champ `version:` de
   son YAML, majeur si ses SORTIES changent) : elle voyage dans les
   métadonnées de sortie, une par variable, à côté de la colonne `swhid`

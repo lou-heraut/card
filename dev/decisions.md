@@ -109,3 +109,62 @@ pour stase, et des listes différentes d'un fichier à l'autre.
   David Dorchies et Nathan Pellerin pour la conception, par la
   discussion.
 
+
+## Le thésaurus a ses propres adresses (2026-12-06)
+
+Décidé avec Lou le 2026-12-06, à la demande du lab
+(`dev/messages/2026-12-06_card-api-lab.md`). Les modules `get-data-*`
+publieront des observations dont la grandeur est nommée par un concept
+de card, et ils ne peuvent pas citer une adresse qui changera. Jusque-là,
+la base d'adresses attendait une réponse de Theia/OZCAR à un courriel
+jamais parti. La mise en œuvre est suivie dans
+`dev/plans/2026-12-06_stable-identifiers.md`.
+
+- **card a sa propre base, `https://w3id.org/card/`**, et s'aligne sur
+  Theia/OZCAR, CF ou d'autres sans en dépendre. w3id est un service de
+  redirection tenu par un groupe communautaire du W3C. Le nom reste, et
+  l'hébergement se change en modifiant une redirection. I-ADOPT et
+  Theia/OZCAR y ont leurs adresses. Un domaine d'établissement suit au
+  contraire les réorganisations. Mesuré le 2026-12-06, `www.irstea.fr`
+  répond avec un certificat invalide et `irstea.fr` ne se résout plus.
+- **Seules les adresses qui finissent par un nom choisi sont garanties.**
+  Ce sont `variable/`, `card/`, `input/`, les facettes de `topics.yaml`,
+  `constraint/`, `constraint-family/`, `unit/`, `notation/` et
+  `scheme/`, ainsi que `period/` et `measure/`, qui se déduisent toujours
+  de la même façon de leurs paramètres. Pas `array/`, dont la clé est
+  fabriquée depuis le classement des membres, et qui disparaît quand un
+  tableau tombe à un membre. Personne n'indexe une donnée avec un tableau
+  (`dev/plans/2026-08-14_thesaurus.md`).
+- **Une entrée de fiche n'est pas une grandeur.** `Q_obs`, `Q_sim` et
+  `Q_lim` sont trois entrées qui attendent toutes du débit. Chaque entrée
+  dit la grandeur qu'elle attend, et une donnée cite une grandeur, jamais
+  une entrée. Observé ou simulé est un rôle dans une comparaison. La même
+  série FYRE remplit `Q` pour QMNA et `Q_sim` pour KGE, et quand on
+  compare deux modèles, l'un des deux joue `Q_obs` sans être observé.
+  C'est la procédure qui le porte, dans le format long du lab.
+- **L'ETP est une seule grandeur, la formule est la procédure.**
+  Penman-Monteith FAO-56 chez SAFRAN (README de safran-fairy), Oudin ou
+  une autre ailleurs. `ET0_obs`, l'entrée de `RAT_ET0`, attend l'ETP,
+  qui est la série qu'on y a toujours mise. Deux grandeurs auraient
+  réservé la série de SAFRAN à une seule fiche. L'évapotranspiration
+  réelle d'un modèle, celle d'ORCHIDEE par exemple, serait une autre
+  grandeur, à ajouter le jour où une fiche l'emploie.
+- **Le thésaurus ne publie que les entrées qu'une fiche emploie.** C'est
+  la limite posée avec le lab, il s'arrête à ce que ses fiches prennent
+  et produisent. `S` attend la fiche `Rc`. Ajouter une adresse ne coûte
+  rien, en retirer une coûte toujours.
+- **Une adresse publiée ne disparaît jamais.** Un nom retiré reste,
+  déprécié, avec un renvoi vers son remplaçant, tiré d'une liste lisible
+  par une machine. Un test compare chaque génération au `card.ttl`
+  committé et refuse une adresse qui disparaît sans figurer dans la liste.
+- **Aucune version dans une adresse.** `variable/QMNA` désigne la
+  définition à travers ses versions, et le SWHID de la fiche désigne le
+  texte exact. C'était déjà écrit en août
+  (`dev/plans/2026-08-11_site-skos.md`, "Pièges à ne pas rencontrer en
+  codant"), et c'est la règle générale des identifiants pérennes.
+- **Fixer les adresses ne demande pas toute la relecture.** Seuls les
+  libellés des grandeurs que les données citeront ont été relus, le
+  2026-12-06. La relecture complète, lot 4 de
+  `dev/plans/2026-08-14_self-sufficiency.md`, accompagne l'annonce du
+  vocabulaire (site, dépôt sur un Skosmos, courriel à Theia), pas
+  l'existence des adresses.

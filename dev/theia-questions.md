@@ -4,6 +4,11 @@
 > porte l'audit du 2026-08-14 et la forme retenue chez nous.
 > Le reste du chantier avance sans attendre ces réponses. Aucune ne
 > bloque, aucune ne demande de modifier une fiche.
+> La question 8 est tranchée de notre côté le 2026-12-06 : deux
+> vocabulaires côte à côte, card gardant ses propres adresses
+> (`dev/decisions.md`). À retirer du courriel, ou à leur dire comme une
+> information. La question 7, l'hébergement, reste posée et ne change
+> rien aux adresses.
 > À supprimer une fois la conversation engagée, en reportant ce qu'elle
 > aura tranché dans `dev/plans/2026-08-14_thesaurus.md`.
 
