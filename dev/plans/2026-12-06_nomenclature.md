@@ -4,9 +4,12 @@
 > attend ce plan. La direction est validée par Lou le 2026-12-06
 > (`dev/decisions.md`, "La nomenclature d'abord"). L'inventaire est fait
 > (`dev/audits/2026-12-06_nomenclature.md`). Les règles sont proposées
-> plus bas et attendent les réponses de Lou ("Ce que Lou doit trancher").
-> La norme en vigueur reste `dev/nomenclature.md` jusqu'à sa révision. Ce
-> fichier reste en place une fois terminé, avec son état ici.
+> plus bas, et une partie est tranchée ("Ce qui est décidé"). La reprise
+> commence par les deux questions des régimes (leur forme, les régimes
+> lissés), puis les points 2 à 10 de "Ce que Lou doit trancher", un ou
+> deux à la fois, avec des noms d'avant et d'après. La norme en vigueur
+> reste `dev/nomenclature.md` jusqu'à sa révision. Ce fichier reste en
+> place une fois terminé, avec son état ici.
 
 # Une nomenclature qui tienne
 
@@ -46,9 +49,11 @@ diffèrent que par le poids des mois incomplets, et la proposition donne
 - Les séries de base prennent leur sigle dans la grammaire : `QJ` pour le
   débit journalier.
 - Les régimes qui occupent ces sigles changent de nom.
-- `QM` redevient le débit mensuel, et `QM_jan` le débit de janvier de
-  chaque année, comme l'entendent les hydrologues (Lou, 2026-12-06). Le
-  régime mensuel actuel prend un autre nom.
+- `QM` redevient le débit mensuel : la série d'une valeur par mois, pour
+  tous les mois de toutes les années. `QM_jan` en garde les valeurs de
+  janvier, une par année. C'est ce qu'entendent les hydrologues (Lou,
+  2026-12-06). Le régime mensuel actuel prend un autre nom, et la même
+  règle donne `RM_month`, `TS_season`, `QS_JJASO` (point 1 plus bas).
 - Le sens d'un quantile suit sa discipline, et le nom le montre (Lou,
   2026-12-06). En hydrologie, `Q90` est l'étiage, débit dépassé 90 % du
   temps, et les noms des débits classés restent (`Q90`, `Q10A`, `fQ01A`).
@@ -206,7 +211,10 @@ Ce qui en découle pour le corpus :
 ### Les préfixes : ce qui se calcule sur toute la chronique
 
 Un préfixe porte sur toutes les valeurs de la série, sur la chronique ou
-sur la période.
+sur la période. C'est la transcription des fonctions statistiques
+d'Oberlin, qui écrit `m(v)` la moyenne d'une variate et `s(v)` son
+écart-type (`dev/references/oberlin-1994.md`, sigles statistiques), et
+que la norme note déjà en préfixes (§6) : `mean-QA` est son `m(QA)`.
 
 - Réductions : `mean-`, `median-`, `min-`, `max-`, `sd-` (écart-type),
   `cv-` (coefficient de variation).
@@ -400,8 +408,8 @@ Deux questions en dépendent :
 #### Les autres points
 
 1. **Le `A` des séries éclatées** (`QMA_month` devient `QM_month`).
-   Recommandé : il ne disait plus que "une valeur par an", ce que fait
-   la fenêtre.
+   Décidé avec `QM_jan` le 2026-12-06 : il ne disait plus que "une
+   valeur par an", ce que fait la fenêtre.
 2. **Les codes étrangers en notations.** `Rx1day`, `Rx5day`, `R20mm`
    (ETCCDI) s'afficheraient comme notations du concept, ce que
    `alignments.yaml` fait déjà pour le SCHAPI, et le nom suivrait la
