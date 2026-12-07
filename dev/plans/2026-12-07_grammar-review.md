@@ -562,7 +562,7 @@ Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
    la forme du groupe et son mot (section "Deux niveaux de notation").
    Réglé le 2026-12-08 avec Lou : le nom ne classe pas, la
    classification le fait. Les variables qui regardent la même chose
-   (`startLF-VCN10`, `startLF-VCN3`, `startXQJ_ltQ70`) se rangent sous
+   (`startLF-VCN10`, `startLF-VCN3`, `startxQA_ltQ70`) se rangent sous
    une même notion, basses eaux, saisonnalité, début, quel que soit leur
    nom. Le thésaurus l'écrit sans rien de nouveau : la notion "début
    d'étiage" sous "basses eaux", les variables sous elle. Il manque un
@@ -597,7 +597,8 @@ Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
    serrées après `X`, les empilements. Le sens du `A` est réglé le
    2026-12-08 par la règle du grain, qui fait aussi tomber le `J` des
    mesures sur `Tn` et `Tx` (`dtTnA_lt0C`). Reste le `J` de la série
-   elle-même (`TnJ`).
+   elle-même (`TnJ`). Les capitales serrées sont réglées le même jour :
+   le plus long épisode s'écrit `x` (`dtxRA_lt1mm`).
 7. [ ] **Le report dans le prototype** (`scripts/nomenclature/`), qui
    suit encore la grammaire du 2026-12-06. Une copie modifiée a servi
    aux mesures de ce fichier, sans être gardée : ce qu'il faut y porter

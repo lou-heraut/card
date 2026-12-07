@@ -150,7 +150,7 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   jours secs pour l'ETCCDI, des degrés-jours pour DRIAS). Un registre ne
   nomme que ce que la grammaire ne sait pas écrire, sauf exception écrite
   avec sa raison (`BFI`). `CDD` et `CWD` sortent donc du registre des
-  épisodes : `dtCDDA` devient `dtXRA_lt1mm`, `dtCWDA` `dtXRA_ge1mm`, et
+  épisodes : `dtCDDA` devient `dtxRA_lt1mm`, `dtCWDA` `dtxRA_ge1mm`, et
   `CDD`, `CWD`, `PXCDD`, `PXCWD` sont leurs notations. Cela remplace ce
   que le point suivant disait de `CDD` et `CWD`.
 - Les épisodes, revus le 2026-12-07 (Lou). `LF`, `Flood`, `CDD`, `CWD` et
@@ -223,7 +223,7 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   série journalière est sous-entendue, comme dans `QA`, `QM`, `Q90A` et
   `Q90`. Le grain de la série ne s'écrit que devant une statistique,
   comme chez Oberlin (`QJXA`, `QMNA`). Une condition porte toujours sur
-  les valeurs journalières. D'où `dtRA_ge20mm`, `dtXRA_lt1mm`,
+  les valeurs journalières. D'où `dtRA_ge20mm`, `dtxRA_lt1mm`,
   `fRA_ge1mm`, `dtTnA_lt0C`, et `fQ01A`, `fRlA`, `fRl` inchangés. Les
   épisodes du registre (`startLF-VCN10`) et les sigles du Sandre
   (`VCN10`) gardent leur `A` sous-entendu. Cela remplace "collé, c'est
@@ -253,6 +253,14 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   notation d'affichage, plus courte et assumée moins précise, pour les
   graphiques et le suivi, à côté des notations des autres référentiels
   (`src/card/alignments.yaml`). Sa forme reste à concevoir.
+- Le plus long épisode s'écrit `x`, en minuscule, collé à la mesure
+  (Lou, 2026-12-08) : `dtxRA_lt1mm`, `startxQA_ltQ70`. Ce n'est pas la
+  statistique `X` de `QJXA` mais le choix d'un épisode : pour `dt` il
+  revient au maximum, pour `start` non. Les mesures sont en minuscules,
+  le cœur commence par la majuscule de la grandeur, et l'œil coupe entre
+  les deux (`dtxTxA_gt25C`). Des tirets entre les étapes ont été
+  envisagés (`median-start-x-QA`) et écartés : le tiret marque déjà une
+  réduction sur la chronique, une variante et une période de retour.
 
 ## Ce que les règles doivent prévoir
 
@@ -694,7 +702,7 @@ ETPMA_month, ETPSA_season           ETPM_month, ETPS_season                  poi
 RAl, RAs, RMAl_month, RSAs_season   RlA, RsA, RlM_month, RsS_season
 RCXA1, RCXA5                        RJXA, R5JXA                              point 2
 dtRA20mm, dtRMA20mm_month           dtRA_ge20mm, dtRM_ge20mm_month           point 2, grain
-dtCDDA, dtCDDMA_month               dtXRA_lt1mm, dtXRM_lt1mm_month           point 2, grain
+dtCDDA, dtCDDMA_month               dtxRA_lt1mm, dtxRM_lt1mm_month           point 2, grain
 Rl_ratio, Rs_ratio                  fRl, fRs                                 point 4
 RAl_ratio, RAs_ratio                fRlA, fRsA                               point 4
 startLF, dtLF, vLF …                startLF-VCN10, dtLF-VCN10, vLF-VCN10 …   groupes
