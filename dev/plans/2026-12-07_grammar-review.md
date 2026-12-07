@@ -1,11 +1,14 @@
 > **Statut : en cours, ouvert le 2026-12-07.** Une prise de recul sur la
-> grammaire proposée dans `dev/plans/2026-12-06_nomenclature.md`, avant
-> d'y trancher quoi que ce soit de plus : chercher ce que font les normes
-> et la recherche, françaises comprises, dresser avec Lou la carte des
-> notions qu'un nom doit séparer, puis proposer en une fois des
-> améliorations simples. Ce fichier porte la recherche, ses sources et ce
-> qui reste ouvert. Les décisions restent dans le plan de nomenclature.
-> Il reste en place une fois terminé, avec son état ici.
+> grammaire proposée dans `dev/plans/2026-12-06_nomenclature.md` : ce que
+> font les normes et la recherche, françaises comprises, sur ce qui
+> compte, fractionne ou mesure une durée, et sur la longueur des noms. La
+> recherche est faite, une proposition est écrite, et une partie en est
+> tranchée le 2026-12-07 avec Lou. Les décisions vivent dans "Ce qui est
+> décidé" du plan de nomenclature, ce fichier porte la recherche, ses
+> sources et ce qui reste ouvert. **Reprendre par "Ce qui reste à faire",
+> en fin de fichier, un sujet à la fois.** Les sections de la proposition
+> datent d'avant les décisions : en cas d'écart, le plan de nomenclature
+> fait foi. Il reste en place une fois terminé, avec son état ici.
 
 # Prendre du recul sur la grammaire
 
@@ -26,185 +29,676 @@ est de ne pas faire un tank. Jusqu'où un nom peut-il s'allonger en
 restant lisible ? Quand un code établi doit-il rester le nom, et non
 devenir une notation ?
 
-## Ce qui est trouvé (2026-12-07)
+## La carte des notions (étape 3, à revoir avec Lou)
 
-### Six notions que les normes séparent
+Dix notions, toutes séparées par au moins une source, chacune avec ce
+qui la nomme ailleurs et ce que card en a. Les sources sont détaillées en
+fin de fichier.
 
 1. **Le nombre de jours où une condition tient.** CF
-   `number_of_days_with_X_above_threshold`, en jours. ETCCDI `FD`,
-   `R20mm` ("annual count of days"). CAMELS `high_q_freq`, en jours par
-   an, qu'il appelle "frequency". card : `dtRA20mm`.
-2. **La fraction du temps où elle tient.** CF
-   `fraction_of_time_with_X_above_threshold`, sans unité. ETCCDI `TX90p`
-   ("percentage of days"). TOSSH `high_Q_frequency`, sans unité. card :
-   `fQ01A`.
-3. **La longueur d'une suite de jours consécutifs.** CF
-   `spell_length_of_days_with_X_below_threshold`. ETCCDI `CDD`, la plus
-   longue suite. CAMELS et TOSSH `*_dur`, la durée moyenne des suites.
-   card : `dtCDDA`.
-4. **La part d'une grandeur dans son tout.** CF `X_fraction` et
-   `mass_fraction_of_X_in_Y`, sans unité. CAMELS `frac_snow`. Le `BFI`.
-   card : `Rs_ratio`, `BFI`.
-5. **Le rapport de deux grandeurs différentes.** CF `ratio_of_X_to_Y`,
-   d'unité [X]/[Y]. CAMELS `runoff_ratio` (Q/P), `aridity` (ETP/P).
-   card : `QR_ratio`, `STD_ratio`.
-6. **La probabilité**, la fréquence au sens d'Oberlin. Oberlin `F`, `F1`,
-   `NF1`. SCHAPI `QJ0,1`. card : les quantiles (`Q90`) et les périodes de
-   retour.
+   `number_of_days_with_X_below_threshold`. ETCCDI `FD`, `SU`, `R20mm`.
+   DRIAS `TNFD`, `TX30D`, `RR1MM` ("Nb j où…"). SCHAPI `dC(QJ<10)`, "la
+   durée cumulée annuelle". Oberlin, la famille `DC` des durées cumulées.
+   OMM `SumD`. GETARI `frostdaystmin`. card : `dtRA20mm`, `dtRA01mm`.
+2. **La part du temps où elle tient.** CF
+   `fraction_of_time_with_X_above_threshold`, unité 1. ETCCDI `TX90p`
+   ("percentage of days"). Probablement DRIAS `RRq99refD`, sans unité
+   et sans définition dans son tableau. xclim
+   `wetdays_prop`, unité 1. GETARI `raifreq`, en %. Le glossaire Eau et
+   biodiversité appelle "fréquence" exactement ce rapport. card : `fQ01A`.
+3. **La longueur du plus long épisode**, des jours consécutifs. CF
+   `spell_length_of_days_with_…`. ETCCDI `CDD`, `CWD`. DRIAS `PXCDD`
+   ("max du nb j consécutifs"). SCHAPI `dX(QJ<10)`, "la durée maximale
+   annuelle". OMM `MaxD`. xclim `*_max_length`. card : `dtCDDA`,
+   `dtCWDA`, `dtLF`.
+4. **Le nombre d'épisodes.** xclim `*_spell_frequency` ("number of …
+   periods"). ClimPACT `HWN`. GETARI `numbheatwav`. Olden et Poff `FL1`,
+   "low flood pulse count". card : rien.
+5. **La longueur moyenne des épisodes.** CAMELS `high_q_dur`. TOSSH
+   `high_Q_duration`. Olden et Poff `DL16`. xclim
+   `freezethaw_spell_mean_length`. card : rien.
+6. **Les jours pris dans des épisodes d'une longueur minimale.** ETCCDI
+   `WSDI` (au moins 6 jours). DRIAS `TXHWD` (plus de 5 jours). xclim
+   `*_total_length`. ClimPACT `HWF`. card : rien.
+7. **Le cumul de la grandeur sur les jours retenus.** ETCCDI `R95p`,
+   `PRCPTOT`. GETARI `heatsumtmean`. card : `vLF` (par son calcul, voir
+   "Constats en chemin"), `vBF`.
+8. **L'écart cumulé au seuil.** Le déficit de l'OMM et de Tallaksen et
+   Van Lanen. Les degrés-jours de DRIAS (`HDD`, et `CDD` pour la
+   climatisation). card : rien, alors que `vLF` en porte le nom.
+9. **La part d'une grandeur dans son tout.** CF `X_fraction`. ISO 80000-1
+   "mass fraction". DRIAS `PFL90`, "Fraction des précip quot intenses".
+   GETARI `hrainpart`. CAMELS `frac_snow`. Berghuijs et al. (2014), f_s.
+   Le `BFI`, que l'OMM définit comme une "proportion of total flow".
+   card : `RAl_ratio`, `RAs_ratio`, `Rl_ratio`, `Rs_ratio`, `BFI`.
+10. **Le rapport de deux grandeurs différentes.** CF `ratio_of_X_to_Y`,
+    d'unité [X]/[Y]. CAMELS `runoff_ratio`, `aridity`. card :
+    `QR_ratio`, `STD_ratio`, `CR`.
 
-### Ce que ces sources disent des mots
+Deux notions voisines ne sont pas dans cette zone et gardent leur place :
+la probabilité (Oberlin `F`, le `Freq[…]` du SCHAPI, les quantiles et les
+périodes de retour de card) et les dates (`t`, `start`, `end`).
 
-- "Fréquence" y a au moins quatre sens : un taux par unité de temps (CF,
-  en s⁻¹, et CAMELS, en jours par an), une fraction du temps (TOSSH), une
-  probabilité (Oberlin, SCHAPI), et, dans `dev/nomenclature.md`, une
-  "fréquence de dépassement, sans unité (fraction)". Le mot seul ne
-  définit rien.
-- "Fraction", chez CF, est toujours la part d'un tout, quel que soit ce
-  tout : le temps, une surface, une masse.
-- "Ratio", chez CF, est X divisé par Y, deux grandeurs différentes.
-- La pratique est plus lâche : TOSSH décrit le coefficient d'écoulement
-  comme une "fraction of precipitation", et le `BFI` comme un "ratio".
+## La pratique française
 
-### Ce que cela suggère pour card, sans rien trancher
+- **DRIAS** (Météo-France), tableau des indicateurs atmosphériques du
+  2023-12-01. Les codes ne suivent pas une grammaire : la pluie s'écrit
+  `P` (`PAV`, `PQ90`, `PXCDD`) ou `RR` (`RR`, `RR1MM`, `RRR99`), le
+  nombre de jours se marque par `D` (`TX30D`) ou ne se marque pas
+  (`TX35`, `TR`). Les définitions disent toujours "Nb j où", avec
+  l'opérateur : `<` pour le gel et les jours secs, `>` pour les journées
+  estivales et les nuits tropicales, `>=` pour la pluie et les fortes
+  chaleurs. `Q` y désigne un quantile au sens du non-dépassement
+  (`TXQ90`, "q90 des Tx quot"). "Fraction" y est la part d'un cumul
+  (`PFL90`, en %), "fréquence" une part d'années (`TPSPI`) et le nom de
+  `RRq99refD`, que le tableau ne définit pas. Les jours de forte chaleur sont définis par `TXi >
+  35°C` sur la page de définitions et par `Tx quot >= 35°C` dans le
+  tableau.
+- **SCHAPI**, HydroPortail. La grammaire de l'aide en ligne (`QmJ`,
+  `Qm3J`, `QmM-N`) est déjà relevée dans `src/card/alignments.yaml`. La
+  liste des analyses statistiques ajoute ce qui touche cette zone :
+  `dX(QJ<10)(100)`, "la durée maximale annuelle pendant laquelle le débit
+  moyen journalier est inférieur à 10 m3/s, de période de retour 100
+  ans", et `dC(QJ<10)(100)`, la même en "durée cumulée". La condition s'y
+  écrit avec son opérateur, la période de retour après elle. `QX3J-N`
+  (l'ancien `QCN3`) est le minimum annuel des débits "dépassés
+  continuement sur 3 jours".
+- **Sandre**, dictionnaire du référentiel hydrométrique 2.4 : un
+  mnémonique de seuil est libre ("Aucune règle d'écriture n'est
+  imposée"), avec pour exemples `VCN3 2`, `QMNa`, `QIX 10`, `QJX 20`.
+- **Glossaire Eau et biodiversité** (OFB), entrée "Fréquence" : le
+  rapport entre le nombre d'observations où `Q ≤ a` (étiage) ou `Q ≥ b`
+  (crue) et le nombre total d'observations. C'est une part du temps, et
+  c'est le calcul de `fQ01A`.
+- **GETARI** (INRAE AgroClim, version 2.0.1). Des codes en minuscules,
+  sans seuil : le seuil est un paramètre ou s'écrit dans la définition,
+  toujours strict. `freq` y est une part de jours en %, `numb` un nombre
+  de vagues, `part` une part de la pluie (`hrainpart`), `froststart` et
+  `frostend` le premier et le dernier jour de gel.
+- **Oberlin (1994)**, `dev/references/oberlin-1994.md` : `VC` (volume sur
+  une durée continue), `QC` (seuil tenu continûment), `DC` (durées
+  cumulées, "donc non continue a priori"). La distinction entre durée
+  continue et durée cumulée est déjà là.
 
-- `fQ01A` est, au sens de CF, une fraction du temps, pas une fréquence.
-- Les parts de pluie liquide et solide, et le `BFI`, sont des parts d'un
-  tout : selon CF, ce ne sont pas des rapports.
-- `QR_ratio` et `STD_ratio` sont de vrais rapports.
-- La probabilité vit dans les quantiles et les périodes de retour, pas
-  dans `f`.
+## Ce que disent les mots
 
-Une lecture cohérente avec CF serait `f` pour "fraction" (du temps quand
-une condition suit, d'une grandeur quand une part suit) et `_ratio`
-réservé aux rapports entre deux grandeurs différentes. C'est l'inverse de
-ce qui avait été écrit le même jour. Ce n'est qu'une piste.
+- **"Fréquence" a cinq sens** dans les sources lues : un nombre de jours
+  par an (CAMELS `high_q_freq`), une part de jours (TOSSH, glossaire Eau
+  et biodiversité, GETARI, card), un nombre d'épisodes (xclim
+  `*_spell_frequency`, Olden et Poff `FL3`), un nombre de jours pris dans
+  des épisodes (ClimPACT `HWF`), une probabilité (Oberlin, SCHAPI, et
+  l'OMM : "a proportion of years"). Le mot ne peut définir aucun jeton.
+- **"Fraction" et "proportion"** désignent toujours la part d'un tout,
+  que ce tout soit le temps ou une grandeur : CF (`fraction_of_time`,
+  `X_fraction`), l'ISO 80000-1 ("mass fraction"), le CDC ("the numerator
+  is included in the denominator"), et l'OMM, qui emploie le même mot
+  pour la courbe des débits classés ("Proportion of time a given flow is
+  exceeded") et pour le `BFI` ("Proportion of total flow").
+- **"Ratio"** désigne le rapport de deux grandeurs distinctes : CF
+  (`ratio_of_X_to_Y`), le CDC ("The numerator and denominator need not
+  be related"). Selon l'ISO 80000-1, lue à travers Glavič (2021),
+  "ratio" vaut pour deux grandeurs de même dimension, "coefficient" pour
+  deux dimensions différentes.
+- **"Pourcentage"** ne doit pas entrer dans le nom d'une grandeur, selon
+  l'ISO 80000-1 (même source) : c'est une manière d'exprimer une
+  fraction.
+- **La pratique est plus lâche** : xclim nomme `liquid_precip_ratio` ce
+  qu'il décrit comme "Fraction of liquid to total precipitation", TOSSH
+  appelle le `BFI` un "ratio", ClimPACT nomme `HWF` (heatwave frequency)
+  un nombre de jours.
 
-## L'épreuve au-delà de card
+## Les codes d'une source à l'autre
 
-Ce que le prototype (`scripts/nomenclature/grammar.py`) lit déjà :
+Les codes établis se contredisent, d'une source à l'autre et parfois
+dans une même source :
+
+- `CDD` est la plus longue suite de jours secs pour l'ETCCDI, et le
+  cumul des degrés-jours de climatisation pour DRIAS
+- `wetdays` et `drydays` comptent des jours de pluie ou sans pluie dans
+  xclim, des jours d'humidité relative au-dessus de 60 % ou au-dessous de
+  40 % dans GETARI
+- DRIAS donne deux opérateurs pour ses jours de forte chaleur (voir plus
+  haut)
+- une même notion a un code par source : le nombre de jours de gel est
+  `FD` (ETCCDI), `TNFD` (DRIAS), `frostdaystmin` (GETARI), `frost_days`
+  (xclim)
+- `TX90p` est, pour l'ETCCDI, le pourcentage de jours au-dessus du centile
+  90 de `TX`. Pour DRIAS, la valeur de ce centile est `TXQ90`, et pour
+  ClimPACT `TX95t` (le `t` marque une valeur de seuil)
+
+Un code n'a donc de sens que dans sa source. card fait déjà ce constat
+pour le SCHAPI et le Sandre, dont les codes sont des notations rangées
+par registre (`src/card/alignments.yaml`).
+
+## La proposition (étape 4, à valider par Lou)
+
+### Le principe
+
+Toute variable de la zone se calcule en trois temps, dans les sources
+lues comme dans card :
+
+1. une série journalière et une condition sur elle, qui marque des jours
+2. au besoin, leur regroupement en épisodes, des jours consécutifs, et le
+   choix d'un épisode
+3. une mesure : un nombre de jours, une part, un volume, une date
+
+La fonction `apply_threshold` de card a exactement ces paramètres
+(`src/card/functions/threshold.py`). Le nom les écrit, un jeton pour
+chacun, pris dans une liste fermée :
 
 ```
-source   indice           dans la grammaire
-ETCCDI   FD, SU           dtTnJ_lt0C, dtTxJ_gt25C
-ETCCDI   TXx, TNn         TxJXA, TnJNA
-ETCCDI   TN10p, TX90p     fTnJ_lt10p, fTx90pA
-ETCCDI   Rx1day, Rx5day   RJXA, R5JXA
-ETCCDI   R10mm            dtRJ_ge10mm
-ETCCDI   CDD, CWD         dtCDD, dtCWD
-CAMELS   low_prec_freq    dtRJ_lt1mm
-CAMELS   p_mean           mean-RJ
-CAMELS   Q5, Q95          Q95, Q05     (sens inversé : leur Q5 est l'étiage)
-CAMELS   baseflow_index   BFI
+apply_threshold   X      lim     where   what     select
+nom               cœur   seuil   _op     mesure   choix
+
+dtRJ_ge20mm       RJ     20mm    ge      dt       (tous les jours)
+dtXRJ_lt1mm       RJ     1mm     lt      dt       X (le plus long)
 ```
 
-Ce qu'il ne sait pas écrire, donc des notions que la grammaire ne sépare
-pas encore :
+Un linter peut donc confronter le nom à l'appel que fait la fiche, ce
+que demande la règle 3 de "Ce qu'une machine vérifie" dans le plan de
+nomenclature. Les fiches du corpus suivent déjà cette correspondance :
+`select: all` pour `dtRA20mm`, `select: longest` pour `dtCDDA`.
 
-1. la durée moyenne des épisodes (`high_q_dur` de CAMELS,
-   `low_Q_duration` de TOSSH) : `dt` donne un nombre de jours, ou la
-   longueur d'un épisode du registre, jamais une moyenne
-2. la plus longue suite sous un seuil quelconque, par exemple la plus
-   longue période sous un seuil réglementaire (CF `spell_length_…`) :
-   seuls les épisodes du registre (`CDD`) le permettent
-3. un seuil relatif à une statistique : 9 fois le débit médian
-   (`high_q_freq`), 0,2 fois le débit moyen, 5 fois la pluie journalière
-   moyenne
-4. un cumul sur les jours où une condition tient (`R95pTOT`, la pluie
-   des jours très humides) : `v` ne mesure que le volume d'un épisode
-5. des suites d'une longueur minimale (`WSDI`, `CSDI`, les jours pris
-   dans des suites d'au moins 6 jours)
-6. deux grandeurs combinées (`DTR`, `TX` moins `TN` ; l'aridité, ETP
-   sur P)
-7. le débit nul (`zero_q_freq`) : une condition ne connaît que les mm et
-   les °C
+### Les jetons
 
-Ces manques tombent dans la zone de `f`, `dt`, `v` et `_ratio`. Trancher
-un de ces jetons seul risquerait de le refaire en comblant les autres.
+La mesure, soudée, donne une valeur par an et son unité :
+
+- `dt`, un nombre de jours. Sans choix, tous les jours où la condition
+  tient : les durées cumulées d'Oberlin et du SCHAPI. Avec `X`, la
+  longueur du plus long épisode : la durée maximale du SCHAPI. Pour `dt`,
+  le plus long épisode est aussi le maximum, comme `X` dans `QJXA`.
+- `f`, une part, sans unité, toujours d'un tout. Du temps quand une
+  condition ou un quantile suit (`fQ01A`, inchangé). De la grandeur mère
+  quand une grandeur partielle suit (`fRsA`, la part solide des
+  précipitations de l'année).
+- `v`, le volume entre la série et le seuil sur les jours retenus : le
+  déficit sous un seuil, l'excès au-dessus. C'est le "volume" d'un
+  épisode dans l'analyse par seuil de l'OMM. Il demande une condition ou
+  un épisode. Révisé le 2026-12-07 avec la correction de `vLF`, qui en
+  porte le nom.
+- `start` et `end`, le premier et le dernier jour retenu. Avec `X`, le
+  début et la fin du plus long épisode.
+- `t` (la date d'une statistique) et `center` (réservé aux épisodes du
+  registre) ne changent pas.
+
+Le choix :
+
+- rien, pour tous les jours où la condition tient
+- `X`, pour le plus long épisode (`select: longest`)
+
+La condition garde ses opérateurs, `_lt`, `_le`, `_gt`, `_ge`. Le seuil
+qui les suit est l'un de ceux-ci :
+
+- un nombre suivi de l'unité de la grandeur, que le registre donne et que
+  la machine vérifie (`20mm` sur `R`, `0C` sur `Tn`, `20C` refusé sur `R`)
+- un nombre négatif, précédé de `m` (`dtTnJ_ltm2C`), comme le `TNltm2` de
+  ClimPACT
+- `0` sans unité, pour un seuil nul (`fQJ_le0`, le `zero_q_freq` de
+  CAMELS)
+- `lim`, un seuil fourni en colonne, et un quantile de la même série,
+  comme aujourd'hui
+
+Une période de retour se place après la condition, comme dans le
+`dX(QJ<10)(100)` du SCHAPI : `dtXQJ_ltlim-10`. L'ordre des suffixes
+devient variante, condition, retour, rôle, fenêtre. Les noms sans
+condition ne changent pas.
+
+### Le cumul sur les jours retenus (ajouté le 2026-12-07, à valider)
+
+Le cumul d'une grandeur sur les seuls jours où une condition tient
+(`R95p`, `PRCPTOT` de l'ETCCDI) ne demande pas de jeton. L'agrégat du pas
+de temps suit déjà la règle de la case vide : `RA` est un cumul parce que
+la pluie s'accumule, `QA` une moyenne parce qu'un débit est un taux. Il
+suffit de lui permettre de ne retenir que certains jours, la condition
+portant toujours sur les valeurs journalières :
+
+```
+RA_gt95p       R95p (ETCCDI)     cumul annuel des pluies des jours au-dessus du centile 95
+RA_ge1mm       PRCPTOT (ETCCDI)  cumul annuel des pluies des jours d'au moins 1 mm
+RS_ge1mm_DJF                     le même, en hiver
+QA_ltlim                         débit moyen des jours sous le seuil
+```
+
+La condition n'est permise qu'après un agrégat du pas de temps (`A`, `M`,
+`S`) sans statistique : `QJ_ltlim` et `QMNA_ltlim` restent refusés. Le
+prototype modifié lit ces noms.
+
+### Les parts et les rapports
+
+`f` écrit les parts, et `_ratio` sort de la grammaire. Ce qui décide :
+
+- les normes réservent "fraction" à la part d'un tout et "ratio" au
+  rapport de deux grandeurs distinctes (voir "Ce que disent les mots")
+- l'OMM emploie un même mot pour la part du temps et la part du débit,
+  ce que fait `f`
+- card a deux vrais rapports, `QR_ratio` et `STD_ratio`. Avec `_ratio`
+  pour les parts, le suffixe aurait deux sens
+- `f` est déjà une part du temps dans `fQ01A`, et f_s est la notation de
+  la part neigeuse chez Berghuijs et al. (2014)
+
+`Rl_ratio` et `Rs_ratio` deviennent `fRl` et `fRs` (sur la chronique,
+comme `Q90`), `RAl_ratio` et `RAs_ratio` deviennent `fRlA` et `fRsA`.
+Aucune valeur ne change. `BFI` reste le nom, `fBF` est refusé avec un
+renvoi. `QR_ratio` et `STD_ratio` restent au registre des indices.
+
+Le risque : un lecteur peut lire `fRsA` comme une fréquence des chutes de
+neige, ce que xclim appelle `snowfall_frequency`. La règle qui tranche
+est courte : sans condition, `f` est la part d'une grandeur, avec une
+condition la part du temps (`fRsJ_ge1mm`, la part des jours de neige).
+
+### Ce qu'est un nom, ce qu'est une notation
+
+Trois règles, qui répondent à la question des codes établis :
+
+1. Le nom suit la grammaire dès qu'elle sait écrire la notion.
+2. Un registre (épisodes, indices) ne nomme que ce que la grammaire ne
+   sait pas écrire. C'est la règle que le plan pose déjà pour les
+   indices, étendue aux épisodes. Une exception s'écrit au registre avec
+   sa raison, quand le code est le nom de la notion dans toutes les
+   sources de sa discipline et sans homonyme ailleurs : `BFI` (OMM,
+   CAMELS, TOSSH).
+3. Un code d'une autre source est une notation de cette source, jamais un
+   nom (voir "Les codes d'une source à l'autre").
+
+La règle 2 revient sur une décision du 2026-12-07 : `CDD` et `CWD`
+sortent du registre des épisodes, puisque `dtX` les écrit, et `CDD` a un
+homonyme chez DRIAS. `dtCDDA` devient `dtXRJ_lt1mm`, `dtCWDA`
+`dtXRJ_ge1mm`, avec leurs déclinaisons par mois et par saison. `CDD`,
+`CWD` (ETCCDI), `PXCDD` et `PXCWD` (DRIAS) deviennent leurs notations.
+Restent au registre les épisodes que la grammaire ne sait pas écrire :
+`LF`, dont le seuil vient d'une autre variable (le maximum de `VCN10`),
+`Flood`, dont l'épisode est celui qui contient le maximum, et la saison
+des écoulements lents `BF`, définie par des parts du volume annuel.
+
+L'autre voie garde `dtCDD` et `dtCWD` comme exceptions écrites, comme
+`BFI`. Elle est plus courte, mais `CDD` ne remplit pas le critère de
+l'exception, et la grammaire devrait refuser `dtXRJ_lt1mm` au profit d'un
+code que DRIAS emploie pour autre chose.
+
+### La longueur
+
+Mesurée sur les 444 sorties distinctes du corpus, renommées :
+
+```
+                    médiane   90 % des noms   maximum
+brouillon du plan   9         15 ou moins     21 (delta-centerLF_summer)
+cette proposition   11        15 ou moins     21 (delta-centerLF_summer)
+```
+
+La différence vient des 34 sorties de `CDD` et `CWD`, mois et saisons
+compris, qui gagnent 6 caractères (`dtCDD_jan` devient
+`dtXRJ_lt1mm_jan`). La forme borne la longueur : un préfixe, un soudé,
+un choix, un cœur, une condition, puis des suffixes dans un ordre fixe.
+
+Un nom n'est pas lu seul. Le catalogue l'affiche avec son libellé et ses
+notations, si bien que `dtTnJ_lt0C` se présente avec "Nombre de jours de
+gel" et `FD`. Un code court n'est lisible que pour qui le connaît. La
+seule étude trouvée sur la longueur des identifiants porte sur le code
+informatique : d'après son résumé, des mots y font trouver une erreur
+20 % plus vite que des abréviations ou des lettres, et la longueur seule
+n'explique pas la compréhension (Hofmeister et al., 2016 et 2019). C'est
+un indice, pas une preuve pour des noms de variables.
+
+### Le faux ami des centiles
+
+Dans la grammaire décidée le 2026-12-06, `Tx90pA` est la valeur du
+centile 90 de `Tx` chaque année, le `TXQ90` de DRIAS. Pour l'ETCCDI,
+`TX90p` est la part des jours au-dessus de ce centile, que card écrit
+`fTx90pA`. Même chaîne, autre notion.
+
+- **Garder `p` et écrire le faux ami au registre** (recommandé), comme
+  celui de `QJ` avec le SCHAPI. Aucune fiche ne publie de centile de
+  température ou de pluie, et dans une condition (`_gt90p`, `fTx90pA`)
+  `p` se lit comme à l'ETCCDI.
+- Écrire le centile `q`, comme DRIAS (`Txq90A`). Mais `q` désigne
+  couramment le débit spécifique en hydrologie, une grandeur que card
+  pourrait accueillir.
+
+### Ce qui reste réservé
+
+Ces notions sont trouvées dans les sources, sans fiche. La proposition
+leur garde une place et ne crée pas de jeton. Le prototype les refuse
+aujourd'hui.
+
+- Le nombre d'épisodes (notion 4) est une mesure soudée. `n`, qui compte
+  déjà les années dans le préfixe `n-`, est le candidat naturel.
+- La longueur moyenne des épisodes (notion 5) est un choix, à côté de
+  `X`.
+- Les jours pris dans des épisodes d'une longueur minimale (notion 6)
+  demandent une seconde condition, sur la durée (`_ge6J`).
+- Un seuil multiple d'une statistique (9 fois la médiane chez CAMELS)
+  pourrait s'écrire `_gt9Q50`.
+- La part d'un cumul pris les jours où une condition tient (`R95pTOT`,
+  `PFL90` de DRIAS) n'a pas de forme. Le registre d'indices l'accueillera
+  si une fiche le demande.
+
+### Ce qui change dans le corpus, par rapport au brouillon du plan
+
+41 sorties prennent un autre nom que dans le brouillon :
+
+```
+brouillon du plan                      cette proposition
+dtCDD et ses 16 déclinaisons           dtXRJ_lt1mm, dtXRJ_lt1mm_jan …
+dtCWD et ses 16 déclinaisons           dtXRJ_ge1mm, dtXRJ_ge1mm_jan …
+Rl_ratio, Rs_ratio                     fRl, fRs
+RlA_ratio, RsA_ratio                   fRlA, fRsA
+vBF, median-vBF, delta-vBF             BFA-Wal, median-BFA-Wal… (à valider)
+```
+
+`vBF` est le volume annuel du débit de base (`snowmelt_volume`,
+`src/card/functions/baseflow.py`). Le prototype le lisait comme le volume
+de la saison des écoulements lents : l'homonymie de `BF` relevée par
+l'audit fait là une erreur de lecture. Proposé le 2026-12-07 : `BFA`, le
+débit de base moyen annuel, comme `QA`. Oberlin tient la moyenne et le
+volume pour la même variate "aux unités près", et une moyenne supporte
+les jours manquants qu'une somme compte comme des zéros. L'unité passe
+des hm³ aux m³/s, donc la sortie change.
+
+## Ce que l'épreuve mesure (2026-12-07)
+
+Une copie du prototype, modifiée selon la proposition, a lu les mêmes
+listes que `scripts/nomenclature/trial.py`, plus deux nouvelles. Le
+prototype du dépôt n'est pas touché : il suivra la décision de Lou.
+
+- **Le corpus**, 505 noms : tous se lisent. 61 fiches changent de sortie
+  (57 avec le brouillon du plan), 57 seulement d'intermédiaires.
+- **Les 116 noms hors corpus** : 112 se lisent, les 4 mêmes sont
+  refusés. `tCDD` l'est désormais parce que `CDD` n'est plus un épisode.
+- **38 noms tirés des sources**, tous lus. Les principaux suivent.
+- **36 noms fautifs**, tous refusés, dont 15 nouveaux : une part écrite
+  `_ratio`, `f` suivi de `X`, `t` avec une condition, `v` sur une
+  température, un seuil dans l'unité d'une autre grandeur.
+- **Les 4 notions réservées**, toutes refusées.
+
+```
+nom proposé        notations (source)
+dtTnJ_lt0C         FD (ETCCDI), TNFD (DRIAS), frostdaystmin (GETARI)
+dtTxJ_lt0C         ID (ETCCDI), TXFD (DRIAS)
+dtTxJ_gt25C        SU (ETCCDI), SD (DRIAS)
+dtTnJ_gt20C        TR (ETCCDI et DRIAS)
+dtTxJ_ge30C        TXge30 (ClimPACT), TX30D (DRIAS)
+dtTnJ_ltm2C        TNltm2 (ClimPACT)
+dtRJ_ge1mm         RR1MM (DRIAS)
+dtRJ_ge20mm        R20mm (ETCCDI), PN20MM (DRIAS)
+dtXRJ_lt1mm        CDD (ETCCDI), PXCDD (DRIAS)
+dtXRJ_ge1mm        CWD (ETCCDI), PXCWD (DRIAS)
+fRJ_ge1mm          wetdays_prop (xclim)
+fTx90pA            TX90p (ETCCDI)
+dtR99pA            RRR99 (DRIAS)
+RA_gt95p           R95p (ETCCDI)
+RA_ge1mm           PRCPTOT (ETCCDI)
+startTnJ_lt0C      froststart (GETARI)
+endTnJ_lt0C        frostend (GETARI)
+dtQJ_ltlim         dC(QJ<seuil) (SCHAPI), SumD (OMM)
+dtXQJ_ltlim        dX(QJ<seuil) (SCHAPI), MaxD (OMM)
+dtXQJ_ltlim-10     dX(QJ<seuil)(10) (SCHAPI)
+fQJ_le0            zero_q_freq (CAMELS)
+fRsA               frac_snow (CAMELS), f_s (Berghuijs et al.)
+TnJXA              TNx (ETCCDI)
+RJXA               Rx1day (ETCCDI), Rx1D (DRIAS)
+R5JXA              Rx5day (ETCCDI)
+```
+
+La correspondance vaut à la procédure près, qui reste hors du nom :
+l'ETCCDI prend ses centiles sur une période de base (1961-1990), ceux des
+précipitations sur les seuls jours humides, et DRIAS sur sa période de
+référence. Un quantile pris sur les seuls jours de pluie reste une limite
+déjà notée dans le plan de nomenclature.
+
+## Constats en chemin
+
+- **`vLF` ne calcule pas un déficit.** Son libellé dit "Deficit volume of
+  low flows" ("Volume de déficit des basses eaux"), sa description "la
+  somme des écarts entre la moyenne sur 10 jours et le maximum des
+  VCN10". La fonction `deficit_volume` additionne les valeurs de `VC10`
+  sur le plus long épisode (`what="X"`, `src/card/functions/threshold.py`),
+  comme `compute_VolDef` dans le paquet R (`../CARD-R/R/threshold.R`).
+  C'est le volume écoulé pendant l'épisode. Le déficit de l'OMM est la
+  somme des écarts au seuil (WMO-No. 1029, section 8.3). Le `method` des
+  fiches dit le calcul réel. Douze fiches emploient la fonction. Noté
+  dans `ROADMAP.md`.
+- **Quatre paires de variables partagent leur libellé anglais.**
+  `startBF`, `centerBF`, `dtBF` et `delta-startBF`, `delta-centerBF`
+  s'appellent comme leurs voisines de `LF` ("Start of low flows",
+  "Duration of low flows"…). En français, "écoulements lents" et "basses
+  eaux" les distinguent : c'est la traduction anglaise qui les confond.
+  Le linter compare une variable d'une fiche à l'autre, pas deux
+  variables entre elles. Noté dans `ROADMAP.md`.
+- **L'origine du `BFI`**, citée de mémoire dans le plan (Low Flow
+  Studies, 1980), est autre : l'OMM la situe dans une étude britannique
+  des étiages (Gustard, 1983 ; Gustard et al., 1992), avec des blocs de
+  cinq jours et un facteur de 0,9 (WMO-No. 1029, section 5.2). Le rapport
+  de 1980 y est cité pour les minima annuels. Corrigé dans le plan de
+  nomenclature, point 7.
+- **La notation f_s** de la part neigeuse est attestée par les auteurs
+  dans leur présentation et leur résumé à l'EGU 2014. L'article de 2014
+  n'a pas été lu.
+
+## Deux niveaux de notation, une idée de Lou (2026-12-07)
+
+Retenue comme direction le 2026-12-07. Elle répond au problème de `LF` :
+un nom court ne peut pas porter à la fois la définition exacte et la
+notion générale. Une première forme est décidée le même jour (plan de
+nomenclature, "Ce qui est décidé") : le nom nu est la notation du groupe
+(`startLF`, `BFJ`), un suffixe de variante désigne un membre
+(`startLF-VCN10`, `BFJ-LH`), sans membre par défaut. Le tableau
+ci-dessous est antérieur à cette décision.
+
+```
+niveau                         ce qu'il dit                 exemple
+nom de la variable             le calcul, précisément       startXQJ_ltQ70
+notation du groupe             la notion, en code lisible   startLF
+libellé du groupe              la notion, en mots           "Début d'étiage"
+notations des autres sources   le code d'une source         CDD (ETCCDI)
+```
+
+Un groupe réunit les définitions différentes d'une même notion. Le
+groupe "début d'étiage" contient le début du plus long épisode sous un
+seuil fixe (`startXQJ_ltQ70`), sous le maximum des `VCN10` (la
+définition actuelle de `startLF`), sous le maximum des `VCN3` (que le
+SCHAPI préfère), etc. Chaque membre a un nom qui dit sa définition, un
+peu long s'il le faut. Le groupe a sa propre notation courte, `startLF`,
+celle qu'on met dans un graphique et que tout le monde suit. Un projet
+choisit son membre et peut afficher le groupe.
+
+Ce qui reste à voir avant d'en fixer la forme :
+
+- **Les systèmes de catégories de card**, à vérifier ensemble : les
+  facettes de `src/card/topics.yaml` (dont `phenomenon`), les tableaux du
+  thésaurus (`dev/plans/2026-08-14_thesaurus.md`, "Geste 1 bis"), qui
+  regroupent les variables ne différant que par un paramètre et se
+  calculent depuis la classification, et ce nouveau groupe, qui réunit
+  des définitions différentes et doit donc se déclarer dans la fiche.
+- **Le mot.** "Famille" désigne déjà les tableaux du thésaurus dans les
+  documents d'août.
+- **Les définitions à seuil fixe** : deviennent-elles aussi des variantes
+  (`startLF-Q70`) ou gardent-elles leur forme grammaticale
+  (`startXQJ_ltQ70`) ? Ouvert.
+
+## Revue d'un échantillon de noms (2026-12-07)
+
+Une soixantaine de noms écrits avec les règles du jour, notés par
+Claude selon leur lisibilité, puis relus avec Lou.
+
+- **`n-VCN10-5`, `delta-QJXA-10`, `rp-`** ne choquent pas Lou, sans que
+  rien soit tranché. Un jeton s'apprend une fois, `f` pas plus que `rp`.
+- **Le `J` de `TnJ` et `TxJ`** redit ce que `n` et `x` disent déjà (le
+  minimum et le maximum du jour). La moyenne du jour s'écrit aujourd'hui
+  `TJ`, où le `J` n'est pas redondant. Les autres sources écrivent `TM`
+  (ClimPACT), `tg` (xclim), "Tm quot" (DRIAS), `tmean` (GETARI). Ouvert.
+- **Le `A` de `fQ01A`.** `f` collé donne une valeur par an quand une
+  condition suit (`fRJ_ge1mm`), mais la part sans lettre de pas de temps
+  est prise sur la chronique (`fRl`, comme `Q90`). Les deux règles ne
+  disent pas la même chose de l'absence de `A`, et une part du temps sur
+  toute la chronique (sous un seuil fourni, par exemple) ne s'écrit pas.
+  Ouvert.
+- **`Flood`** est le seul épisode écrit comme un mot, avec une majuscule
+  initiale. C'est un événement, la crue du maximum annuel, et non une
+  période sous un seuil. Ouvert.
+- **Encore ouverts** : les séparateurs à l'intérieur des noms d'indices
+  (`a-FDC`, `epsilon_R`, `STD_ratio`), les capitales serrées après `X`
+  (`dtXRJ`), les empilements de variante, de fenêtre et de préfixe
+  (`median-centerLF-VCN10_winter`).
 
 ## Ce qui reste à faire, dans l'ordre
 
-1. [ ] **La pratique française.** Comment Météo-France, DRIAS et le
-   Sandre nomment et définissent le nombre de jours, la fraction, la
-   proportion, la fréquence, le coefficient, et leurs codes
-   d'indicateurs (jours de gel, de forte pluie, de sécheresse). Le
-   SCHAPI aussi, au-delà de ce que `src/card/alignments.yaml` en a déjà
-   relevé.
-2. [ ] **Compléter les sources déjà ouvertes.** La table des noms de CF
-   en entier (`number_of_days`, `spell_length`, les fractions de
-   précipitations), le statut des propositions `strictly_above` et
-   `at_or_above`. Vérifier la notation $f_s$ de la part neigeuse
-   (Berghuijs et al., 2014, de mémoire) et l'origine du `BFI`
-   (Institute of Hydrology, 1980, de mémoire).
-3. [ ] **La carte des notions, avec Lou.** Lesquelles card doit savoir
-   nommer, lesquelles se regroupent, lesquelles restent hors de son
-   périmètre.
-4. [ ] **Une proposition, en une passe, présentée en entier** : un mot
-   par notion, la place des codes établis (nom ou notation), la longueur
-   acceptable d'un nom. Chaque jeton ajouté doit nommer une notion
-   trouvée dans les sources ou dans le corpus, sans quoi il n'entre pas.
-5. [ ] **Le report** dans `dev/plans/2026-12-06_nomenclature.md`, puis la
-   reprise de ses points restants.
+Fait le 2026-12-07 : la pratique française (DRIAS, Météo-France, le
+SCHAPI, le Sandre, le glossaire Eau et biodiversité, GETARI), les
+sources ouvertes complétées (CF, l'OMM, Olden et Poff, xclim, ClimPACT,
+TOSSH), la carte des notions et la proposition. Tranché avec Lou le même
+jour, et reporté dans "Ce qui est décidé" du plan de nomenclature : `f`
+pour les parts, les codes établis comme notations (`CDD` et `CWD`
+sortent du registre), le faux ami des centiles laissé tel quel, le nom
+nu comme groupe et le suffixe comme membre sans défaut (`startLF-VCN10`,
+`BFJ-Wal`, ce qui règle le point 7), l'écriture des conditions et des
+mesures. La correction du calcul de `vLF` est dans `ROADMAP.md`.
 
-## Ce que cette phase suspend
+Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
 
-- **Les parts** (point 4 du plan de nomenclature) : `_ratio` décidé puis
-  rouvert. Le prototype suit encore `_ratio` et refuse `fRsA` comme
-  synonyme : c'est un état provisoire, pas une décision.
-- **Les codes de l'ETCCDI en notations** (point 2, décidé le 2026-12-07)
-  : à réexaminer avec la question de la longueur des noms. Les
-  opérateurs écrits (`_ge`, `_gt`, `_le`, `_lt`) tiennent : la liste de
-  l'ETCCDI écrit `≥` pour `R20mm` et les jours de pluie, `<` pour les
-  jours secs et `FD`, `>` pour `SU`.
-- **Le point 7** (Wallingford par défaut, `BFI-Wal` devenant `BFI`) :
-  présenté, pas tranché. `BFI` reste le nom, cela est décidé.
-- **Les points 5 et 10** : pas encore abordés.
+1. [ ] **Les systèmes de catégories de card**, à vérifier avant de fixer
+   la forme du groupe et son mot (section "Deux niveaux de notation").
+2. [ ] **Les définitions d'étiage à seuil fixe** : des variantes du
+   groupe (`startLF-Q70`) ou la forme grammaticale (`startXQJ_ltQ70`) ?
+3. [ ] **Les dates du volume du débit de base.** `startBF`, `centerBF`,
+   `endBF`, `dtBF` ne mesurent pas une saison : ce sont les dates où 10,
+   50 et 90 % du volume annuel du débit de base sont écoulés, l'idée du
+   `HFD` de TOSSH appliquée au débit de base. `BF` n'est alors qu'une
+   grandeur, et ces dates demandent une forme. Leurs libellés anglais
+   sont à corriger (`ROADMAP.md`).
+4. [ ] **Le cumul sur les jours retenus** (`R95p`, `PRCPTOT`) : un
+   agrégat restreint par une condition (`RA_gt95p`), proposé, pas
+   discuté jusqu'au bout.
+5. [ ] **Le nom de `vBF`**, le volume annuel du débit de base : `BFA-Wal`
+   (une moyenne, en m³/s) est proposé, pas tranché.
+6. [ ] **Les six points de la revue de l'échantillon** (section du même
+   nom) : le `J` de `Tn` et `Tx`, le sens de l'absence de `A` après `f`,
+   `Flood`, les séparateurs dans les noms d'indices, les capitales
+   serrées après `X`, les empilements.
+7. [ ] **Le report dans le prototype** (`scripts/nomenclature/`), qui
+   suit encore la grammaire du 2026-12-06. Une copie modifiée a servi
+   aux mesures de ce fichier, sans être gardée : ce qu'il faut y porter
+   est décrit dans "La proposition" et dans les décisions du plan
+   (`X` après une mesure, `f` pour les parts et refus de `_ratio` hors
+   des indices, `v` comme déficit, unité du seuil vérifiée, `m` et `0`,
+   période de retour après la condition, `CDD` et `CWD` hors du registre,
+   variantes sans défaut pour `LF` et `BF`).
+8. [ ] **Les points 5 et 10 du plan de nomenclature**, jamais abordés,
+   puis la table de renommage (étape 3 du plan).
 
-## Sources lues le 2026-12-07
+## Ce que cette phase suspendait
 
+Les parts (point 4), les codes établis (point 2) et l'estimateur du
+débit de base (point 7) du plan de nomenclature sont tranchés le
+2026-12-07. Les points 5 et 10 restent à aborder.
+
+## Sources
+
+Lues le 2026-12-07. Celles marquées "par un résumé" n'ont pas été lues en
+entier.
+
+### Pratique française
+
+- **DRIAS**, "Définition des indicateurs DRIAS-2020",
+  https://www.drias-climat.fr/accompagnement/section/181, et le "Tableau
+  des indicateurs atmosphériques" du 2023-12-01,
+  https://www.drias-climat.fr/document/DRIAS_IndicateursDispo_atmos_2023-12-01_Pub.pdf,
+  lu en entier (42 indicateurs).
+- **SCHAPI**, "Données et noms des variables",
+  https://hydro.eaufrance.fr/aide/donnees-et-noms-des-variables, et
+  "Listing non exhaustif des analyses statistiques en hydrologie
+  visualisables sur HydroPortail",
+  https://hydro.eaufrance.fr/uploads/Publications/ListeAnalysesStatistiques.pdf,
+  lu en entier.
+- **Sandre**, dictionnaire de données du référentiel hydrométrique,
+  version 2.4,
+  https://www.sandre.eaufrance.fr/ftp/documents/fr/ddd/hyd/2.4/sandre_dictionnaire_HYD_2.4.pdf,
+  section VI.140 "Mnémonique du seuil hydrométrique".
+- **Glossaire Eau et biodiversité** (OFB), "Fréquence",
+  https://glossaire.eauetbiodiversite.fr/concept/frequence.
+- **GETARI** (INRAE AgroClim), bibliothèque d'indicateurs 2.0.1,
+  https://agroclim.inrae.fr/getari/en/indicators.
+- **Oberlin (1994)**, `dev/references/oberlin-1994.md`, "Les variates
+  spécialisées".
+
+### Normes et conventions
+
+- **CF, conventions 1.12** (2024-12-04), sections 7.3 et 7.4,
+  https://cfconventions.org/Data/cf-conventions/cf-conventions-1.12/cf-conventions.html,
+  lues en partie. L'exemple 7.12 (jours de gel) change le nom standard en
+  `number_of_days_with_air_temperature_below_threshold` et porte la
+  statistique dans `cell_methods`.
 - **CF, Guidelines for Construction of CF Standard Names** (version 1,
   2008), https://cfconventions.org/Data/cf-standard-names/docs/guidelines.html.
   Noms génériques `area_fraction`, `mass_fraction`, `volume_fraction`
   (unité `1`), `frequency` (s⁻¹). Transformation `ratio_of_X_to_Y`,
-  d'unité [X]/[Y]. La distinction entre fraction et ratio n'y est pas
-  écrite en mots, seulement dans ces constructions.
+  d'unité [X]/[Y].
 - **CF, table des noms standard** (version 95, 2026-09-16),
   https://cfconventions.org/Data/cf-standard-names/current/build/cf-standard-name-table.html,
-  lue en partie. `mole_fraction_of_X_in_Y` : "where X is a material
-  constituent of Y". `area_fraction` : "may be expressed as a fraction,
-  a percentage, or any other dimensionless representation of a
-  fraction".
-- **CF, trois familles de noms** :
-  `number_of_days_with_air_temperature_above_threshold`
-  (https://vocab.nerc.ac.uk/standard_name/number_of_days_with_air_temperature_above_threshold),
-  `spell_length_of_days_with_lwe_thickness_of_precipitation_amount_above_threshold`
-  (https://cmip6dr.ceda.ac.uk/vocab/standardname/spell_length_of_days_with_lwe_thickness_of_precipitation_amount_above_threshold),
-  `fraction_of_time_with_sea_ice_area_fraction_above_threshold`, unité
-  `1` (https://vocab.met.no/CFSTDN/en/page/fraction_of_time_with_sea_ice_area_fraction_above_threshold).
-  Des propositions de 2026 remplacent `above_threshold` par
-  `strictly_above_threshold` et `at_or_above_threshold`
-  (https://cfeditor.ceda.ac.uk/), statut non vérifié.
+  lue en partie, et les trois familles de noms
+  `number_of_days_with_…_above_threshold`,
+  `spell_length_of_days_with_…_above_threshold`,
+  `fraction_of_time_with_…_above_threshold`.
+- **CF, issue 308 du dépôt des vocabulaires**, "Standard names for
+  climate indicators based on thresholds",
+  https://github.com/cf-convention/vocabularies/issues/308, ouverte le
+  2026-04-28, toujours ouverte. Elle propose des noms en
+  `strictly_above_threshold` et `at_or_above_threshold`, "to avoid
+  ambiguity as to whether the threshold value itself is included", et
+  déprécie les anciens. Unités : `1` pour un nombre de jours, `day` pour
+  une longueur d'épisode.
 - **ETCCDI, les 27 indices**,
-  https://etccdi.pacificclimate.org/list_27_indices.shtml. `FD` "TNij <
-  0oC", `SU` "TXij > 25oC", `R20mm` "RRij ≥ 20mm", `CDD` "RRij < 1mm",
-  `CWD` "RRij ≥ 1mm", `TX90p` "Percentage of days when TX > 90th
-  percentile", `R95pTOT` "Annual total PRCP when RR > 95p", un cumul en
-  mm. La page ne donne pas d'unités.
+  https://etccdi.pacificclimate.org/list_27_indices.shtml.
+- **ClimPACT (ET-SCI)**, https://climpact-sci.org/indices/. Opérateurs
+  `ge`, `gt`, `lt` dans les codes (`TXge30`, `TNlt2`), `m` pour un seuil
+  négatif (`TNltm2`, lu dans son titre "TN below -2 °C"), `p` pour un centile pris comme seuil, `t` pour la
+  valeur du centile (`TX95t`). `HWN` nombre de vagues de chaleur, `HWF`
+  nombre de jours qui y participent, `HWD` longueur de la plus longue.
+- **ISO 80000-1:2022**, annexe A "Terms in names for physical
+  quantities". Sa structure est vérifiée sur la table des matières du
+  projet ISO/DIS 80000-1 (A.2 "Coefficients, factors", A.3 "Parameters,
+  numbers, ratios"), son contenu lu par Glavič, "Review of the
+  International Systems of Quantities and Units Usage", Standards 1
+  (2021), https://doi.org/10.3390/standards1010002. Le texte de la norme
+  n'a pas été lu.
+- **OMM, Manual on Low-flow Estimation and Prediction**, WMO-No. 1029
+  (2008),
+  https://old.wmo.int/extranet/pages/prog/hwrp/publications/low-flow_estimation_prediction/WMO%201029%20en.pdf.
+  Tableau 1.1, section 5.2 (`BFI`), section 8 (déficits : durée, volume,
+  intensité, `MaxD`, `SumD`, `MaxV`, `SumV`).
+- **CDC, Principles of Epidemiology**, leçon 3, section 1,
+  https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section1.html.
+
+### Hydrologie et climat
+
+- **Fleig, Tallaksen, Hisdal et Demuth (2006)**, "A global evaluation of
+  streamflow drought characteristics", HESS 10,
+  https://hess.copernicus.org/articles/10/535/2006/, par un résumé.
+  Méthode du seuil, caractéristiques d'un épisode (durée, déficit,
+  début, débit minimal), regroupement des épisodes proches.
+- **Olden et Poff (2003)**, "Redundancy and the choice of hydrologic
+  indices for characterizing streamflow regimes", River Research and
+  Applications 19, 101-121, lus à travers le manuel de référence
+  d'EflowStats 5.2.0 (USGS),
+  https://github.com/DOI-USGS/EflowStats/blob/main/docs/Reference_Manual_EflowStats.md.
+- **xclim**, liste des indicateurs,
+  https://xclim.readthedocs.io/en/stable/user_api/indicator_list.html,
+  lue en partie.
 - **Addor et al. (2017), CAMELS**, HESS 21, 5293-5313,
   https://hess.copernicus.org/articles/21/5293/2017/, tableaux 2 et 3,
-  lus dans le texte XML de l'article. `high_q_freq` "frequency of
-  high-flow days (> 9 times the median daily flow)", en jours par an.
-  `high_q_dur` "average duration of high-flow events", en jours.
-  `zero_q_freq` en %. `frac_snow` "fraction of precipitation falling as
-  snow". `runoff_ratio` "ratio of mean daily discharge to mean daily
-  precipitation". `baseflow_index` "ratio of mean daily baseflow to mean
-  daily discharge". `Q5` "5 % flow quantile (low flow)".
+  lus dans le texte XML de l'article.
 - **TOSSH**, https://tosshtoolbox.github.io/TOSSH/p2_signatures.html et
-  son code. `high_Q_frequency`, sans unité : le nombre de pas de temps
-  au-dessus du seuil divisé par le nombre de pas de temps valides.
-  `high_Q_duration` : la longueur moyenne des suites. `BFI` : "ratio
-  between baseflow (volume) and total streamflow (volume)", méthode par
-  défaut celle de l'Institute of Hydrology (blocs de 5 jours). `TotalRR`
-  : "Fraction of precipitation that leaves the catchment as flow".
-- **Oberlin (1994)**, `dev/references/oberlin-1994.md`. `F` fréquence
-  annuelle au non-dépassement, `F1` au dépassement, `f` densité de
-  probabilité, `N` dénombrement, `NF1` nombre de dépassements par an.
+  son code. `HFD_mean` (catégorie "Timing", en jour de l'année) : le jour
+  où le débit cumulé depuis le début de l'année hydrologique atteint la
+  moitié du total annuel
+  (https://tosshtoolbox.github.io/TOSSH/_static/matlab/TOSSH_code/TOSSH/TOSSH_code/signature_functions/sig_HFD_mean.html).
+  `HFI_mean`, "half flow interval", en jours, dont le calcul n'a pas été
+  lu.
+- **Berghuijs, Woods et Hrachowitz (2014)**, "A precipitation shift from
+  snow towards rain leads to a decrease in streamflow", Nature Climate
+  Change 4, 583-586, https://doi.org/10.1038/nclimate2246, par un résumé
+  et le résumé EGU2014-1782 des auteurs.
+- **Hofmeister, Siegmund et Holt**, "Shorter identifier names take longer
+  to comprehend", Empirical Software Engineering 24 (2019), 417-443,
+  https://doi.org/10.1007/s10664-018-9621-x, par un résumé, et leur étude
+  de 2016, https://www.se.cs.uni-saarland.de/publications/docs/HSH16.pdf,
+  par un résumé.

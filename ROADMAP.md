@@ -18,7 +18,9 @@ de base nommées par la grammaire, des règles écrites pour durer :
 une partie est tranchée. Avant la suite, une prise de recul et de la
 recherche, pratiques françaises comprises, sur ce qui compte, fractionne
 ou mesure une durée, et sur la longueur des noms :
-`dev/plans/2026-12-07_grammar-review.md`.
+`dev/plans/2026-12-07_grammar-review.md`. La recherche est faite, une
+partie de la proposition est tranchée (2026-12-07), et la prise de recul
+liste ce qui reste ouvert, à prendre un sujet à la fois.
 
 ## Des adresses stables pour le thésaurus (attend la nomenclature)
 
@@ -51,6 +53,28 @@ fait 3,2 %, et stase écarte une case dont la part de lacunes dépasse le
 seuil (`_napct > NApct_lim`, `src/stase/extraction.py`). Un mois auquel
 manque un seul jour est donc écarté, dans `QMNA` comme dans `QM_month`.
 Rien n'est décidé, et ce n'est pas urgent.
+
+## Deux libellés qui ne disent pas le calcul (2026-12-07)
+
+Relevés pendant la prise de recul sur la grammaire
+(`dev/plans/2026-12-07_grammar-review.md`, "Constats en chemin").
+Indépendants de la nomenclature.
+
+- `vLF` et ses déclinaisons s'appellent "volume de déficit", et leur
+  description parle d'une somme d'écarts au seuil. La fonction
+  `deficit_volume` additionne le débit écoulé pendant l'épisode, comme
+  le paquet R, et le `method` le dit. **Décidé par Lou le 2026-12-07 :
+  le calcul change**, le nom et la description sont justes. Le déficit
+  est la somme de ce qui manque sous le seuil, la caractéristique d'un
+  étiage selon l'OMM (WMO-No. 1029, section 8). Douze fiches emploient la
+  fonction : version majeure, résultats de référence re-figés, rupture de
+  parité avec R consignée dans `dev/r-origin.md`, version publiée le jour
+  même.
+- `startBF`, `centerBF`, `dtBF`, `delta-startBF` et `delta-centerBF`
+  portent le libellé anglais de leurs voisines de `LF` ("Start of low
+  flows"…). Le français les distingue, "écoulements lents" et "basses
+  eaux". Corriger l'anglais, et voir si le linter doit refuser deux
+  variables qui partagent un libellé.
 
 ## Relier les données aux fiches par grandeur (après les adresses)
 

@@ -5,17 +5,18 @@
 > (`dev/decisions.md`, "La nomenclature d'abord"). L'inventaire est fait
 > (`dev/audits/2026-12-06_nomenclature.md`). Les règles sont proposées
 > plus bas, et une partie est tranchée ("Ce qui est décidé"). Le
-> 2026-12-07, la revue type de changement par type de changement, chaque
-> table présentée en entier avec les noms d'aujourd'hui et de demain, a
-> réglé le mois, les régimes, les saisons, les fenêtres, les séries de
-> base et les rôles, les épisodes et la place de l'indice. **La reprise
-> passe d'abord par une prise de recul** sur ce qui compte, fractionne
-> ou mesure une durée (`f`, `dt`, `v`, `_ratio`), et sur la longueur des
-> noms : `dev/plans/2026-12-07_grammar-review.md`. Restent ensuite les
-> points 4, 5, 7 et 10 de "Ce que Lou doit trancher", et le point 2 à
-> réexaminer. La norme en vigueur reste `dev/nomenclature.md` jusqu'à sa
-> révision. Ce fichier reste en
-> place une fois terminé, avec son état ici.
+> 2026-12-07, la revue type par type a réglé le mois, les régimes, les
+> saisons, les fenêtres, les séries de base et les rôles, les épisodes et
+> la place de l'indice. Une prise de recul sur la zone de `f`, `dt`, `v`
+> et `_ratio` a suivi le même jour (`dev/plans/2026-12-07_grammar-review.md`),
+> et Lou y a tranché les points 2, 4 et 7, les groupes et leurs
+> variantes, et l'écriture des conditions. **Reprendre par la liste
+> "Ce qui reste à faire" de la prise de recul**, puis les points 5 et
+> 10. Les sections "La proposition" et "Brouillon de la table" datent
+> pour partie d'avant ces décisions : en cas d'écart, "Ce qui est
+> décidé" fait foi. La norme en vigueur reste `dev/nomenclature.md`
+> jusqu'à sa révision. Ce fichier reste en place une fois terminé, avec
+> son état ici.
 
 # Une nomenclature qui tienne
 
@@ -143,10 +144,21 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   petit ou égal, plus petit) : le corpus emploie déjà `≥`, `≤` et `<`, et
   sur une pluie mesurée au dixième de millimètre, `≥` et `>` ne comptent
   pas les mêmes jours.
+- Les codes établis sont des notations, jamais des noms, après la prise
+  de recul (Lou, 2026-12-07, `dev/plans/2026-12-07_grammar-review.md`) :
+  ils se contredisent d'une source à l'autre (`CDD` est un nombre de
+  jours secs pour l'ETCCDI, des degrés-jours pour DRIAS). Un registre ne
+  nomme que ce que la grammaire ne sait pas écrire, sauf exception écrite
+  avec sa raison (`BFI`). `CDD` et `CWD` sortent donc du registre des
+  épisodes : `dtCDDA` devient `dtXRJ_lt1mm`, `dtCWDA` `dtXRJ_ge1mm`, et
+  `CDD`, `CWD`, `PXCDD`, `PXCWD` sont leurs notations. Cela remplace ce
+  que le point suivant disait de `CDD` et `CWD`.
 - Les épisodes, revus le 2026-12-07 (Lou). `LF`, `Flood`, `CDD`, `CWD` et
   `BF` (la saison des écoulements lents) gardent leur nom, définis au
   registre. `dtCDDA` devient `dtCDD`, `dtCWDA` devient `dtCWD` : un
-  épisode donne déjà une valeur par an. Un soudé garde sa nature d'un
+  épisode donne déjà une valeur par an. Le jour même, `CDD` et `CWD`
+  sortent du registre (point précédent), et ce que `BF` désigne est
+  repris (voir la prise de recul). Un soudé garde sa nature d'un
   épisode à l'autre (`start`, `center`, `end` sont des dates, `dt` une
   durée, `v` un volume), sa définition dépend de l'épisode, comme pour
   les fenêtres. `Flood` reste : c'est un événement, la crue du maximum
@@ -168,6 +180,39 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   Les soudés restent soudés, sans tiret : devant le nom, le tiret marque
   une réduction sur la chronique, après, une variante ou une période de
   retour, et la soudure dit une valeur par an.
+- Les parts, reprises après la prise de recul (Lou, 2026-12-07). `f` est
+  une fraction, la part d'un tout : du temps quand une condition ou un
+  quantile suit (`fQ01A`, inchangé), de la grandeur mère quand une
+  grandeur partielle suit. `Rl_ratio` et `Rs_ratio` deviennent `fRl` et
+  `fRs` (sur la chronique), `RAl_ratio` et `RAs_ratio` deviennent `fRlA`
+  et `fRsA`. `_ratio` reste aux rapports de deux grandeurs distinctes
+  (`QR_ratio`, `STD_ratio`). Ce qui l'emporte sur la décision du matin :
+  CF, l'OMM et la norme ISO 80000-1 réservent "fraction" à la part d'un
+  tout, et `_ratio` aurait eu deux sens. `BFI` reste le nom, `fBF` est
+  refusé avec un renvoi.
+- Un nom nu désigne un groupe, un suffixe de variante en désigne un
+  membre, sans membre par défaut (Lou, 2026-12-07). `startLF` est la
+  notation du groupe "début d'étiage", celle qu'on affiche. La définition
+  actuelle est `startLF-VCN10` : le plus long épisode où `VC10` reste
+  sous le maximum des `VCN10`. La variante nomme le minimum annuel dont
+  le maximum sert de seuil, et la série comparée est celle dont il est le
+  minimum. D'autres viendront sans rien changer (`startLF-VCN3`, que le
+  SCHAPI préfère, `startLF-QJNA`), et de même pour `centerLF`, `endLF`,
+  `dtLF`, `vLF`. Le débit de base suit la même règle : `BFJ-Wal` et
+  `BFJ-LH`, `BFI-Wal` et `BFI-LH`, aucune méthode n'étant privilégiée.
+  Cela tranche le point 7.
+- L'écriture des conditions et des mesures (Lou, 2026-12-07). Une mesure
+  reste collée au nom (`startLF-VCN10`, `dtRJ_ge20mm`) : collé, c'est une
+  valeur par an, et devant un tiret, une réduction sur la chronique.
+  L'opérateur s'écrit `lt`, `le`, `gt` ou `ge`, collé au seuil
+  (`_ltQ70`, `_ge20mm`), comme chez ClimPACT et xclim. Le seuil fourni
+  reste `lim` en minuscule et le seuil négatif s'écrit `m` (`_ltm2C`,
+  comme `TNltm2`) : la casse d'un jeton ne dépend pas de sa position,
+  même si `_ltlim` se lit moins bien.
+- Le faux ami des centiles reste (Lou, 2026-12-07) : dans card, `Tx90pA`
+  est la valeur du centile 90 de `Tx`, quand le `TX90p` de l'ETCCDI est
+  la part des jours au-dessus, que card écrit `fTx90pA`. Les codes de
+  l'ETCCDI sont des étiquettes, pas une grammaire. Le registre le note.
 
 ## Ce que les règles doivent prévoir
 
@@ -369,10 +414,11 @@ au-dessus, c'est la forme courte `dtQ10A`.
 définition, ou le cumul des jours d'une condition. L'audit relevait deux
 sens de `dt`, la forme du nom les sépare.
 
-La part d'une grandeur partielle dans sa grandeur mère s'écrit par le
-suffixe `_ratio` (décidé le 2026-12-07, "Ce qui est décidé") : `RsA_ratio`
-est la part solide des précipitations de l'année. `f` reste la fréquence
-des jours (`fQ01A`).
+La part d'une grandeur partielle dans sa grandeur mère s'écrivait par le
+suffixe `_ratio` (décidé le 2026-12-07), et `f` restait la fréquence des
+jours (`fQ01A`). La question est rouverte le même jour, avec toute la
+zone de `f`, `dt`, `v` et `_ratio` : la proposition qui en sort est dans
+`dev/plans/2026-12-07_grammar-review.md`.
 
 ### Les suffixes
 
@@ -536,8 +582,10 @@ Deux questions en dépendent :
 4. **Les parts.** `Rl_ratio`, sortie de la fiche `RA_ratio`, est un
    rapport de moyennes. Le nom `mean-fRlA` désignerait une moyenne de
    rapports, aux valeurs proches mais pas égales. Décidé le 2026-12-07
-   autrement : `_ratio` en suffixe, aucune valeur ne change ("Ce qui est
-   décidé").
+   autrement, `_ratio` en suffixe, puis rouvert le même jour : la
+   proposition de `dev/plans/2026-12-07_grammar-review.md` écrit les
+   parts par `f` (`fRl` sur la chronique, `fRlA` chaque année), ce qui
+   garde la distinction entre rapport de moyennes et moyenne de rapports.
 5. **Deux intermédiaires qui fusionnent.** `RA-mean` devient `RA`, et
    `ET0A` devient `ETPA`, une somme au lieu d'une moyenne. Les fonctions
    qui les lisent (`elasticity`, la corrélation de Spearman de `RAT`) ne
@@ -546,12 +594,16 @@ Deux questions en dépendent :
    marge. Recommandé.
 6. **Les rôles** : `_obs` et `_sim`, ou `_ref` et `_sim` ? Décidé le
    2026-12-07 : `_obs` et `_sim` ("Ce qui est décidé").
-7. **L'estimateur du débit de base.** Le corpus en a deux. Recommandé :
+7. **L'estimateur du débit de base.** Tranché le 2026-12-07 : aucune
+   méthode par défaut, `BFJ-Wal` et `BFJ-LH` ("Ce qui est décidé").
+   Le corpus en a deux. Recommandé d'abord :
    Wallingford par défaut (`BFJ`, `BFI`), Lyne-Hollick en variante
    (`BFJ-LH`, `BFI-LH`). Les minima lissés de `baseflow.py` (blocs de 5
    jours, facteur 0,9) sont la méthode de l'Institute of Hydrology de
-   Wallingford, d'où vient le BFI (de mémoire, Low Flow Studies, 1980 :
-   à vérifier). Les fiches de la saison des écoulements lents, qui
+   Wallingford, d'où vient le BFI : l'OMM le situe dans une étude
+   britannique des étiages (Gustard, 1983 ; Gustard et al., 1992), avec
+   ces deux paramètres (WMO-No. 1029, 2008, section 5.2, vérifié le
+   2026-12-07). Les fiches de la saison des écoulements lents, qui
    n'emploient que Wallingford, ne changent pas. Présenté le 2026-12-07,
    pas tranché. `BFI` reste le nom quelle que soit la réponse.
 8. **Les fenêtres `_summer` et `_winter`** couvrent toutes deux novembre.
@@ -600,9 +652,12 @@ ETPMA_month, ETPSA_season           ETPM_month, ETPS_season                  poi
 RAl, RAs, RMAl_month, RSAs_season   RlA, RsA, RlM_month, RsS_season
 RCXA1, RCXA5                        RJXA, R5JXA                              point 2
 dtRA20mm, dtRMA20mm_month           dtRJ_ge20mm, dtRJ_ge20mm_month           point 2
-dtCDDA, dtCDDMA_month               dtCDD, dtCDD_month                       point 3
-RAl_ratio, RAs_ratio                RlA_ratio, RsA_ratio                     point 4
-BFI-Wal, delta-BFI-Wal              BFI, delta-BFI                           point 7
+dtCDDA, dtCDDMA_month               dtXRJ_lt1mm, dtXRJ_lt1mm_month           point 2
+Rl_ratio, Rs_ratio                  fRl, fRs                                 point 4
+RAl_ratio, RAs_ratio                fRlA, fRsA                               point 4
+startLF, dtLF, vLF …                startLF-VCN10, dtLF-VCN10, vLF-VCN10 …   groupes
+BF-Wal, BF-LH                       BFJ-Wal, BFJ-LH                          point 7
+BFI-Wal, delta-BFI-Wal              inchangés                                point 7
 RAT_ET0                             RAT_ETP                                  point 9
 ```
 
@@ -615,7 +670,7 @@ QMA, QSA, RSA, TSA        QM, QS, RS, TS
 upLim                     max-VCN10, max-VCN10_summer, max-VCN10_winter
 lowLim (fQ01A …)          Q01, Q05, Q10
 lowLim (dtFlood)          reste local
-BF-Wal, BF-LH, BFA        BFJ, BFJ-LH, mean-BFJ_yearday
+BF-Wal, BF-LH, BFA        BFJ-Wal, BFJ-LH, mean-BFJ-Wal_yearday
 dQ, dQXA                  QrJ, QrJXA
 RA-mean, RSA-mean, ET0A   RA, RS, ETPA (point 5)
 Qlim, QlimM               restent locaux
@@ -623,9 +678,10 @@ Qlim, QlimM               restent locaux
 
 Ne changent pas : `QA`, `QMNA`, `QJXA`, les `VCN` et `VCX`, `VC10`,
 les débits classés (`Q90`, `Q10A`, `fQ01A`…), `tQJXA`,
-`tVCN10`, les niveaux de retour, les épisodes `LF` et `Flood`, la saison
-des écoulements lents, `mean-QA`, les tendances, les scores, les
-élasticités, `CR`, `QR_ratio`, `FDC`, `a-FDC`, `BFM`, `BFI-LH`.
+`tVCN10`, les niveaux de retour, l'épisode `Flood`, `mean-QA`, les tendances, les scores, les
+élasticités, `CR`, `QR_ratio`, `FDC`, `a-FDC`, `BFM`, `BFI-Wal`, `BFI-LH`.
+Les dates de la saison des écoulements lents (`startBF` …) et `vBF`
+attendent la prise de recul.
 
 ## Ce que la famille unique permettra ensuite
 
