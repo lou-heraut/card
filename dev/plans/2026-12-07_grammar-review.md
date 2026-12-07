@@ -576,12 +576,16 @@ Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
    n'ayant plus à dire l'appartenance.
 2. [ ] **Les définitions d'étiage à seuil fixe** : des variantes du
    groupe (`startLF-Q70`) ou la forme grammaticale (`startXQJ_ltQ70`) ?
-3. [ ] **Les dates du volume du débit de base.** `startBF`, `centerBF`,
+3. [x] **Les dates du volume du débit de base.** `startBF`, `centerBF`,
    `endBF`, `dtBF` ne mesurent pas une saison : ce sont les dates où 10,
    50 et 90 % du volume annuel du débit de base sont écoulés, l'idée du
    `HFD` de TOSSH appliquée au débit de base. `BF` n'est alors qu'une
    grandeur, et ces dates demandent une forme. Leurs libellés anglais
-   sont à corriger (`ROADMAP.md`).
+   sont à corriger (`ROADMAP.md`). Réglé le 2026-12-08 avec Lou, avec
+   `centerLF` qui donnait la date d'un minimum et non un milieu : les
+   noms sont dans "Ce qui est décidé" du plan de nomenclature, avec la
+   règle du grain qui en est sortie (`tBFA-Wal_50p`, `tLF-VCN10`,
+   `dtRA_ge20mm`).
 4. [ ] **Le cumul sur les jours retenus** (`R95p`, `PRCPTOT`) : un
    agrégat restreint par une condition (`RA_gt95p`), proposé, pas
    discuté jusqu'au bout.
@@ -590,7 +594,10 @@ Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
 6. [ ] **Les six points de la revue de l'échantillon** (section du même
    nom) : le `J` de `Tn` et `Tx`, le sens de l'absence de `A` après `f`,
    `Flood`, les séparateurs dans les noms d'indices, les capitales
-   serrées après `X`, les empilements.
+   serrées après `X`, les empilements. Le sens du `A` est réglé le
+   2026-12-08 par la règle du grain, qui fait aussi tomber le `J` des
+   mesures sur `Tn` et `Tx` (`dtTnA_lt0C`). Reste le `J` de la série
+   elle-même (`TnJ`).
 7. [ ] **Le report dans le prototype** (`scripts/nomenclature/`), qui
    suit encore la grammaire du 2026-12-06. Une copie modifiée a servi
    aux mesures de ce fichier, sans être gardée : ce qu'il faut y porter
@@ -689,9 +696,12 @@ entier.
 
 - **Fleig, Tallaksen, Hisdal et Demuth (2006)**, "A global evaluation of
   streamflow drought characteristics", HESS 10,
-  https://hess.copernicus.org/articles/10/535/2006/, par un résumé.
-  Méthode du seuil, caractéristiques d'un épisode (durée, déficit,
-  début, débit minimal), regroupement des épisodes proches.
+  https://hess.copernicus.org/articles/10/535/2006/, lu le 2026-12-08
+  dans le PDF. Méthode du seuil, regroupement des épisodes proches. Les
+  caractéristiques d'un épisode : "the start of the drought, ti, drought
+  duration, di, deficit volume or severity, vi, and the minimum flow
+  occurring during the drought event, Qmin,i". La date de ce minimum n'y
+  figure pas.
 - **Olden et Poff (2003)**, "Redundancy and the choice of hydrologic
   indices for characterizing streamflow regimes", River Research and
   Applications 19, 101-121, lus à travers le manuel de référence
@@ -702,7 +712,13 @@ entier.
   lue en partie.
 - **Addor et al. (2017), CAMELS**, HESS 21, 5293-5313,
   https://hess.copernicus.org/articles/21/5293/2017/, tableaux 2 et 3,
-  lus dans le texte XML de l'article.
+  lus dans le texte XML de l'article, puis le PDF le 2026-12-08.
+  `hfd_mean` : "date on which the cumulative discharge since 1 October
+  reaches half of the annual discharge", d'après Court (1962). L'article
+  le dit "frequently used to quantify the impacts of climate change on
+  the hydrology of snow-dominated catchments", en citant Court (1962) et
+  Stewart, Cayan et Dettinger (2005), J. Climate 18, 1136-1155. Ces deux
+  articles n'ont pas été lus, leurs éditeurs refusant l'accès.
 - **TOSSH**, https://tosshtoolbox.github.io/TOSSH/p2_signatures.html et
   son code. `HFD_mean` (catégorie "Timing", en jour de l'année) : le jour
   où le débit cumulé depuis le début de l'année hydrologique atteint la

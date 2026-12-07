@@ -138,7 +138,7 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   notations dans `alignments.yaml`, comme ceux du SCHAPI (Lou,
   2026-12-07) : `RCXA1` devient `RJXA` (`Rx1day`), `RCXA5` devient
   `R5JXA` (`Rx5day`), `RC5` devient `R5J`, `dtRA20mm` devient
-  `dtRJ_ge20mm`. Chaque code se vérifie sur la liste de l'ETCCDI avant
+  `dtRA_ge20mm` (règle du grain, 2026-12-08). Chaque code se vérifie sur la liste de l'ETCCDI avant
   d'entrer, `R20mm` compris. Une condition écrit toujours son opérateur,
   `_ge`, `_gt`, `_le` ou `_lt` (plus grand ou égal, plus grand, plus
   petit ou égal, plus petit) : le corpus emploie déjà `≥`, `≤` et `<`, et
@@ -150,7 +150,7 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   jours secs pour l'ETCCDI, des degrés-jours pour DRIAS). Un registre ne
   nomme que ce que la grammaire ne sait pas écrire, sauf exception écrite
   avec sa raison (`BFI`). `CDD` et `CWD` sortent donc du registre des
-  épisodes : `dtCDDA` devient `dtXRJ_lt1mm`, `dtCWDA` `dtXRJ_ge1mm`, et
+  épisodes : `dtCDDA` devient `dtXRA_lt1mm`, `dtCWDA` `dtXRA_ge1mm`, et
   `CDD`, `CWD`, `PXCDD`, `PXCWD` sont leurs notations. Cela remplace ce
   que le point suivant disait de `CDD` et `CWD`.
 - Les épisodes, revus le 2026-12-07 (Lou). `LF`, `Flood`, `CDD`, `CWD` et
@@ -158,10 +158,11 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   registre. `dtCDDA` devient `dtCDD`, `dtCWDA` devient `dtCWD` : un
   épisode donne déjà une valeur par an. Le jour même, `CDD` et `CWD`
   sortent du registre (point précédent), et ce que `BF` désigne est
-  repris (voir la prise de recul). Un soudé garde sa nature d'un
-  épisode à l'autre (`start`, `center`, `end` sont des dates, `dt` une
-  durée, `v` un volume), sa définition dépend de l'épisode, comme pour
-  les fenêtres. `Flood` reste : c'est un événement, la crue du maximum
+  repris (voir la prise de recul). Le 2026-12-08, `BF` ne désigne plus
+  que la grandeur et `center` sort de la grammaire (les dates, plus
+  bas). Un soudé garde sa nature d'un épisode à l'autre (`start`, `end`
+  et `t` sont des dates, `dt` une durée, `v` un volume), sa définition
+  dépend de l'épisode, comme pour les fenêtres. `Flood` reste : c'est un événement, la crue du maximum
   annuel, quand `LF` est une période, les basses eaux sous un seuil.
   `HF` est réservé au vrai symétrique de `LF`, la période de hautes eaux
   au-dessus d'un seuil, le jour où une fiche la mesurera.
@@ -179,7 +180,8 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   et non l'instantané, et `BF_ratio` est refusé avec un renvoi à `BFI`.
   Les soudés restent soudés, sans tiret : devant le nom, le tiret marque
   une réduction sur la chronique, après, une variante ou une période de
-  retour, et la soudure dit une valeur par an.
+  retour. Le grain du résultat est dit par la lettre de pas de temps
+  (règle du grain, 2026-12-08).
 - Les parts, reprises après la prise de recul (Lou, 2026-12-07). `f` est
   une fraction, la part d'un tout : du temps quand une condition ou un
   quantile suit (`fQ01A`, inchangé), de la grandeur mère quand une
@@ -198,14 +200,15 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   sous le maximum des `VCN10`. La variante nomme le minimum annuel dont
   le maximum sert de seuil, et la série comparée est celle dont il est le
   minimum. D'autres viendront sans rien changer (`startLF-VCN3`, que le
-  SCHAPI préfère, `startLF-QJNA`), et de même pour `centerLF`, `endLF`,
-  `dtLF`, `vLF`. Le débit de base suit la même règle : `BFJ-Wal` et
+  SCHAPI préfère, `startLF-QJNA`), et de même pour `endLF`, `dtLF`,
+  `vLF`, et pour `centerLF`, devenu `tLF-VCN10` (les dates, plus bas). Le débit de base suit la même règle : `BFJ-Wal` et
   `BFJ-LH`, `BFI-Wal` et `BFI-LH`, aucune méthode n'étant privilégiée.
   Cela tranche le point 7.
 - L'écriture des conditions et des mesures (Lou, 2026-12-07). Une mesure
-  reste collée au nom (`startLF-VCN10`, `dtRJ_ge20mm`) : collé, c'est une
-  valeur par an, et devant un tiret, une réduction sur la chronique.
-  L'opérateur s'écrit `lt`, `le`, `gt` ou `ge`, collé au seuil
+  reste collée au nom (`startLF-VCN10`, `dtRA_ge20mm`), et devant un
+  tiret, c'est une réduction sur la chronique. Le grain du résultat est
+  dit par la lettre de pas de temps, et non par la mesure (règle du
+  grain, 2026-12-08). L'opérateur s'écrit `lt`, `le`, `gt` ou `ge`, collé au seuil
   (`_ltQ70`, `_ge20mm`), comme chez ClimPACT et xclim. Le seuil fourni
   reste `lim` en minuscule et le seuil négatif s'écrit `m` (`_ltm2C`,
   comme `TNltm2`) : la casse d'un jeton ne dépend pas de sa position,
@@ -214,6 +217,42 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   est la valeur du centile 90 de `Tx`, quand le `TX90p` de l'ETCCDI est
   la part des jours au-dessus, que card écrit `fTx90pA`. Les codes de
   l'ETCCDI sont des étiquettes, pas une grammaire. Le registre le note.
+- Le grain du résultat (Lou, 2026-12-08). La lettre de pas de temps qui
+  suit la grandeur dit le grain du résultat : `A` une valeur par an, `M`
+  par mois, `J` par jour, aucune lettre pour la chronique entière. La
+  série journalière est sous-entendue, comme dans `QA`, `QM`, `Q90A` et
+  `Q90`. Le grain de la série ne s'écrit que devant une statistique,
+  comme chez Oberlin (`QJXA`, `QMNA`). Une condition porte toujours sur
+  les valeurs journalières. D'où `dtRA_ge20mm`, `dtXRA_lt1mm`,
+  `fRA_ge1mm`, `dtTnA_lt0C`, et `fQ01A`, `fRlA`, `fRl` inchangés. Les
+  épisodes du registre (`startLF-VCN10`) et les sigles du Sandre
+  (`VCN10`) gardent leur `A` sous-entendu. Cela remplace "collé, c'est
+  une valeur par an" du 2026-12-07 : ni `t`, ni `dt`, ni `f` ne disent le
+  grain, et le `A` ne dit plus qu'une chose.
+- Les dates de l'étiage et du débit de base (Lou, 2026-12-08, point 3 de
+  la prise de recul). `t` est la date de l'extrême : du maximum dans
+  `tQJXA`, du minimum dans `tVCN10`, du minimum de l'épisode dans
+  `tLF-VCN10`, qui remplace `centerLF`. Ce dernier donnait la date du
+  minimum de `VC10` dans le plus long épisode sous le seuil, pas un
+  milieu. `start`, `end`, `dt` et `v` restent les caractéristiques de
+  l'épisode `LF`. Les dates du débit de base ne sont pas un épisode : ce
+  sont les centiles du calendrier de son écoulement annuel, chaque jour
+  pesant son débit. `startBF`, `centerBF` et `endBF` deviennent
+  `tBFA-Wal_10p`, `tBFA-Wal_50p` et `tBFA-Wal_90p`, et `dtBF` devient
+  `dtBFA-Wal_10p90p`. Un centile s'écrit nombre puis `p`, comme `T90p`.
+  Il n'a pas d'opérateur, la fonction retenant le jour le plus proche du
+  pourcentage visé (`snowmelt_timing`, `src/card/functions/baseflow.py`).
+  `BF` ne désigne plus que la grandeur, et `center` sort de la
+  grammaire. La date du demi-écoulement est le `hfd_mean` de CAMELS et
+  le `HFD_mean` de TOSSH sur le débit total, que `tQA_50p` écrirait.
+  Les libellés anglais de ces fiches parleront de débit de base, et non
+  plus d'étiage.
+- Le nom est exact, la notation d'affichage est simple (Lou,
+  2026-12-08). Le nom dit le calcul sans ambiguïté, quitte à être long
+  (`dtBFA-Wal_10p90p`). Chaque fiche pourra déclarer en plus une
+  notation d'affichage, plus courte et assumée moins précise, pour les
+  graphiques et le suivi, à côté des notations des autres référentiels
+  (`src/card/alignments.yaml`). Sa forme reste à concevoir.
 
 ## Ce que les règles doivent prévoir
 
@@ -579,7 +618,9 @@ Deux questions en dépendent :
    minimum (`centerLF`) ou du demi-cumul (`centerBF`). Recommandé : les
    garder, et renommer si un lecteur s'y trompe. `Flood` pourrait aussi
    devenir `HF`, symétrique de `LF`. Décidé le 2026-12-07 ("Ce qui est
-   décidé"), sauf le `I` de `BFI`, tranché avec le point 4.
+   décidé"), sauf le `I` de `BFI`, tranché avec le point 4. Les deux
+   homonymies sont levées le 2026-12-08 : `BF` ne désigne plus que la
+   grandeur, et `center` sort de la grammaire.
 4. **Les parts.** `Rl_ratio`, sortie de la fiche `RA_ratio`, est un
    rapport de moyennes. Le nom `mean-fRlA` désignerait une moyenne de
    rapports, aux valeurs proches mais pas égales. Décidé le 2026-12-07
@@ -652,11 +693,14 @@ TMA_month, TSA_season               TM_month, TS_season                      poi
 ETPMA_month, ETPSA_season           ETPM_month, ETPS_season                  point 1
 RAl, RAs, RMAl_month, RSAs_season   RlA, RsA, RlM_month, RsS_season
 RCXA1, RCXA5                        RJXA, R5JXA                              point 2
-dtRA20mm, dtRMA20mm_month           dtRJ_ge20mm, dtRJ_ge20mm_month           point 2
-dtCDDA, dtCDDMA_month               dtXRJ_lt1mm, dtXRJ_lt1mm_month           point 2
+dtRA20mm, dtRMA20mm_month           dtRA_ge20mm, dtRM_ge20mm_month           point 2, grain
+dtCDDA, dtCDDMA_month               dtXRA_lt1mm, dtXRM_lt1mm_month           point 2, grain
 Rl_ratio, Rs_ratio                  fRl, fRs                                 point 4
 RAl_ratio, RAs_ratio                fRlA, fRsA                               point 4
 startLF, dtLF, vLF …                startLF-VCN10, dtLF-VCN10, vLF-VCN10 …   groupes
+centerLF                            tLF-VCN10                                dates
+startBF, centerBF, endBF            tBFA-Wal_10p, tBFA-Wal_50p, tBFA-Wal_90p dates
+dtBF                                dtBFA-Wal_10p90p                         dates
 BF-Wal, BF-LH                       BFJ-Wal, BFJ-LH                          point 7
 BFI-Wal, delta-BFI-Wal              inchangés                                point 7
 RAT_ET0                             RAT_ETP                                  point 9
@@ -681,8 +725,7 @@ Ne changent pas : `QA`, `QMNA`, `QJXA`, les `VCN` et `VCX`, `VC10`,
 les débits classés (`Q90`, `Q10A`, `fQ01A`…), `tQJXA`,
 `tVCN10`, les niveaux de retour, l'épisode `Flood`, `mean-QA`, les tendances, les scores, les
 élasticités, `CR`, `QR_ratio`, `FDC`, `a-FDC`, `BFM`, `BFI-Wal`, `BFI-LH`.
-Les dates de la saison des écoulements lents (`startBF` …) et `vBF`
-attendent la prise de recul.
+`vBF` attend la prise de recul (son point 5).
 
 ## Ce que la famille unique permettra ensuite
 
