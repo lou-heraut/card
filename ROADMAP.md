@@ -35,7 +35,19 @@ Une piste : commencer au premier process dont toutes les entrées sont
 présentes dans les données. Elle suppose que les colonnes intermédiaires
 portent le nom de la variable qu'elles sont, ce que la nomenclature doit
 établir. La forme exacte, dans la fiche et dans l'appel, reste à
-concevoir.
+concevoir. Ni urgent ni bloquant, et indépendant du thésaurus : c'est
+l'objectif qui justifie de ranger toutes les variables de card, entrées
+comprises, dans une seule famille (Lou, 2026-12-07).
+
+## Le seuil de lacunes, à repenser (2026-12-07)
+
+Soulevé par Lou en choisissant `mean-QM_month`, le régime mensuel
+calculé en deux étapes. Un fait pour commencer : sur un pas mensuel, le
+`max_na_pct: 3` des fiches n'admet aucun jour manquant. Un jour sur 31
+fait 3,2 %, et stase écarte une case dont la part de lacunes dépasse le
+seuil (`_napct > NApct_lim`, `src/stase/extraction.py`). Un mois auquel
+manque un seul jour est donc écarté, dans `QMNA` comme dans `QM_month`.
+Rien n'est décidé, et ce n'est pas urgent.
 
 ## Relier les données aux fiches par grandeur (après les adresses)
 

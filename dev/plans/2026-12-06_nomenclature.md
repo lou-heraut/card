@@ -4,10 +4,13 @@
 > attend ce plan. La direction est validée par Lou le 2026-12-06
 > (`dev/decisions.md`, "La nomenclature d'abord"). L'inventaire est fait
 > (`dev/audits/2026-12-06_nomenclature.md`). Les règles sont proposées
-> plus bas, et une partie est tranchée ("Ce qui est décidé"). La reprise
-> commence par les deux questions des régimes (leur forme, les régimes
-> lissés), puis les points 2 à 10 de "Ce que Lou doit trancher", un ou
-> deux à la fois, avec des noms d'avant et d'après. La norme en vigueur
+> plus bas, et une partie est tranchée ("Ce qui est décidé"). Depuis le
+> 2026-12-07, la revue se fait type de changement par type de changement,
+> avec toute la table du type sous les yeux et les noms d'aujourd'hui
+> distingués de ceux de demain. Le mois est fait, régime compris, et le
+> régime moyen par jour de l'année aussi. La reprise commence par les
+> régimes médians (`QJD`, `QJDC10`), puis les saisons, puis les points 2
+> à 10 de "Ce que Lou doit trancher", regroupés par type. La norme en vigueur
 > reste `dev/nomenclature.md` jusqu'à sa révision. Ce fichier reste en
 > place une fois terminé, avec son état ici.
 
@@ -39,8 +42,8 @@ D'où vient l'état actuel :
 Lou doute que le parallèle avec `mean-RMA_month`, le régime mensuel des
 pluies nommé par un préfixe, soit la bonne incohérence à corriger. À
 vérifier, pas à présumer. L'inventaire y répond : les deux calculs ne
-diffèrent que par le poids des mois incomplets, et la proposition donne
-à chacun son nom (`mean-QJ_month` et `mean-QM_month`).
+diffèrent que par le poids des mois incomplets, et un seul est gardé,
+`mean-QM_month` ("Ce qui est décidé").
 
 ## Ce qui est décidé
 
@@ -69,6 +72,28 @@ diffèrent que par le poids des mois incomplets, et la proposition donne
   limite acceptée : la courbe `FDC` les donne tous, et une écriture comme
   `Q2.74` ou en jours par an pourra venir si le besoin se présente (Lou,
   2026-12-06).
+- Nos noms de variables s'alignent sur ceux du SCHAPI. `VCN10` reste,
+  HydroPortail l'affichant toujours (Lou, 2026-12-07).
+- Le mois, revu le 2026-12-07 (Lou). La série mensuelle, intermédiaire
+  aujourd'hui, prend le nom de la grammaire : `QMA` devient `QM`, et de
+  même `RM`, `RlM`, `RsM`, `TM`, `ETPM`. La série éclatée par mois perd
+  son `A` : `QMA_month` devient `QM_month` (membres `QM_jan` …), de même
+  pour la pluie, la température et l'ETP, et `delta-QMA_month_H` devient
+  `delta-QM_month_H`. Les fiches de seuils et d'épisodes par mois
+  (`dtRMA20mm_month`, `dtCDDMA_month` …) suivent aussi, pour la part qui
+  tient au mois. Le régime mensuel est `mean-QM_month`, en deux étapes :
+  le débit de chaque mois, puis sa moyenne sur la période. Chaque année
+  y pèse pareil, ce qui tient le mieux face aux lacunes, et c'est le
+  `Qjanvier(Moyen)` du SCHAPI comme le calcul de la pluie et de la
+  température. La fiche `QM` le devient : ses valeurs bougent à la marge,
+  et elle donne douze membres (`mean-QM_jan` …) au lieu d'une courbe.
+  `mean-QJ_month`, la moyenne directe des débits journaliers, n'est pas
+  gardé.
+- Le régime moyen par jour de l'année, revu le 2026-12-07 (Lou).
+  L'actuel `QJ` devient `mean-QJ_yearday`. `QJC10` devient
+  `mean-VC10_yearday`, calculé comme le nom le dit (pour chaque jour de
+  l'année, la moyenne des `VC10`), aux valeurs pratiquement inchangées :
+  son `C10` faisait lire un débit sur 10 jours, de la famille de `VCN10`.
 
 ## Ce que les règles doivent prévoir
 
@@ -93,6 +118,10 @@ Voir large, pour ne plus y revenir.
   corpus porte son nom.
 - **Les noms de place**, rôles et paramètres : `Q_obs`, `Q_sim`, `Q_lim`,
   `ET0_obs`.
+- **Les ensembles** : rien à nommer. Les 25 membres de FYRE se livrent
+  ensemble, sans agrégation entre membres (Jean-Philippe Vidal, rapporté
+  par Lou le 2026-12-07). Un membre est une chronique, comme celle d'une
+  station, et n'entre pas dans le nom d'une variable.
 - **Les sigles internationaux** gardés tels quels (ETCCDI).
 
 ## La méthode
@@ -230,9 +259,9 @@ débit classé.
 **Les régimes en sortent sans jeton nouveau** : un régime est une
 réduction faite pour chaque position dans l'année. `mean-QJ_yearday` est
 le régime journalier moyen (aujourd'hui `QJ`), `median-QJ_yearday` le
-médian (`QJD`), `mean-QJ_month` le régime mensuel actuel (`QM`), et
-`mean-QM_month` la moyenne des débits mensuels, le pendant de
-`mean-RMA_month`. Un régime des débits classés s'écrit avec le quantile
+médian (`QJD`), `mean-QM_month` le régime mensuel (aujourd'hui `QM`),
+la moyenne des débits mensuels, comme `mean-RMA_month` pour la pluie.
+Un régime des débits classés s'écrit avec le quantile
 (`Q90_yearday`), sauf la médiane, qui garde le préfixe de sa famille
 (`median-QJ_yearday`, `Q50_yearday` étant refusé).
 
@@ -371,6 +400,10 @@ Ce que la grammaire ne dit pas bien :
 
 #### Les régimes : un préfixe et un éclatement
 
+Tranché le 2026-12-07 pour le mois et pour le régime moyen par jour de
+l'année ("Ce qui est décidé"). Restent les régimes médians et les
+saisons.
+
 La proposition revient sur la décision du 2026-07-23 (`dev/renaming.md`),
 qui avait retiré `median-` des régimes. Un préfixe réduisait une série à
 un scalaire, et `median-QJ` se lisait "médiane du régime moyen". Cette
@@ -469,7 +502,7 @@ ET0_obs                             ETPJ_ref                                 poi
 QJ                                  mean-QJ_yearday                          régimes
 QJD                                 median-QJ_yearday                        régimes
 QJC10, QJDC10                       mean-VC10_yearday, median-VC10_yearday   régimes
-QM                                  mean-QJ_month                            régimes
+QM                                  mean-QM_month                            régimes
 QNA, QNA_summer, QNA_winter         QJNA, QJNA_summer, QJNA_winter
 QMA_month, QSA_season               QM_month, QS_season                      point 1
 QSA_JJASO                           QS_JJASO                                 point 1

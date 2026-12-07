@@ -45,7 +45,7 @@ FIXED = {
     # régimes : une réduction par position dans l'année
     "QJ": "mean-QJ_yearday", "QJD": "median-QJ_yearday",
     "QJC10": "mean-VC10_yearday", "QJDC10": "median-VC10_yearday",
-    "QM": "mean-QJ_month", "BFA": "mean-BFJ_yearday",
+    "QM": "mean-QM_month", "BFA": "mean-BFJ_yearday",
     # fenêtres glissantes : VC reste pour le débit, nJ pour les autres
     "RC5": "R5J", "RCXA1": "RJXA", "RCXA5": "R5JXA",
     # débit de base (Wallingford par défaut), débit rapide
