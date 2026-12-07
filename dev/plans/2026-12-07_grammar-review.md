@@ -566,9 +566,12 @@ Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
    une même notion, basses eaux, saisonnalité, début, quel que soit leur
    nom. Le thésaurus l'écrit sans rien de nouveau : la notion "début
    d'étiage" sous "basses eaux", les variables sous elle. Il manque un
-   niveau de classement sous l'aspect (début, centre, fin, date du
-   minimum…), déclaré dans la fiche avec un vocabulaire fermé, dont la
-   forme reste à concevoir. Le groupe nommé par le nom nu (`startLF`)
+   niveau de classement sous l'aspect (début, centre, fin…), déclaré
+   dans la fiche avec un vocabulaire fermé, dont la forme reste à
+   concevoir. `tVCN10` va sous le centre avec `centerLF-VCN10` : tous
+   deux donnent la date du minimum de `VC10`, sur l'année pour le
+   premier, dans le plus long épisode sous le seuil pour le second
+   (méthode des deux fiches). Le groupe nommé par le nom nu (`startLF`)
    n'a plus de raison d'être. Le point 2 y perd son enjeu, le nom
    n'ayant plus à dire l'appartenance.
 2. [ ] **Les définitions d'étiage à seuil fixe** : des variantes du
