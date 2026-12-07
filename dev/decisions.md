@@ -159,10 +159,17 @@ séparait les entrées des variables, abandonnée pour une seule famille.
 - **Le thésaurus ne publie que les variables qu'une fiche prend ou
   produit.** C'est la limite posée avec le lab. `S` attend la fiche `Rc`.
   Ajouter une adresse ne coûte rien, en retirer une coûte toujours.
-- **Une adresse publiée ne disparaît jamais.** Un nom retiré reste,
-  déprécié, avec un renvoi vers son remplaçant, tiré d'une liste lisible
-  par une machine. Un test compare chaque génération au `card.ttl`
-  committé et refuse une adresse qui disparaît sans figurer dans la liste.
+- **Une adresse publiée ne disparaît jamais, et son sens peut changer.**
+  Un nom retiré reste, déprécié, avec un renvoi vers son remplaçant. Un
+  nom qui change de sens garde son adresse et porte une note
+  d'historique (`skos:historyNote`, que le SKOS Primer du W3C, section
+  2.4, prévoit pour cela). Les deux se tirent d'une liste lisible par une
+  machine. Un test compare chaque génération au `card.ttl` committé et
+  refuse une adresse qui disparaît sans figurer dans la liste. Une donnée
+  cite l'adresse avec la version de card, qui dit quel sens elle avait.
+  Le sens peut changer parce que l'adresse finit par un nom lisible, et
+  qu'un nom lisible suit ce qu'on comprend de la variable (Lou,
+  2026-12-07).
 - **Aucune version dans une adresse.** `variable/QMNA` désigne la
   définition à travers ses versions, et le SWHID de la fiche désigne le
   texte exact. C'était déjà écrit en août
@@ -174,8 +181,8 @@ séparait les entrées des variables, abandonnée pour une seule famille.
   `dev/plans/2026-08-14_self-sufficiency.md`, accompagne l'annonce du
   vocabulaire (site, dépôt sur un Skosmos, courriel à Theia), pas
   l'existence des adresses.
-- **La nomenclature d'abord.** Une adresse fige un nom, donc les noms se
-  règlent avant. Les séries de base prennent leur sigle dans la grammaire
+- **La nomenclature d'abord.** Les noms se règlent avant les adresses,
+  tant qu'en changer ne coûte rien. Les séries de base prennent leur sigle dans la grammaire
   d'Oberlin : le débit journalier est `QJ`, comme dans `QJXA` et chez le
   SCHAPI, et non plus `Q`. Les régimes qui occupent ces sigles (`QJ`,
   `QM` et leur famille) changent de nom. Les règles, et ce qu'elles

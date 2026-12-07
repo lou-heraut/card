@@ -54,7 +54,10 @@ c'est modifier ce fichier, et les adresses ne bougent pas.
    les chemins et non les adresses entières, sans quoi le changement de
    base de l'étape 6 le ferait échouer. Il lit le fichier d'avant la
    régénération, puisque le test de fraîcheur de `tests/test_skos.py`
-   réécrit `card.ttl` en place.
+   réécrit `card.ttl` en place. La même étape traite les changements de
+   sens. Le générateur tire d'une liste lisible par une machine une note
+   d'historique (`skos:historyNote`) sur le concept, qui dit son sens
+   d'avant et la version du changement (`dev/decisions.md`).
 5. [ ] **La promesse écrite** : quelles adresses sont garanties, dans la
    description du vocabulaire et sur le site.
 6. [ ] **La base** : `BASE = "https://w3id.org/card/"` dans
@@ -64,7 +67,9 @@ c'est modifier ce fichier, et les adresses ne bougent pas.
    avec leur outil de contrôle, puis ouvert par Lou depuis son compte
    GitHub.
 8. [ ] **Le dire au lab** : un message dans `../card-api-lab/dev/messages/`,
-   avec les adresses des grandeurs.
+   avec les adresses des grandeurs, et la demande qu'une donnée cite la
+   version de card avec l'adresse, sans quoi un changement de sens ne se
+   voit pas.
 9. [ ] L'entrée du CHANGELOG, et la question de la version.
 
 ## Ce qui reste ouvert

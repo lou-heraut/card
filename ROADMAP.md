@@ -10,7 +10,7 @@
 
 ## Une nomenclature qui tienne (en cours depuis le 2026-12-06)
 
-Une adresse fige un nom, donc les noms se règlent avant les adresses.
+Les noms se règlent avant les adresses, tant qu'en changer ne coûte rien.
 `QJ` désigne à la fois la série journalière et le régime moyen, et la
 question revient sans cesse. Une seule famille de variables, des séries
 de base nommées par la grammaire, des règles écrites pour durer :
