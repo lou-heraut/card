@@ -482,7 +482,9 @@ notion générale. Une première forme est décidée le même jour (plan de
 nomenclature, "Ce qui est décidé") : le nom nu est la notation du groupe
 (`startLF`, `BFJ`), un suffixe de variante désigne un membre
 (`startLF-VCN10`, `BFJ-LH`), sans membre par défaut. Le tableau
-ci-dessous est antérieur à cette décision.
+ci-dessous est antérieur à cette décision. Revu le 2026-12-08 : le nom
+ne classe pas, la classification réunit les définitions d'une notion
+("Ce qui reste à faire", point 1).
 
 ```
 niveau                         ce qu'il dit                 exemple
@@ -550,13 +552,25 @@ jour, et reporté dans "Ce qui est décidé" du plan de nomenclature : `f`
 pour les parts, les codes établis comme notations (`CDD` et `CWD`
 sortent du registre), le faux ami des centiles laissé tel quel, le nom
 nu comme groupe et le suffixe comme membre sans défaut (`startLF-VCN10`,
-`BFJ-Wal`, ce qui règle le point 7), l'écriture des conditions et des
+`BFJ-Wal`, ce qui règle le point 7, le groupe étant revu le 2026-12-08
+au point 1 ci-dessous), l'écriture des conditions et des
 mesures. La correction du calcul de `vLF` est dans `ROADMAP.md`.
 
 Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
 
-1. [ ] **Les systèmes de catégories de card**, à vérifier avant de fixer
+1. [x] **Les systèmes de catégories de card**, à vérifier avant de fixer
    la forme du groupe et son mot (section "Deux niveaux de notation").
+   Réglé le 2026-12-08 avec Lou : le nom ne classe pas, la
+   classification le fait. Les variables qui regardent la même chose
+   (`startLF-VCN10`, `startLF-VCN3`, `startXQJ_ltQ70`) se rangent sous
+   une même notion, basses eaux, saisonnalité, début, quel que soit leur
+   nom. Le thésaurus l'écrit sans rien de nouveau : la notion "début
+   d'étiage" sous "basses eaux", les variables sous elle. Il manque un
+   niveau de classement sous l'aspect (début, centre, fin, date du
+   minimum…), déclaré dans la fiche avec un vocabulaire fermé, dont la
+   forme reste à concevoir. Le groupe nommé par le nom nu (`startLF`)
+   n'a plus de raison d'être. Le point 2 y perd son enjeu, le nom
+   n'ayant plus à dire l'appartenance.
 2. [ ] **Les définitions d'étiage à seuil fixe** : des variantes du
    groupe (`startLF-Q70`) ou la forme grammaticale (`startXQJ_ltQ70`) ?
 3. [ ] **Les dates du volume du débit de base.** `startBF`, `centerBF`,

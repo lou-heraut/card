@@ -190,10 +190,11 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   CF, l'OMM et la norme ISO 80000-1 réservent "fraction" à la part d'un
   tout, et `_ratio` aurait eu deux sens. `BFI` reste le nom, `fBF` est
   refusé avec un renvoi.
-- Un nom nu désigne un groupe, un suffixe de variante en désigne un
-  membre, sans membre par défaut (Lou, 2026-12-07). `startLF` est la
-  notation du groupe "début d'étiage", celle qu'on affiche. La définition
-  actuelle est `startLF-VCN10` : le plus long épisode où `VC10` reste
+- Une définition parmi d'autres d'une même notion se nomme par un suffixe
+  de variante, sans membre par défaut (Lou, 2026-12-07). Le nom ne classe
+  pas : ce qui réunit les définitions d'une notion est la classification
+  (Lou, 2026-12-08, point 1 de la prise de recul). La définition
+  actuelle du début d'étiage est `startLF-VCN10` : le plus long épisode où `VC10` reste
   sous le maximum des `VCN10`. La variante nomme le minimum annuel dont
   le maximum sert de seuil, et la série comparée est celle dont il est le
   minimum. D'autres viendront sans rien changer (`startLF-VCN3`, que le
