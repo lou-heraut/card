@@ -48,19 +48,20 @@ QUANTITY = {
     "H": ("hauteur d'eau", "de la ", "mean", "exceed"),
 }
 DAILY = {"Tn", "Tx"}              # grandeurs journalières par définition
-PARENT = {"Rl": "R", "Rs": "R"}   # pour le soudé f d'une grandeur partielle
+PARENT = {"Rl": "R", "Rs": "R", "BF": "Q"}   # grandeurs partielles, pour _ratio
 STEP = {"I": "instantané", "H": "horaire", "J": "journalier",
         "M": "mensuel", "S": "saisonnier", "A": "annuel"}
 STAT = {"N": "minimum", "X": "maximum"}
 SEASON = {"A": "de l'année", "J": "du jour"}
 WELD = {"start": "début", "center": "centre", "end": "fin",
         "dt": "nombre de jours", "t": "date", "v": "volume",
-        "f": "fraction des jours"}
+        "f": "fréquence des jours"}
 EPISODE = {"LF": "l'épisode de basses eaux",
            "Flood": "la crue annuelle",
            "CDD": "la plus longue suite de jours secs",
            "CWD": "la plus longue suite de jours humides",
            "BF": "la saison des écoulements lents"}
+# BFI : exception écrite, son I est celui d'"index", pas l'instantané.
 INDEX = {"KGE", "KGEsqrt", "NSE", "NSElog", "NSEsqrt", "NSEinv", "Bias",
          "BiasA", "STD_ratio", "CR", "CRS", "QR_ratio", "BFI", "BFM", "FDC",
          "FDC_p", "FDC_Q", "a-FDC", "epsilon_R", "epsilon_T", "RAT_R",
@@ -82,8 +83,7 @@ WINDOW = {"summer": "fenêtre du 1er mai au 30 novembre",
           **{m: f"mois {m}" for m in MONTHS}}
 SPLIT = {"month": "chaque mois calendaire", "season": "chaque saison",
          "yearday": "chaque jour de l'année"}
-ROLE = {"obs": "observé", "sim": "simulé", "ref": "de référence",
-        "lim": "seuil"}
+ROLE = {"obs": "observé", "sim": "simulé", "lim": "seuil"}
 COMPARE = {"lt": "<", "le": "≤", "gt": ">", "ge": "≥"}
 QUANTILE = r"(\d\d)(p?)"
 
@@ -117,10 +117,14 @@ def parse(name):
     f["split"] = m and m.group(1)
     s, m = _cut(r"_(" + "|".join(WINDOW) + ")", s)
     f["window"] = m and m.group(1)
-    s, m = _cut(r"_(obs|sim|ref|lim)", s)
+    s, m = _cut(r"_(obs|sim|lim)", s)
     f["role"] = m and m.group(1)
     s, m = _cut(r"_(lt|le|gt|ge)(\d+(?:mm|C)|lim|Q\d\d|\d\dp)", s)
     f["condition"] = m and (m.group(1), m.group(2))
+    s, m = _cut(r"_ratio", s)
+    f["ratio"] = bool(m)
+    if f["ratio"] and s + "_ratio" in INDEX:   # STD_ratio, QR_ratio
+        s, f["ratio"] = s + "_ratio", False
     s, m = _cut(r"-(\d+)", s)
     f["T"] = m and int(m.group(1))
     s, m = _cut(r"-(" + "|".join(VARIANT) + ")", s)
@@ -158,6 +162,9 @@ def parse(name):
         if not body.startswith(q):
             continue
         rest = body[len(q):]
+        if f["ratio"] and rest == "":   # part sur la chronique, comme Q90
+            f.update(quantity=q)
+            return _check(f)
         m = re.fullmatch(QUANTILE + r"(A?)", rest)
         if m:
             f.update(quantity=q, step="J", quantile=(int(m.group(1)),
@@ -173,6 +180,15 @@ def parse(name):
 
 def _check(f):
     step, stat, season, q = f["step"], f["stat"], f["season"], f["quantity"]
+    if f["ratio"]:
+        if q == "BF":
+            raise Refused("part du débit de base : c'est l'indice BFI")
+        if q not in PARENT:
+            raise Refused(f"_ratio sur {q}, qui n'est la part d'aucune grandeur")
+        if f["weld"] or f["quantile"] or stat:
+            raise Refused("_ratio sur un soudé, un quantile ou une statistique")
+        if step is None:
+            return f
     if f["quantile"]:
         n, centile = f["quantile"]
         sense = QUANTITY[q][3]
@@ -205,8 +221,10 @@ def _check(f):
     if not f["vc"] and q == "Q" and step[0].isdigit() and step.endswith("J"):
         raise Refused("moyenne glissante du débit en jours : VC, VCN ou VCX")
     weld, cond = f["weld"], f["condition"]
-    if weld == "f" and not (cond or f["quantile"] or q in PARENT):
-        raise Refused("f sans condition, quantile ni grandeur partielle")
+    if weld == "f" and not (cond or f["quantile"]) and q in PARENT:
+        raise Refused(f"synonyme de la part : écrire {q}{step or ''}_ratio")
+    if weld == "f" and not (cond or f["quantile"]):
+        raise Refused("f sans condition ni quantile")
     if weld == "dt" and not (cond or f["quantile"]):
         raise Refused("dt sur une série sans condition ni quantile")
     if weld in ("f", "dt") and f["quantile"] and f["season"] != "A":
@@ -234,6 +252,8 @@ def gloss(f):
         step = f["step"]
         if f["quantile"]:
             series = _quantile_text(f, label)
+        elif step is None:
+            series = label
         elif step[0].isdigit():
             how = "moyen" if kind == "mean" else "cumulé"
             unit = "jours" if step.endswith("J") else "heures"
@@ -250,9 +270,10 @@ def gloss(f):
             text = f"{series}, {where}".rstrip(", ")
         else:
             text = series
-        if f["weld"] == "f" and not (f["condition"] or f["quantile"]):
+        if f["ratio"]:
+            where = "sur la chronique" if step is None else f"pas {STEP[step]}"
             text = (f"part des {QUANTITY[PARENT[f['quantity']]][0]} "
-                    f"sous forme de {label}, chaque année")
+                    f"sous forme de {label}, {where}")
         elif f["weld"] in ("f", "dt") and f["quantile"]:
             text = (f"{WELD[f['weld']]} au-dessus du "
                     f"{_quantile_text(f, label)} sur la chronique, chaque année")

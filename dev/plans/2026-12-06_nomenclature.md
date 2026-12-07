@@ -4,14 +4,17 @@
 > attend ce plan. La direction est validée par Lou le 2026-12-06
 > (`dev/decisions.md`, "La nomenclature d'abord"). L'inventaire est fait
 > (`dev/audits/2026-12-06_nomenclature.md`). Les règles sont proposées
-> plus bas, et une partie est tranchée ("Ce qui est décidé"). Depuis le
-> 2026-12-07, la revue se fait type de changement par type de changement,
-> avec toute la table du type sous les yeux et les noms d'aujourd'hui
-> distingués de ceux de demain. Le mois est fait, régime compris, et le
-> régime moyen par jour de l'année aussi. La reprise commence par les
-> régimes médians (`QJD`, `QJDC10`), puis les saisons, puis les points 2
-> à 10 de "Ce que Lou doit trancher", regroupés par type. La norme en vigueur
-> reste `dev/nomenclature.md` jusqu'à sa révision. Ce fichier reste en
+> plus bas, et une partie est tranchée ("Ce qui est décidé"). Le
+> 2026-12-07, la revue type de changement par type de changement, chaque
+> table présentée en entier avec les noms d'aujourd'hui et de demain, a
+> réglé le mois, les régimes, les saisons, les fenêtres, les séries de
+> base et les rôles, les épisodes et la place de l'indice. **La reprise
+> passe d'abord par une prise de recul** sur ce qui compte, fractionne
+> ou mesure une durée (`f`, `dt`, `v`, `_ratio`), et sur la longueur des
+> noms : `dev/plans/2026-12-07_grammar-review.md`. Restent ensuite les
+> points 4, 5, 7 et 10 de "Ce que Lou doit trancher", et le point 2 à
+> réexaminer. La norme en vigueur reste `dev/nomenclature.md` jusqu'à sa
+> révision. Ce fichier reste en
 > place une fois terminé, avec son état ici.
 
 # Une nomenclature qui tienne
@@ -94,6 +97,77 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   `mean-VC10_yearday`, calculé comme le nom le dit (pour chaque jour de
   l'année, la moyenne des `VC10`), aux valeurs pratiquement inchangées :
   son `C10` faisait lire un débit sur 10 jours, de la famille de `VCN10`.
+- Les régimes médians, revus le 2026-12-07 (Lou). `QJD` devient
+  `median-QJ_yearday`, sans changer de valeurs. `QJDC10` devient
+  `median-VC10_yearday`, calculé comme le nom le dit (pour chaque jour de
+  l'année, la médiane des `VC10`) : ses valeurs changent, la médiane ne
+  commutant pas avec la moyenne glissante, et sa fiche passe en version
+  majeure. Sa `statistic` devient `median`, l'opération finale n'étant
+  plus le lissage.
+- Les saisons suivent le mois, revu le 2026-12-07 (Lou) : `QSA` devient
+  `QS`, `QSA_season` devient `QS_season` (membres `QS_DJF` …),
+  `mean-QSA_season` devient `mean-QS_season`, `QSA_JJASO` devient
+  `QS_JJASO`, et de même pour la pluie, la température, l'ETP et
+  `delta-QS_season_H`. Les régimes saisonniers se calculent déjà en deux
+  étapes : aucune valeur ne change. Les indices par saison (`Bias_season`,
+  `CRS_season`, `epsilon_R_season` …) gardent leur nom.
+- Deux sortes de fenêtres, revues le 2026-12-07 (Lou). Une fenêtre du
+  calendrier découpe l'année et s'écrit par ses mois (`_DJF`, `_JJASO`).
+  Une fenêtre d'un objet hydrologique cherche un phénomène : elle porte un
+  nom, et le registre donne ses dates et son but. `_summer` (du 1er mai
+  au 30 novembre) et `_winter` (du 1er novembre au 30 avril) sont les
+  fenêtres de l'étiage estival et de l'étiage hivernal, et gardent leur
+  nom. Leur chevauchement en novembre est voulu (`dev/decisions.md`).
+  D'autres fenêtres d'étude hydrologique pourront s'ajouter au registre.
+- Les séries de base prennent leur pas de temps, revu le 2026-12-07
+  (Lou) : `QJ`, `RJ`, `RlJ`, `RsJ`, `TJ`, `ETPJ`. Les rôles restent
+  `_obs` et `_sim` (`QJ_obs`, `QJ_sim`). Le nom d'une place dit son rôle
+  dans la formule : le KGE, le NSE et le biais comparent une simulation à
+  des observations, et les fonctions de card prennent `obs` et `sim`
+  (`src/card/functions/performance.py`). L'origine réelle d'une série
+  est portée par la procédure. `_ref`, proposé d'abord, ne disait rien de
+  précis, et aurait repris le mot de la période de référence des
+  `delta-`, une autre notion. `Q_lim` et `S` ne changent pas. Un rôle
+  pour comparer des simulations entre elles pourra s'ajouter le jour où
+  une fiche le demande. Les critères employés jusqu'ici comparent des
+  observations à une simulation, et l'usage dit "comparaison obs/sim"
+  mais "changement par rapport à la référence" (Lou, 2026-12-07) : le mot
+  de ce rôle se choisira alors.
+- La pluie suit la grammaire, et les codes de l'ETCCDI deviennent des
+  notations dans `alignments.yaml`, comme ceux du SCHAPI (Lou,
+  2026-12-07) : `RCXA1` devient `RJXA` (`Rx1day`), `RCXA5` devient
+  `R5JXA` (`Rx5day`), `RC5` devient `R5J`, `dtRA20mm` devient
+  `dtRJ_ge20mm`. Chaque code se vérifie sur la liste de l'ETCCDI avant
+  d'entrer, `R20mm` compris. Une condition écrit toujours son opérateur,
+  `_ge`, `_gt`, `_le` ou `_lt` (plus grand ou égal, plus grand, plus
+  petit ou égal, plus petit) : le corpus emploie déjà `≥`, `≤` et `<`, et
+  sur une pluie mesurée au dixième de millimètre, `≥` et `>` ne comptent
+  pas les mêmes jours.
+- Les épisodes, revus le 2026-12-07 (Lou). `LF`, `Flood`, `CDD`, `CWD` et
+  `BF` (la saison des écoulements lents) gardent leur nom, définis au
+  registre. `dtCDDA` devient `dtCDD`, `dtCWDA` devient `dtCWD` : un
+  épisode donne déjà une valeur par an. Un soudé garde sa nature d'un
+  épisode à l'autre (`start`, `center`, `end` sont des dates, `dt` une
+  durée, `v` un volume), sa définition dépend de l'épisode, comme pour
+  les fenêtres. `Flood` reste : c'est un événement, la crue du maximum
+  annuel, quand `LF` est une période, les basses eaux sous un seuil.
+  `HF` est réservé au vrai symétrique de `LF`, la période de hautes eaux
+  au-dessus d'un seuil, le jour où une fiche la mesurera.
+- Les parts et `BFI`, revus le 2026-12-07 (Lou), puis **rouverts le même
+  jour** : les mots fraction, rapport et fréquence se reprennent à partir
+  des normes et de la recherche, avant toute décision. `f` reste la fréquence
+  des jours, comme dans `fQ01A`, et ne sert pas aux parts. La part d'une
+  grandeur partielle dans sa grandeur mère s'écrit par le suffixe
+  `_ratio`, que le registre relie à la mère, et la convention des
+  quantiles distingue la chronique de l'année : `Rl_ratio` et `Rs_ratio`
+  sur la chronique (inchangés), `RlA_ratio` et `RsA_ratio` chaque année
+  (aujourd'hui `RAl_ratio`, `RAs_ratio`). Aucune valeur ne change : la
+  part reste un rapport de volumes. `BFI` reste le nom, sigle de la
+  littérature : exception écrite au registre, son `I` est celui d'index
+  et non l'instantané, et `BF_ratio` est refusé avec un renvoi à `BFI`.
+  Les soudés restent soudés, sans tiret : devant le nom, le tiret marque
+  une réduction sur la chronique, après, une variante ou une période de
+  retour, et la soudure dit une valeur par an.
 
 ## Ce que les règles doivent prévoir
 
@@ -185,7 +259,7 @@ delta-          QMNA                                     _summer
 mean-           QJ                                       _yearday
          dt     RJ                      _ge20mm          _month
                 BFJ   -LH
-                QJ                                 _ref
+                QJ                                 _obs
 ```
 
 Le cœur dit ce qui se passe dans l'année, les préfixes ce qui se calcule
@@ -295,9 +369,10 @@ au-dessus, c'est la forme courte `dtQ10A`.
 définition, ou le cumul des jours d'une condition. L'audit relevait deux
 sens de `dt`, la forme du nom les sépare.
 
-Devant une grandeur partielle, `f` donne sa part dans la grandeur mère :
-`fRsA` est la part solide des précipitations de l'année (aujourd'hui
-`RAs_ratio`).
+La part d'une grandeur partielle dans sa grandeur mère s'écrit par le
+suffixe `_ratio` (décidé le 2026-12-07, "Ce qui est décidé") : `RsA_ratio`
+est la part solide des précipitations de l'année. `f` reste la fréquence
+des jours (`fQ01A`).
 
 ### Les suffixes
 
@@ -325,7 +400,7 @@ grammaire saurait lire.
 ### Les places et les noms locaux
 
 - Une place qui reçoit une série porte le nom de la variable et son
-  rôle : `QJ_ref`, `QJ_sim`. Une place qui reçoit un paramètre porte la
+  rôle : `QJ_obs`, `QJ_sim`. Une place qui reçoit un paramètre porte la
   grandeur et son rôle : `Q_lim`. `S` reste.
 - Une colonne intermédiaire porte le nom grammatical de ce qu'elle est
   (`QM` dans `QMNA`, `VC10` dans `VCN10`, `max-VCN10` pour l'actuel
@@ -401,8 +476,7 @@ Ce que la grammaire ne dit pas bien :
 #### Les régimes : un préfixe et un éclatement
 
 Tranché le 2026-12-07 pour le mois et pour le régime moyen par jour de
-l'année ("Ce qui est décidé"). Restent les régimes médians et les
-saisons.
+l'année, moyens et médians, et pour les saisons ("Ce qui est décidé").
 
 La proposition revient sur la décision du 2026-07-23 (`dev/renaming.md`),
 qui avait retiré `median-` des régimes. Un préfixe réduisait une série à
@@ -446,46 +520,60 @@ Deux questions en dépendent :
 2. **Les codes étrangers en notations.** `Rx1day`, `Rx5day`, `R20mm`
    (ETCCDI) s'afficheraient comme notations du concept, ce que
    `alignments.yaml` fait déjà pour le SCHAPI, et le nom suivrait la
-   grammaire. Recommandé. Cela remplace la règle du §8 de garder les
-   sigles internationaux tels quels, que le corpus ne suivait pas.
+   grammaire. Cela remplace la règle du §8 de garder les sigles
+   internationaux tels quels, que le corpus ne suivait pas. Décidé le
+   2026-12-07 ("Ce qui est décidé"), puis mis en doute le même jour par
+   la longueur de noms comme `dtTnJ_lt0C` pour `FD` : à réexaminer dans
+   `dev/plans/2026-12-07_grammar-review.md`.
 3. **Les épisodes.** `LF`, `Flood`, `CDD`, `CWD` et la saison des
    écoulements lents gardent leur nom, définis au registre. Deux
    homonymies restent, sûres pour la machine mais pas pour un lecteur :
    `BF` est une grandeur et une saison, `center` donne la date du
    minimum (`centerLF`) ou du demi-cumul (`centerBF`). Recommandé : les
    garder, et renommer si un lecteur s'y trompe. `Flood` pourrait aussi
-   devenir `HF`, symétrique de `LF`.
+   devenir `HF`, symétrique de `LF`. Décidé le 2026-12-07 ("Ce qui est
+   décidé"), sauf le `I` de `BFI`, tranché avec le point 4.
 4. **Les parts.** `Rl_ratio`, sortie de la fiche `RA_ratio`, est un
    rapport de moyennes. Le nom `mean-fRlA` désignerait une moyenne de
-   rapports, aux valeurs proches mais pas égales. Recommandé : calculer
-   ce que dit le nom.
+   rapports, aux valeurs proches mais pas égales. Décidé le 2026-12-07
+   autrement : `_ratio` en suffixe, aucune valeur ne change ("Ce qui est
+   décidé").
 5. **Deux intermédiaires qui fusionnent.** `RA-mean` devient `RA`, et
    `ET0A` devient `ETPA`, une somme au lieu d'une moyenne. Les fonctions
    qui les lisent (`elasticity`, la corrélation de Spearman de `RAT`) ne
    voient pas l'échelle, mais une année bissextile ou une lacune change
    le rapport entre somme et moyenne : des valeurs peuvent bouger à la
    marge. Recommandé.
-6. **Les rôles** : `_obs` et `_sim`, ou `_ref` et `_sim` ? La décision du
-   2026-12-06 note que la référence n'est pas toujours observée.
-   Recommandé : `_ref` et `_sim`.
+6. **Les rôles** : `_obs` et `_sim`, ou `_ref` et `_sim` ? Décidé le
+   2026-12-07 : `_obs` et `_sim` ("Ce qui est décidé").
 7. **L'estimateur du débit de base.** Le corpus en a deux. Recommandé :
    Wallingford par défaut (`BFJ`, `BFI`), Lyne-Hollick en variante
    (`BFJ-LH`, `BFI-LH`). Les minima lissés de `baseflow.py` (blocs de 5
    jours, facteur 0,9) sont la méthode de l'Institute of Hydrology de
    Wallingford, d'où vient le BFI (de mémoire, Low Flow Studies, 1980 :
    à vérifier). Les fiches de la saison des écoulements lents, qui
-   n'emploient que Wallingford, ne changent pas.
-8. **Les fenêtres `_summer` et `_winter`** couvrent toutes deux novembre,
-   et "summer" dure sept mois. Recommandé : les définir telles quelles au
-   registre maintenant, et poser à part la question de leurs dates, qui
-   change des valeurs.
+   n'emploient que Wallingford, ne changent pas. Présenté le 2026-12-07,
+   pas tranché. `BFI` reste le nom quelle que soit la réponse.
+8. **Les fenêtres `_summer` et `_winter`** couvrent toutes deux novembre.
+   Décidé le 2026-12-07 : le chevauchement est voulu, les noms restent,
+   le registre donne leurs dates et leur but ("Ce qui est décidé").
 9. **`RAT_ET0` devient `RAT_ETP`**, et son entrée `ET0_obs` devient
-   `ETPJ_ref`, par la décision sur l'ETP. Ce que sa description doit dire
+   `ETPJ_obs` (décidé le 2026-12-07), par la décision sur l'ETP. Ce que sa description doit dire
    reste dans `ROADMAP.md`.
 10. **Le registre** serait un fichier à côté de `topics.yaml`, lu par
     l'analyseur et par le linter : `topics.yaml` classe les variables, le
     registre les nomme. `inputs.yaml` s'y fondrait, l'unité de `QJ`
     venant de la grandeur `Q`. Recommandé.
+11. **La place de l'indice d'une grandeur.** Décidé le 2026-12-07 (Lou) :
+    collé à la grandeur. Les options étaient `RlA`
+    (l'indice collé à la grandeur, comme `TX` et `TN` de l'ETCCDI, et la
+    règle d'Oberlin pour les indices) ou `RAl` (l'indice à la fin, comme
+    dans le corpus aujourd'hui et comme un indice de physique,
+    `R_{A,l}`, la lecture de Lou). Jamais posée jusque-là : `RlM` et
+    `RsS` étaient entrés dans les tables du mois et des saisons sans être
+    signalés comme un choix. Ce qui a décidé : avec une statistique, un
+    indice à la fin s'éloigne de sa grandeur et se lit comme un
+    qualificatif du maximum (`RJXAl` contre `RlJXA`).
 
 ### Brouillon de la table, par familles
 
@@ -497,8 +585,8 @@ devient `delta-QJNA`).
 ```
 aujourd'hui                         proposé
 Q, R, Rl, Rs, T, ETP                QJ, RJ, RlJ, RsJ, TJ, ETPJ
-Q_obs, Q_sim, R_obs, T_obs          QJ_ref, QJ_sim, RJ_ref, TJ_ref           point 6
-ET0_obs                             ETPJ_ref                                 points 6 et 9
+Q_obs, Q_sim, R_obs, T_obs          QJ_obs, QJ_sim, RJ_obs, TJ_obs           point 6
+ET0_obs                             ETPJ_obs                                 points 6 et 9
 QJ                                  mean-QJ_yearday                          régimes
 QJD                                 median-QJ_yearday                        régimes
 QJC10, QJDC10                       mean-VC10_yearday, median-VC10_yearday   régimes
@@ -513,8 +601,7 @@ RAl, RAs, RMAl_month, RSAs_season   RlA, RsA, RlM_month, RsS_season
 RCXA1, RCXA5                        RJXA, R5JXA                              point 2
 dtRA20mm, dtRMA20mm_month           dtRJ_ge20mm, dtRJ_ge20mm_month           point 2
 dtCDDA, dtCDDMA_month               dtCDD, dtCDD_month                       point 3
-RAl_ratio, RAs_ratio                fRlA, fRsA
-Rl_ratio, Rs_ratio                  mean-fRlA, mean-fRsA                     point 4
+RAl_ratio, RAs_ratio                RlA_ratio, RsA_ratio                     point 4
 BFI-Wal, delta-BFI-Wal              BFI, delta-BFI                           point 7
 RAT_ET0                             RAT_ETP                                  point 9
 ```

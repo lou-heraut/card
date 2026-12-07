@@ -38,10 +38,10 @@ from card.method import columns_and_entries, output_columns
 
 # Ce qu'une règle simple ne déduit pas. Chaque ligne suit un point du plan.
 FIXED = {
-    # séries de base et places (le pas de temps s'écrit, rôles _ref/_sim)
+    # séries de base et places (le pas de temps s'écrit, rôles _obs/_sim)
     "Q": "QJ", "R": "RJ", "Rl": "RlJ", "Rs": "RsJ", "T": "TJ", "ETP": "ETPJ",
-    "Q_obs": "QJ_ref", "Q_sim": "QJ_sim", "R_obs": "RJ_ref",
-    "R_sim": "RJ_sim", "T_obs": "TJ_ref", "ET0_obs": "ETPJ_ref",
+    "Q_obs": "QJ_obs", "Q_sim": "QJ_sim", "R_obs": "RJ_obs",
+    "R_sim": "RJ_sim", "T_obs": "TJ_obs", "ET0_obs": "ETPJ_obs",
     # régimes : une réduction par position dans l'année
     "QJ": "mean-QJ_yearday", "QJD": "median-QJ_yearday",
     "QJC10": "mean-VC10_yearday", "QJDC10": "median-VC10_yearday",
@@ -53,8 +53,7 @@ FIXED = {
     "delta-BFI-Wal": "delta-BFI", "dQ": "QrJ", "dQXA": "QrJXA",
     # intermédiaires qui fusionnent, parts, ETP
     "ET0A": "ETPA", "RA-mean": "RA",
-    "RAl_ratio": "fRlA", "RAs_ratio": "fRsA",
-    "Rl_ratio": "mean-fRlA", "Rs_ratio": "mean-fRsA",
+    "RAl_ratio": "RlA_ratio", "RAs_ratio": "RsA_ratio",
     "RAT_ET0": "RAT_ETP",
 }
 # Noms locaux : la grammaire ne les lit pas, et c'est voulu.
@@ -78,7 +77,7 @@ def convert(old):
     n = re.sub(r"^dtR[MS]?A(\d\d)mm(.*)$",
                lambda m: f"dtRJ_ge{int(m.group(1))}mm{m.group(2)}", n)
     n = re.sub(r"^dt(CDD|CWD)[MS]?A(.*)$", r"dt\1\2", n)
-    return re.sub(r"_obs(?=_|$)", "_ref", n)
+    return n
 
 
 def convert_in_card(col, entry):
@@ -101,15 +100,16 @@ alpha-TA hyp-alpha-RA alpha-dtCDD delta-mean-QJ_month dtQJ_ltlim
 dtQJ_ltlim_summer fQJ_ltlim startQJ_ltlim vQJ_ltlim dtQ10A dtQJ_ltQ90
 dtVC10_ltlim dtRJ_ge10mm dtRJ_lt1mm_season TJ TA TxJ TnJ TxA TnA TxJXA TnJNA
 TnJXA TxJNA T7JXA dtTxJ_gt25C dtTnJ_lt0C dtTnJ_gt20C mean-TxA delta-TxJXA
-TM_month T90pA Tx90pA fTx90pA R95pA RJXA-10 R3JXA RJXA_season RlA RsA fRsA
-mean-fRsA RsM_month dtCDD_summer startCDD tCDD ETPJ ETPA ETPS_JJASO mean-ETPA
+TM_month T90pA Tx90pA fTx90pA R95pA RJXA-10 R3JXA RJXA_season RlA RsA RsA_ratio
+Rs_ratio RsS_ratio_DJF RsM_month dtCDD_summer startCDD tCDD ETPJ ETPA ETPS_JJASO mean-ETPA
 HJ HIXA TwJ TwJXA dtTwJ_gt25C SWEJ SWEJXA tSWEJXA BFJ-LH BFA-LH
-mean-BFJ_yearday QrJ QrJXA tQrJXA BFI QJ_obs QJ_sim QJ_ref RA_ref mean-RA_sim
+mean-BFJ_yearday QrJ QrJXA tQrJXA BFI QJ_obs QJ_sim RA_obs mean-RA_sim
 KGE_season NSE_DJF
 """.split()
 INVALID = """
 QJD QNA QA_jan Q10J Q10JNA VCX1 Q10p T90A Q00 Q50_yearday median-QJ dtQJ_gtQ10
-dtQJ QJX QSA mean-alpha-QA mean-QMNA-5 QAXA SM
+dtQJ QJX QSA mean-alpha-QA mean-QMNA-5 QAXA SM QJ_ref
+fRsA BF_ratio
 """.split()
 
 

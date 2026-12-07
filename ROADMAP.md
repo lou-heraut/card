@@ -15,7 +15,10 @@ Une adresse fige un nom, donc les noms se règlent avant les adresses.
 question revient sans cesse. Une seule famille de variables, des séries
 de base nommées par la grammaire, des règles écrites pour durer :
 `dev/plans/2026-12-06_nomenclature.md`. Les règles y sont proposées,
-une partie est tranchée, le reste attend les réponses de Lou.
+une partie est tranchée. Avant la suite, une prise de recul et de la
+recherche, pratiques françaises comprises, sur ce qui compte, fractionne
+ou mesure une durée, et sur la longueur des noms :
+`dev/plans/2026-12-07_grammar-review.md`.
 
 ## Des adresses stables pour le thésaurus (attend la nomenclature)
 

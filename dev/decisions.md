@@ -183,3 +183,15 @@ séparait les entrées des variables, abandonnée pour une seule famille.
   Validé par Lou le 2026-12-06, qui veut une solution une fois pour
   toutes : la question revient sans cesse, et elle bloque le lab et les
   services.
+
+## Les fenêtres `_summer` et `_winter` se chevauchent exprès (2026-12-07)
+
+`_summer` va du 1er mai au 30 novembre, `_winter` du 1er novembre au 30
+avril : novembre est dans les deux. Ce n'est pas une erreur à corriger
+(Lou, 2026-12-07). Ces fenêtres, héritées du paquet R, ne découpent pas
+l'année : elles cherchent les deux étiages, estival et hivernal, tels que
+les conçoit le référent scientifique, et le chevauchement permet de les
+croiser. C'est pourquoi elles portent un nom et non leurs mois
+(`dev/plans/2026-12-06_nomenclature.md`, "Deux sortes de fenêtres").
+Changer leurs dates changerait les valeurs de toutes les fiches de
+basses eaux qui les emploient, et la raison d'être des fenêtres.
