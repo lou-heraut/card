@@ -24,8 +24,9 @@ Trois lectures, décrites dans la section "L'épreuve" de
    se lire, ou être refusés pour une raison qu'on approuve ;
 3. des noms fautifs doivent être refusés.
 
-La table produite n'est pas celle de l'étape 3 : elle n'a ni niveau de
-confiance ni décision, elle montre que la grammaire couvre le corpus.
+`--table` donne la table de l'étape 3 en entier, membres et
+intermédiaires compris. Sa confiance et sa source sont données par
+familles dans le plan, section "La table de renommage".
 """
 
 import collections
@@ -36,48 +37,74 @@ from grammar import read
 from inventory import corpus, input_names
 from card.method import columns_and_entries, output_columns
 
-# Ce qu'une règle simple ne déduit pas. Chaque ligne suit un point du plan.
+# Ce qu'une règle simple ne déduit pas. Chaque ligne suit une décision du
+# plan ("Ce qui est décidé") ou une proposition du 2026-12-08 ("Proposé en
+# autonomie"), qui n'est pas encore relue par Lou.
 FIXED = {
-    # séries de base et places (le pas de temps s'écrit, rôles _obs/_sim)
+    # séries de base et places : le pas de temps s'écrit, rôles _obs/_sim
     "Q": "QJ", "R": "RJ", "Rl": "RlJ", "Rs": "RsJ", "T": "TJ", "ETP": "ETPJ",
     "Q_obs": "QJ_obs", "Q_sim": "QJ_sim", "R_obs": "RJ_obs",
     "R_sim": "RJ_sim", "T_obs": "TJ_obs", "ET0_obs": "ETPJ_obs",
     # régimes : une réduction par position dans l'année
     "QJ": "mean-QJ_yearday", "QJD": "median-QJ_yearday",
     "QJC10": "mean-VC10_yearday", "QJDC10": "median-VC10_yearday",
-    "QM": "mean-QM_month", "BFA": "mean-BFJ_yearday",
-    # fenêtres glissantes : VC reste pour le débit, nJ pour les autres
+    "QM": "mean-QM_month", "BFA": "mean-BFJ-Wal_yearday",
+    # pluie : les codes de l'ETCCDI deviennent des notations
     "RC5": "R5J", "RCXA1": "RJXA", "RCXA5": "R5JXA",
-    # débit de base (Wallingford par défaut), débit rapide
-    "BF-LH": "BFJ-LH", "BF-Wal": "BFJ", "BFI-Wal": "BFI",
-    "delta-BFI-Wal": "delta-BFI", "dQ": "QrJ", "dQXA": "QrJXA",
-    # intermédiaires qui fusionnent, parts, ETP
-    "ET0A": "ETPA", "RA-mean": "RA",
-    "RAl_ratio": "RlA_ratio", "RAs_ratio": "RsA_ratio",
-    "RAT_ET0": "RAT_ETP",
+    # parts (f) et intensités (i, proposée)
+    "Rl_ratio": "fRl", "Rs_ratio": "fRs",
+    "RAl_ratio": "fRlA", "RAs_ratio": "fRsA",
+    "RA-mean": "iRA", "RSA-mean": "iRS", "ET0A": "iETPA",
+    # débit de base et débit rapide : aucune méthode par défaut
+    "BF-Wal": "BFJ-Wal", "BF-LH": "BFJ-LH", "BFM": "BFM-Wal",
+    "dQ": "QrJ-Wal", "dQXA": "QrJXA-Wal", "vBF": "vBFA-Wal",
+    "startBF": "tBFA-Wal_10p", "centerBF": "tBFA-Wal_50p",
+    "endBF": "tBFA-Wal_90p", "dtBF": "dtBFA-Wal_10p90p",
+    # l'épisode LF nomme sa définition, centerLF date le minimum, vd
+    "startLF": "startLF-VCN10", "endLF": "endLF-VCN10",
+    "dtLF": "dtLF-VCN10", "centerLF": "tLF-VCN10", "vLF": "vdLF-VCN10",
+    "QNA": "QJNA", "RAT_ET0": "RAT_ETP",
 }
 # Noms locaux : la grammaire ne les lit pas, et c'est voulu.
 LOCAL = {"lowLim", "Qlim", "QlimM", "Q_lim", "S", "ref_start", "ref_end",
          "horizon_start", "horizon_end", "period_start", "period_end"}
+_PREFIX = r"((?:(?:mean|median|min|max|alpha|hyp|delta|n|rp)-)*)"
+_TAIL = (r"((?:_(?:obs|sim))?(?:_(?:summer|winter|JJASO|DJF|MAM|JJA|SON|"
+         r"jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|month|season))?)$")
+
+
+def _core(c):
+    if c in FIXED:
+        return FIXED[c]
+    m = re.fullmatch(r"(ETP|Q|R|T)([MS])A(l|s)?", c)
+    if m:
+        return f"{m.group(1)}{m.group(3) or ''}{m.group(2)}"
+    m = re.fullmatch(r"R(A)(l|s)", c)
+    if m:
+        return f"R{m.group(2)}A"
+    m = re.fullmatch(r"dtR([MS]?)A(\d\d)mm", c)
+    if m:
+        return f"dtR{m.group(1) or 'A'}_ge{int(m.group(2))}mm"
+    m = re.fullmatch(r"dt(CDD|CWD)([MS]?)A", c)
+    if m:
+        op = "lt" if m.group(1) == "CDD" else "ge"
+        return f"dtxR{m.group(2) or 'A'}_{op}1mm"
+    m = re.fullmatch(r"fQ(\d\d)A", c)
+    if m:
+        return f"fQA_gtQ{m.group(1)}"
+    return c
 
 
 def convert(old):
     """Nom proposé pour un nom du corpus, hors contexte de fiche."""
-    if old in FIXED:
-        return FIXED[old]
     if old in LOCAL:
         return old
-    n = re.sub(r"^((?:\w+-)*)RSA-mean", r"\1RS", old)
-    n = re.sub(r"(^|-)QNA", r"\1QJNA", n)
-    for q in ("ETP", "Q", "T", "R"):
-        n = re.sub(rf"(^|-){q}([MS])A(l|s)?(?=_|$|-)",
-                   lambda m, q=q: f"{m.group(1)}{q}{m.group(3) or ''}{m.group(2)}",
-                   n)
-    n = re.sub(r"(^|-)RA(l|s)(?=_|$|-)", r"\1R\2A", n)
-    n = re.sub(r"^dtR[MS]?A(\d\d)mm(.*)$",
-               lambda m: f"dtRJ_ge{int(m.group(1))}mm{m.group(2)}", n)
-    n = re.sub(r"^dt(CDD|CWD)[MS]?A(.*)$", r"dt\1\2", n)
-    return n
+    if old in FIXED:
+        return FIXED[old]
+    pre, rest = re.match(_PREFIX + r"(.*)$", old).groups()
+    tail = re.search(_TAIL, rest).group(1)
+    core = rest[:len(rest) - len(tail)]
+    return pre + _core(core) + tail
 
 
 def convert_in_card(col, entry):
@@ -91,25 +118,33 @@ def convert_in_card(col, entry):
 
 BEYOND = """
 QIXA QIXA-100 QINA QIXJ QHXA Q6HXA QJXA_winter QJXA_season QJXA_month
-tQJXA_month QMXA QMXA-10 QSNA_JJASO QMNA_month VCN3_month VCN7 VCN7-10 tVCN3
-VCX30 QJNA-5 Q95A Q05A_summer Q95 Q05 Q90_month Q10_season min-QJ max-QJ
-mean-QJ_yearday median-QJ_yearday Q90_yearday mean-QM_month median-QM_month
-mean-QS_season mean-VC30_yearday mean-RJ_yearday mean-TJ_yearday
-mean-ETPM_month sd-QA cv-QA cv-QMNA cv-VCN10 alpha-QM_month alpha-QJNA
-alpha-TA hyp-alpha-RA alpha-dtCDD delta-mean-QJ_month dtQJ_ltlim
-dtQJ_ltlim_summer fQJ_ltlim startQJ_ltlim vQJ_ltlim dtQ10A dtQJ_ltQ90
-dtVC10_ltlim dtRJ_ge10mm dtRJ_lt1mm_season TJ TA TxJ TnJ TxA TnA TxJXA TnJNA
-TnJXA TxJNA T7JXA dtTxJ_gt25C dtTnJ_lt0C dtTnJ_gt20C mean-TxA delta-TxJXA
-TM_month T90pA Tx90pA fTx90pA R95pA RJXA-10 R3JXA RJXA_season RlA RsA RsA_ratio
-Rs_ratio RsS_ratio_DJF RsM_month dtCDD_summer startCDD tCDD ETPJ ETPA ETPS_JJASO mean-ETPA
-HJ HIXA TwJ TwJXA dtTwJ_gt25C SWEJ SWEJXA tSWEJXA BFJ-LH BFA-LH
-mean-BFJ_yearday QrJ QrJXA tQrJXA BFI QJ_obs QJ_sim RA_obs mean-RA_sim
-KGE_season NSE_DJF
+tQJXA_month QMXA QMXA-10 QMNA_JJASO VCN3_month VCN7 VCN7-10 VCX30 QJNA-5
+Q95A Q05A_summer Q95 Q05 Q90_month Q10_season min-QJ max-QJ Q90_yearday
+median-QM_month mean-VC30_yearday mean-RJ_yearday mean-TJ_yearday
+mean-ETPM_month sd-QA cv-QA cv-QMNA alpha-QM_month alpha-QJNA alpha-TA
+hyp-alpha-RA alpha-dtxRA_lt1mm dtQA_ltlim dtQA_ltlim_summer fQA_ltlim
+startxQA_ltlim vdQA_ltlim vQA_ltlim dtxQA_ltlim-10 dtQA_gtQ10 dtQA_ltQ90
+startxQA_ltQ70 startLF-VCN3 dtLF-QJNA fQ_le0 TJ TA TxJ TnJ TxA TnA TxJXA
+TnJNA TnJXA_month TxJNA_month T7JXA mean-TxA delta-TxJXA TM_month Tx90pA
+Tn10pA R90pA R99pA RJXA-10 R3JXA RJXA_season RJXA_month R5JXA_month RlA RsA
+fRsA fRsS_DJF RsM_month ETPJ ETPA ETPS_JJASO mean-ETPA HJ HIXA TwJ TwJXA
+dtTwA_gt25C SWEJ SWEJXA tSWEJXA BFJ-LH BFA-LH vBFA-LH tQA_50p tBFA-Wal_50p
+dtBFA-LH_10p90p QrJ-Wal tQrJXA-Wal BFI-LH BFM-Wal QJ_obs QJ_sim RA_obs
+mean-RA_sim KGE_season NSE_DJF
+dtTnA_lt0C dtTxA_lt0C dtTxA_gt25C dtTnA_gt20C dtTxA_ge30C dtTnA_ltm2C
+dtRA_ge1mm dtRA_ge10mm dtRM_ge20mm_month dtxRA_lt1mm dtxRA_ge1mm
+dtxRS_lt1mm_season fRA_ge1mm fTxA_gtTx90p fTnA_ltTn10p fTxA_gtTx50p
+dtRA_gtR99p RA_gtR95p RA_ge1mm cRA_gtR95p cRA_geR90pA iRA iRA_ge1mm
+iRS_season iETPA vdTA_lt17C vdTA_gt18C R95p_ge1mm Tx90p_yearday TrA TrM
+dtTxA_gtTx90p_ge6J dtTnA_ltTn10p_ge6J startTnA_lt0C endTnA_lt0C
 """.split()
 INVALID = """
-QJD QNA QA_jan Q10J Q10JNA VCX1 Q10p T90A Q00 Q50_yearday median-QJ dtQJ_gtQ10
-dtQJ QJX QSA mean-alpha-QA mean-QMNA-5 QAXA SM QJ_ref
-fRsA BF_ratio
+QJD QNA QA_jan Q10J Q10JNA VCX1 Q10p T90A Q00 Q50_yearday median-QJ dtQJ
+QJX QS mean-alpha-QA mean-QMNA-5 QAXA SM QJ_ref fBFA-Wal BF_ratio Rl_ratio
+fQ01A dtQ10A fTx90pA dtCDD tCDD startLF BFJ BFI dtRJ_ge20mm dtRA20mm
+fRJ_ge1mm tRA_ge1mm txRA_lt1mm fxRA_lt1mm vTA_gt25C dtRA_ge20C dtTA_ge5mm
+fTxA_gt90p cTA_gt25C iQA RA_gtQ90 dtxRA tBFA-Wal_10p90p dtBFA-Wal_50p
+GS dtGS startGS QrJ dtFlood-Wal tQJ
 """.split()
 
 

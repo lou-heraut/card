@@ -16,9 +16,8 @@
 > nom est exact sous une notation d'affichage simple. Le même jour, Claude
 > seul a lu DRIAS et ClimPACT, et proposé une réponse aux points restants
 > ("Proposé en autonomie", à relire par Lou). **Reprendre par cette
-> relecture.** Les sections "La proposition" et "Brouillon de la table" datent
-> pour partie d'avant ces décisions : en cas d'écart, "Ce qui est
-> décidé" fait foi. La norme en vigueur reste `dev/nomenclature.md`
+> relecture.** La section "La proposition" date pour partie d'avant ces
+> décisions : en cas d'écart, "Ce qui est décidé" fait foi. La norme en vigueur reste `dev/nomenclature.md`
 > jusqu'à sa révision. Ce fichier reste en place une fois terminé, avec
 > son état ici.
 
@@ -425,7 +424,9 @@ Voir large, pour ne plus y revenir.
    recommandation. Proposées le 2026-12-06 (section suivante),
    validation par Lou.
 3. [ ] **La table de renommage** qui en découle, présentée en entier, avec
-   un niveau de confiance par ligne. Validation par Lou.
+   un niveau de confiance par ligne. Validation par Lou. Écrite le
+   2026-12-08 par familles ("La table de renommage"), membres compris
+   par `scripts/nomenclature/trial.py --table`.
 4. [ ] **L'application par un script** : fiches, `inputs.yaml`, tests,
    README. Le script monte les versions des fiches. La vérification porte
    sur les valeurs : une sortie renommée garde ses valeurs, ce que
@@ -800,64 +801,95 @@ Deux questions en dépendent :
     indice à la fin s'éloigne de sa grandeur et se lit comme un
     qualificatif du maximum (`RJXAl` contre `RlJXA`).
 
-### Brouillon de la table, par familles
+### La table de renommage (étape 3), au 2026-12-08
 
-L'étape 3 donnera la table entière, membres compris, avec la confiance
-par ligne, une fois ces points tranchés. Ce brouillon suit les
-recommandations. Les formes préfixées suivent leur base (`delta-QNA`
-devient `delta-QJNA`).
-
-```
-aujourd'hui                         proposé
-Q, R, Rl, Rs, T, ETP                QJ, RJ, RlJ, RsJ, TJ, ETPJ
-Q_obs, Q_sim, R_obs, T_obs          QJ_obs, QJ_sim, RJ_obs, TJ_obs           point 6
-ET0_obs                             ETPJ_obs                                 points 6 et 9
-QJ                                  mean-QJ_yearday                          régimes
-QJD                                 median-QJ_yearday                        régimes
-QJC10, QJDC10                       mean-VC10_yearday, median-VC10_yearday   régimes
-QM                                  mean-QM_month                            régimes
-QNA, QNA_summer, QNA_winter         QJNA, QJNA_summer, QJNA_winter
-QMA_month, QSA_season               QM_month, QS_season                      point 1
-QSA_JJASO                           QS_JJASO                                 point 1
-RMA_month, RSA_season               RM_month, RS_season                      point 1
-TMA_month, TSA_season               TM_month, TS_season                      point 1
-ETPMA_month, ETPSA_season           ETPM_month, ETPS_season                  point 1
-RAl, RAs, RMAl_month, RSAs_season   RlA, RsA, RlM_month, RsS_season
-RCXA1, RCXA5                        RJXA, R5JXA                              point 2
-dtRA20mm, dtRMA20mm_month           dtRA_ge20mm, dtRM_ge20mm_month           point 2, grain
-dtCDDA, dtCDDMA_month               dtxRA_lt1mm, dtxRM_lt1mm_month           point 2, grain
-Rl_ratio, Rs_ratio                  fRl, fRs                                 point 4
-RAl_ratio, RAs_ratio                fRlA, fRsA                               point 4
-startLF, dtLF, vLF …                startLF-VCN10, dtLF-VCN10, vdLF-VCN10 …  groupes, vd
-centerLF                            tLF-VCN10                                dates
-startBF, centerBF, endBF            tBFA-Wal_10p, tBFA-Wal_50p, tBFA-Wal_90p dates
-dtBF                                dtBFA-Wal_10p90p                         dates
-vBF, median-vBF, delta-vBF_H        vBFA-Wal, median-vBFA-Wal …              v
-BF-Wal, BF-LH                       BFJ-Wal, BFJ-LH                          point 7
-BFI-Wal, delta-BFI-Wal              inchangés                                point 7
-RAT_ET0                             RAT_ETP                                  point 9
-```
-
-Et pour les intermédiaires :
+Elle remplace le brouillon du 2026-12-06. Par familles, une ligne par
+règle. La table entière, membres et intermédiaires compris, est donnée
+par `python scripts/nomenclature/trial.py --table`, qui convertit chaque
+nom du corpus et le fait lire par l'analyseur. La source dit d'où vient
+la ligne : une décision de Lou ("Ce qui est décidé"), une conséquence
+d'une décision que personne n'avait encore écrite, ou une proposition du
+2026-12-08 ("Proposé en autonomie", son numéro).
 
 ```
-intermédiaire             proposé
-RC5                       R5J
-QMA, QSA, RSA, TSA        QM, QS, RS, TS
-upLim                     max-VCN10, max-VCN10_summer, max-VCN10_winter
-lowLim (fQ01A …)          Q01, Q05, Q10
-lowLim (dtFlood)          reste local
-BF-Wal, BF-LH, BFA        BFJ-Wal, BFJ-LH, mean-BFJ-Wal_yearday
-dQ, dQXA                  QrJ, QrJXA
-RA-mean, RSA-mean, ET0A   RA, RS, ETPA (point 5)
-Qlim, QlimM               restent locaux
+aujourd'hui                     proposé                         source       confiance  valeurs
+Q, R, Rl, Rs, T, ETP            QJ, RJ, RlJ, RsJ, TJ, ETPJ      décidé       haute      inchangées
+Q_obs, Q_sim, R_obs, T_obs …    QJ_obs, QJ_sim, RJ_obs, TJ_obs  décidé       haute      inchangées
+ET0_obs                         ETPJ_obs                        décidé       haute      inchangées
+QJ, QJD                         mean-QJ_yearday,                décidé       haute      inchangées
+                                median-QJ_yearday
+QJC10                           mean-VC10_yearday               décidé       haute      à la marge
+QJDC10                          median-VC10_yearday             décidé       haute      changent
+QM (une courbe)                 mean-QM_month (12 membres)      décidé       haute      à la marge
+QMA_month, QSA_season           QM_month, QS_season             décidé       haute      inchangées
+QSA_JJASO                       QS_JJASO                        décidé       haute      inchangées
+RMA_month, TSA_season, ETP…     RM_month, TS_season, ETP…       décidé       haute      inchangées
+RAl, RAs, RMAl_month …          RlA, RsA, RlM_month …           décidé       haute      inchangées
+QNA (_summer, _winter)          QJNA                            décidé       haute      inchangées
+RCXA1, RCXA5                    RJXA, R5JXA                     décidé       haute      inchangées
+dtRA20mm, dtRMA20mm_month …     dtRA_ge20mm, dtRM_ge20mm_month  décidé       haute      inchangées
+dtCDDA, dtCWDA et déclinaisons  dtxRA_lt1mm, dtxRA_ge1mm …      décidé       haute      inchangées
+Rl_ratio, Rs_ratio              fRl, fRs                        décidé       haute      inchangées
+RAl_ratio, RAs_ratio            fRlA, fRsA                      décidé       haute      inchangées
+startLF, endLF, dtLF            startLF-VCN10, endLF-VCN10,     décidé       haute      inchangées
+                                dtLF-VCN10
+centerLF                        tLF-VCN10                       décidé       haute      inchangées
+vLF                             vdLF-VCN10                      décidé       haute      changent
+startBF, centerBF, endBF        tBFA-Wal_10p, _50p, _90p        décidé       haute      voir (a)
+dtBF                            dtBFA-Wal_10p90p                décidé       haute      voir (a)
+vBF                             vBFA-Wal                        décidé       haute      inchangées
+BF-Wal, BF-LH                   BFJ-Wal, BFJ-LH                 décidé       haute      inchangées
+RAT_ET0                         RAT_ETP                         décidé       haute      inchangées
+fQ01A, fQ05A, fQ10A             fQA_gtQ01, _gtQ05, _gtQ10       proposé 1    haute      inchangées
+BFM                             BFM-Wal                         conséquence  haute      inchangées
 ```
 
-Ne changent pas : `QA`, `QMNA`, `QJXA`, les `VCN` et `VCX`, `VC10`,
-les débits classés (`Q90`, `Q10A`, `fQ01A`…), `tQJXA`,
-`tVCN10`, les niveaux de retour, l'épisode `Flood`, `mean-QA`, les tendances, les scores, les
-élasticités, `CR`, `QR_ratio`, `FDC`, `a-FDC`, `BFM`, `BFI-Wal`, `BFI-LH`.
-Le calcul de `vBF` ne change pas, seul son nom (voir "Ce qui est décidé").
+Les formes préfixées suivent leur base (`delta-QNA` devient
+`delta-QJNA`, `median-centerBF` devient `median-tBFA-Wal_50p`), et les
+fenêtres suivent la variante (`startLF-VCN10_summer`).
+
+(a) Inchangées par le renommage. Le défaut de calcul relevé le même jour
+les changera pour les années à lacune
+(`dev/audits/2026-12-08_names-and-computations.md`).
+
+`BFM` est calculé sur le débit de base de Wallingford, que son nom tait.
+La décision du 2026-12-07, aucune méthode par défaut, lui donne sa
+variante comme à `BFI-Wal`.
+
+Les intermédiaires :
+
+```
+aujourd'hui                proposé                          source            confiance
+RC5                        R5J                              décidé            haute
+QMA, QSA, RSA, TSA         QM, QS, RS, TS                   décidé            haute
+upLim                      max-VCN10 (_summer, _winter)     décidé            haute
+lowLim (fQ01A …)           Q01, Q05, Q10                    décidé            haute
+lowLim (dtFlood)           reste local                      décidé            haute
+Qlim, QlimM                restent locaux                   décidé            haute
+BFA (dans BFM)             mean-BFJ-Wal_yearday             décidé            haute
+dQ, dQXA                   QrJ-Wal, QrJXA-Wal               conséquence       haute
+RA-mean, RSA-mean, ET0A    iRA, iRS, iETPA                  proposé 5 et 6    moyenne
+```
+
+`dQ` est le débit rapide, débit moins débit de base de Wallingford
+(`quickflow`) : même conséquence que pour `BFM`. L'épisode `Flood`, qui
+le lit, garde son nom, sa définition au registre disant la méthode. Une
+autre séparation lui donnerait une variante.
+
+Ne changent pas : `QA`, `QMNA`, `QJXA`, les `VCN` et `VCX`, `VC10`, les
+débits classés (`Q90`, `Q10A` …), `tQJXA`, `tVCN10`, les niveaux de
+retour, `dtFlood`, `mean-QA`, les tendances, les scores, les
+élasticités, `CR`, `QR_ratio`, `FDC`, `a-FDC`, `BFI-Wal`, `BFI-LH`.
+
+Les identifiants des fiches à plusieurs variables (`allLF`, `RA_all`,
+`RA_ratio`) attendent la question 12 des propositions.
+
+Mesuré le 2026-12-08 par `scripts/nomenclature/trial.py`, mis aux
+décisions et aux propositions du jour : les 505 noms du corpus se
+lisent tous une fois convertis, 110 fiches changent de sortie et 20
+seulement d'intermédiaires. 144 noms hors du corpus, dont ceux tirés de
+l'ETCCDI, de DRIAS et de ClimPACT, se lisent. 52 noms fautifs sont
+refusés, chacun avec sa raison.
 
 ## Ce que la famille unique permettra ensuite
 

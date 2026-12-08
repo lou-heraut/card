@@ -815,8 +815,11 @@ Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
    le plus long épisode s'écrit `x` (`dtxRA_lt1mm`). Le reste est proposé
    le 2026-12-08 (plan de nomenclature, "Proposé en autonomie", point
    10).
-7. [ ] **Le report dans le prototype** (`scripts/nomenclature/`), qui
-   suit encore la grammaire du 2026-12-06. Une copie modifiée a servi
+7. [x] **Le report dans le prototype** (`scripts/nomenclature/`), qui
+   suit encore la grammaire du 2026-12-06. Fait le 2026-12-08, avec les
+   propositions du jour : l'analyseur lit tout le corpus converti, et
+   `trial.py --table` donne la table de l'étape 3 (plan de nomenclature,
+   "La table de renommage"). Une copie modifiée a servi
    aux mesures de ce fichier, sans être gardée : ce qu'il faut y porter
    est décrit dans "La proposition" et dans les décisions du plan
    (`f` pour les parts et refus de `_ratio` hors des indices, unité du
