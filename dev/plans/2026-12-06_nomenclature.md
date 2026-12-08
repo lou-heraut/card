@@ -1255,6 +1255,33 @@ tirés de l'ETCCDI, de DRIAS et de ClimPACT, se lisent. 57 noms fautifs
 sont refusés, chacun avec sa raison, dont 7 au seul titre des
 propositions du jour (`fQ01A`, `fTx90pA` …).
 
+### Ce que le prototype doit reprendre (relevé le 2026-12-08)
+
+Une copie de `scripts/nomenclature/grammar.py`, modifiée le 2026-12-08
+pour éprouver les décisions du jour et non gardée, lisait les 487 noms
+du corpus convertis et les cas d'extension. Ce qu'il faut y porter :
+
+- `p` pour tous les quantiles, le sens par grandeur retiré du registre
+- plus de jeton `VC` : `Q10J`, `Q10JNA`, et la variante de `LF` en
+  `-Q10JNA` (`-Q\d+JNA`, `-QJNA`, `-QMNA`)
+- plus d'exception `BFI` : `fBF-Wal` se lit comme `fRl`
+- une durée est un nombre suivi de `J` (`_ge3J`), et non un nom qui finit
+  par `J` (`Q10J`)
+- un seuil peut être tout nom de variable lisible (`_ltQMNA`), et un seuil
+  composé se lit entre parenthèses, par la même grammaire. Des
+  parenthèses autour d'un seuil simple sont refusées
+- la durée minimale après la condition sur les valeurs, à cette seule
+  place (l'ordre inverse est encore accepté), et permise sur un agrégat
+  (`TxA_gt30C_ge3J`, encore refusé)
+- la mesure `n`, `nx` refusé, et `x` sur les abréviations (`dtxLF`,
+  `txLF`, `t` suivi de `x` daté au minimum de l'épisode)
+- les variantes d'indices en lettres (`epsilon-R`, `RAT-R`, `KGE-Gupta`)
+- la forme développée d'une abréviation, qui demande `Q10JA` (une moyenne
+  glissante suivie du grain) et `tx` suivi d'une statistique
+
+Puis régénérer la table (`trial.py --table`) et la confronter à la table
+tenue à la main ci-dessus.
+
 ## Ce que la famille unique permettra ensuite
 
 Repartir d'une variable intermédiaire déjà calculée, par exemple
