@@ -19,7 +19,7 @@ une partie est tranchée. Avant la suite, une prise de recul et de la
 recherche, pratiques françaises comprises, sur ce qui compte, fractionne
 ou mesure une durée, et sur la longueur des noms :
 `dev/plans/2026-12-07_grammar-review.md`. La recherche est faite, une
-partie de la proposition est tranchée (2026-12-07), et la prise de recul
+partie de la proposition est tranchée (2026-12-07 et 08), et la prise de recul
 liste ce qui reste ouvert, à prendre un sujet à la fois.
 
 ## Des adresses stables pour le thésaurus (attend la nomenclature)

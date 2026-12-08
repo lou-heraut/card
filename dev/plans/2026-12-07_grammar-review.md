@@ -664,7 +664,8 @@ Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
    `dtRA_ge20mm`).
 4. [ ] **Le cumul sur les jours retenus** (`R95p`, `PRCPTOT`) : un
    agrégat restreint par une condition (`RA_gt95p`), proposé, pas
-   discuté jusqu'au bout.
+   discuté jusqu'au bout. Repris le 2026-12-08, en cours : voir "Où
+   reprendre" plus bas.
 5. [x] **Le nom de `vBF`**, le volume annuel du débit de base : `BFA-Wal`
    (une moyenne, en m³/s) est proposé, pas tranché. Réglé le 2026-12-08
    autrement : le calcul est juste et reste, vérifié contre l'OMM, et le
@@ -688,6 +689,45 @@ Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
    variantes sans défaut pour `LF` et `BF`).
 8. [ ] **Les points 5 et 10 du plan de nomenclature**, jamais abordés,
    puis la table de renommage (étape 3 du plan).
+
+### Où reprendre (fin de session du 2026-12-08)
+
+Le point 4 est ouvert, et la passe sur l'ETCCDI (section "Les 27
+indices") en a fait sortir d'autres. Ce que Lou a dit, et ce qui
+reste :
+
+1. **Se comparer d'abord à DRIAS** (Météo-France), qui compte plus pour
+   Lou que l'ETCCDI : son "Tableau des indicateurs atmosphériques" du
+   2023-12-01 (URL dans les sources), 42 indicateurs, à lire en entier.
+   La lecture par le web rend le PDF en binaire : le télécharger, puis
+   `pdftotext -layout`. Y chercher comment DRIAS prend ses centiles de
+   pluie et de température (tous les jours ou les jours humides, centile
+   unique ou du jour calendaire, période de référence), et comment il
+   nomme la part de pluie des jours intenses (`PFL90`, "Fraction des
+   précip quot intenses", relevé le 2026-12-07).
+2. **Aucune règle tacite** (Lou) : un centile pris sur les seuls jours
+   humides, ou sur le jour calendaire comme à l'ETCCDI (points c et d de
+   la section), change le calcul. La nomenclature doit le porter, ou la
+   fiche ne s'aligne pas. Forme à trouver après DRIAS.
+3. **La mesure `c`, contribution au cumul** (`cRA_gt95p`, part de la
+   pluie annuelle tombée les jours retenus), proposée parce que `f`
+   suivi d'une condition est la part du temps. Lou d'accord si
+   Météo-France calcule ou nomme à peu près ainsi : à vérifier dans
+   DRIAS, qui écrit "Fraction" pour `PFL90`.
+4. **La forme courte et la forme par condition** (point e de la
+   section). Lou retient le nom complet partout, avec une notation
+   d'affichage simple, aussi pour les fréquences de débit. La forme
+   longue dit le calcul, la courte cache l'opérateur : `fQ01A` compte
+   les jours où le débit est strictement au-dessus du `Q01`
+   (`src/card/functions/fdc.py`, `q > lim`), soit `fQA_gtQ01`. À
+   confirmer avec Lou avant de l'écrire dans "Ce qui est décidé".
+5. **La période de base d'un centile** (1961-1990 à l'ETCCDI) est un
+   paramètre donné à l'exécution, comme la période de référence des
+   `delta-`, et n'entre pas dans le nom. Expliqué à Lou le 2026-12-08.
+   Aujourd'hui `fQ01A` prend son `Q01` sur toute la chronique fournie.
+6. **Les cinq indices que la grammaire n'écrit pas encore** (`WSDI`,
+   `CSDI`, `GSL`, `DTR`, `SDII`, points f à i de la section), puis la
+   même passe sur ClimPACT.
 
 ## Ce que cette phase suspendait
 
