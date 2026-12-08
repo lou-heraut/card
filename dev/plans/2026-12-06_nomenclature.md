@@ -1437,6 +1437,8 @@ du corpus convertis et les cas d'extension. Ce qu'il faut y porter :
   (point 11), que le prototype lit et que le linter lira à
   l'application, avec les propriétés des grandeurs et ce qu'exige chaque
   mesure
+- la table ne nomme plus les neuf fiches qui regroupent des variables,
+  et liste les douze fiches à créer à leur place (point 12)
 
 Puis régénérer la table (`trial.py --table`) et la confronter à la table
 tenue à la main ci-dessus.
