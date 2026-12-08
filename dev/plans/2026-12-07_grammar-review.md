@@ -542,6 +542,82 @@ Claude selon leur lisibilité, puis relus avec Lou.
   (`dtXRJ`), les empilements de variante, de fenêtre et de préfixe
   (`median-centerLF-VCN10_winter`).
 
+## Les 27 indices de l'ETCCDI dans la grammaire (2026-12-08)
+
+Lue en entier le 2026-12-08 sur la liste de l'ETCCDI (sources). Chaque
+indice reçoit son nom selon les règles décidées au 2026-12-08, ou la
+raison pour laquelle la grammaire ne sait pas l'écrire. Plutôt que de
+réserver des notions "pour plus tard", vérifier que la grammaire écrit
+ce que la climatologie emploie déjà (Lou, 2026-12-08).
+
+```
+code      définition (ETCCDI)                                 nom card              état
+FD        jours où TN < 0 °C, par an                           dtTnA_lt0C            écrit
+SU        jours où TX > 25 °C                                  dtTxA_gt25C           écrit
+ID        jours où TX < 0 °C                                   dtTxA_lt0C            écrit
+TR        jours où TN > 20 °C                                  dtTnA_gt20C           écrit
+TXx       maximum de TX, par mois                              TxJXA_month           écrit
+TNx       maximum de TN, par mois                              TnJXA_month           écrit
+TXn       minimum de TX, par mois                              TxJNA_month           écrit
+TNn       minimum de TN, par mois                              TnJNA_month           écrit
+Rx1day    maximum de RR, par mois                              RJXA_month            écrit
+Rx5day    maximum des cumuls sur 5 jours, par mois             R5JXA_month           écrit, voir a
+R10mm     jours où RR ≥ 10 mm, par an                          dtRA_ge10mm           écrit
+R20mm     jours où RR ≥ 20 mm                                  dtRA_ge20mm           écrit
+Rnnmm     jours où RR ≥ nn mm                                  dtRA_ge{nn}mm         écrit
+CDD       plus longue suite de jours où RR < 1 mm              dtxRA_lt1mm           écrit
+CWD       plus longue suite de jours où RR ≥ 1 mm              dtxRA_ge1mm           écrit
+PRCPTOT   cumul annuel des jours humides                       RA_ge1mm              écrit, voir b
+R95pTOT   cumul annuel des jours où RR > centile 95            RA_gt95p              règle, voir c
+R99pTOT   le même avec le centile 99                           RA_gt99p              règle, voir c
+TN10p     % de jours où TN < centile 10 du jour calendaire     fTnA_lt10p            règle, voir d et e
+TX10p     % de jours où TX < centile 10                        fTxA_lt10p            règle, voir d et e
+TN90p     % de jours où TN > centile 90                        fTnA_gt90p            règle, voir d et e
+TX90p     % de jours où TX > centile 90                        fTxA_gt90p            règle, voir d et e
+WSDI      jours pris dans des suites d'au moins 6 jours        à écrire              voir f
+          où TX > centile 90
+CSDI      le même, TN < centile 10                             à écrire              voir f
+GSL       saison de croissance, de la première suite de 6      à écrire              voir g
+          jours où TG > 5 °C à la première, après le 1er
+          juillet, où TG < 5 °C
+DTR       moyenne mensuelle de TX − TN                         à écrire              voir h
+SDII      pluie moyenne des jours humides (RR ≥ 1 mm)          à écrire              voir i
+```
+
+Ce que la lecture fait apparaître :
+
+- **a.** L'ETCCDI cumule sur les 5 jours qui finissent au jour k, card
+  sur 5 jours centrés. Les fenêtres sont les mêmes, sauf aux bords de la
+  période : le maximum n'en diffère qu'aux bords.
+- **b.** La formule de `PRCPTOT` est une image que la lecture n'a pas
+  rendue. Le jour humide est défini ailleurs sur la page par RR ≥ 1 mm.
+- **c.** Le centile 95 se prend sur les seuls jours humides (RR ≥ 1 mm)
+  de 1961-1990. Le registre doit fixer, pour la pluie, qu'un centile se
+  prend sur les jours d'au moins 1 mm, la période de base restant de la
+  procédure. Le même code `R95pTOT` désigne chez ClimPACT la part de la
+  pluie tombée ces jours-là, que ClimPACT nomme `R95p` le cumul.
+- **d.** Le seuil est le centile du jour calendaire, sur une fenêtre
+  centrée de 5 jours de 1961-1990, avec un rééchantillonnage sur la
+  période de base (Zhang et al., 2005, cité par l'ETCCDI). Ce n'est pas
+  un centile unique : le registre doit le fixer pour la température,
+  comme le jour humide pour la pluie.
+- **e.** La forme courte décidée le 2026-12-07 (`fTx90pA`, `fQ01A`) et
+  la forme par condition (`fTxA_gt90p`) écrivent le même calcul, ce que
+  la règle "une seule écriture par calcul" refuse. La forme courte ne
+  vaut aujourd'hui qu'au-dessus du seuil, la condition en dessous. À
+  trancher.
+- **f.** La notion 6 de la carte : il faut une condition sur la durée
+  de l'épisode (`_ge6J` a été envisagé).
+- **g.** Un épisode défini par deux conditions et une date, que la
+  grammaire ne sait pas écrire : un épisode du registre, comme `LF`.
+- **h.** Une grandeur dérivée, l'amplitude thermique du jour (TX − TN),
+  à déclarer au registre des grandeurs, comme le débit rapide `Qr`.
+- **i.** La pluie se cumule, si bien que sa moyenne sur les jours
+  retenus n'a pas d'écriture. Une mesure de l'intensité (cumul divisé
+  par le nombre de jours), qui servirait aussi à l'intensité d'un étiage
+  (déficit divisé par la durée, Fleig et al., 2006), ou un indice du
+  registre.
+
 ## Ce qui reste à faire, dans l'ordre
 
 Fait le 2026-12-07 : la pratique française (DRIAS, Météo-France, le
@@ -675,7 +751,9 @@ entier.
   déprécie les anciens. Unités : `1` pour un nombre de jours, `day` pour
   une longueur d'épisode.
 - **ETCCDI, les 27 indices**,
-  https://etccdi.pacificclimate.org/list_27_indices.shtml.
+  https://etccdi.pacificclimate.org/list_27_indices.shtml, relue en
+  entier le 2026-12-08 (page mise à jour le 2009-09-15). Les formules de
+  DTR, SDII, R95pTOT, R99pTOT et PRCPTOT sont des images, non lues.
 - **ClimPACT (ET-SCI)**, https://climpact-sci.org/indices/. Opérateurs
   `ge`, `gt`, `lt` dans les codes (`TXge30`, `TNlt2`), `m` pour un seuil
   négatif (`TNltm2`, lu dans son titre "TN below -2 °C"), `p` pour un centile pris comme seuil, `t` pour la
