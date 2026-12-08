@@ -1,0 +1,294 @@
+# Le vocabulaire de la grammaire qui nomme les variables de card.
+#
+# Il fait la paire avec dev/nomenclature.md : la règle écrite pour les
+# personnes d'un côté, son vocabulaire lisible par une machine de
+# l'autre. topics.yaml classe les variables, ce fichier les nomme,
+# alignments.yaml les relie aux autres référentiels. Décidé le
+# 2026-12-08 (dev/plans/2026-12-06_nomenclature.md, "Ce qui est décidé",
+# le registre).
+#
+# BROUILLON tant que dev/plans/2026-12-08_nomenclature-application.md
+# n'a pas passé son étape B8 : les sens en français et en anglais n'ont
+# pas encore été relus par Lou, et le paquet ne lit pas encore ce
+# fichier. L'analyseur scripts/nomenclature/grammar.py le lit.
+#
+# Restent dehors : les phrases des fiches, les codes des autres
+# référentiels (alignments.yaml), la notation d'affichage de chaque
+# variable (alt_variable, dans la fiche) et la correspondance des
+# anciens noms (dev/renaming.md).
+#
+# `status: reserved` : la grammaire lit le jeton, aucune fiche ne
+# l'emploie encore.
+
+# Une grandeur dit ce qu'elle est. `integration` dit comment elle
+# s'intègre sur un pas de temps : `mean` (QA est une moyenne) ou `sum`
+# (RA est un cumul). `flows` : un volume s'en écoule (mesure v). `parent`
+# : la grandeur dont elle est une part (mesure f sans condition).
+# `variant: method` : aucune méthode n'est privilégiée, le nom l'écrit.
+quantities:
+  ETP: {fr: évapotranspiration potentielle, en: potential evapotranspiration,
+        unit: mm, integration: sum}
+  BF:  {fr: débit de base, en: baseflow, unit: "m^{3}.s^{-1}",
+        integration: mean, flows: true, parent: Q, variant: method,
+        methods: [Wal, LH]}
+  Qr:  {fr: débit rapide, en: quickflow, unit: "m^{3}.s^{-1}",
+        integration: mean, flows: true, parent: Q, variant: method,
+        methods: [Wal, LH], formula: Q - BF}
+  Rl:  {fr: précipitations liquides, en: liquid precipitation, unit: mm,
+        integration: sum, parent: R}
+  Rs:  {fr: précipitations solides, en: solid precipitation, unit: mm,
+        integration: sum, parent: R}
+  Tn:  {fr: température minimale du jour, en: daily minimum air temperature,
+        unit: "°C", integration: mean, status: reserved}
+  Tx:  {fr: température maximale du jour, en: daily maximum air temperature,
+        unit: "°C", integration: mean, status: reserved}
+  Tr:  {fr: amplitude thermique du jour, en: daily temperature range,
+        unit: "°C", integration: mean, formula: Tx - Tn, status: reserved}
+  Q:   {fr: débit, en: discharge, unit: "m^{3}.s^{-1}", integration: mean,
+        flows: true}
+  R:   {fr: précipitations, en: precipitation, unit: mm, integration: sum}
+  T:   {fr: température de l'air, en: air temperature, unit: "°C",
+        integration: mean}
+
+# La lettre qui suit la grandeur dit le grain du résultat : une valeur
+# par an, par mois, par saison, par jour. Aucune lettre : la chronique
+# entière. Devant une statistique, elle dit la série sur laquelle on la
+# prend (QJXA, QMNA). `moving` : précédée d'un nombre, une moyenne ou un
+# cumul glissant centré (Q10J, R5J).
+steps:
+  I: {fr: instantané, en: instantaneous}
+  H: {fr: horaire, en: hourly, moving: true}
+  J: {fr: journalier, en: daily, moving: true}
+  M: {fr: mensuel, en: monthly}
+  S: {fr: saisonnier, en: seasonal, needs_season: true}
+  A: {fr: annuel, en: annual}
+
+# Une statistique est toujours suivie de la période où on la prend.
+statistics:
+  N: {fr: minimum, en: minimum}
+  X: {fr: maximum, en: maximum}
+statistic_periods:
+  A: {fr: de l'année, en: of the year}
+  J: {fr: du jour, en: of the day, needs_subdaily: true}
+
+# Une mesure dit ce qu'elle exige, et le linter vérifie l'accord avec la
+# grandeur. `longest: true` : elle accepte x, le plus long épisode.
+# Exigences : condition (une condition sur les valeurs), episode (un
+# épisode du registre), share (une part du volume, _50p), extreme (une
+# statistique), parent, flows, sum (propriétés de la grandeur).
+measures:
+  t:     {fr: date, en: date, longest: true,
+          requires: [extreme, share]}
+  start: {fr: premier jour, en: first day, longest: true,
+          requires: [condition, episode]}
+  end:   {fr: dernier jour, en: last day, longest: true,
+          requires: [condition, episode]}
+  dt:    {fr: nombre de jours, en: number of days, longest: true,
+          requires: [condition, episode, share]}
+  n:     {fr: nombre d'épisodes, en: number of events,
+          requires: [condition, episode]}
+  vd:    {fr: volume d'écart au seuil, en: volume of deviation from the threshold,
+          longest: true, requires: [condition, episode]}
+  v:     {fr: volume écoulé, en: volume, longest: true, quantity: [flows]}
+  f:     {fr: part, en: fraction, requires: [condition, parent]}
+  c:     {fr: contribution au cumul, en: contribution to the total,
+          requires: [condition], quantity: [sum, flows]}
+  i:     {fr: intensité moyenne par jour, en: mean daily intensity,
+          quantity: [sum]}
+longest: {token: x, fr: le plus long épisode, en: the longest event}
+
+# Un préfixe porte sur toutes les valeurs de la série, sur la chronique
+# ou sur la période. Une seule réduction par nom, sauf hyp- devant
+# alpha-, et delta- ou n- devant un niveau de retour.
+prefixes:
+  mean:   {fr: moyenne, en: mean, kind: reduction}
+  median: {fr: médiane, en: median, kind: reduction}
+  min:    {fr: minimum, en: minimum, kind: reduction}
+  max:    {fr: maximum, en: maximum, kind: reduction}
+  sd:     {fr: écart-type, en: standard deviation, kind: reduction}
+  cv:     {fr: coefficient de variation, en: coefficient of variation,
+           kind: reduction}
+  alpha:  {fr: pente de la tendance, en: trend slope, kind: trend}
+  hyp:    {fr: significativité de la tendance, en: trend significance,
+           kind: test, before: alpha}
+  delta:  {fr: changement entre la période de référence et l'horizon,
+           en: change between the reference period and the horizon,
+           kind: change, return_level: true}
+  n:      {fr: nombre d'années au-delà de, en: number of years beyond,
+           kind: count, return_level: true}
+  rp:     {fr: période de retour du seuil, en: return period of the threshold,
+           kind: return_period}
+
+# Une condition porte sur les valeurs de chaque jour. Le seuil est un
+# nombre et son unité, le seuil fourni (lim), zéro, ou le nom d'une
+# variable, entre parenthèses s'il porte un préfixe ou un suffixe.
+operators:
+  lt: {symbol: "<", fr: strictement inférieur à, en: less than}
+  le: {symbol: "≤", fr: inférieur ou égal à, en: less than or equal to}
+  gt: {symbol: ">", fr: strictement supérieur à, en: greater than}
+  ge: {symbol: "≥", fr: supérieur ou égal à, en: greater than or equal to}
+threshold_units:
+  mm: {unit: mm, fr: millimètres, en: millimetres}
+  C:  {unit: "°C", fr: degrés Celsius, en: degrees Celsius}
+threshold_negative: m       # _ltm2C : moins 2 °C
+threshold_supplied: lim     # le seuil fourni en colonne
+# La durée minimale d'un épisode : après la condition sur les valeurs,
+# à cette seule place (_gt30C_ge3J).
+duration: {unit: J, operators: [ge], fr: jours, en: days}
+
+# Une abréviation remplace un morceau de nom répété dans une famille, et
+# sa forme développée est refusée comme doublon. Elle ne contient que sa
+# condition : x choisit le plus long épisode, sans x la mesure porte sur
+# tous. Sa variante nomme le minimum annuel dont le plus grand sert de
+# seuil, et la série comparée est celle dont il est le minimum. Un
+# épisode donne une valeur par an, sans lettre de grain.
+abbreviations:
+  LF:
+    fr: basses eaux
+    en: low flows
+    definition:
+      fr: >-
+        les épisodes de l'année où le débit reste inférieur ou égal au plus
+        grand de ses minimums annuels
+      en: >-
+        the events of the year when the discharge stays at or below the
+        largest of its annual minima
+    quantity: Q
+    variant: minimum
+    measures: [start, end, dt, t, n, vd]
+    # {series} : la série dont la variante est le minimum (Q10J pour
+    # Q10JNA). `t` date le minimum de la variante dans l'épisode.
+    expansion: "{measure}{longest}{series}A_le(max-{variant}{window}){window}"
+    expansion_t: "{measure}{longest}{variant}_le(max-{variant}{window}){window}"
+
+# Les objets que la grammaire n'écrit pas : ils portent toute leur
+# définition, sélection comprise, et x leur est refusé.
+objects:
+  Flood:
+    fr: crue du maximum annuel
+    en: annual maximum flood
+    definition:
+      fr: >-
+        l'épisode où le débit rapide reste au-dessus de la moitié de son
+        maximum annuel, celui qui contient ce maximum
+      en: >-
+        the event when the quickflow stays above half of its annual
+        maximum, the one that contains this maximum
+    variant: method
+    methods: [Wal, LH]
+    measures: [start, end, dt]
+  GS:
+    fr: saison de croissance
+    en: growing season
+    status: reserved
+    measures: [start, end, dt]
+
+# Une fenêtre restreint l'année avant tout calcul. Celles du calendrier
+# s'écrivent par leurs mois, celles d'un objet hydrologique portent un
+# nom, leurs dates et leur but.
+windows:
+  summer: {fr: fenêtre de l'étiage estival, en: summer low-flow window,
+           dates: ["05-01", "11-30"],
+           purpose: chercher l'étiage estival, que croise l'hivernal en novembre}
+  winter: {fr: fenêtre de l'étiage hivernal, en: winter low-flow window,
+           dates: ["11-01", "04-30"],
+           purpose: chercher l'étiage hivernal, que croise l'estival en novembre}
+  DJF:   {fr: décembre à février, en: December to February, months: [12, 1, 2]}
+  MAM:   {fr: mars à mai, en: March to May, months: [3, 4, 5]}
+  JJA:   {fr: juin à août, en: June to August, months: [6, 7, 8]}
+  SON:   {fr: septembre à novembre, en: September to November, months: [9, 10, 11]}
+  JJASO: {fr: juin à octobre, en: June to October, months: [6, 7, 8, 9, 10]}
+  jan: {fr: janvier, en: January, months: [1]}
+  feb: {fr: février, en: February, months: [2]}
+  mar: {fr: mars, en: March, months: [3]}
+  apr: {fr: avril, en: April, months: [4]}
+  may: {fr: mai, en: May, months: [5]}
+  jun: {fr: juin, en: June, months: [6]}
+  jul: {fr: juillet, en: July, months: [7]}
+  aug: {fr: août, en: August, months: [8]}
+  sep: {fr: septembre, en: September, months: [9]}
+  oct: {fr: octobre, en: October, months: [10]}
+  nov: {fr: novembre, en: November, months: [11]}
+  dec: {fr: décembre, en: December, months: [12]}
+
+# Un éclatement, ce sont toutes les fenêtres d'une partition de l'année.
+splits:
+  month:   {fr: chaque mois, en: each month,
+            members: [jan, feb, mar, apr, may, jun, jul, aug, sep, oct, nov, dec]}
+  season:  {fr: chaque saison, en: each season, members: [DJF, MAM, JJA, SON]}
+  yearday: {fr: chaque jour de l'année, en: each day of the year}
+
+# Le rôle d'une place dans la formule d'une fiche.
+roles:
+  obs: {fr: observé, en: observed}
+  sim: {fr: simulé, en: simulated}
+  lim: {fr: seuil, en: threshold}
+
+# Les méthodes, que les variantes nomment. Références à vérifier en B8.
+methods:
+  Wal:   {fr: minimums lissés de Wallingford, en: Wallingford smoothed minima,
+          reference: "WMO-No. 1029 (2008), section 5.2 ; Gustard et al. (1992)"}
+  LH:    {fr: filtre de Lyne et Hollick, en: Lyne and Hollick filter,
+          reference: "Lyne et Hollick (1979)"}
+  Gupta: {fr: version de Gupta et al. (2009), en: Gupta et al. (2009) version,
+          reference: "https://doi.org/10.1016/j.jhydrol.2009.08.003"}
+  Kling: {fr: version de Kling et al. (2012), en: Kling et al. (2012) version,
+          reference: "https://doi.org/10.1016/j.jhydrol.2012.01.011"}
+  Tang:  {fr: version de Tang et al. (2021), en: Tang et al. (2021) version,
+          reference: "https://doi.org/10.1175/JCLI-D-21-0067.1"}
+
+# Ce que la grammaire ne décompose pas, lu en entier. Un indice accepte
+# une variante, un rôle, une fenêtre ou un éclatement, jamais une
+# condition. `variant` dit de quelle sorte est la sienne.
+indices:
+  KGE:       {fr: critère de Kling-Gupta, en: Kling-Gupta efficiency,
+              variant: method, methods: [Gupta, Kling, Tang]}
+  KGEsqrt:   {fr: critère de Kling-Gupta sur la racine des débits,
+              en: Kling-Gupta efficiency on square-rooted discharge,
+              variant: method, methods: [Gupta, Kling, Tang]}
+  NSE:       {fr: critère de Nash-Sutcliffe, en: Nash-Sutcliffe efficiency}
+  NSElog:    {fr: critère de Nash-Sutcliffe sur le logarithme des débits,
+              en: Nash-Sutcliffe efficiency on log-transformed discharge}
+  NSEsqrt:   {fr: critère de Nash-Sutcliffe sur la racine des débits,
+              en: Nash-Sutcliffe efficiency on square-rooted discharge}
+  NSEinv:    {fr: critère de Nash-Sutcliffe sur l'inverse des débits,
+              en: Nash-Sutcliffe efficiency on inverted discharge}
+  Bias:      {fr: biais, en: bias}
+  STD_ratio: {fr: rapport des écarts-types, en: ratio of standard deviations}
+  CR:        {fr: coefficient correctif, en: correction coefficient}
+  CRS:       {fr: coefficient correctif saisonnier, en: seasonal correction coefficient}
+  QR_ratio:  {fr: rapport du débit aux précipitations, en: ratio of discharge to precipitation}
+  BFM:       {fr: magnitude du débit de base, en: baseflow magnitude,
+              variant: method, methods: [Wal, LH]}
+  FDC:       {fr: courbe des débits classés, en: flow duration curve}
+  FDC_p:     {fr: fréquence de dépassement de la courbe des débits classés,
+              en: exceedance frequency of the flow duration curve}
+  FDC_Q:     {fr: débit de la courbe des débits classés,
+              en: discharge of the flow duration curve}
+  a-FDC:     {fr: pente de la courbe des débits classés,
+              en: slope of the flow duration curve}
+  epsilon:   {fr: élasticité du débit, en: streamflow elasticity,
+              variant: quantity, quantities: [R, T]}
+  RAT:       {fr: test de robustesse, en: robustness test,
+              variant: quantity, quantities: [R, T, ETP]}
+
+# Les paramètres que l'appel fournit en colonnes constantes. Les dates
+# sont confiées à stase comme paramètres.
+parameters:
+  S:             {fr: surface du bassin, en: catchment area, unit: "km^{2}"}
+  ref_start:     {type: date, fr: début de la période de référence, en: reference-period start}
+  ref_end:       {type: date, fr: fin de la période de référence, en: reference-period end}
+  period_start:  {type: date, fr: début de la période, en: period start}
+  period_end:    {type: date, fr: fin de la période, en: period end}
+  horizon_start: {type: date, fr: début de la période d'horizon, en: horizon-period start}
+  horizon_end:   {type: date, fr: fin de la période d'horizon, en: horizon-period end}
+
+# Les séries de base, que prennent les fiches. Leurs libellés sont écrits
+# à la main, comme ceux d'inputs.yaml relus le 2026-12-06.
+base_series:
+  QJ:   {fr: débit moyen journalier, en: daily mean discharge}
+  RJ:   {fr: cumul journalier de précipitations, en: daily total precipitation}
+  RlJ:  {fr: cumul journalier de précipitations liquides, en: daily liquid precipitation}
+  RsJ:  {fr: cumul journalier de précipitations solides, en: daily solid precipitation}
+  TJ:   {fr: température moyenne journalière de l'air, en: daily mean air temperature}
+  ETPJ: {fr: évapotranspiration potentielle journalière, en: daily potential evapotranspiration}

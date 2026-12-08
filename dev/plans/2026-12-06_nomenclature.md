@@ -1316,11 +1316,10 @@ Deux questions en dépendent :
 Elle remplace le brouillon du 2026-12-06. Par familles, une ligne par
 règle. La source dit d'où vient la ligne : une décision de Lou ("Ce qui
 est décidé"), ou une conséquence d'une décision que personne n'avait
-encore écrite. Elle est tenue à la main depuis la relecture du
-2026-12-08 : `python scripts/nomenclature/trial.py --table`, qui donne
-la table entière, membres et intermédiaires compris, suit encore l'état
-d'avant la relecture (`VCN10`, `Q90`, `startLF-VCN10`). Une fois les
-décisions reportées dans le prototype, c'est lui qui fait foi.
+encore écrite. Depuis le soir du 2026-12-08,
+`python scripts/nomenclature/trial.py --table` donne la table entière,
+membres et intermédiaires compris, aux décisions de la relecture, et
+c'est elle qui fait foi. Celle-ci en garde les familles.
 
 ```
 aujourd'hui                     proposé                         source       confiance  valeurs
@@ -1421,6 +1420,12 @@ sont refusés, chacun avec sa raison, dont 7 au seul titre des
 propositions du jour (`fQ01A`, `fTx90pA` …).
 
 ### Ce que le prototype doit reprendre (relevé le 2026-12-08)
+
+> **Fait le 2026-12-08** : l'analyseur lit le registre et suit chacun
+> des points ci-dessous, la table se régénère par
+> `scripts/nomenclature/trial.py --table` et
+> `tests/test_nomenclature.py` la tient. Détail :
+> `dev/plans/2026-12-08_nomenclature-application.md`, étapes A2 à A4.
 
 Une copie de `scripts/nomenclature/grammar.py`, modifiée le 2026-12-08
 pour éprouver les décisions du jour et non gardée, lisait les 487 noms

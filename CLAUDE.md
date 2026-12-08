@@ -100,6 +100,8 @@ src/card/
                  #   `en` et `fr` sont deux étiquettes à égalité ; le slug
                  #   nomme aussi le dossier (cf. dev/topics.md)
   inputs.yaml    # unités/définitions des variables d'entrée (invariants)
+  nomenclature.yaml # vocabulaire de la grammaire des noms ; brouillon
+                 #   que le paquet ne lit pas encore (plan d'application)
   alignments.yaml # ce que les fiches ne peuvent PAS dire : correspondances
                  #   vers les vocabulaires externes et les deux notations
                  #   officielles françaises (SCHAPI, Sandre). Rien de
@@ -121,8 +123,10 @@ scripts/verifie_alignements.py # résout les URIs externes, sur le réseau,
 scripts/analyse_classification.py  # à lancer AVANT d'ajouter, retirer ou
                               #   fusionner une facette
 scripts/nomenclature/         # chantier de nomenclature : inventaire,
-                              #   prototype de grammaire, épreuve. Banc
-                              #   d'essai, pas une norme ; part avec le plan
+                              #   analyseur (lit src/card/nomenclature.yaml),
+                              #   conversion du corpus, accord nom-calcul.
+                              #   Passe dans le paquet à l'étape B6 du plan
+                              #   2026-12-08_nomenclature-application.md
 ```
 
 Env : venv `.python_env/` ; `tests/conftest.py` rend card, stase et

@@ -54,18 +54,20 @@ Rien ici ne change ce que calcule le paquet.
 
 - [x] **A1. La feuille de route réparée, ce plan ouvert.** Le commit
   589a466 avait coupé la section des adresses stables au milieu d'un mot.
-- [ ] **A2. Le registre, `src/card/nomenclature.yaml`.** Le vocabulaire
+- [x] **A2. Le registre, `src/card/nomenclature.yaml`.** Le vocabulaire
   de la grammaire, sorti du prototype, avec les sections du point 11. Les
   sens en français et en anglais y sont des brouillons jusqu'à l'étape
   B8. Le paquet ne le lit pas encore.
-- [ ] **A3. L'analyseur aux décisions du 2026-12-08.**
+- [x] **A3. L'analyseur aux décisions du 2026-12-08.**
   `scripts/nomenclature/grammar.py` lit le registre au lieu de listes en
   dur, et suit "Ce que le prototype doit reprendre" du plan de
   nomenclature. Ses tests, `tests/test_nomenclature.py` : chaque nom
   converti du corpus se lit, chaque nom hors corpus se lit, chaque nom
   fautif est refusé pour la raison attendue, et le registre ne se
-  recouvre pas.
-- [ ] **A4. La table régénérée et confrontée** à la table tenue à la main
+  recouvre pas. En plus, `scripts/nomenclature/agreement.py` confronte
+  chaque nom converti à l'étape qui le calcule (fonction, arguments,
+  pas de temps), ce que le linter reprendra en B6.
+- [x] **A4. La table régénérée et confrontée** à la table tenue à la main
   du plan de nomenclature. Les écarts sont résolus ou remontés.
 - [ ] **A5. La norme consolidée.** `dev/nomenclature.md` réécrit : chaque
   règle une fois, sans les strates "Remplacé" du plan, avec ses exemples
@@ -125,8 +127,50 @@ Le partage des étapes communes, les adresses stables
 Rempli au fil du travail. Un doute levé en chemin sort d'ici et va dans
 le journal, avec ce qui l'a levé.
 
+- **Trois lignes de la table que Lou n'a pas tranchées**, conséquences
+  de "aucune méthode par défaut" (2026-12-07) : `BFM-Wal`, `QrJ-Wal`
+  (aujourd'hui `dQ`) et `dtFlood-Wal`. Les deux premières lisent le débit
+  de base de Wallingford sans le dire. Pour `Flood`, un objet du
+  registre qui porte toute sa définition, la méthode du débit rapide
+  aurait pu en faire partie. La garder dans le nom laisse la place à une
+  crue définie sur le débit rapide de Lyne et Hollick. Gardées telles
+  quelles, confiance moyenne pour `dtFlood-Wal`.
+
 ## Journal
 
 - 2026-12-08 : état des lieux. Les 13 points tranchés, rien d'appliqué,
   `make check` vert (1034 tests). Le prototype suit l'état d'avant la
   relecture de Lou.
+- 2026-12-08, A2 à A4. Le registre est écrit, l'analyseur le lit
+  (`scripts/nomenclature/grammar.py`), la conversion du corpus est dans
+  `scripts/nomenclature/conversion.py`. Mesuré par
+  `python scripts/nomenclature/trial.py` : 226 fiches, 505 noms, tous
+  lisibles une fois convertis. 188 fiches changent de sortie, 9 de leurs
+  seuls intermédiaires, 9 disparaissent. Un seul cas où deux anciens noms
+  prennent le même nom, à raison : `Q10` et le seuil local de `fQ10A`
+  sont le même calcul, et deviennent `Q90p`. La table produite
+  (`trial.py --table`) suit la table tenue à la main du plan de
+  nomenclature, famille par famille. Vérifié dans les fiches : les
+  jours de pluie comptent `≥ 1 mm`, `≥ 20 mm`, `≥ 50 mm`, les suites
+  sèches `< 1 mm`, les humides `≥ 1 mm`, comme le disent les noms.
+  `tests/test_nomenclature.py` ajoute 1053 tests, sans allonger la
+  suite de façon sensible.
+- Ce que l'écriture de l'analyseur a fait apparaître, et comment c'est
+  réglé :
+  - `BFI-Wal`, l'ancien nom, se lit désormais comme le débit de base
+    instantané : le faux ami est le même que `QJ` et `QM`, assumé par la
+    décision du 2026-12-08. Le message de la version le dira (B9), et un
+    test le documente.
+  - `tLF-Q10JNA`, sans `x`, daterait le minimum de tous les épisodes,
+    qui est toujours le minimum annuel (le seuil est le plus grand des
+    minimums annuels) : une seconde écriture de `tQ10JNA`, refusée.
+  - La durée minimale d'un épisode n'accepte que `_ge` : une durée
+    "minimale", comme la fenêtre de xclim et le "at least 6 consecutive
+    days" du WSDI.
+  - `BiasA`, le biais de chaque année dans les fiches `RAT`, n'a pas
+    d'écriture : un indice ne prend pas de lettre de grain. Il reste un
+    nom local, que la grammaire refuse de lire.
+  - Un intermédiaire ne porte le rôle de sa place (`_obs`) que si la
+    fiche a deux places de la même grandeur : `iRA` dans `RAT-R`, qui ne
+    prend que `RJ_obs`, et `RA_obs` dans `CR`, qui prend aussi `RJ_sim`.
+    C'est la pratique du corpus, et la table du plan la suit.
