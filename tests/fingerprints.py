@@ -48,7 +48,10 @@ HORIZON_COLS = {
 HORIZON_SUFFIX = ["H1", "H2", "H3"]
 Q_LIM = 3.5      # dans la plage des QMNA et VCN de la station (3,2 à 5,1)
 KEYS = ("id", "date", "yearday")
-RTOL, ATOL = 1e-10, 1e-12
+# La tolérance des résultats de référence (test_py_golden.py), éprouvée
+# par le CI, qui installe stase depuis GitHub et les dernières versions de
+# numpy et pandas, sur deux versions de Python.
+RTOL, ATOL = 1e-9, 1e-12
 
 
 def data():

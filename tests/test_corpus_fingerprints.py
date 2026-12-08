@@ -35,11 +35,11 @@ def test_la_fiche_garde_ses_valeurs(card_id, station):
 
 
 def test_l_empreinte_voit_un_changement():
-    """Une valeur sur 131 qui bouge d'un cent-millième se voit."""
+    """Une valeur sur 131 qui bouge d'un dix-millième se voit."""
     import pandas as pd
     out = pd.DataFrame({"id": ["S"] * 131, "QA": [float(i) for i in range(131)]})
     before = fingerprints.fingerprint(out)
-    out.loc[57, "QA"] += 1e-5
+    out.loc[57, "QA"] += 1e-4
     assert fingerprints.differences(before, fingerprints.fingerprint(out))
     out = out.rename(columns={"QA": "QM"})
     assert any("columns" in d for d in fingerprints.differences(
