@@ -720,8 +720,7 @@ dtRA20mm, dtRMA20mm_month           dtRA_ge20mm, dtRM_ge20mm_month           poi
 dtCDDA, dtCDDMA_month               dtxRA_lt1mm, dtxRM_lt1mm_month           point 2, grain
 Rl_ratio, Rs_ratio                  fRl, fRs                                 point 4
 RAl_ratio, RAs_ratio                fRlA, fRsA                               point 4
-startLF, dtLF, vLF …                startLF-VCN10, dtLF-VCN10, vLF-VCN10 …   groupes
-(nouvelles fiches)                  vdLF-VCN10 …                             vd
+startLF, dtLF, vLF …                startLF-VCN10, dtLF-VCN10, vdLF-VCN10 …  groupes, vd
 centerLF                            tLF-VCN10                                dates
 startBF, centerBF, endBF            tBFA-Wal_10p, tBFA-Wal_50p, tBFA-Wal_90p dates
 dtBF                                dtBFA-Wal_10p90p                         dates
