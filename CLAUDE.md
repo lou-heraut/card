@@ -143,6 +143,14 @@ version du PAQUET, donc il se régénère APRÈS `set_version.py`, jamais
 avant. Le test le dit s'il est oublié. Oublier ruff
 casse le CI en silence et envoie un mail d'échec à l'utilisateur à chaque
 push, ce qui est arrivé du 2026-07-21 au 2026-07-22.
+Les valeurs de toutes les fiches sont figées en empreintes
+(`tests/data/corpus_fingerprints.json`) : une valeur qui bouge fait
+échouer `tests/test_corpus_fingerprints.py`. Re-figer
+(`python tests/fingerprints.py --write`) n'est permis que pour un
+changement voulu, tracé comme un changement de sortie, après avoir vérifié
+par `python tests/fingerprints.py` que seules les fiches visées bougent.
+Le CI installe stase depuis GitHub : des empreintes figées avec un stase
+local non poussé font échouer le CI.
 
 ## Format d'une fiche
 
