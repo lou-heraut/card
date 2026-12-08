@@ -184,6 +184,18 @@ def KGE(obs, sim, method=1):
     -------
     float
         The efficiency, 1 being perfect.
+
+    References
+    ----------
+    H. V. Gupta, H. Kling, K. K. Yilmaz, G. F. Martinez. Decomposition of
+    the mean squared error and NSE performance criteria: Implications for
+    improving hydrological modelling. Journal of Hydrology, 2009, 377
+    (1-2), pp.80-91. https://doi.org/10.1016/j.jhydrol.2009.08.003
+
+    H. Kling, M. Fuchs, M. Paulin. Runoff conditions in the upper Danube
+    basin under an ensemble of climate change scenarios. Journal of
+    Hydrology, 2012, 424, pp.264-277.
+    https://doi.org/10.1016/j.jhydrol.2012.01.011
     """
     obs, sim = _clean_pair(obs, sim)
     mobs, msim = np.mean(obs), np.mean(sim)
@@ -197,7 +209,7 @@ def KGE(obs, sim, method=1):
 
 
 def KGE_sqrt(obs, sim):
-    """Kling-Gupta efficiency on the square roots of the discharges.
+    """Kling-Gupta efficiency of Gupta et al. (2009) on the square roots.
 
     Parameters
     ----------

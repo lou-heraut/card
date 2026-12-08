@@ -15,8 +15,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
   │  KGEsqrt              Kling-Gupta Efficiency of the square root of data  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     Similar to KGE, this score gives equivalent weight across the entire
-     range of the evaluated variable.
+     Similar to KGE (version of Gupta et al. 2009), this score gives
+     equivalent weight across the entire range of the evaluated variable.
 
          season ─ record
            form ─ scalar
@@ -34,15 +34,16 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            KGEsqrt
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   flow/model-performance/scalar/KGEsqrt.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:3c1799ea755ff7ace9744a25d1250ee216a697f5</pre>
+  v1.1   flow/model-performance/scalar/KGEsqrt.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:d0d8be170e449eab1396fc1ab81cba9061541a41</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  KGEsqrt    Coefficient d'efficience de Kling-Gupta de la racine carrée  │
   │                                                             des données  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     Identique au KGE, ce score donne cependant un poids équivalent sur
-     l'ensemble de la plage de variation de la variable évaluée.
+     Identique au KGE (version de Gupta et al. 2009), ce score donne cependant
+     un poids équivalent sur l'ensemble de la plage de variation de la
+     variable évaluée.
 
          saison ─ chronique
           forme ─ scalaire
@@ -59,8 +60,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            KGEsqrt
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   flow/model-performance/scalar/KGEsqrt.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:3c1799ea755ff7ace9744a25d1250ee216a697f5</pre>
+  v1.1   flow/model-performance/scalar/KGEsqrt.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:d0d8be170e449eab1396fc1ab81cba9061541a41</pre>
 
 **Variables produced**
 

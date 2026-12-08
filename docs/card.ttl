@@ -2715,21 +2715,21 @@
 
 <https://example.invalid/card/card/KGE> dcterms:created "2026-04-26" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:7c0dea0d42c2a2c9ebebf2de0dcc8fa559d6c4e0" ;
+    dcterms:identifier "swh:1:cnt:d38a1598e7ede402e36a0f500c36c59a741cca9b" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/model-performance/scalar/KGE.yaml> ;
     dcterms:title "KGE" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:7c0dea0d42c2a2c9ebebf2de0dcc8fa559d6c4e0> ;
-    owl:versionInfo "1.0" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:d38a1598e7ede402e36a0f500c36c59a741cca9b> ;
+    owl:versionInfo "1.1" ;
     card:method "1. no temporal aggregation - calculation of KGE"@en,
         "1. aucune agrégation temporelle - calcul du KGE"@fr .
 
 <https://example.invalid/card/card/KGEsqrt> dcterms:created "2026-04-26" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:3c1799ea755ff7ace9744a25d1250ee216a697f5" ;
+    dcterms:identifier "swh:1:cnt:d0d8be170e449eab1396fc1ab81cba9061541a41" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/model-performance/scalar/KGEsqrt.yaml> ;
     dcterms:title "KGEsqrt" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:3c1799ea755ff7ace9744a25d1250ee216a697f5> ;
-    owl:versionInfo "1.0" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:d0d8be170e449eab1396fc1ab81cba9061541a41> ;
+    owl:versionInfo "1.1" ;
     card:method "1. no temporal aggregation - square root of simulated and reference data, then KGE calculation"@en,
         "1. aucune agrégation temporelle - racine carrée des données simulées et de référence puis KGE"@fr .
 
@@ -5797,8 +5797,8 @@
     qudt:hasUnit unit:NUM ;
     rdfs:isDefinedBy <https://example.invalid/card/card/KGE> ;
     skos:broader <https://example.invalid/card/purpose/model-performance> ;
-    skos:definition "It measures the proximity between reference and simulated data series based on three sub-criteria (r, alpha, and beta) with equal weights. The coefficient gives strong weight to the reconstruction of high values of the examined variable."@en,
-        "Il mesure la proximité entre les séries de données de référence et celles simulées, sur la base de trois sous-critères (r, alpha et beta) aux pondérations identiques. Le coefficient donne un poids fort à la reconstitution des valeurs fortes de la variable examinée."@fr ;
+    skos:definition "It measures the proximity between reference and simulated data series based on three sub-criteria with equal weights: the correlation r, the ratio of standard deviations alpha and the ratio of means beta. This is the version of Gupta et al. (2009). The version of Kling et al. (2012) replaces alpha with the ratio of coefficients of variation. The coefficient gives strong weight to the reconstruction of high values of the examined variable."@en,
+        "Il mesure la proximité entre les séries de données de référence et celles simulées, sur la base de trois sous-critères aux pondérations identiques : la corrélation r, le rapport des écarts-types alpha et le rapport des moyennes beta. C'est la version de Gupta et al. (2009). Celle de Kling et al. (2012) remplace alpha par le rapport des coefficients de variation. Le coefficient donne un poids fort à la reconstitution des valeurs fortes de la variable examinée."@fr ;
     skos:inScheme card: ;
     skos:notation "KGE" ;
     skos:prefLabel "Kling-Gupta Performance Coefficient"@en,
@@ -5817,8 +5817,8 @@
     qudt:hasUnit unit:NUM ;
     rdfs:isDefinedBy <https://example.invalid/card/card/KGEsqrt> ;
     skos:broader <https://example.invalid/card/purpose/model-performance> ;
-    skos:definition "Similar to KGE, this score gives equivalent weight across the entire range of the evaluated variable."@en,
-        "Identique au KGE, ce score donne cependant un poids équivalent sur l'ensemble de la plage de variation de la variable évaluée."@fr ;
+    skos:definition "Similar to KGE (version of Gupta et al. 2009), this score gives equivalent weight across the entire range of the evaluated variable."@en,
+        "Identique au KGE (version de Gupta et al. 2009), ce score donne cependant un poids équivalent sur l'ensemble de la plage de variation de la variable évaluée."@fr ;
     skos:inScheme card: ;
     skos:notation "KGEsqrt" ;
     skos:prefLabel "Kling-Gupta Efficiency of the square root of data"@en,
@@ -14807,7 +14807,7 @@ card: a skos:ConceptScheme ;
     dcterms:language "en",
         "fr" ;
     dcterms:license <https://www.etalab.gouv.fr/licence-ouverte-open-licence> ;
-    dcterms:modified "2026-11-06" ;
+    dcterms:modified "2026-12-08" ;
     dcterms:publisher "INRAE, UR RiverLy" ;
     dcterms:rights "Licence Ouverte 2.0 (Etalab), compatible CC-BY 4.0"@en,
         "Licence Ouverte 2.0 (Etalab), compatible CC-BY 4.0"@fr ;

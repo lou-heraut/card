@@ -82,6 +82,14 @@ des deux endroits.
 
 ### Documentation
 
+- **Le KGE dit de quelle version il s'agit (2026-12-08).** Les fiches
+  `KGE` et `KGEsqrt` (version 1.1) nomment leurs trois sous-critères, et
+  disent qu'elles calculent la version de Gupta et al. (2009), dont le
+  alpha est le rapport des écarts-types, quand celle de Kling et al.
+  (2012) prend le rapport des coefficients de variation. La fonction
+  `KGE`, qui sait calculer les deux, cite leurs références. Vérifié sur
+  la documentation de hydroGOF, dont le détail est dans
+  `dev/plans/2026-12-06_nomenclature.md`.
 - **Les documents de développement prennent la structure commune aux
   dépôts de l'écosystème (2026-11-06).** `docs/dev/` sort du dossier du
   site et devient `dev/`, avec des noms en anglais ; le registre devient

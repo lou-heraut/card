@@ -16,7 +16,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
   ╰──────────────────────────────────────────────────────────────────────────╯
 
      It measures the proximity between reference and simulated data series
-     based on three sub-criteria (r, alpha, and beta) with equal weights. The
+     based on three sub-criteria with equal weights: the correlation r, the
+     ratio of standard deviations alpha and the ratio of means beta. This is
+     the version of Gupta et al. (2009). The version of Kling et al. (2012)
+     replaces alpha with the ratio of coefficients of variation. The
      coefficient gives strong weight to the reconstruction of high values of
      the examined variable.
 
@@ -35,16 +38,19 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            KGE
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   flow/model-performance/scalar/KGE.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:7c0dea0d42c2a2c9ebebf2de0dcc8fa559d6c4e0</pre>
+  v1.1   flow/model-performance/scalar/KGE.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:d38a1598e7ede402e36a0f500c36c59a741cca9b</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  KGE                          Coefficient de performance de Kling-Gupta  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
      Il mesure la proximité entre les séries de données de référence et celles
-     simulées, sur la base de trois sous-critères (r, alpha et beta) aux
-     pondérations identiques. Le coefficient donne un poids fort à la
-     reconstitution des valeurs fortes de la variable examinée.
+     simulées, sur la base de trois sous-critères aux pondérations identiques
+     : la corrélation r, le rapport des écarts-types alpha et le rapport des
+     moyennes beta. C'est la version de Gupta et al. (2009). Celle de Kling et
+     al. (2012) remplace alpha par le rapport des coefficients de variation.
+     Le coefficient donne un poids fort à la reconstitution des valeurs fortes
+     de la variable examinée.
 
          saison ─ chronique
           forme ─ scalaire
@@ -61,8 +67,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            KGE
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   flow/model-performance/scalar/KGE.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:7c0dea0d42c2a2c9ebebf2de0dcc8fa559d6c4e0</pre>
+  v1.1   flow/model-performance/scalar/KGE.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:d38a1598e7ede402e36a0f500c36c59a741cca9b</pre>
 
 **Variables produced**
 
