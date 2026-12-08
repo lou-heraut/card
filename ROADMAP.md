@@ -14,18 +14,14 @@ Les noms se règlent avant les adresses, tant qu'en changer ne coûte rien.
 `QJ` désigne à la fois la série journalière et le régime moyen, et la
 question revient sans cesse. Une seule famille de variables, des séries
 de base nommées par la grammaire, des règles écrites pour durer :
-`dev/plans/2026-12-06_nomenclature.md`. Les règles y sont proposées,
-une partie est tranchée. Avant la suite, une prise de recul et de la
-recherche, pratiques françaises comprises, sur ce qui compte, fractionne
-ou mesure une durée, et sur la longueur des noms :
-`dev/plans/2026-12-07_grammar-review.md`. La recherche est faite, une
-partie de la proposition est tranchée (2026-12-07 et 08). Le 2026-12-08,
+`dev/plans/2026-12-06_nomenclature.md`. La prise de recul et la
+recherche qui fondent les règles, pratiques françaises comprises, sont
+terminées (`dev/plans/2026-12-07_grammar-review.md`). Le 2026-12-08,
 Claude seul a lu DRIAS et ClimPACT, proposé une réponse à chaque point
-ouvert, mis le prototype à jour et écrit la table de renommage. Lou a
-relu les points 1 à 10 le même jour ("Ce qui est décidé" du plan).
-Reprendre par les points 11 à 13 de "Proposé en autonomie", puis le
-report dans le prototype, la révision de `dev/nomenclature.md` et
-l'application.
+ouvert et écrit la table de renommage. Lou a tranché les points 1 à 11
+le même jour ("Ce qui est décidé" du plan). Reprendre par les points 12
+et 13 de "Proposé en autonomie", puis le report dans le prototype, la
+révision de `dev/nomenclature.md` et l'application.
 
 ## Des adresses stables pour le thésaurus (attend la nomenclature)
 
@@ -44,10 +40,25 @@ déjà la chaîne de colonnes qu'une fiche déclare (`src/card/method.py`).
 Une piste : commencer au premier process dont toutes les entrées sont
 présentes dans les données. Elle suppose que les colonnes intermédiaires
 portent le nom de la variable qu'elles sont, ce que la nomenclature doit
-établir. La forme exacte, dans la fiche et dans l'appel, reste à
-concevoir. Ni urgent ni bloquant, et indépendant du thésaurus : c'est
-l'objectif qui justifie de ranger toutes les variables de card, entrées
-comprises, dans une seule famille (Lou, 2026-12-07).
+établir. La forme exacte de l'appel reste à concevoir, et la sortie doit
+dire de quelle variable fournie le calcul est parti. Ni urgent ni
+bloquant, et indépendant du thésaurus : c'est l'objectif qui justifie de
+ranger toutes les variables de card, entrées comprises, dans une seule
+famille (Lou, 2026-12-07).
+
+Le même moteur peut éviter de recalculer. Mesuré le 2026-12-08, 91
+fiches sur 226 recopient à l'identique la chaîne d'une autre avant leur
+dernière étape (55 `delta-`, 15 `median-`, 8 `mean-`…), et `allLF`
+existe pour ne calculer qu'une fois les étapes communes de cinq
+variables. Deux voies, qui ne touchent pas aux fiches :
+
+- reprendre en cours de route, quand les données contiennent déjà une
+  variable intermédiaire (ci-dessus)
+- calculer une seule fois les étapes identiques des fiches demandées dans
+  un même appel
+
+Composer les fiches est écarté : une fiche décrit toute sa procédure
+(`dev/decisions.md`).
 
 ## Les trois versions du KGE, chacune dans sa fiche (2026-12-08)
 
@@ -143,6 +154,27 @@ avec le renommage, les fiches étant réécrites de toute façon :
 - des `method` et des libellés qui taisent une part du calcul (`dtFlood`,
   l'opérateur de l'épisode `LF`, le dénominateur de `fQ01A`) ou
   s'écartent de leurs voisins.
+
+## Les copies de chaîne, gardées par un test (2026-12-08)
+
+Une fiche décrit toute sa procédure (`dev/decisions.md`), si bien que 91
+fiches recopient la chaîne d'une autre, et une copie peut s'en écarter
+sans que rien ne le signale. Un test comparera chaque fiche à préfixe
+(`delta-`, `median-`, `mean-`, `alpha-`, `n-`, `rp-`) à sa fiche de
+base, étape par étape, avec ses exceptions écrites et leur raison : les
+`rp-` font passer la colonne de seuil, les niveaux de retour et `BFI` se
+recalculent par période dans les `delta-`. La comparaison faite le
+2026-12-08 trouve deux écarts sans raison :
+
+- `median-tVCN10` met son `max_na_years` sur l'étape de lissage,
+  `tVCN10` sur l'étape annuelle. Même résultat sur les données de test,
+  qui n'ont pas de lacune de dix ans. L'effet sur une vraie lacune n'est
+  pas mesuré.
+- `tVCN10_summer` porte un `is_date` d'étape, que le moteur ignore et que
+  le linter laisse passer.
+
+À faire avant d'appliquer le renommage, qui réécrira les fiches et leurs
+copies.
 
 ## La séparation du débit de base, par année ou sur la chronique (2026-12-08)
 

@@ -1,7 +1,10 @@
 > **Statut : en attente de la nomenclature
 > (`dev/plans/2026-12-06_nomenclature.md`), ouvert le 2026-12-06.** Les
 > étapes 1 et 3 sont à récrire une fois les noms fixés : la famille
-> `input/` disparaît dans `variable/` (`dev/decisions.md`). Les libellés
+> `input/` disparaît dans `variable/` (`dev/decisions.md`), et
+> `inputs.yaml` dans le registre de la nomenclature,
+> `src/card/nomenclature.yaml` (décidé le 2026-12-08, plan de
+> nomenclature, "Ce qui est décidé"). Les libellés
 > relus à l'étape 2 restent valables, sous les nouveaux sigles. Donner au thésaurus des
 > adresses qui ne changeront plus, pour que les modules `get-data-*` du
 > lab puissent citer les grandeurs de card

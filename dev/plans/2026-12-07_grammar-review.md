@@ -1,17 +1,16 @@
-> **Statut : en cours, ouvert le 2026-12-07. Le 2026-12-08, DRIAS et
-> ClimPACT sont lus, les points ouverts ont une proposition, et Lou en a
-> tranché la plupart le même jour (plan de nomenclature, "Ce qui est
-> décidé"). Reste le registre (point 11 des propositions).** Une prise de recul sur la
-> grammaire proposée dans `dev/plans/2026-12-06_nomenclature.md` : ce que
-> font les normes et la recherche, françaises comprises, sur ce qui
-> compte, fractionne ou mesure une durée, et sur la longueur des noms. La
-> recherche est faite, une proposition est écrite, et une partie en est
-> tranchée le 2026-12-07 avec Lou. Les décisions vivent dans "Ce qui est
+> **Statut : terminé le 2026-12-08, ouvert le 2026-12-07.** Une prise de
+> recul sur la grammaire proposée dans
+> `dev/plans/2026-12-06_nomenclature.md` : ce que font les normes et la
+> recherche, françaises comprises, sur ce qui compte, fractionne ou
+> mesure une durée, et sur la longueur des noms. La recherche est faite,
+> DRIAS et ClimPACT compris, chaque point ouvert a reçu une proposition,
+> et Lou les a tous tranchés, le dernier (le registre, point 11 des
+> propositions) le 2026-12-08. Les décisions vivent dans "Ce qui est
 > décidé" du plan de nomenclature, ce fichier porte la recherche, ses
-> sources et ce qui reste ouvert. **Reprendre par "Ce qui reste à faire",
-> en fin de fichier, un sujet à la fois.** Les sections de la proposition
+> sources et la trace des questions. Les sections de la proposition
 > datent d'avant les décisions : en cas d'écart, le plan de nomenclature
-> fait foi. Il reste en place une fois terminé, avec son état ici.
+> fait foi. Il reste en place pour dire pourquoi les règles sont ce
+> qu'elles sont.
 
 # Prendre du recul sur la grammaire
 
@@ -930,11 +929,12 @@ Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
    long épisode, `t` date de l'extrême et `center` retiré, les centiles
    en suffixe (`tBFA-Wal_50p`, `dtBFA-Wal_10p90p`), `v` volume écoulé et
    `vd` volume d'écart au seuil, `BF` seulement grandeur.
-8. [ ] **Les points 5 et 10 du plan de nomenclature**, jamais abordés,
+8. [x] **Les points 5 et 10 du plan de nomenclature**, jamais abordés,
    puis la table de renommage (étape 3 du plan). Les deux points sont
-   proposés le 2026-12-08 ("Proposé en autonomie", points 6 et 11). Le
-   point 5 est tranché par Lou le même jour (la mesure `i`), le registre
-   reste à relire.
+   proposés le 2026-12-08 ("Proposé en autonomie", points 6 et 11), et
+   tranchés par Lou le même jour : la mesure `i`, et le registre,
+   `src/card/nomenclature.yaml`, où `inputs.yaml` se fond. La table de
+   renommage est écrite le même jour.
 
 ### Où reprendre (fin de session du 2026-12-08)
 
@@ -986,7 +986,7 @@ relire par Lou.
 
 Les parts (point 4), les codes établis (point 2) et l'estimateur du
 débit de base (point 7) du plan de nomenclature sont tranchés le
-2026-12-07. Les points 5 et 10 restent à aborder.
+2026-12-07, les points 5 et 10 le 2026-12-08.
 
 ## Sources
 

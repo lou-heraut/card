@@ -216,3 +216,29 @@ seulement de dire ce qu'est la variable. Aucun champ nouveau : un champ
 déjà ce rôle pour les lecteurs (`CLAUDE.md`, "Les trois champs
 humains"). Une fiche sans sœur garde la règle d'avant : une description
 seulement si le `name` ne dit pas tout.
+
+## Une fiche décrit toute sa procédure (2026-12-08)
+
+Une fiche part des séries de base, avec un rôle au besoin (`QJ_obs`), et
+des paramètres, et décrit chaque étape jusqu'à ses sorties : une
+procédure unique, complète et sans ambiguïté (Lou, 2026-12-08). Elle ne
+prend jamais en entrée une variable qu'une autre fiche produit. Son
+identifiant Software Heritage désigne ainsi toute la définition, et sa
+version bouge quand ses sorties changent.
+
+Le prix est connu et accepté. Mesuré le 2026-12-08, 91 fiches sur 226
+recopient à l'identique la chaîne d'une autre avant leur dernière étape
+(55 `delta-`, 15 `median-`, 8 `mean-`…). Composer les fiches,
+`delta-QMNA_H` prenant `QMNA` en entrée, supprimerait ces copies, mais
+une fiche ne dirait plus seule ce qu'elle calcule, sa version ne
+suivrait plus un changement de la fiche dont elle part, et la figure
+comme le `method` devraient en lire deux. Éviter de recalculer est
+l'affaire du moteur, pas des fiches (`ROADMAP.md`, "Repartir d'une
+variable intermédiaire"). Le linter le garde : une entrée doit figurer
+au registre (`inputs.yaml`, puis `nomenclature.yaml`,
+`dev/plans/2026-12-06_nomenclature.md`).
+
+C'est un repère et non une règle définitive (Lou). Il tient tant
+qu'aucun besoin ne demande qu'une fiche parte d'une autre. Si un tel
+besoin vient, le peser contre ce que la dépendance entre fiches coûte à
+la traçabilité, et redire ici ce qui a été choisi.

@@ -6,12 +6,13 @@
 > (`dev/audits/2026-12-06_nomenclature.md`). Les décisions sont dans "Ce
 > qui est décidé", dans l'ordre où elles ont été prises, la recherche qui
 > les fonde dans `dev/plans/2026-12-07_grammar-review.md`. Le 2026-12-08,
-> Lou a relu les propositions de Claude et tranché les points 1 à 10, en
+> Lou a relu les propositions de Claude et tranché les points 1 à 11, en
 > les élargissant : le nom suit la grammaire partout (`VCN10`, `BFI` et
 > `fQ01A` deviennent des notations d'affichage), `p` pour tous les
 > quantiles, les seuils composés entre parenthèses, les abréviations
 > (`LF`, classe d'épisodes que `x` sélectionne), les mesures `n`, `c` et
-> `i`. **Reprendre par les points 11 à 13 de "Proposé en autonomie"**,
+> `i`, puis le registre, où `inputs.yaml` se fond.
+> **Reprendre par les points 12 et 13 de "Proposé en autonomie"**,
 > puis reporter les décisions dans le prototype (`scripts/nomenclature/`),
 > qui ne les suit pas encore : la table de renommage est tenue à la main
 > d'ici là. La section "La proposition" date d'avant ces décisions, et en
@@ -548,8 +549,60 @@ dit en tête, en gras, et renvoie à celle qui la remplace.
   s'appellerait `KGE-Tang`. Les variantes s'écrivent en lettres, un
   nombre après le tiret étant une période de retour. `STD_ratio` reste le
   α de `KGE-Gupta`.
+- Le registre (Lou, 2026-12-08, point 11 des propositions). Le
+  vocabulaire de la grammaire est un fichier de données,
+  `src/card/nomenclature.yaml`, que lisent l'analyseur et le linter. Il
+  fait la paire avec `dev/nomenclature.md`, la règle écrite pour les
+  personnes d'un côté, son vocabulaire lisible par une machine de
+  l'autre. `topics.yaml` classe les variables, `nomenclature.yaml` les
+  nomme, `alignments.yaml` les relie aux autres référentiels. Chaque
+  jeton y a son sens en français et en anglais. Ses sections : les
+  grandeurs, les pas de temps, les statistiques, les mesures, les
+  préfixes, les conditions, les abréviations avec leur forme développée
+  (`LF`), les objets que la grammaire n'écrit pas (`Flood`, `GS` en
+  réserve), les fenêtres (leurs dates, et le but d'une fenêtre
+  hydrologique), les éclatements, les rôles, les variantes, les indices
+  et les paramètres. Restent dehors les phrases des fiches, les codes des
+  autres référentiels, la notation d'affichage (point 13) et la
+  correspondance des anciens noms (`dev/renaming.md`).
+  - Une grandeur dit ce qu'elle est, une mesure ce qu'elle exige. La
+    grandeur porte son unité, une seule fois, son intégration sur un pas
+    de temps (somme ou moyenne), sa grandeur mère si elle est partielle
+    (`Rl` dans `R`), si elle s'écoule, et sa formule si elle est dérivée
+    (`Tr`, `Qr`). La mesure dit ce qu'elle demande : `i` une grandeur qui
+    se somme, `v` une grandeur qui s'écoule, `c` l'une ou l'autre et une
+    condition. Le linter vérifie l'accord. La liste des mesures permises
+    par grandeur, proposée d'abord, obligeait à repasser sur chaque
+    grandeur à chaque mesure nouvelle.
+  - Une variante est une méthode (`BFJ-Wal`, `KGE-Gupta`), une grandeur
+    (`epsilon-R`, `RAT-ETP`) ou un nom de variable (`startxLF-Q10JNA`).
+    Chaque entrée qui prend une variante dit de quelle sorte, et les
+    méthodes ont leur section, avec leur libellé et leur référence.
+  - `inputs.yaml` s'y fond, et le registre ne tient aucune liste
+    d'entrées, être une entrée étant un rôle (`dev/decisions.md`, "Le
+    thésaurus a ses propres adresses"). Les grandeurs portent l'unité,
+    les séries de base (`QJ`, `RJ`, `RlJ`, `RsJ`, `TJ`, `ETPJ`) leurs
+    libellés écrits à la main, les rôles (`obs`, `sim`, `lim`) les leurs,
+    les paramètres (`S` et les six dates de période) leur libellé et leur
+    type. Pour le calcul, `inputs.yaml` ne sert qu'à marquer les dates,
+    que l'extraction confie à stase comme paramètres (`_date_param_cols`,
+    `src/card/extraction.py`). Les données se relient aux fiches par le
+    nom de colonne, sans lui. Le moteur garde la marque des dates, la
+    liaison par nom, `rename=`, les suffixes et les entrées facultatives,
+    et rien ne change dans stase.
+  - Une fiche ne prend que des séries de base, avec un rôle au besoin, et
+    des paramètres : elle décrit toute sa procédure (`dev/decisions.md`).
+    C'est déjà le cas des 226 fiches, mesuré le 2026-12-08, et le linter
+    le garde.
+  - Le thésaurus n'y perd rien. `input/Q` devient `variable/QJ`, comme
+    prévu (`dev/plans/2026-12-06_stable-identifiers.md`). `Q_obs` et
+    `Q_sim` sont des places et non des concepts. La section `inputs`
+    d'`alignments.yaml` se range par grandeur pour ce qui vaut pour elle
+    (I-ADOPT, CF, la phase de `Rl` et `Rs`), par série de base pour ce
+    qui ne vaut que pour la série (le "1 day mean river discharge" de
+    Theia, les codes du SCHAPI).
 
-## Proposé en autonomie le 2026-12-08, relu par Lou (points 1 à 10)
+## Proposé en autonomie le 2026-12-08, relu par Lou (points 1 à 11)
 
 Lou a laissé Claude avancer seul le 2026-12-08, en gardant les doutes
 pour la fin. Ce qui suit n'est pas décidé : chaque point dit d'où il
@@ -685,6 +738,8 @@ vient et ce qui le fonde, avec une confiance, pour être relu et défait un
     le registre porte en plus les abréviations avec leur forme
     développée (`LF`), les objets que la grammaire n'écrit pas (`Flood`,
     `GS`), les mesures `n`, `c`, `i`, et la grandeur dérivée `Tr`.
+    **Tranché par Lou le 2026-12-08** ("Ce qui est décidé"), sous le nom
+    `nomenclature.yaml` et sans liste d'entrées.
 12. **Une question, sans proposition ferme : les identifiants des fiches
     à plusieurs variables** (`dev/audits/2026-12-08_names-and-computations.md`).
     `allLF`, `RA_all` et `RA_ratio` n'ont pas de règle, et `all` change
@@ -1278,6 +1333,10 @@ du corpus convertis et les cas d'extension. Ce qu'il faut y porter :
 - les variantes d'indices en lettres (`epsilon-R`, `RAT-R`, `KGE-Gupta`)
 - la forme développée d'une abréviation, qui demande `Q10JA` (une moyenne
   glissante suivie du grain) et `tx` suivi d'une statistique
+- les registres écrits en dur sortent dans `src/card/nomenclature.yaml`
+  (point 11), que le prototype lit et que le linter lira à
+  l'application, avec les propriétés des grandeurs et ce qu'exige chaque
+  mesure
 
 Puis régénérer la table (`trial.py --table`) et la confronter à la table
 tenue à la main ci-dessus.
