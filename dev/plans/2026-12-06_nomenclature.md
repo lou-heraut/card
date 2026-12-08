@@ -15,8 +15,14 @@
 > l'extrême, `x` le plus long épisode, `v` et `vd` les deux volumes, et le
 > nom est exact sous une notation d'affichage simple. Le même jour, Claude
 > seul a lu DRIAS et ClimPACT, et proposé une réponse aux points restants
-> ("Proposé en autonomie", à relire par Lou). **Reprendre par cette
-> relecture.** La section "La proposition" date pour partie d'avant ces
+> ("Proposé en autonomie", à relire par Lou). Lou l'a relue le
+> 2026-12-08 et a tranché les points 1 à 10, en les élargissant : le nom
+> suit la grammaire partout (`VCN10`, `BFI` et `fQ01A` deviennent des
+> notations), `p` partout, les seuils composés entre parenthèses, les
+> abréviations (`LF`, classe d'épisodes avec `x`), les mesures `n`, `c`
+> et `i`. **Reprendre par les points 11 à 13**, puis reporter les
+> décisions du jour dans le prototype et la table de renommage, qui ne
+> les suivent pas encore. La section "La proposition" date pour partie d'avant ces
 > décisions : en cas d'écart, "Ce qui est décidé" fait foi. La norme en vigueur reste `dev/nomenclature.md`
 > jusqu'à sa révision. Ce fichier reste en place une fois terminé, avec
 > son état ici.
@@ -279,6 +285,252 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   `delta-vBFA-Wal_H`), et le déficit des basses eaux s'écrit
   `vdLF-VCN10`. `vQA` serait le `Vtotal` de l'OMM. Un débit de base moyen
   annuel, en m³/s, serait une autre fiche, `BFA-Wal`.
+- Le nom suit la grammaire partout où elle sait l'écrire, et le code
+  établi devient la notation d'affichage (Lou, 2026-12-08, en relisant le
+  point 1 des propositions, qui s'en trouve élargi). Les codes de l'ETCCDI
+  l'étaient depuis le 2026-12-07, ceux du Sandre restaient des noms par
+  exception. Le SCHAPI a fait ce choix : HydroPortail affiche
+  `Q3J-N (VCN3)` et `QM-N (QMNA)`, la grammaire d'abord
+  (`dev/plans/2026-08-14_thesaurus.md`). La moyenne glissante du débit
+  s'écrit comme celle de la pluie (`R5J`) : `VC10` devient `Q10J`,
+  `VCN10` devient `Q10JNA`, `VCX3` devient `Q3JXA`, et de même
+  `tQ10JNA`, `Q10JNA-5`, `startLF-Q10JNA`, `max-Q10JNA`,
+  `mean-Q10J_yearday`. Le `A` sous-entendu de `VCN10` sort de la règle du
+  grain. `BFI-Wal` devient `fBF-Wal`, la part du débit de base dans le
+  débit sur la chronique, comme `fRl`, et son `I` ne se lit plus comme
+  l'instantané. Une part ou un nombre de jours écrit sa condition,
+  opérateur compris : `fQ01A` compte les jours où le débit est strictement
+  au-dessus du seuil (`src/card/functions/fdc.py`), et la forme de ce
+  seuil suit le point 2 des propositions. `VCN10`, `BFI` et `fQ01A`
+  deviennent des notations d'affichage (forme au point 13).
+- Tous les quantiles sont des centiles, au sens du non-dépassement, et
+  s'écrivent avec `p` (Lou, 2026-12-08). C'est le sens de la norme
+  d'Oberlin (`Pq`, du minimum en `P0` au maximum en `P100`), du SCHAPI
+  (`QJ0,1` pour le débit dépassé 90 % du temps) et de DRIAS (`TXQ90`).
+  `Q90` devient `Q10p`, `Q10A` devient `Q90pA`, `Q50` devient `Q50p`.
+  L'habitude hydrologique, dépassé n % du temps, reste dans la notation
+  d'affichage (`Q90`) et dans les phrases des fiches (R3 de
+  `dev/nomenclature.md`). Le `p` est obligatoire : un nombre nu se lirait
+  au sens hydrologique, celui que garde l'affichage. Avec lui, un nombre
+  dit toujours ce qu'il compte, `p` un centile, `J` ou `H` une fenêtre,
+  `mm` ou `C` un seuil. Seule la période de retour reste nue, derrière
+  son tiret (`QMNA-5`, le `QM-N(5)` du SCHAPI). Le `p` ôte aussi à `Q10J`
+  sa ressemblance avec un quantile, la raison du refus du 2026-12-06.
+- Ces deux décisions remplacent le sens des quantiles par discipline et
+  le nom `VC10` (2026-12-06), "VCN10 reste" et `BFI` comme nom
+  (2026-12-07), et le `fQ01A` inchangé des mêmes jours. Le prototype et
+  la table de renommage les suivront à la fin de la relecture.
+- Le seuil d'une condition, quand ce n'est pas une valeur, est le nom
+  d'une variable, grandeur comprise, pour toutes les grandeurs (Lou,
+  2026-12-08, point 2 des propositions) : `fQA_gtQ99p` (aujourd'hui
+  `fQ01A`), `fTxA_gtTx90p`, `dtRA_gtR99p`, et `cRA_gtR90pA` pour un
+  centile pris dans l'année même. La forme courte (`_gt90p`) ne servait
+  qu'aux centiles de la même grandeur, pour un ou deux caractères. Le
+  seuil nommé est la colonne que la fiche calcule. Un seuil qui porte
+  lui-même un préfixe ou un suffixe n'a pas encore d'écriture, mesuré le
+  2026-12-08 sur une copie du prototype : `mean-QA` et `QMNA` sont
+  refusés, le `-5` de `QMNA-5` se lirait comme la période de retour de
+  toute la variable, `_yearday` après `Tx90p` porte sur toute la variable
+  sans erreur, et `R95p_ge1mm` fait deux conditions. Ces seuils composés
+  se reprennent avec le point 3 des propositions, et s'écrivent entre
+  parenthèses (plus bas).
+- La période de retour reste un nombre sans lettre après son tiret
+  (`QMNA-5`), comme au Sandre (`QMNA5`) et au SCHAPI (`QM-N(5)`) (Lou,
+  2026-12-08, pour l'instant). Le tiret la marque : après lui, des lettres
+  disent une variante, des chiffres une période de retour. La période de
+  retour s'écrit des deux côtés, et la position dit le sens du calcul :
+  derrière, le niveau pour une période donnée (`QMNA-5`), devant, la
+  période pour un seuil donné (`rp-`). Une lettre (`-5rp`) aurait alourdi
+  chaque niveau de retour pour un seul cas, la période de retour d'un
+  seuil, qui relève des seuils composés. Avec le seuil zéro (`fQ_le0`),
+  ce sont les deux nombres sans lettre de la grammaire.
+- Les jours qui entrent dans un centile s'écrivent (Lou, 2026-12-08,
+  point 3 des propositions). Sans autre mention, un centile se prend sur
+  tous les jours de la série, comme chez DRIAS et dans card aujourd'hui.
+  Une condition qui suit le centile restreint les jours qui y entrent :
+  `R95p_ge1mm` est le centile des seuls jours d'au moins 1 mm, celui du
+  `R95pTOT` de l'ETCCDI. `_yearday` donne un centile par jour
+  calendaire : `Tx90p_yearday`, 365 valeurs, est le seuil du `TX90p` de
+  l'ETCCDI, ce que son code ne dit pas. Ce que les sources traitent
+  comme une option d'un même indice reste de la procédure, écrite à côté
+  de la notation : la période de base (1961-1990), la fenêtre de 5 jours
+  autour de chaque jour calendaire (un paramètre chez xclim et chez
+  icclim), une suite sèche qui passe d'une année à l'autre (une option de
+  climdex.pcic), le cumul sur cinq jours finissant ou centré. Ce que les
+  sources nomment autrement est une définition, et entre dans le nom. Un
+  indice de l'ETCCDI à centile n'est donc la notation que d'une variable
+  qui prend son centile de la même façon. L'écriture de ces centiles
+  comme seuils d'une condition est la question des seuils composés.
+- Un seuil composé s'écrit entre parenthèses (Lou, 2026-12-08). Un seuil
+  qui porte un préfixe ou un suffixe se délimite :
+  `fTxA_gt(Tx90p_yearday)` (le `TX90p` de l'ETCCDI), `RA_gt(R95p_ge1mm)`,
+  `dtTxA_gt(Tx90p_yearday)_ge6J` (le `WSDI`), `dtQA_lt(QMNA-5)`,
+  `dtQA_lt(mean-QA)`. Un seuil simple reste sans parenthèses
+  (`fQA_gtQ99p`), et des parenthèses autour de lui sont refusées. C'est
+  l'écriture de la lignée de card : Oberlin note `m(v)`, `s(v)`,
+  `Fs(QJXH)` (`dev/references/oberlin-1994.md`), le SCHAPI `QM-N(5)` et
+  `QJ(Min)`. La seule voie trouvée sans symbole faisait aller le seuil
+  jusqu'au bout du nom. Le sens y dépendait de la position : un
+  `_summer` ajouté à la fin changeait le seuil et non la variable, et
+  stase ajoute lui-même le mois ou la saison à la fin des colonnes
+  (`src/stase/extraction.py`). Éprouvé le 2026-12-08 sur une copie du
+  prototype mise aux décisions du jour : les 487 noms du corpus et les
+  cas d'extension se lisent. Un nom à parenthèses passe dans un lien du
+  site, une fiche YAML, une colonne pandas et une adresse du thésaurus,
+  et demande des guillemets dans un terminal. En réserve, aucune fiche
+  n'en ayant besoin aujourd'hui.
+- Un nom du registre est ce que la grammaire ne sait pas écrire, ou une
+  abréviation (Lou, 2026-12-08). Une abréviation est définie par sa forme
+  développée, que le registre écrit et que la machine connaît, et la
+  forme longue est refusée comme doublon. Elle se justifie quand elle
+  remplace un morceau de nom répété dans une famille de variables, et que
+  la forme développée est longue, quelle que soit la discipline. `LF` en
+  est une : `startLF-Q10JNA_summer` abrège
+  `startxQ10JA_le(max-Q10JNA_summer)_summer`. Elle a un paramètre (le
+  minimum annuel), cinq mesures, des fenêtres et des préfixes, et la
+  fenêtre s'y écrit une fois pour l'épisode et pour son seuil. Sa forme
+  développée demande deux règles que la grammaire n'a pas encore, à
+  écrire avec le registre : une moyenne glissante suivie du grain
+  (`Q10JA`), et `tx` suivi d'une statistique, la date de l'extrême dans
+  le plus long épisode. `CDD` et `CWD` ne passent pas le test : forme
+  développée courte (`dtxRA_lt1mm`), une seule mesure d'usage, et `CDD`
+  désigne des degrés-jours chez DRIAS. Cela remplace "un registre ne
+  nomme que ce que la grammaire ne sait pas écrire" du 2026-12-07, une
+  généralisation de Claude que Lou n'avait pas posée comme règle.
+- Le nombre d'épisodes est une mesure, `n`, collée (Lou, 2026-12-08,
+  après la projection sur les épisodes du climat,
+  `dev/plans/2026-12-07_grammar-review.md`) : `nTxA_gt30C_ge3J`, le
+  `hot_spell_frequency` de xclim, `nRA_lt1mm_ge5J`. C'est la mesure de
+  base des sources (`*_frequency` chez xclim, `HWN` chez ClimPACT, les
+  vagues que compte Météo-France), et card n'en avait pas. Le préfixe
+  `n-` compte les années sur la chronique (`n-QJXA-10`) : le même geste à
+  deux niveaux, la position dit lequel, comme `rp-` et `-5`. `nx` est
+  refusé, le plus long épisode étant un seul.
+- Une abréviation ne contient que sa condition, et la sélection d'un
+  épisode s'écrit dans le nom (Lou, 2026-12-08). `LF` désigne tous les
+  épisodes de l'année où la moyenne glissante reste sous son seuil,
+  rebonds compris, et `x` choisit le plus long, comme pour une suite
+  sèche : `startxLF-Q10JNA`, `endxLF-Q10JNA`, `dtxLF-Q10JNA`,
+  `txLF-Q10JNA` (la date du minimum dans le plus long épisode, aujourd'hui
+  `centerLF`), `vdxLF-Q10JNA`. Sans `x`, la mesure porte sur tous les
+  épisodes : `nLF-Q10JNA` compte les épisodes sous le seuil, donc les
+  rebonds d'étiage, et `dtLF-Q10JNA` les jours sous le seuil dans
+  l'année. Le code sépare déjà les deux : `apply_threshold` reçoit la
+  condition d'un côté, la sélection de l'autre, et les 46 appels des
+  fiches `LF` écrivent `select: longest` (`src/card/functions/threshold.py`).
+  `dtLF-Q10JNA` se calcule avec `select: all`, `nLF` demande d'ajouter le
+  nombre d'épisodes à la fonction. Un objet du registre que la grammaire
+  n'écrit pas porte toute sa définition, sélection comprise : `Flood`,
+  l'épisode qui contient le maximum annuel du débit rapide, et `GS`, la
+  saison de croissance. Les vagues de chaleur et de froid (`HW`, `CW`),
+  abréviations à variantes comme `LF`, et `GS` sont en réserve : "vague
+  de chaleur" recouvre au moins six définitions, et leurs variantes se
+  conçoivent avec la première fiche qui en a besoin. Les épisodes à seuil
+  fixe s'écrivent par la grammaire, en noms courts, sans abréviation.
+  Cela remplace, le jour même, "l'objet de l'année se mesure sans `x`",
+  qui laissait `LF` sans `x` et `HW` avec ou sans.
+- La durée minimale d'un épisode est une condition dont l'unité est le
+  jour (Lou, 2026-12-08, point 8 des propositions) : `_ge3J`. Elle porte
+  sur les épisodes, quand les autres conditions portent sur les valeurs
+  de chaque jour, et elle s'écrit après la condition sur les valeurs, à
+  cette seule place : `dtTxA_gt30C_ge3J` compte les jours des épisodes
+  d'au moins 3 jours au-dessus de 30 °C, `nTxA_gt30C_ge3J` ces épisodes,
+  `TxA_gt30C_ge3J` la moyenne des `Tx` de leurs jours,
+  `dtTxA_gt(Tx90p_yearday)_ge6J` le `WSDI`. Une seule condition sur les
+  valeurs, au plus une durée, et un seuil qui porte un suffixe entre
+  parenthèses : la règle se lit sans ambiguïté. Le prototype accepte
+  encore l'ordre inverse et refuse la durée sur un agrégat, à corriger.
+- La part d'un cumul tombée les jours retenus est une mesure, `c`,
+  contribution (Lou, 2026-12-08, point 4 des propositions). C'est le mot
+  de ClimPACT (`R95pTOT`, "Contribution from very wet days"), et il se lit
+  dans les deux langues. `f` suivi d'une condition reste la part du
+  temps : `fRA_gtR95p` est la part des jours, `cRA_gtR95p` la part de la
+  pluie. Le `PFL90` de DRIAS, qui le nomme "Fraction", est `cRA_gtR90pA`,
+  le dénominateur étant la pluie de tous les jours de la période. `c`
+  demande une condition, et vaut pour ce qui se cumule ou s'écoule
+  (`cQA_gtQ90p`, la part du volume écoulé pendant les hautes eaux), pas
+  pour une température. Le dénominateur de l'ETCCDI, probablement les
+  seuls jours humides, est à vérifier avant d'en faire une notation.
+- La moyenne par jour d'une grandeur qui se cumule est une mesure, `i`,
+  intensité (Lou, 2026-12-08, points 5 et 6 des propositions) : le cumul
+  divisé par le nombre de jours retenus. `iRA` est le `PAV` de DRIAS, en
+  mm/j, `iRA_ge1mm` son `PINT` et le `SDII` de l'ETCCDI ("simple daily
+  intensity index"). Refusée sur une grandeur qui se moyenne sur le pas
+  de temps (`iQA` est `QA`). Les intermédiaires `RA-mean`, `RSA-mean_DJF`
+  … et `ET0A`, que lisent `epsilon_R`, `epsilon_R_season`, `RAT_R` et
+  `RAT_ET0`, deviennent `iRA`, `iRS_DJF` … et `iETPA`, sans changer de
+  valeur. Les fondre dans `RA` et `ETPA`, recommandé le 2026-12-06,
+  aurait changé le calcul : un cumul (`nansum_strict`) additionne les
+  jours présents, et une année à 3 % de lacunes perdrait jusqu'à 3 % de
+  son cumul, que l'élasticité lirait comme une variation. Cela remplace
+  le point 5 des "autres points" de la proposition.
+- Les étiages à seuil fixe s'écrivent par la grammaire (Lou,
+  2026-12-08, point 7 des propositions) : `startxQA_ltQ30p`,
+  `dtxQA_ltQ30p`, `nQA_ltQ30p`, `dtQA_ltQ30p`. `LF` abrège une condition
+  précise, la moyenne glissante sous le plus grand de ses minimums
+  annuels, et un seuil fixe n'y entre pas. Ces noms sont courts et ne
+  passent pas le test d'une abréviation. La classification les réunit
+  aux `LF`, pas le nom.
+- L'amplitude thermique du jour, `Tx − Tn`, est une grandeur dérivée du
+  registre, `Tr`, comme le `DTR` de l'ETCCDI ("daily temperature range")
+  (Lou, 2026-12-08, point 9 des propositions) : `TrA` (le `TRAV` de
+  DRIAS), `TrM` (le `DTR`). DRIAS emploie `TR` à la fois pour les nuits
+  tropicales et dans `TRAV`, mais `Tr` est une grandeur et non un code.
+  `Ta` se lirait `T` suivi de `A`. En réserve, avec `GS`, aucune fiche
+  n'ayant `Tx` ni `Tn`.
+- L'écriture, point 10 des propositions (Lou, 2026-12-08). Le `J` de
+  `TnJ` et `TxJ` reste : `n` dit quelle valeur du jour, `J` une valeur
+  par jour, et `TnJXA` se lit comme `QJXA`. L'ordre des morceaux d'un nom
+  est fixé : préfixe, mesure et son `x`, cœur, variante, période de
+  retour, conditions (la valeur puis la durée), rôle, fenêtre ou
+  découpage (`median-txLF-Q10JNA_winter`, `dtTxS_gt30C_ge3J_JJA`).
+  L'élasticité et le test de robustesse prennent la grandeur de
+  référence en variante, comme l'indice de ε_R : `epsilon_R` devient
+  `epsilon-R`, `epsilon_T` `epsilon-T`, `RAT_R` `RAT-R`, `RAT_T`
+  `RAT-T`, `RAT_ET0` `RAT-ETP`. Les autres noms d'indices restent
+  (`KGE`, `NSE` et leurs voisins, `Bias`, `STD_ratio`, `QR_ratio`, `CR`,
+  `a-FDC`, `FDC_p`, `FDC_Q`), lus en entier par le registre. Vérifié le
+  même jour sur les fonctions (`src/card/functions/`) : chaque indice a
+  une définition et une seule dans le corpus. Trois sont exposés à des
+  variantes publiées, sans rien à changer aujourd'hui :
+  - `KGE` est celui de Gupta et al. (2009). Le code a déjà le `KGE'` de
+    Kling et al. (2012), le rapport des coefficients de variation
+    (`KGE(method=2)`), et la littérature un `KGE''` (Tang et al., 2021).
+    Le jour où l'un entre, aucun n'est le membre par défaut, et la
+    variante s'écrit en lettres, un nombre après le tiret étant une
+    période de retour (`KGE-2012` se lirait "de retour 2012 ans").
+  - `epsilon-R` est l'estimateur non paramétrique de Sankarasubramanian
+    et al. (2001). Un autre estimateur demanderait une seconde variante,
+    que la grammaire n'a pas : coller alors la grandeur (`epsilonR`), ou
+    permettre deux variantes.
+  - `a-FDC` prend la pente entre 33 et 66 % sur les logarithmes décimaux
+    (sa description le dit). D'autres bornes et le logarithme népérien
+    existent probablement dans la littérature, non vérifié.
+- `KGE` prend sa variante dès maintenant (Lou, 2026-12-08) : `KGE-Gupta`
+  et `KGEsqrt-Gupta`, la seconde définition étant déjà dans le code. Les
+  définitions sont vérifiées le même jour sur la documentation de
+  hydroGOF, qui donne formules et références : celle de Gupta et al.
+  (2009, Journal of Hydrology 377, 80-91,
+  https://doi.org/10.1016/j.jhydrol.2009.08.003), r, α le rapport des
+  écarts-types, β le rapport des moyennes, version par défaut de
+  hydroGOF, est exactement `KGE(method=1)` ; celle de Kling et al.
+  (2012, Journal of Hydrology 424, 264-277,
+  https://doi.org/10.1016/j.jhydrol.2012.01.011), γ le rapport des
+  coefficients de variation à la place de α, est `KGE(method=2)`
+  (`src/card/functions/performance.py`). Elle s'appellerait `KGE-Kling`.
+  Celle de Tang et al. (2021) est lue dans l'article le même jour
+  (Journal of Climate 34(16), 6493-6511,
+  https://doi.org/10.1175/JCLI-D-21-0067.1, section 3d, équation 5) :
+  KGE'' = 1 − √((r − 1)² + (α − 1)² + β²), α le rapport des écarts-types
+  comme en 2009, et β = (μsim − μobs)/σobs, un écart des moyennes rapporté
+  à l'écart-type observé, qui vaut 0 et non 1 quand il est parfait. La
+  raison donnée : éviter les valeurs aberrantes quand la moyenne observée
+  est proche de zéro (stations sèches, températures proches de 0 °C).
+  hydroGOF le décrit juste dans son texte, et faux dans sa formule
+  commune, qui garde (β − 1)². card ne la calcule pas, et elle
+  s'appellerait `KGE-Tang`. Les variantes s'écrivent en lettres, un
+  nombre après le tiret étant une période de retour. `STD_ratio` reste le
+  α de `KGE-Gupta`.
 
 ## Proposé en autonomie le 2026-12-08, à relire par Lou
 
@@ -298,7 +550,9 @@ vient et ce qui le fonde, avec une confiance, pour être relu et défait un
    refusées. `fQ01A` peut rester la notation d'affichage. Si Lou le
    confirme, cela remplace "inchangé" pour `fQ01A` dans les décisions du
    2026-12-06 et 07, et l'écriture `fTx90pA` du faux ami des centiles,
-   qui devient `fTxA_gtTx90p`. Confiance élevée.
+   qui devient `fTxA_gtTx90p`. Confiance élevée. **Tranché par Lou le
+   2026-12-08, et élargi** à `VCN10`, à `BFI` et au sens des quantiles
+   ("Ce qui est décidé").
 2. **Le seuil d'une condition, quand ce n'est pas une valeur, est le nom
    d'une variable de la même grandeur** : `_ltQ90`, `_gtTx90p`,
    `_gtR95p`. Le 2026-12-07, le débit écrivait sa grandeur (`_ltQ90`) et
@@ -309,6 +563,8 @@ vient et ce qui le fonde, avec une confiance, pour être relu et défait un
    l'année même (`cRA_gtR90pA`, le `PFL90`). Le nom s'allonge
    (`fTxA_gtTx90p`, 12 caractères). Cela remplace le seuil sans grandeur
    (`_gt90p`) des 27 indices de la prise de recul. Confiance moyenne.
+   **Tranché par Lou le 2026-12-08** ("Ce qui est décidé"), avec `p`
+   partout (`_gtQ99p`).
 3. **La population d'un centile ne se tait pas** (Lou, 2026-12-08, "aucune
    règle tacite"). Sans autre mention, un centile se prend sur tous les
    jours de la série, comme chez DRIAS. Une condition qui suit le centile
@@ -329,6 +585,11 @@ vient et ce qui le fonde, avec une confiance, pour être relu et défait un
    indice de l'ETCCDI à centile n'est donc pas une notation d'une
    variable de card qui prend le sien autrement, une note de portée peut
    dire l'écart. Confiance élevée sur la règle, la forme est réservée.
+   À reprendre avec lui : les seuils composés, qui portent un préfixe ou
+   un suffixe (`mean-QA`, `QMNA-5`, `Tx90p_yearday`, `R95p_ge1mm`),
+   relevés le 2026-12-08 ("Ce qui est décidé", le seuil d'une condition).
+   **Tranché par Lou le 2026-12-08** pour la règle ("Ce qui est
+   décidé"), et les seuils composés s'écrivent entre parenthèses.
 4. **La mesure `c`, contribution au cumul** : la part du cumul de la
    période tombée les jours retenus. `cRA_gtR95p`, et le `PFL90` de
    DRIAS, `cRA_gtR90pA`. `f` ne convient pas, une condition après lui
@@ -340,12 +601,14 @@ vient et ce qui le fonde, avec une confiance, pour être relu et défait un
    `R95pTOT`, dont la formule n'a pas été lue : il est probable qu'il
    divise par la pluie des seuls jours humides, à vérifier avant d'en
    faire une notation. Confiance élevée sur le besoin d'un jeton, moyenne
-   sur la lettre.
+   sur la lettre. **Tranché par Lou le 2026-12-08** ("Ce qui est
+   décidé"), étendu aux débits.
 5. **La mesure `i`, intensité** : la moyenne par jour d'une grandeur qui
    se cumule, cumul divisé par le nombre de jours retenus. `iRA` est le
    `PAV` de DRIAS (en mm/jour), `iRA_ge1mm` son `PINT` et le `SDII` de
    l'ETCCDI ("simple daily intensity index"). Refusée sur une grandeur
    qui s'intègre par moyenne, `iQA` étant `QA`. Confiance moyenne.
+   **Tranché par Lou le 2026-12-08** ("Ce qui est décidé").
 6. **Le point 5 en découle autrement que recommandé.** `RA-mean`,
    `RSA-mean` et `ET0A` sont des moyennes annuelles ou saisonnières
    d'une grandeur qui se cumule : `iRA`, `iRS`, `iETPA`, sans changer de
@@ -354,12 +617,15 @@ vient et ce qui le fonde, avec une confiance, pour être relu et défait un
    zéro, et une année à 3 % de lacunes perdrait jusqu'à 3 % de son cumul,
    un écart que l'élasticité et le test de robustesse lisent comme une
    variation. La moyenne n'a pas ce biais. Confiance moyenne.
+   **Tranché par Lou le 2026-12-08** ("Ce qui est décidé").
 7. **Le point 2 de la prise de recul, les étiages à seuil fixe** : la
    forme grammaticale, `startxQA_ltQ70`. Le nom ne classe pas (point 1),
    et un registre ne nomme que ce que la grammaire ne sait pas écrire :
    `startLF-Q70` est donc refusé. `LF` garde le seul seuil que la
    grammaire n'écrit pas, le maximum des `VCN10`. Confiance élevée, la
    conséquence de deux règles décidées.
+   **Tranché par Lou le 2026-12-08** ("Ce qui est décidé"), avec `p`
+   partout (`startxQA_ltQ30p`).
 8. **Les jours pris dans des épisodes d'une longueur minimale** (notion 6,
    `WSDI`, `CSDI`) : une condition en jours sur la longueur de l'épisode,
    `_ge6J`, le `J` des fenêtres glissantes (`R5J`). `dtTxA_gtTx90p_ge6J`
@@ -368,12 +634,15 @@ vient et ce qui le fonde, avec une confiance, pour être relu et défait un
    journalières : c'est une exception à la règle du grain du 2026-12-08
    ("une condition porte toujours sur les valeurs journalières"), à
    écrire comme telle si elle est retenue. Réservé, aucune fiche.
-   Confiance faible.
+   Confiance faible. **Tranché par Lou le 2026-12-08** ("Ce qui est
+   décidé").
 9. **L'amplitude thermique du jour**, `Tx − Tn`, est une grandeur à
    déclarer, `Tr` (le `TR` de `TRAV` chez DRIAS) : `TrA`, `TrM` (le `DTR`
    de l'ETCCDI). La saison de croissance (`GSL`) est un épisode du
    registre, `GS`, et sa durée `dtGS`. Réservés. Confiance faible sur les
-   lettres.
+   lettres. `GS` est mis en réserve le 2026-12-08 ("Ce qui est décidé",
+   l'abréviation et la sélection). `Tr` **tranché par Lou le
+   2026-12-08** ("Ce qui est décidé").
 10. **Le reste du point 6 de la prise de recul.** Le `J` de `TnJ` et
     `TxJ` reste, chaque série de base portant son pas de temps (`QJ`,
     `TJ`) et `TnJXA` se lisant comme `QJXA`. `Flood` est réglé depuis le
@@ -383,6 +652,8 @@ vient et ce qui le fonde, avec une confiance, pour être relu et défait un
     qu'une machine vérifie" interdit qu'il s'y lise. Les empilements
     suivent l'ordre des suffixes (`median-tLF-VCN10_winter`). Confiance
     moyenne.
+    **Tranché par Lou le 2026-12-08** ("Ce qui est décidé"), avec
+    `epsilon-R` et `RAT-R`.
 11. **Le point 10, le registre** : un fichier à côté de `topics.yaml`,
     `src/card/registry.yaml`, lu par l'analyseur et par le linter. Ses
     sections : les grandeurs (libellés, unité, intégration par somme ou

@@ -21,9 +21,11 @@ ou mesure une durée, et sur la longueur des noms :
 `dev/plans/2026-12-07_grammar-review.md`. La recherche est faite, une
 partie de la proposition est tranchée (2026-12-07 et 08). Le 2026-12-08,
 Claude seul a lu DRIAS et ClimPACT, proposé une réponse à chaque point
-ouvert, mis le prototype à jour et écrit la table de renommage. Reprendre
-par la relecture de Lou, section "Proposé en autonomie" du plan de
-nomenclature, puis la révision de `dev/nomenclature.md` et l'application.
+ouvert, mis le prototype à jour et écrit la table de renommage. Lou a
+relu les points 1 à 10 le même jour ("Ce qui est décidé" du plan).
+Reprendre par les points 11 à 13 de "Proposé en autonomie", puis le
+report dans le prototype et la table, la révision de
+`dev/nomenclature.md` et l'application.
 
 ## Des adresses stables pour le thésaurus (attend la nomenclature)
 
@@ -47,6 +49,26 @@ concevoir. Ni urgent ni bloquant, et indépendant du thésaurus : c'est
 l'objectif qui justifie de ranger toutes les variables de card, entrées
 comprises, dans une seule famille (Lou, 2026-12-07).
 
+## Les trois versions du KGE, chacune dans sa fiche (2026-12-08)
+
+Demandé par Lou. Les trois versions sont vérifiées sur leurs sources
+(`dev/plans/2026-12-06_nomenclature.md`, "Ce qui est décidé", le KGE) :
+Gupta et al. (2009), Kling et al. (2012), Tang et al. (2021). card
+calcule les deux premières (`KGE(method=…)`,
+`src/card/functions/performance.py`), et seule la première a une fiche.
+
+- ajouter le calcul de 2021 à `KGE`, avec ses références et un test
+- quatre fiches : `KGE-Kling`, `KGE-Tang`, `KGEsqrt-Kling`,
+  `KGEsqrt-Tang`, `KGE` et `KGEsqrt` devenant `KGE-Gupta` et
+  `KGEsqrt-Gupta` avec le renommage
+- leurs descriptions guident le choix (`dev/decisions.md`, "La
+  description guide le choix") : ce que Kling et al. reprochent au α de
+  2009, les pièges relevés par Santos et al. (2018), la valeur que le KGE
+  donne au débit moyen (Knoben et al., 2019), sources lues avant
+  d'écrire, textes relus par Lou en une passe
+
+Après la relecture de la nomenclature.
+
 ## Le seuil de lacunes, à repenser (2026-12-07)
 
 Soulevé par Lou en choisissant `mean-QM_month`, le régime mensuel
@@ -55,7 +77,23 @@ calculé en deux étapes. Un fait pour commencer : sur un pas mensuel, le
 fait 3,2 %, et stase écarte une case dont la part de lacunes dépasse le
 seuil (`_napct > NApct_lim`, `src/stase/extraction.py`). Un mois auquel
 manque un seul jour est donc écarté, dans `QMNA` comme dans `QM_month`.
-Rien n'est décidé, et ce n'est pas urgent.
+Un second fait, relevé le 2026-12-08 : un cumul (`RA`, `ETPA`, par
+`nansum_strict`, `src/card/functions/aggregation.py`) additionne les
+jours présents, si bien qu'une année admise à 3 % de lacunes perd jusqu'à
+3 % de son cumul sans que rien ne le signale. Une moyenne par jour n'a
+pas ce biais. Rien n'est décidé, et ce n'est pas urgent.
+
+## Le début d'année appliqué manque aux métadonnées (2026-12-08)
+
+Soulevé par Lou pendant la nomenclature. Le début de l'année
+hydrologique est de la procédure et reste hors du nom
+(`dev/plans/2026-12-06_nomenclature.md`, "Ce qu'un nom doit tenir"),
+donc la sortie doit le porter. Aujourd'hui, les métadonnées recopient la
+`sampling_period` déclarée par la fiche, et non celle passée à
+`extract(sampling_period=...)` : `_meta_frame` ne la reçoit pas
+(`src/card/extraction.py`). Une sortie calculée en début fixe
+(`"preferred"`, protocole MAKAHO) se décrit donc comme adaptative. La
+même question vaudra pour toute procédure hors du nom.
 
 ## Deux libellés qui ne disent pas le calcul (2026-12-07)
 
@@ -105,6 +143,14 @@ avec le renommage, les fiches étant réécrites de toute façon :
 - des `method` et des libellés qui taisent une part du calcul (`dtFlood`,
   l'opérateur de l'épisode `LF`, le dénominateur de `fQ01A`) ou
   s'écartent de leurs voisins.
+
+## La docstring d'`apply_threshold` décrit mal `select` (2026-12-08)
+
+Elle annonce qu'un `select` numérique est "a target duration". Le code
+choisit l'épisode qui contient cette valeur
+(`src/card/functions/threshold.py`, `if select_val in X[p]`), et c'est
+ainsi que `dtFlood` retient l'épisode du maximum annuel
+(`select: dQXA`). Corriger la docstring.
 
 ## La séparation du débit de base, par année ou sur la chronique (2026-12-08)
 
@@ -248,9 +294,18 @@ même lieu.
 
 **La bibliographie** ancre une fiche standardisée sur son article :
 identifiants climdex/ETCCDI (RCXA1 ↔ RX1day, RCXA5 ↔ RX5day,
-dtCDDA ↔ CDD, dtCWDA ↔ CWD...). **À retravailler avec le système de
-biblio scientifique existant de l'utilisateur** (ne pas inventer un
-format de citation avant d'avoir vu le sien).
+dtCDDA ↔ CDD, dtCWDA ↔ CWD...). **Les citations s'écrivent dans le
+style de HAL** (Lou, 2026-12-08) : "Pierre Nicolle, Vazken Andréassian,
+… et al.. Technical note: RAT … Hydrology and Earth System Sciences,
+2021, 25 (9), pp.5013-5027.", tel que l'API de HAL le donne
+(`citationFull_s`). Le champ `source` d'une fiche devient une liste de
+références, chacune avec sa citation et son DOI, pour que le renvoi soit
+net. Mesuré le 2026-12-08 : 35 fiches citent 9 textes, dans des styles
+qui ne s'accordent pas (capitales, guillemets français, DOI tantôt là,
+tantôt non), et Sankarasubramanian et al. y sont datés de 1991 dans 4
+fiches, pour 2001 (Water Resources Research 37, comme le dit la
+docstring d'`elasticity`). Chantier à part, après la relecture de la
+nomenclature : le format, le linter, le catalogue, l'export SKOS.
 
 **La notation officielle du SCHAPI est alignée depuis le 2026-08-14**,
 pour quinze variables et une grandeur d'entrée. Comment c'est fait, ce
@@ -528,6 +583,15 @@ basses et hautes eaux de débit.
 - **Rc** (vrai coefficient de ruissellement adimensionnel) :
   86,4 × ΣQ/ΣR / S, avec la surface S en colonne constante d'entrée
   (déjà au registre inputs.yaml) ;
+- **le nombre d'étiages par an** (`nLF-Q10JNA`) et **la durée des
+  remontées entre deux étiages**, idées de Lou du 2026-12-08. La première
+  demande d'ajouter le nombre d'épisodes à `apply_threshold`
+- **indices climatiques de température** : gel, jours d'été, nuits
+  tropicales, vagues de chaleur et de froid demandent `Tx` et `Tn` en
+  entrée, que card n'a pas. Les degrés-jours et la saison de croissance
+  se calculent sur la température moyenne. Ce que les sources mesurent,
+  et comment la grammaire l'écrit :
+  `dev/plans/2026-12-07_grammar-review.md`, "Les épisodes du climat"
 - **durées cumulées de dépassement** (jours/an, famille DC d'Oberlin,
   préfixe dt) si le besoin se confirme ;
 - fiches personnelles de l'utilisateur (en local via copy_cards puis

@@ -197,7 +197,9 @@ deux niveaux ne sont pas un doublon, c'est le service rendu.
   toute l'information : « Minimum annuel du débit journalier » se suffit,
   « Début des écoulements lents » appelle « Date à laquelle 10 % du cumul
   annuel du débit de base sont atteints ». Mesuré le 2026-08-03, c'est
-  déjà le rôle qu'elle tient dans le corpus.
+  déjà le rôle qu'elle tient dans le corpus. Une variable qui a des
+  définitions sœurs dit en plus ce qui l'en distingue, ses forces et ses
+  limites, sources à l'appui (`dev/decisions.md`).
 - **`method`** : le process d'agrégation, étape par étape, avec la
   nomenclature et les paramètres précis. Une phrase par colonne produite.
 

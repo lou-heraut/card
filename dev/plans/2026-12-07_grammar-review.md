@@ -1,6 +1,7 @@
 > **Statut : en cours, ouvert le 2026-12-07. Le 2026-12-08, DRIAS et
-> ClimPACT sont lus, et les points ouverts ont une proposition à relire
-> par Lou (plan de nomenclature, "Proposé en autonomie").** Une prise de recul sur la
+> ClimPACT sont lus, les points ouverts ont une proposition, et Lou en a
+> tranché la plupart le même jour (plan de nomenclature, "Ce qui est
+> décidé"). Reste le registre (point 11 des propositions).** Une prise de recul sur la
 > grammaire proposée dans `dev/plans/2026-12-06_nomenclature.md` : ce que
 > font les normes et la recherche, françaises comprises, sur ce qui
 > compte, fractionne ou mesure une durée, et sur la longueur des noms. La
@@ -754,6 +755,94 @@ Le tableau emploie le code `CWD` pour deux indices, la plus longue suite
 de jours humides (n° 46) et la durée des vagues de froid (n° 61). Un code
 n'a de sens que dans sa source, même au sein d'une seule.
 
+## Les épisodes du climat (2026-12-08)
+
+Demandé par Lou en voyant l'abréviation `HW` (plan de nomenclature, "Ce
+qui est décidé", les abréviations) : se projeter dans les variables
+climatiques qui existent, et dans ce que card pourrait ajouter. Lu le
+2026-12-08 : la liste des indicateurs de xclim (un tiers de la page, les
+familles d'épisodes du domaine `atmos`, celles marquées "résumé" à
+vérifier), la page des indices de ClimPACT, et les pages de Météo-France
+sur la vague de chaleur, la canicule et la vague de froid (sources).
+
+**Les mesures d'un épisode**, d'une source à l'autre :
+
+```
+mesure                         xclim                ClimPACT     card
+nombre d'épisodes              *_frequency          HWN          rien
+jours pris dans les épisodes   *_total_length       HWF, WSDI    dt, sans durée minimale
+durée du plus long             *_max_length         HWD          dtx
+durée moyenne                  *_mean_length        EHF-HWMD     rien
+début, fin, durée d'une saison *_season_start …     GSL          start, end, dt
+la grandeur sur les jours      hot_spell_max_       HWM, HWA     rien
+retenus                        magnitude
+```
+
+Météo-France compte ses vagues (54 vagues de chaleur et 46 vagues de
+froid depuis 1947) et donne pour chacune ses dates, sa durée et
+l'indicateur le plus haut atteint.
+
+**"Vague de chaleur" recouvre au moins six définitions.**
+
+- ClimPACT : "3 or more days where TX > 90th percentile", d'après
+  Perkins et Alexander (2013), comptée sur l'été (mai à septembre dans
+  l'hémisphère nord). Une variante sur `Tn`, une autre sur le facteur
+  d'excès de chaleur (Nairn et Fawcett, 2015).
+- L'ETCCDI (`WSDI`) : au moins 6 jours au-dessus du centile 90 du jour
+  calendaire.
+- xclim : `heat_wave_*`, `Tn` > 22 °C et `Tx` > 30 °C ensemble pendant au
+  moins 3 jours. `hot_spell_*`, `Tx` > 30 °C pendant au moins 3 jours.
+  `heat_spell_*`, sur des moyennes glissantes de 3 jours.
+- DRIAS (`TXHWD`) : `Tx` au moins 5 °C au-dessus de la normale du jour,
+  plus de 5 jours.
+- Météo-France : l'indicateur thermique national, moyenne des `Tn` et `Tx`
+  de 30 stations. Une vague commence s'il atteint 25,3 °C un jour et
+  23,4 °C au moins 3 jours, et finit quand il passe sous 23,4 °C plus de
+  deux jours ou sous 22,4 °C un seul (l'article et le glossaire
+  diffèrent sur le nombre de jours de la fin). La canicule est
+  départementale, sur des moyennes de 3 jours des `Tn` et des `Tx`, à
+  seuils par département. La vague de froid : l'indicateur au moins une
+  fois sous −2 °C, pas durablement au-dessus de 0,9 °C, interrompue
+  au-dessus de 2,2 °C.
+
+La page de ClimPACT n'a pas d'indice de vague de froid, seulement `CSDI`.
+
+**Ce que la grammaire écrit, avec deux ajouts.** Une mesure du nombre
+d'épisodes, et la condition de durée minimale (point 8 des propositions,
+`_ge3J`) permise aussi sur un agrégat restreint. Sur des seuils fixes,
+les noms restent courts :
+
+```
+xclim                                     card
+hot_spell_frequency (Tx > 30 °C, ≥ 3 j)   nTxA_gt30C_ge3J
+hot_spell_total_length                    dtTxA_gt30C_ge3J
+maximum_consecutive_warm_days (Tx > 25)   dtxTxA_gt25C
+maximum_consecutive_dry_days (CDD)        dtxRA_lt1mm
+suites sèches d'au moins 5 jours          nRA_lt1mm_ge5J
+moyenne des Tx des jours de ces vagues    TxA_gt30C_ge3J
+```
+
+**Où une abréviation se justifie** (le test du 2026-12-08) :
+
+- les saisons à règle de début et de fin : la saison de croissance
+  (`GSL`), les saisons de gel et hors gel, la saison des pluies de xclim.
+  Un objet par an, comme `LF`
+- les vagues à seuil composé ou multiple : `WSDI` et `CSDI` (29
+  caractères développés), la vague de ClimPACT, celle de xclim (deux
+  grandeurs à la fois), celle de Météo-France (trois seuils), le facteur
+  d'excès de chaleur. `HW` serait une abréviation à variantes, comme `LF`
+
+**Deux sortes d'objets.** L'objet de l'année se mesure sans `x` : `LF`,
+défini comme le plus long épisode sous le seuil, `Flood`, la crue du
+maximum annuel, `GS`, la saison de croissance. Une classe d'épisodes en
+compte plusieurs par an, et se mesure par leur nombre, leurs jours, le
+plus long.
+
+**card aujourd'hui**, côté climat : des températures moyennes, des cumuls
+et des jours de pluie, les suites sèches et humides, la part de neige,
+l'ETP. Aucune fiche sur `Tx` ou `Tn`, donc ni gel, ni jours d'été, ni
+vagues.
+
 ## Ce qui reste à faire, dans l'ordre
 
 Fait le 2026-12-07 : la pratique française (DRIAS, Météo-France, le
@@ -904,6 +993,15 @@ entier.
   `tn_i_sup_egal_0_degre.png`, dont l'image dit `TN_i ≤ 0°C`,
   `precipitations_moyennes_jours_pluvieux.png`,
   `degre_jours_chauffage.png`).
+- **Météo-France**, "Canicule, pic ou vague de chaleur : quelles
+  différences ?",
+  https://meteofrance.com/meteo-a-z/canicule-pic-ou-vague-de-chaleur-quelles-differences,
+  "Qu'est-ce qu'une vague de froid ?",
+  https://meteofrance.com/meteo-a-z/quest-ce-quune-vague-de-froid, et le
+  glossaire, https://meteofrance.com/meteo-a-z/glossaire, lus le
+  2026-12-08. L'indicateur thermique national et ses seuils, la canicule
+  départementale (IBM, sans la table des seuils), le décompte des vagues
+  depuis 1947. Le document de méthode de l'indicateur n'a pas été trouvé.
 - **SCHAPI**, "Données et noms des variables",
   https://hydro.eaufrance.fr/aide/donnees-et-noms-des-variables, et
   "Listing non exhaustif des analyses statistiques en hydrologie
@@ -969,6 +1067,10 @@ entier.
   négatif (`TNltm2`, lu dans son titre "TN below -2 °C"), `p` pour un centile pris comme seuil, `t` pour la
   valeur du centile (`TX95t`). `HWN` nombre de vagues de chaleur, `HWF`
   nombre de jours qui y participent, `HWD` longueur de la plus longue.
+  Relue le 2026-12-08 pour les vagues : `Tx90-HWN` "3 or more days where
+  TX > 90th percentile" sur l'été, `HWM` la température moyenne des
+  vagues, `HWA` le pic de la plus chaude, les variantes `Tn90` et `EHF`.
+  Pas d'indice de vague de froid sur la page.
 - **ISO 80000-1:2022**, annexe A "Terms in names for physical
   quantities". Sa structure est vérifiée sur la table des matières du
   projet ISO/DIS 80000-1 (A.2 "Coefficients, factors", A.3 "Parameters,
@@ -1001,7 +1103,20 @@ entier.
   https://github.com/DOI-USGS/EflowStats/blob/main/docs/Reference_Manual_EflowStats.md.
 - **xclim**, liste des indicateurs,
   https://xclim.readthedocs.io/en/stable/user_api/indicator_list.html,
-  lue en partie.
+  lue en partie, puis le 2026-12-08 sur un tiers de la page : les
+  familles d'épisodes du domaine `atmos` (`heat_wave_*`, `hot_spell_*`,
+  `heat_spell_*`, `maximum_consecutive_*`, `freezethaw_spell_*`,
+  `frost_season_length`, `frost_free_season_*`, `growing_season_*`,
+  `rain_season`), signatures lues dans la page. `cold_spell_*`,
+  `warm_spell_duration_index`, `dry_spell_*` et `wet_spell_*` ne sont lus
+  que dans un résumé, à vérifier. Les collections `icclim`, `anuclim` et
+  les domaines `land` et `seaIce` ne sont pas lus.
+- **Perkins et Alexander (2013)**, "On the measurement of heat waves", J.
+  Climate 26, 4500-4517, https://doi.org/10.1175/JCLI-D-12-00383.1, cité
+  par ClimPACT pour ses vagues de chaleur, pas lu.
+- **Nairn et Fawcett (2015)**, "The excess heat factor: a metric for
+  heatwave intensity and its use in classifying heatwave severity",
+  https://doi.org/10.3390/ijerph120100227, cité par ClimPACT, pas lu.
 - **Addor et al. (2017), CAMELS**, HESS 21, 5293-5313,
   https://hess.copernicus.org/articles/21/5293/2017/, tableaux 2 et 3,
   lus dans le texte XML de l'article, puis le PDF le 2026-12-08.

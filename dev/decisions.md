@@ -202,3 +202,17 @@ croiser. C'est pourquoi elles portent un nom et non leurs mois
 (`dev/plans/2026-12-06_nomenclature.md`, "Deux sortes de fenêtres").
 Changer leurs dates changerait les valeurs de toutes les fiches de
 basses eaux qui les emploient, et la raison d'être des fenêtres.
+
+## La description guide le choix entre des définitions sœurs (2026-12-08)
+
+Quand une notion a plusieurs définitions dans le corpus (les versions du
+KGE, les méthodes du débit de base `-Wal` et `-LH`, les variantes de
+l'étiage `LF`), la description de chacune dit ce qui la distingue des
+autres, à quoi elle sert, ses forces et ses limites, et laquelle fait
+référence, chaque affirmation avec sa source (Lou, 2026-12-08). Le but
+de la description est de guider l'utilisateur vers le meilleur choix, pas
+seulement de dire ce qu'est la variable. Aucun champ nouveau : un champ
+"usage" serait vide pour presque toutes les fiches, et la description a
+déjà ce rôle pour les lecteurs (`CLAUDE.md`, "Les trois champs
+humains"). Une fiche sans sœur garde la règle d'avant : une description
+seulement si le `name` ne dit pas tout.
