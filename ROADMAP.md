@@ -19,8 +19,10 @@ le 2026-12-08. La recherche qui fonde les règles, pratiques françaises
 comprises, est dans `dev/plans/2026-12-07_grammar-review.md`.
 L'application est suivie dans
 `dev/plans/2026-12-08_nomenclature-application.md` : la cohérence des
-décisions et les gardes sur `main`, puis l'application sur une branche
-tant que card-api n'est pas prêt. Les fiches qui regroupent des
+décisions et les gardes sur `main` (faites le 2026-12-08), puis
+l'application sur la branche `nomenclature`, fusionnée quand card-api
+et card4r sont prêts. **Le plan à jour est sur cette branche**, qui
+porte déjà deux corrections de calcul et le nouveau format des fiches. Les fiches qui regroupent des
 variables (`allLF`, `RA_all`…) se retirent avec le renommage (Lou,
 2026-12-08).
 
