@@ -166,9 +166,10 @@ station S001 des données de test, `dtRA50mm` rend une lacune pour 122
 années sur 132, `dtRMA20mm_month` pour 921 mois. Une moyenne, une
 médiane ou une tendance de ces séries ne voient que les années qui ont un
 événement. Treize fiches sont touchées, sans doute comme dans le paquet
-R. La proposition et la mesure :
-`dev/plans/2026-12-08_nomenclature-application.md`, "Doutes". Un
-changement de calcul, donc une décision de Lou.
+R. Lou a décidé le 2026-12-08 qu'un compte ou une durée vaut 0 quand la
+case a des données, comme le font climdex.pcic et xclim. La correction
+se fait sur la branche `nomenclature`, avec ses sources
+(`dev/plans/2026-12-08_nomenclature-application.md`, B1 et journal).
 
 ## Ce que l'état des lieux du 2026-12-08 demande en plus
 

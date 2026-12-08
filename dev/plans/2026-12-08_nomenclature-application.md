@@ -2,13 +2,14 @@
 > la nomenclature décidée dans `dev/plans/2026-12-06_nomenclature.md`
 > ("Ce qui est décidé"), dans l'ordre, avec ce qui garde chaque étape.
 > **État au soir du 2026-12-08** : phase A faite et poussée sur `main`
-> (CI vert), B1 et B2 faites sur la branche `nomenclature`, poussée.
-> **Reprendre par B5, puis B3** (ce que B3 a relevé dit pourquoi cet
-> ordre), après avoir présenté à Lou ce que "Doutes" attend encore de
-> lui : sa réponse sur le compte qui rend une lacune et sur la variante
-> de `LF`, réexpliqués le soir même, le nom de `BFM` sur les propositions
-> écrites, et les trois lignes de la table au cas par cas. Le compte et
-> `BFM` changent B1 et la table : les régler avant B3. Les décisions
+> (CI vert). Sur la branche `nomenclature`, poussée, B2 est faite, et
+> B1 attend sa troisième correction, le compte qui vaut 0, décidée par
+> Lou le soir même. Deux points restent dans "Doutes" : `BFM`, que Lou
+> veut régler sur le fond avant le nom, et la variante de `LF`, où il
+> est proposé de retirer une règle. **Reprendre par B5 et la troisième
+> correction de B1**, qui ne dépendent ni de l'un ni de l'autre, puis B3
+> une fois `BFM` réglé (ce que B3 a relevé dit pourquoi B5 vient
+> avant). Les décisions
 > vivent dans le plan de nomenclature et dans `dev/nomenclature.md`,
 > révisé à l'étape A5. Ce fichier porte
 > l'ordre du travail, ce qu'il a mesuré et les doutes à remonter à Lou.
@@ -93,12 +94,17 @@ Rien ici ne change ce que calcule le paquet.
 
 ### B. Sur la branche `nomenclature` : l'application
 
-- [x] **B1. Les corrections de calcul, sous les anciens noms**, une par
+- [ ] **B1. Les corrections de calcul, sous les anciens noms**, une par
   commit, chacune avec ses références re-figées, sa trace dans
   `dev/r-origin.md` et la version majeure de ses fiches : les dates du
   débit de base devant une lacune
   (`dev/audits/2026-12-08_names-and-computations.md`), puis `vLF` qui
-  devient un déficit (`ROADMAP.md`, "Deux libellés").
+  devient un déficit (`ROADMAP.md`, "Deux libellés"), toutes deux
+  faites. Reste la troisième, décidée le 2026-12-08 (journal) : un
+  compte ou une durée vaut 0 quand la case a des données et qu'aucun
+  jour ne passe le seuil (`apply_threshold`,
+  `src/card/functions/threshold.py`), sur les treize fiches relevées en
+  A7. Une date reste une lacune.
 - [x] **B2. Le format, sans changer un nom.** `variable` passe dans
   `meta.global`, `alt_variable` entre dans `meta.en` et `meta.fr`,
   `meta.global` vient sous `id`, la table de métadonnées porte une
@@ -183,8 +189,8 @@ Le partage des étapes communes, les adresses stables
 ## Doutes à remonter à Lou
 
 Rempli au fil du travail. Un doute levé en chemin sort d'ici et va dans
-le journal, avec ce qui l'a levé. Réponses de Lou le 2026-12-08 au soir,
-chacune notée sous son point.
+le journal, avec ce qui l'a levé. Ceux que Lou a tranchés le 2026-12-08
+y sont.
 
 - **`BFM`, l'indice, se lit aussi comme le débit de base mensuel.** Avec
   sa méthode, `BFM-Wal` est à la fois la magnitude du débit de base
@@ -194,77 +200,61 @@ chacune notée sous son point.
   bien que le débit de base mensuel n'a plus d'écriture. D'ici là,
   `tests/test_nomenclature.py` tient la collision comme exception connue
   (`KNOWN_OVERLAPS`).
-  **Lou : renommer, sur des propositions à trancher avec la prochaine
-  session.** Ce qui fonde le choix, cherché le 2026-12-08 :
-  - le nom "baseflow magnitude" désigne deux calculs selon les sources :
-    l'écart brut entre maximum et minimum du régime annuel, en mm, dans
-    la boîte à outils TOSSH (`BaseflowMagnitude`,
-    https://tosshtoolbox.github.io/TOSSH/p2_signatures.html), et l'écart
-    relatif, sans unité, dans le paquet R hsa d'Ivan Horner
-    (`baseflow_regime_magnitude`, sur un régime lissé sur n jours,
-    https://rdrr.io/github/IvanHeriver/hsa-R-package/man/baseflow_regime_magnitude.html),
-    d'où vient celui de card. Aucun article ne l'introduit, à vérifier
-    encore dans Tallaksen et van Lanen (2004), que cite la fiche
-  - ce que calcule card : `(max − min) / max` du régime moyen journalier
-    du débit de base, `mean-BFJ-Wal_yearday`, sans lissage. Une réduction
-    sur un éclatement, que la grammaire ne sait pas écrire (comme le
-    `QME` d'Oberlin) : ce reste un indice
-  - les propositions, un nom d'indice que la grammaire ne lit pas, la
-    lettre qui suit `BF` n'étant pas un pas de temps :
-    - `BFamp-Wal`, l'amplitude relative du régime, ce que dit le calcul.
-      Recommandé : le mot dit la chose, et il ne reprend pas
-      "magnitude", qui chez TOSSH est un écart brut
-    - `BFmag-Wal`, plus proche du nom d'aujourd'hui et de hsa, mais qui
-      laisse croire au calcul de TOSSH
-    - garder `BFM-Wal` et laisser le débit de base mensuel sans écriture,
-      déconseillé : la règle 5 est ce qui permet de lire tout nom sans
-      ambiguïté
-  - dans tous les cas, `BFM` devient sa notation d'affichage, et la
-    description dit l'écart avec TOSSH, sources à l'appui
-    (`dev/decisions.md`, "La description guide le choix")
-- **Un compte rend une lacune au lieu de 0** quand rien ne passe le
-  seuil, mesuré en A7. `apply_threshold` avec `what: length` rend NaN
-  quand aucun jour ne remplit la condition (`src/card/functions/threshold.py`,
-  et `test_apply_threshold_no_event_is_nan` le fige), là où
-  `exceedance_frequency` rend bien 0. Sur la station S001, `dtRA50mm`
-  rend une lacune pour 122 années sur 132, `dtRMA20mm_month` pour 921
-  mois, et `n-QJXA-10_H` pour l'horizon H1. Une moyenne, une médiane ou
-  une tendance de ces séries ne voient que les années qui ont un
-  événement. Treize fiches sont touchées (les `dtR*mm*`, `dtCDD*`,
-  `dtCWD*`, `n-`), sans doute comme dans le paquet R. Recommandé : un
-  compte vaut 0 quand la case a des données et qu'aucun jour ne passe le
-  seuil, une date reste une lacune. Changement de calcul, arbitré par
-  Lou (R6), qui trouverait sa place en B1.
-  **Lou n'a pas vu le souci : réexpliqué le 2026-12-08 au soir, par un
-  exemple (une année complète sans jour de 50 mm compte 0 jour, et card
-  la rend comme une année sans données). En attente de sa réponse.**
-- **Trois lignes de la table que Lou n'a pas tranchées**, conséquences
-  de "aucune méthode par défaut" (2026-12-07). **Lou : au cas par cas.**
-  - `BFM-Wal` : le point `BFM` ci-dessus
-  - `QrJ-Wal` (aujourd'hui `dQ`), le débit rapide, débit moins débit de
-    base de Wallingford, intermédiaire de `dtFlood` seulement.
-    Recommandé : garder la variante, la règle même qui donne `BFJ-Wal`,
-    que Lou a tranchée ; elle dit quel débit de base a été retranché
-  - `dtFlood-Wal` : `Flood` est un objet du registre, qui porte toute sa
-    définition. Deux voies : la méthode du débit rapide en variante
-    (`dtFlood-Wal`, une crue sur le débit rapide de Lyne et Hollick
-    serait `dtFlood-LH`), ou dans la définition de l'objet (`dtFlood`, et
-    une autre définition demanderait un autre objet). Recommandé : la
-    variante, comme pour le débit de base ; confiance moyenne
-- **Quatre règles de Claude** (relecture A6). **Lou, le 2026-12-08** :
-  - la période de retour vaut au moins 2 ans : **confirmé**
-  - la variante de `LF` est le minimum annuel d'un débit journalier ou
-    d'une moyenne glissante, `QMNA` refusé : **pas compris, réexpliqué
-    le soir même, en attente**
-  - la durée minimale ne s'écrit qu'avec `_ge` : **accepté** ("pourquoi
-    pas"), après avoir demandé où elle sert : dans les indices du climat
-    à venir, aucune fiche ne l'employant aujourd'hui
-  - le zéro s'écrit avec l'unité de seuil de la grandeur : **accepté**,
-    si cela suit mieux les pratiques et éclaircit
-- **Pousser `main`** : Lou laisse Claude en décider. Poussé le
-  2026-12-08 (phase A, aucun changement de résultat), après avoir aligné
-  la tolérance des empreintes sur celle des résultats de référence, que
-  le CI éprouve déjà.
+  **Lou, le 2026-12-08 : renommer, mais régler d'abord le fond.** Si ce
+  que card calcule n'était pas la magnitude de la source, la fiche ne
+  devrait pas s'appeler ainsi, quel que soit le nom. Cherché le soir
+  même :
+  - la signature vient de la thèse d'Ivan Horner (2020, Université
+    Grenoble Alpes, aujourd'hui INRAE RiverLy), seule référence que
+    TOSSH donne pour la sienne. Le texte de la thèse n'est pas lu, HAL
+    refusant les accès automatiques (tel-02928272)
+  - la présentation tirée de la thèse à l'EGU 2020 (Branger, Horner,
+    Marçais, Caballero et Braud, "Diagnostic of a regional distributed
+    hydrological model through hydrological signatures", diapositive 8,
+    https://presentations.copernicus.org/EGU2020/EGU2020-7416_presentation.pdf)
+    écrit `BFmag = (BFmax − BFmin) / BFmax`, sur un débit de base extrait
+    par l'algorithme de Gustard, les minimums lissés de Wallingford
+  - le paquet R de Horner, hsa, calcule la même chose
+    (`baseflow_regime_magnitude`,
+    https://rdrr.io/github/IvanHeriver/hsa-R-package/src/R/baseflow.R) :
+    l'écart au maximum, rapporté au maximum, du régime journalier moyen,
+    lissé sur `n` jours avec `n = 1` par défaut, donc sans lissage. C'est
+    le calcul de card à l'identique, que la fonction R d'origine dit
+    "sans lissage" (`get_BFM`, `CARD-R/R/baseflow.R`). La version
+    précédente de ce point disait le régime de hsa lissé, c'était
+    inexact
+  - TOSSH cite Horner (2020) mais calcule l'écart brut, sans le diviser,
+    en mm (`sig_BaseflowMagnitude.m`,
+    https://raw.githubusercontent.com/TOSSHtoolbox/TOSSH/master/TOSSH_code/signature_functions/sig_BaseflowMagnitude.m).
+    C'est TOSSH qui s'écarte de sa source, et non card
+  - la fiche cite Tallaksen et van Lanen (2004), repris de la fiche R
+    (`CARD-R/inst/__all__/Flow/Baseflow/criteria/BFM.R`). Le livre n'est
+    pas lu ici, et ni TOSSH ni hsa ne le citent pour cette signature
+  - ce que calcule card reste une réduction sur un éclatement
+    (`mean-BFJ-Wal_yearday`), que la grammaire ne sait pas écrire, comme
+    le `QME` d'Oberlin : c'est un indice
+
+  Proposé à Lou : le calcul et le nom anglais tiennent, c'est la fiche
+  qui est à reprendre. Sa source devient Horner (2020), et sa description
+  dit l'écart avec la signature de même nom de TOSSH (`dev/decisions.md`,
+  "La description guide le choix"). Pour le nom, `BFmag-Wal` reprend la
+  notation de la source, `BFamp-Wal` serait un jeton que personne
+  n'emploie. Recommandé : `BFmag-Wal`, avec `BFM` en notation
+  d'affichage. En attente de Lou.
+- **La variante de `LF`, limitée au minimum annuel d'un débit journalier
+  ou d'une moyenne glissante, `QMNA` refusé** (règle de Claude, relecture
+  A6). **Lou, le 2026-12-08 : "oui, mais"**, avec la crainte d'une fausse
+  contrainte. La règle vise un cas particulier, et un autre indicateur
+  qui ne devrait pas y entrer, sous un autre nom, passerait quand même.
+  Ce qu'en pense Claude : l'analyseur refuse deux sortes de noms, ceux
+  qui se lisent de deux façons et ceux qui doublent un autre nom
+  (`tLF-Q10JNA` est `tQ10JNA`, `_gt2J` est `_ge3J`). `LF-QMNA` n'est ni
+  l'un ni l'autre, il se lit d'une seule façon, avec des épisodes comptés
+  en mois. Le refuser est un jugement de sens, qui revient à qui écrit
+  une fiche, et non à la grammaire. Proposé : retirer la restriction, la
+  variante étant un minimum annuel quelconque et la série comparée celle
+  dont il est le minimum. Aucune fiche ne change, les 35 noms `LF` de la
+  table prenant tous `Q10JNA`. En attente de Lou.
 
 ## Journal
 
@@ -391,3 +381,32 @@ chacune notée sous son point.
   d'`alt_variable`, jusqu'à B8. Hors de card, `variable_en` est lu par
   card-api (`src/card_api/main.py`) et par un test de card4r : à dire
   dans leurs messages (B9).
+- 2026-12-08, au soir, les réponses de Lou et ce qui les fonde :
+  - **un compte vaut 0** quand la case a des données et qu'aucun jour ne
+    passe le seuil, une date reste une lacune. Lou l'accepte si c'est la
+    pratique de la climatologie, et elle l'est. L'ETCCDI définit
+    `R10mm` comme un nombre de jours et `CDD` comme la plus longue suite
+    (https://etccdi.pacificclimate.org/list_27_indices.shtml).
+    climdex.pcic, qui calcule ces indices, rend 0 : une somme qui écarte
+    les lacunes (`number.days.op.threshold`) et le maximum des longueurs
+    de suite (`spell.length.max`, tous deux dans `R/threshold_utils.R`,
+    https://github.com/pacificclimate/climdex.pcic). Il ne met une
+    lacune que sur une année de plus de 15 jours manquants, ou dont un
+    mois en a plus de 3. xclim 1.0.1 aussi : "If there are no runs (but
+    the data is valid), returns 0" (`xclim/compute/run_length.py`). Le
+    seuil de lacunes de la fiche tient le rôle de ce masque. C'est la
+    troisième correction de B1
+  - **la méthode du débit de base s'écrit en variante partout où elle
+    joue**, `QrJ-Wal` et `dtFlood-Wal` compris, puisque les deux méthodes
+    de card sont légitimes. Ce sont les deux que proposent TOSSH (`UKIH`
+    et `Lyne_Hollick`, `sig_BaseflowMagnitude.m`) et hsa
+    (`baseflow_Gustard`, `baseflow_LyneHollick`). La table les écrivait
+    déjà ainsi
+  - des quatre règles de Claude relevées en A6 : la période de retour
+    d'au moins 2 ans est confirmée, la durée minimale en `_ge` seulement
+    et le zéro écrit avec l'unité de seuil sont acceptés. La quatrième,
+    la variante de `LF`, reste dans "Doutes"
+  - pousser `main` : laissé à Claude, poussé le 2026-12-08 (phase A,
+    aucun changement de résultat), après avoir aligné la tolérance des
+    empreintes sur celle des résultats de référence, que le CI éprouve
+    déjà
