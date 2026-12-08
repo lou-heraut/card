@@ -69,7 +69,10 @@ Indépendants de la nomenclature.
   étiage selon l'OMM (WMO-No. 1029, section 8). Douze fiches emploient la
   fonction : version majeure, résultats de référence re-figés, rupture de
   parité avec R consignée dans `dev/r-origin.md`, version publiée le jour
-  même.
+  même. Confirmé le 2026-12-08 après vérification : le volume écoulé
+  pendant l'épisode n'est un indice publié nulle part (recherche en
+  anglais et en français), il ne devient donc pas une fiche à part. Le
+  nom suit la nomenclature, `vdLF-VCN10`.
 - `startBF`, `centerBF`, `dtBF`, `delta-startBF` et `delta-centerBF`
   portent le libellé anglais de leurs voisines de `LF` ("Start of low
   flows"…). Le français les distingue, "écoulements lents" et "basses
