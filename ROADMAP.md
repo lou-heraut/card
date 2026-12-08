@@ -19,8 +19,11 @@ une partie est tranchée. Avant la suite, une prise de recul et de la
 recherche, pratiques françaises comprises, sur ce qui compte, fractionne
 ou mesure une durée, et sur la longueur des noms :
 `dev/plans/2026-12-07_grammar-review.md`. La recherche est faite, une
-partie de la proposition est tranchée (2026-12-07 et 08), et la prise de recul
-liste ce qui reste ouvert, à prendre un sujet à la fois.
+partie de la proposition est tranchée (2026-12-07 et 08). Le 2026-12-08,
+Claude seul a lu DRIAS et ClimPACT, proposé une réponse à chaque point
+ouvert, mis le prototype à jour et écrit la table de renommage. Reprendre
+par la relecture de Lou, section "Proposé en autonomie" du plan de
+nomenclature, puis la révision de `dev/nomenclature.md` et l'application.
 
 ## Des adresses stables pour le thésaurus (attend la nomenclature)
 
