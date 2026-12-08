@@ -13,10 +13,11 @@
 > (`LF`, classe d'épisodes que `x` sélectionne), les mesures `n`, `c` et
 > `i`, puis le registre, où `inputs.yaml` se fond, le retrait des
 > fiches qui regroupent des variables, et `alt_variable`, la notation
-> d'affichage. **Reprendre par le report des décisions dans le
-> prototype** (`scripts/nomenclature/`, "Ce que le prototype doit
-> reprendre"), qui ne les suit pas encore : la table de renommage est
-> tenue à la main d'ici là. La section "La proposition" date d'avant ces
+> d'affichage. **L'application est suivie dans
+> `dev/plans/2026-12-08_nomenclature-application.md`**, à reprendre là,
+> en commençant par le report des décisions dans le prototype
+> (`scripts/nomenclature/`, "Ce que le prototype doit reprendre"). La
+> section "La proposition" date d'avant ces
 > décisions, et en cas d'écart "Ce qui est décidé" fait foi. La norme en
 > vigueur reste `dev/nomenclature.md` jusqu'à sa révision. Ce fichier
 > reste en place une fois terminé, avec son état ici.
@@ -603,7 +604,9 @@ dit en tête, en gras, et renvoie à celle qui la remplace.
     (I-ADOPT, CF, la phase de `Rl` et `Rs`), par série de base pour ce
     qui ne vaut que pour la série (le "1 day mean river discharge" de
     Theia, les codes du SCHAPI).
-- Les fiches qui regroupent des variables distinctes disparaissent (Lou,
+- **Complété le 2026-12-08** : le retrait n'attend pas le partage des
+  étapes (plus bas).
+  Les fiches qui regroupent des variables distinctes disparaissent (Lou,
   2026-12-08, point 12 des propositions) : `allLF`, `allLF_summer`,
   `allLF_winter`, `median-allLF`, `delta-allLF_H`,
   `delta-allLF_summer_H`, `delta-allLF_winter_H`, `RA_all` et
@@ -694,6 +697,13 @@ dit en tête, en gras, et renvoie à celle qui la remplace.
   sorties non. Le paquet coupe une version le jour où le renommage est
   livré, comme toute rupture de sorties (`CHANGELOG.md`, "Versions, en
   cinq phrases").
+- L'ordre de l'application (Lou, 2026-12-08, après l'état des lieux du
+  soir). Les regroupements se retirent avec le renommage, sans attendre
+  que l'extraction calcule une seule fois les étapes communes : ce
+  partage vient après, et c'est l'étape qui inquiète le plus Lou, pas un
+  préalable. L'application se fait sur une branche, fusionnée quand
+  card-api et card4r sont prêts. Suivi :
+  `dev/plans/2026-12-08_nomenclature-application.md`.
 
 ## Proposé en autonomie le 2026-12-08, relu par Lou (points 1 à 13)
 

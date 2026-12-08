@@ -1,0 +1,132 @@
+> **Statut : en cours, ouvert le 2026-12-08.** Les étapes qui appliquent
+> la nomenclature décidée dans `dev/plans/2026-12-06_nomenclature.md`
+> ("Ce qui est décidé"), dans l'ordre, avec ce qui garde chaque étape.
+> **Reprendre par la première case non cochée** de "Les étapes". Les
+> décisions vivent dans le plan de nomenclature, puis dans
+> `dev/nomenclature.md` une fois révisé (étape A5). Ce fichier porte
+> l'ordre du travail, ce qu'il a mesuré et les doutes à remonter à Lou.
+> Il reste en place une fois terminé, avec son état ici.
+
+# Appliquer la nomenclature
+
+## Ce que Lou a fixé pour l'application (2026-12-08)
+
+- Les fiches qui regroupent des variables (`allLF` et ses six
+  déclinaisons, `RA_all`, `RA_ratio`) se retirent avec le renommage, sans
+  attendre que l'extraction partage les étapes communes. Le partage vient
+  après (`ROADMAP.md`, "Ne rien calculer deux fois"). C'est l'étape qui
+  inquiète le plus Lou, pas un préalable. D'ici là, un appel qui demande
+  les cinq fiches de l'étiage calcule cinq fois les mêmes étapes.
+- L'application se fait sur une branche, `nomenclature`, fusionnée dans
+  `main` quand card-api et card4r sont prêts à lire les nouveaux noms. La
+  production suit `main` (`CHANGELOG.md`, "Versions, en cinq phrases").
+- Claude avance seul et remonte à la fin les doutes qu'il n'a pas pu
+  lever. Des tests plus nombreux, même petits, pour couvrir le plus de
+  cas possible.
+
+## Les règles de ce travail
+
+1. **Un commit ne fait qu'une sorte de changement.** Des valeurs changent
+   sous les anciens noms, ou des noms changent à valeurs identiques, ou
+   le format des fiches change sans rien d'autre. C'est ce qui permet de
+   prouver chaque étape : un renommage se vérifie en retrouvant les mêmes
+   valeurs à travers la table.
+2. **Les valeurs de toutes les fiches sont gardées avant le premier
+   changement.** Mesuré le 2026-12-08 : les résultats de référence du CI
+   ne tiennent que 18 fiches sur 226 (`tests/data/py_golden/`), les
+   autres ne sont comparées au paquet R que par un script hors CI
+   (`tests/run_py_corpus.py`). Le corpus entier se calcule en 52 s sur
+   une station des données de test, pour 785 000 valeurs : trop pour
+   des fichiers de référence complets, assez pour des empreintes par
+   colonne (étape A7).
+3. **`make check` avant chaque commit**, et ce fichier mis à jour dans le
+   même commit : la case cochée, ce qui a été mesuré.
+4. **Ce qui sera publié est relu par Lou en une passe**, présenté en
+   entier : les sens des jetons du registre, les notations d'affichage
+   françaises, les libellés réécrits. Jusque-là, ce sont des brouillons
+   marqués comme tels.
+
+## Les étapes
+
+### A. Sur `main` : la cohérence des décisions et les gardes
+
+Rien ici ne change ce que calcule le paquet.
+
+- [x] **A1. La feuille de route réparée, ce plan ouvert.** Le commit
+  589a466 avait coupé la section des adresses stables au milieu d'un mot.
+- [ ] **A2. Le registre, `src/card/nomenclature.yaml`.** Le vocabulaire
+  de la grammaire, sorti du prototype, avec les sections du point 11. Les
+  sens en français et en anglais y sont des brouillons jusqu'à l'étape
+  B8. Le paquet ne le lit pas encore.
+- [ ] **A3. L'analyseur aux décisions du 2026-12-08.**
+  `scripts/nomenclature/grammar.py` lit le registre au lieu de listes en
+  dur, et suit "Ce que le prototype doit reprendre" du plan de
+  nomenclature. Ses tests, `tests/test_nomenclature.py` : chaque nom
+  converti du corpus se lit, chaque nom hors corpus se lit, chaque nom
+  fautif est refusé pour la raison attendue, et le registre ne se
+  recouvre pas.
+- [ ] **A4. La table régénérée et confrontée** à la table tenue à la main
+  du plan de nomenclature. Les écarts sont résolus ou remontés.
+- [ ] **A5. La norme consolidée.** `dev/nomenclature.md` réécrit : chaque
+  règle une fois, sans les strates "Remplacé" du plan, avec ses exemples
+  lus par l'analyseur. C'est la vraie vérification de cohérence.
+- [ ] **A6. Une relecture indépendante** de la norme, par un agent qui ne
+  connaît que la norme et la table, à la recherche de contradictions et
+  de trous.
+- [ ] **A7. Les empreintes du corpus.** Pour chaque fiche et chaque
+  colonne de sortie : nombre de valeurs, de lacunes, somme, moyenne,
+  écart-type, extrêmes, quartiles, sur une station des données de test.
+  Un test par fiche. Au renommage, les empreintes se renomment par la
+  table et doivent rester égales.
+- [ ] **A8. Les copies de chaîne gardées par un test** (`ROADMAP.md`,
+  "Les copies de chaîne"). Chaque fiche à préfixe comparée à sa fiche de
+  base, étape par étape, avec ses exceptions écrites.
+
+### B. Sur la branche `nomenclature` : l'application
+
+- [ ] **B1. Les corrections de calcul, sous les anciens noms**, une par
+  commit, chacune avec ses références re-figées, sa trace dans
+  `dev/r-origin.md` et la version majeure de ses fiches : les dates du
+  débit de base devant une lacune
+  (`dev/audits/2026-12-08_names-and-computations.md`), puis `vLF` qui
+  devient un déficit (`ROADMAP.md`, "Deux libellés").
+- [ ] **B2. Le format, sans changer un nom.** `variable` passe dans
+  `meta.global`, `alt_variable` entre dans `meta.en` et `meta.fr`,
+  `meta.global` vient sous `id`, la table de métadonnées porte une
+  colonne `variable` (point 13 du plan de nomenclature).
+- [ ] **B3. Le renommage, par un script**, à valeurs identiques à travers
+  la table : entrées, intermédiaires, sorties, identifiants et chemins
+  des fiches, `method`, versions des fiches (majeure si une sortie change
+  de nom, mineure sinon).
+- [ ] **B4. Les calculs que les nouveaux noms imposent** :
+  `mean-Q10J_yearday`, `median-Q10J_yearday`, `mean-QM_month` en douze
+  membres.
+- [ ] **B5. Le retrait des regroupements** et les douze fiches créées.
+  Le linter refuse qu'une variable sorte de deux fiches.
+- [ ] **B6. Le registre lu par le paquet.** `inputs.yaml` s'y fond,
+  l'analyseur passe dans `src/card/`, le linter lit chaque nom.
+- [ ] **B7. Ce que l'audit du 2026-12-08 demande avec le renommage** :
+  `snowmelt_*` et `runoff_coefficient` renommées, les `method` et
+  libellés qui taisent une part du calcul.
+- [ ] **B8. La relecture de Lou en une passe** : sens des jetons,
+  notations d'affichage françaises, libellés réécrits.
+- [ ] **B9. La livraison** : `dev/renaming.md` reçoit la table,
+  `CHANGELOG.md`, la version, les messages à card-api, à card4r et au
+  lab, puis la fusion dans `main` quand ils sont prêts.
+
+### Après
+
+Le partage des étapes communes, les adresses stables
+(`dev/plans/2026-12-06_stable-identifiers.md`), les versions du KGE :
+`ROADMAP.md`.
+
+## Doutes à remonter à Lou
+
+Rempli au fil du travail. Un doute levé en chemin sort d'ici et va dans
+le journal, avec ce qui l'a levé.
+
+## Journal
+
+- 2026-12-08 : état des lieux. Les 13 points tranchés, rien d'appliqué,
+  `make check` vert (1034 tests). Le prototype suit l'état d'avant la
+  relecture de Lou.

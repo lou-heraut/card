@@ -14,43 +14,48 @@ Les noms se règlent avant les adresses, tant qu'en changer ne coûte rien.
 `QJ` désigne à la fois la série journalière et le régime moyen, et la
 question revient sans cesse. Une seule famille de variables, des séries
 de base nommées par la grammaire, des règles écrites pour durer :
-`dev/plans/2026-12-06_nomenclature.md`. La prise de recul et la
-recherche qui fondent les règles, pratiques françaises comprises, sont
-terminées (`dev/plans/2026-12-07_grammar-review.md`). Le 2026-12-08,
-Claude seul a lu DRIAS et ClimPACT, proposé une réponse à chaque point
-ouvert et écrit la table de renommage. Lou a tranché les treize points
-le même jour ("Ce qui est décidé" du plan). Reprendre par le report des
-décisions dans le prototype, puis la révision de `dev/nomenclature.md`
-et l'application. Dans l'application, le retrait
-des fiches qui regroupent des variables (`allLF`, `RA_all`…) attend que
-l'extraction ne calcule plus deux fois une même étape (plus bas).
+`dev/plans/2026-12-06_nomenclature.md`, où Lou a tranché tous les points
+le 2026-12-08. La recherche qui fonde les règles, pratiques françaises
+comprises, est dans `dev/plans/2026-12-07_grammar-review.md`.
+L'application est suivie dans
+`dev/plans/2026-12-08_nomenclature-application.md` : la cohérence des
+décisions et les gardes sur `main`, puis l'application sur une branche
+tant que card-api n'est pas prêt. Les fiches qui regroupent des
+variables (`allLF`, `RA_all`…) se retirent avec le renommage (Lou,
+2026-12-08).
 
 ## Des adresses stables pour le thésaurus (attend la nomenclature)
 
 C'est ce qui bloque les modules `get-data-*` du lab. Ils publieront des
 observations dont la grandeur est nommée par un concept de card, et ne
-peuvent pas citer une adresse qui cha## Ne rien calculer deux fois (avant de retirer les regroupements)
+peuvent pas citer une adresse qui changera
+(`dev/messages/2026-12-06_card-api-lab.md`). Les décisions sont prises,
+et la mise en œuvre est suivie dans
+`dev/plans/2026-12-06_stable-identifiers.md`.
 
-Une étape importante pour Lou (2026-12-08). Le mécanisme touche card,
-stase et le thésaurus, et changera beaucoup de choses : relecture, tests
-et implémentation à sa mesure, dans un plan daté de `dev/plans/` ouvert
-le jour où il commence. Deux parts, un même principe, ne pas recalculer
-ce qui est déjà connu.
+## Ne rien calculer deux fois (après le renommage)
+
+Une étape importante pour Lou, celle qui l'inquiète le plus
+(2026-12-08). Le mécanisme touche card, stase et le thésaurus, et
+changera beaucoup de choses : relecture, tests et implémentation à sa
+mesure, dans un plan daté de `dev/plans/` ouvert le jour où il commence.
+Deux parts, un même principe, ne pas recalculer ce qui est déjà connu.
 
 **Les étapes communes d'un même appel.** Une fiche décrit toute sa
 procédure (`dev/decisions.md`), si bien que 91 fiches sur 226 recopient
 à l'identique la chaîne d'une autre avant leur dernière étape (55
 `delta-`, 15 `median-`, 8 `mean-`…, mesuré le 2026-12-08). Les fiches qui
 regroupent des variables, comme `allLF`, n'existaient que pour calculer
-une fois des étapes communes, et elles disparaissent
-(`dev/plans/2026-12-06_nomenclature.md`, point 12) : l'extraction doit
-donc calculer une seule fois les étapes identiques des fiches demandées
-ensemble. Mesuré le 2026-12-08 sur les données de test, avec un
-prototype jetable : `allLF` prend 1,4 s, ses cinq fiches 4,1 s, et 1,7 s
-avec le partage, aux valeurs identiques. card-api demande toutes les
-fiches d'une requête en un seul appel (`src/card_api/pipeline.py`), il en
-profitera. À faire avant le retrait des regroupements, pour que rien ne
-ralentisse.
+une fois des étapes communes, et elles disparaissent avec le renommage
+(`dev/plans/2026-12-06_nomenclature.md`, point 12). Mesuré le 2026-12-08
+sur les données de test, avec un prototype jetable : `allLF` prend
+1,4 s, ses cinq fiches 4,1 s, et 1,7 s quand l'extraction calcule une
+seule fois les étapes identiques des fiches demandées ensemble, aux
+valeurs identiques. card-api demande toutes les fiches d'une requête en
+un seul appel (`src/card_api/pipeline.py`), il en profitera. Lou a
+choisi le 2026-12-08 de ne pas attendre ce partage pour retirer les
+regroupements : un appel qui demande les cinq fiches de l'étiage est
+plus lent d'ici là.
 
 **Repartir d'une variable intermédiaire.** Demandé par Lou le
 2026-12-06 : calculer `QMNA-5` depuis une table de `QMNA` déjà calculés,
@@ -78,12 +83,6 @@ Ce que le plan devra trancher, relevé le 2026-12-08 :
 
 Composer les fiches, où `delta-QMNA_H` prendrait `QMNA` en entrée, est
 écarté (`dev/decisions.md`).
-
-ois les étapes identiques des fiches demandées dans
-  un même appel
-
-Composer les fiches est écarté : une fiche décrit toute sa procédure
-(`dev/decisions.md`).
 
 ## Les trois versions du KGE, chacune dans sa fiche (2026-12-08)
 
