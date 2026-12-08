@@ -56,7 +56,10 @@ def test_the_file_is_up_to_date_with_the_corpus():
                    cwd=RACINE, check=True, capture_output=True)
     apres = TTL.read_text(encoding="utf-8")
     if avant != apres:
-        TTL.write_text(apres, encoding="utf-8")
+        # Le test ne modifie pas le dépôt : il remet le fichier tel qu'il
+        # l'a trouvé. Il récrivait `apres`, si bien que chaque passage un
+        # nouveau jour laissait `card.ttl` modifié pour sa seule date.
+        TTL.write_text(avant, encoding="utf-8")
     # `dcterms:modified` porte la date du jour : la ligne change chaque
     # jour sans que le corpus bouge, et la comparer n'apprendrait rien.
     def sans_date(texte):
