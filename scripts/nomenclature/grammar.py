@@ -144,6 +144,10 @@ class Grammar:
         f["share"] = m and tuple(int(g) for g in m.groups() if g)
         s, m = _cut(r"-(\d+)", s)
         f["T"] = m and int(m.group(1))
+        for p in f["prefixes"]:
+            if r["prefixes"][p].get("needs_return_level") and f["T"] is None:
+                raise Refused(f"{p}- compte au-delà d'un niveau de retour : "
+                              f"{p}-QJXA-10")
 
         if s.endswith("_ratio") and s not in r["indices"]:
             raise Refused("_ratio pour une part : écrire f (fRlA)")
@@ -203,6 +207,12 @@ class Grammar:
         if re.search(r"_(" + "|".join(OPERATORS) + r")\d\dp?A?$", s):
             raise Refused("seuil quantile sans sa grandeur : écrire _gtTx90p, "
                           "_ltQ10p")
+        if re.search(r"_(" + "|".join(OPERATORS) + r")m?\d+[.,]\d", s):
+            raise Refused("un seuil décimal n'a pas encore d'écriture")
+        if re.search(r"_(" + "|".join(OPERATORS) + r")m?\d+$", s):
+            raise Refused("seuil sans unité : un nombre s'écrit avec son unité "
+                          "(20mm, 0C), un débit se compare à lim ou à une "
+                          "variable")
         if re.search(r"_(" + "|".join(OPERATORS) + r")", s):
             if f["condition"]:
                 raise Refused("deux conditions sur les valeurs : aucune règle "
@@ -242,7 +252,7 @@ class Grammar:
             rest = body[len(q):]
             core = {"quantity": q, "step": None, "moving": None, "stat": None,
                     "period": None, "quantile": None}
-            m = re.fullmatch(r"(\d\d)(p?)(A?)", rest)
+            m = re.fullmatch(r"(\d\d)(p?)([AMS]?)", rest)
             if m:
                 if not m.group(2):
                     raise Refused(
@@ -329,17 +339,19 @@ class Grammar:
         v = f["variant"]
         if not v:
             raise Refused(f"{body} sans sa définition : {body}-Q10JNA, "
-                          f"{body}-QMNA …")
+                          f"{body}-QJNA …")
         try:
             vf = self.parse(v)
         except Refused as e:
             raise Refused(f"variante {v} de {body} illisible ({e})") from None
+        daily = vf.get("step") == "J" or (vf.get("moving") or (0, ""))[1] == "J"
         if not (vf["kind"] == "core" and vf["stat"] == "N"
                 and vf["period"] == "A" and not self._composite(vf)
-                and not vf["measure"]
+                and not vf["measure"] and daily
                 and vf["quantity"] == entry["quantity"]):
-            raise Refused(f"la variante de {body} est un minimum annuel "
-                          f"(Q10JNA, QMNA), pas {v}")
+            raise Refused(f"la variante de {body} est le minimum annuel du "
+                          f"débit journalier ou d'une moyenne glissante "
+                          f"(Q10JNA, QJNA), pas {v}")
         f["variant_facets"] = vf
         return f
 
@@ -379,6 +391,12 @@ class Grammar:
                           f"{core['quantity']}{moving[1]}")
         if step == "S" and not (window or split == "season"):
             raise Refused("pas de temps saisonnier sans saison nommée")
+        if step == "S" and window in self._months:
+            raise Refused(f"pas de temps saisonnier sur un mois : c'est "
+                          f"{core['quantity']}M_{window}")
+        if step == "S" and window and window not in self._calendar_seasons:
+            raise Refused(f"pas de temps saisonnier sur la fenêtre {window}, "
+                          f"qui restreint l'année : {core['quantity']}A_{window}")
         single = (step == "S" and (window or split)) or (
             step == "M" and (split == "month" or window in self._months))
         if stat and single:
@@ -415,7 +433,8 @@ class Grammar:
         # de pas de temps dit le grain du résultat (règle du grain).
         if cond:
             self._check_threshold(core["quantity"], q, cond)
-            daily = step in ("I", "H", "J") or (moving and not step and not stat)
+            daily = (step in ("I", "H", "J") and not stat) or (
+                moving and not step and not stat)
             if daily:
                 raise Refused("condition sur une série : la condition porte "
                               "sur les jours, le cœur dit le grain "
@@ -445,6 +464,11 @@ class Grammar:
     def _check_threshold(self, quantity, q, cond):
         value = cond["value"]
         units = self.r["threshold_units"]
+        if value == "0":
+            token = [t for t, u in units.items() if u["unit"] == q["unit"]]
+            if token:
+                raise Refused(f"zéro sur {quantity}, qui a une unité de seuil : "
+                              f"écrire 0{token[0]}")
         m = re.fullmatch(r"m?\d+(" + _alt(units) + r")", value)
         if m:
             unit = units[m.group(1)]["unit"]
@@ -519,8 +543,9 @@ class Grammar:
             return None
         entry = self.r["abbreviations"][f["core"]]
         vf = f["variant_facets"]
+        # la série journalière est sous-entendue devant le grain (QA)
         series = vf["quantity"] + (f"{vf['moving'][0]}{vf['moving'][1]}"
-                                   if vf["moving"] else vf["step"] or "")
+                                   if vf["moving"] else "")
         key = "expansion_t" if f["measure"] == "t" else "expansion"
         text = entry[key].format(
             measure=f["measure"],
@@ -614,7 +639,7 @@ class Grammar:
                  None: "sur la chronique"}
         if f["quantile"] is not None:
             text = f"centile {f['quantile']} de {label} journalier"
-            text += ", chaque année" if step else ", sur la chronique"
+            text += f", {grain.get(step, step)}"
         elif f["moving"]:
             how = "moyen" if q["integration"] == "mean" else "cumulé"
             unit = "jours" if f["moving"][1] == "J" else "heures"
@@ -701,10 +726,14 @@ def overlaps(registry):
 
 def _probes(section, token, registry):
     """Des noms où le jeton paraît, pour voir s'ils se lisent sans lui."""
+    entry = registry[section][token]
+    variants = entry.get("methods") or entry.get("quantities") or []
+    tails = [""] + [f"-{v}" for v in variants]
     if section == "quantities":
-        return [token + s for s in ("", "J", "A", "M", "JXA")]
+        return [token + s + t for s in ("", "J", "A", "M", "JXA")
+                for t in tails]
     if section == "indices":
-        return [token]
+        return [token + t for t in tails]
     measure = next(iter(registry[section][token]["measures"]))
     return [f"{measure}{token}"]
 

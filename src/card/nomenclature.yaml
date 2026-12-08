@@ -115,7 +115,7 @@ prefixes:
            en: change between the reference period and the horizon,
            kind: change, return_level: true}
   n:      {fr: nombre d'années au-delà de, en: number of years beyond,
-           kind: count, return_level: true}
+           kind: count, return_level: true, needs_return_level: true}
   rp:     {fr: période de retour du seuil, en: return period of the threshold,
            kind: return_period}
 
@@ -139,9 +139,10 @@ duration: {unit: J, operators: [ge], fr: jours, en: days}
 # Une abréviation remplace un morceau de nom répété dans une famille, et
 # sa forme développée est refusée comme doublon. Elle ne contient que sa
 # condition : x choisit le plus long épisode, sans x la mesure porte sur
-# tous. Sa variante nomme le minimum annuel dont le plus grand sert de
-# seuil, et la série comparée est celle dont il est le minimum. Un
-# épisode donne une valeur par an, sans lettre de grain.
+# tous. Sa variante nomme le minimum annuel, du débit journalier ou d'une
+# moyenne glissante, dont le plus grand sert de seuil, et la série
+# comparée est celle dont il est le minimum. Un épisode donne une valeur
+# par an, sans lettre de grain.
 abbreviations:
   LF:
     fr: basses eaux
@@ -156,8 +157,9 @@ abbreviations:
     quantity: Q
     variant: minimum
     measures: [start, end, dt, t, n, vd]
-    # {series} : la série dont la variante est le minimum (Q10J pour
-    # Q10JNA). `t` date le minimum de la variante dans l'épisode.
+    # {series} : la série dont la variante est le minimum, la série
+    # journalière sous-entendue (Q10J pour Q10JNA, Q pour QJNA). `t` date
+    # le minimum de la variante dans l'épisode.
     expansion: "{measure}{longest}{series}A_le(max-{variant}{window}){window}"
     expansion_t: "{measure}{longest}{variant}_le(max-{variant}{window}){window}"
 

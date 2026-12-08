@@ -179,6 +179,19 @@ Version majeure des douze fiches, parité R rompue et consignée, version
 publiée le jour même. À faire avec le renommage de ces fiches
 (`tBFA-Wal_10p` …), ou avant si Lou le préfère.
 
+## Un compte vaut zéro, pas une lacune (2026-12-08)
+
+Mesuré en figeant les empreintes du corpus : quand aucun jour ne remplit
+la condition, `apply_threshold` rend une lacune au lieu de 0 pour une
+durée (`what: length`, `src/card/functions/threshold.py`). Sur la
+station S001 des données de test, `dtRA50mm` rend une lacune pour 122
+années sur 132, `dtRMA20mm_month` pour 921 mois. Une moyenne, une
+médiane ou une tendance de ces séries ne voient que les années qui ont un
+événement. Treize fiches sont touchées, sans doute comme dans le paquet
+R. La proposition et la mesure :
+`dev/plans/2026-12-08_nomenclature-application.md`, "Doutes". Un
+changement de calcul, donc une décision de Lou.
+
 ## Ce que l'état des lieux du 2026-12-08 demande en plus
 
 `dev/audits/2026-12-08_names-and-computations.md` confronte chaque sortie

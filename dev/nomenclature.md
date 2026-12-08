@@ -128,7 +128,8 @@ n'ont pas de méthode par défaut : leur nom l'écrit (`BFJ-Wal`,
 
 La lettre de pas de temps qui suit la grandeur dit le **grain du
 résultat** : `A` une valeur par an, `S` par saison, `M` par mois, `J`
-par jour. Aucune lettre : la chronique entière (`Q10p`, `fRl`). La série
+par jour, `H` par heure, `I` la valeur instantanée. Aucune lettre : la
+chronique entière (`Q10p`, `fRl`). La série
 journalière est sous-entendue : `QA` est la moyenne des débits
 journaliers de l'année, `Q90pA` leur centile 90 de l'année.
 
@@ -136,14 +137,19 @@ Le grain de la série ne s'écrit que **devant une statistique**, comme
 chez Oberlin : `QJXA` est le maximum de l'année des débits journaliers,
 `QMNA` le minimum de l'année des débits mensuels.
 
-- `S` demande une saison nommée, par une fenêtre ou par l'éclatement
-  `_season` : `QS_DJF`, `QS_season`, `QS_JJASO`. `QS` seul est refusé.
+- `S` demande une saison du calendrier, par une fenêtre ou par
+  l'éclatement `_season` : `QS_DJF`, `QS_season`, `QS_JJASO`. `QS` seul
+  est refusé, `QS_jan` est `QM_jan`, et une fenêtre d'objet hydrologique
+  restreint l'année (`QA_summer`, et non `QS_summer`).
 - Un pas annuel restreint à un mois ou à une saison du calendrier est
   refusé : c'est `QM_jan`, `QS_DJF`, et non `QA_jan`. De même, un pas
   annuel éclaté : `dtxRM_lt1mm_month`, et non `dtxRA_lt1mm_month`.
 - Une statistique sur un seul bloc est refusée : `QMNA_month` serait
   `QM_month`.
-- Une statistique ne suit jamais un pas annuel (`QAXA` est refusé).
+- Une statistique ne suit jamais un pas annuel (`QAXA` est refusé), et
+  garde sa période `A` sous une fenêtre, qui restreint l'année :
+  `Q10JNA_summer`, `QJXA_jan` (le maximum des jours de janvier de chaque
+  année).
 
 ### La moyenne glissante
 
@@ -173,7 +179,8 @@ dans les phrases des fiches (R3). Le `p` est obligatoire : un nombre nu
 se lirait au sens hydrologique, que garde l'affichage.
 
 - Sans lettre, un centile se prend sur la chronique (`Q10p`), avec `A`
-  chaque année (`Q10pA`).
+  chaque année (`Q10pA`), avec `M` ou `S` chaque mois ou chaque saison
+  (`Q10pM`, `Q10pS_DJF`).
 - `Q00p` est refusé, c'est un minimum. La médiane des débits journaliers
   de la chronique est `Q50p`, et `median-QJ` est refusé.
 - Un régime de centiles s'écrit avec l'éclatement (`Q10p_month`), sauf
@@ -227,7 +234,8 @@ i       le cumul divisé par le nombre de jours   une grandeur qui se cumule    
   prend avec `start`, `end`, `dt`, `v`, `vd`, et `t` devant une
   statistique (la date de l'extrême dans le plus long épisode). Ce n'est
   pas la statistique `X` : pour `dt` il revient au maximum, pour `start`
-  non. `nx` est refusé, le plus long épisode étant un seul.
+  non. `nx` est refusé, le plus long épisode étant un seul. Sans `x`,
+  `start` est le premier jour où la condition tient, `end` le dernier.
 - **`t`** date un extrême (`tQJXA`) ou une part du volume annuel écoulé
   (`tBFA-Wal_50p`, le jour où la moitié du débit de base de l'année est
   passée). Avec une condition, il demande `x` et une statistique. Sinon
@@ -265,11 +273,15 @@ pluie d'au moins 20 mm.
   petit, plus petit ou égal, plus grand, plus grand ou égal), comme chez
   ClimPACT et xclim. Sur une pluie mesurée au dixième de millimètre,
   `≥` et `>` ne comptent pas les mêmes jours.
-- **Le seuil** est collé à l'opérateur. Un nombre et son unité
-  (`_ge20mm`, `_lt0C`), `m` pour un nombre négatif (`_ltm2C`, comme le
-  `TNltm2` de DRIAS), `0` nu (`fQ_le0`), `lim` pour un seuil fourni en
+- **Le seuil** est collé à l'opérateur. Un nombre entier et l'unité de
+  seuil de la grandeur (`_ge20mm`, `_lt0C`), `m` pour un nombre négatif
+  (`_ltm2C`, comme le `TNltm2` de DRIAS), `lim` pour un seuil fourni en
   colonne (`dtQA_ltlim`), ou le nom d'une variable, grandeur comprise
-  (`_gtQ99p`, `_gtTx90p`). La casse d'un jeton ne dépend pas de sa
+  (`_gtQ99p`, `_gtTx90p`). Le débit n'a pas d'unité de seuil : un débit
+  fixe ne se compare pas d'une station à l'autre, et se fournit par
+  `lim`. Seul son zéro s'écrit nu (`fQ_le0`). Une grandeur qui a une
+  unité de seuil écrit aussi son zéro avec elle (`_gt0mm`, `_lt0C`), pour
+  qu'il n'ait qu'une écriture. La casse d'un jeton ne dépend pas de sa
   position, même si `_ltlim` se lit moins bien.
 - **Le grain du seuil** suit la règle du grain : sans lettre, sur la
   chronique ou la période de référence donnée à l'exécution
@@ -314,13 +326,16 @@ forme longue est refusée comme doublon.
 
 `LF`, les basses eaux, est la seule. Elle désigne tous les épisodes de
 l'année où le débit reste inférieur ou égal au plus grand de ses
-minimums annuels. Sa variante nomme ce minimum annuel, et la série
-comparée est celle dont il est le minimum : `Q10J` pour `Q10JNA`, `QJ`
-pour `QJNA`, `QM` pour `QMNA`.
+minimums annuels. Sa variante nomme ce minimum annuel, du débit
+journalier ou d'une moyenne glissante, et la série comparée est celle
+dont il est le minimum : `Q10J` pour `Q10JNA`, le débit journalier pour
+`QJNA`. Un minimum mensuel (`QMNA`) n'en est pas une : ses épisodes se
+compteraient en mois.
 
 ```
 startxLF-Q10JNA_summer   =  startxQ10JA_le(max-Q10JNA_summer)_summer
 txLF-Q10JNA              =  txQ10JNA_le(max-Q10JNA)
+startxLF-QJNA            =  startxQA_le(max-QJNA)
 ```
 
 - `x` choisit le plus long épisode, comme pour une suite sèche :
@@ -328,7 +343,8 @@ txLF-Q10JNA              =  txQ10JNA_le(max-Q10JNA)
   `txLF-Q10JNA`, la date du minimum dans le plus long épisode.
 - Sans `x`, la mesure porte sur tous les épisodes : `nLF-Q10JNA` compte
   les épisodes, donc les rebonds d'étiage, `dtLF-Q10JNA` les jours sous
-  le seuil dans l'année. `tLF-Q10JNA` est refusé : le minimum de tous les
+  le seuil dans l'année, `startLF-Q10JNA` le premier jour du premier
+  épisode. `tLF-Q10JNA` est refusé : le minimum de tous les
   épisodes est le minimum annuel, `tQ10JNA`.
 - La fenêtre s'écrit une fois, pour l'épisode et pour son seuil.
 - Un épisode donne une valeur par an, sans lettre de grain.
@@ -369,12 +385,18 @@ rp-       période de retour d'un seuil
 ```
 
 - Une seule réduction par nom, sauf `hyp-alpha-`, et `delta-` ou `n-`
-  devant un niveau de retour (`delta-QJXA-10`, `n-Q10JNA-5`).
+  devant un niveau de retour (`delta-QJXA-10`, `n-Q10JNA-5`). `n-` n'a de
+  sens que devant un niveau de retour, qui est son seuil.
+- Un préfixe s'applique à un indice comme à toute variable
+  (`delta-KGE-Gupta`).
 - **Les régimes** sont une réduction pour chaque position dans l'année,
   sans jeton nouveau : `mean-QJ_yearday` est le régime moyen journalier,
   `median-QJ_yearday` le médian, `mean-QM_month` le régime mensuel
   (le débit de chaque mois, puis sa moyenne sur la période, chaque année
   pesant pareil), `mean-Q10J_yearday` le régime de la moyenne glissante.
+  `mean-QJ_month`, la moyenne directe des débits journaliers de chaque
+  mois, est un autre calcul, qui donne plus de poids aux mois complets :
+  il se lit, et le corpus ne le garde pas.
 - `min-QJ` est le plus faible débit journalier de la chronique, le
   `QJ(Min)` du SCHAPI.
 
@@ -389,8 +411,9 @@ rp-       période de retour d'un seuil
 - **La période de retour**, `-` suivi de chiffres : `QMNA-5`, comme le
   `QMNA5` du Sandre et le `QM-N(5)` du SCHAPI. Après un tiret, des
   lettres disent une variante, des chiffres une période de retour, si
-  bien que `KGE-2012` serait "de retour 2012 ans". Elle vaut au moins 2
-  ans et se prend sur une valeur par an. La position dit le sens du
+  bien que `KGE-2012` serait "de retour 2012 ans". Elle se prend sur une
+  valeur par an, et vaut au moins 2 ans : à 1 an, la valeur serait
+  atteinte chaque année. La position dit le sens du
   calcul : derrière, le niveau pour une période donnée (`QMNA-5`),
   devant, la période pour un seuil donné (`rp-QMNA`).
 - **La part du volume**, `_10p` ou `_10p90p`, pour les dates du
@@ -433,6 +456,10 @@ grammaire saurait lire.
   (`epsilon-R`, `RAT-ETP`).
 - Un indice pris chaque année n'a pas d'écriture. `BiasA`, le biais de
   chaque année dans les fiches `RAT`, reste un nom local.
+- **`BFM` est en suspens** : avec sa méthode, `BFM-Wal` se lit aussi comme
+  le débit de base mensuel (`BF`, `M`, `-Wal`), qui n'a plus d'écriture.
+  Le choix revient à Lou (`dev/plans/2026-12-08_nomenclature-application.md`,
+  "Doutes").
 
 ## Les places, les paramètres et les intermédiaires
 
@@ -524,7 +551,8 @@ jamais à remplir une fiche.
 
 ## Ce que la grammaire ne sait pas encore écrire
 
-- Un quantile non entier (`DCE` du Sandre).
+- Un quantile non entier (`DCE` du Sandre), un seuil décimal
+  (`0.1mm`).
 - Un indice pris chaque année (`BiasA`).
 - Une seconde variante d'un indice qui en a déjà une (`epsilon-R` par un
   autre estimateur que celui de Sankarasubramanian et al., 2001).
@@ -536,9 +564,9 @@ jamais à remplir une fiche.
 
 ## Les règles de rédaction des métadonnées
 
-- **R1 : le `name` suit l'ordre du nom**, de l'intérieur vers
-  l'extérieur : grandeur, durée ou pas de temps, statistique, saison,
-  période de retour, opérateur. "Minimum annuel du débit moyen sur 10
+- **R1 : le `name` suit la hiérarchie d'Oberlin** : la grandeur, puis la
+  durée ou le pas de temps, la statistique, la saison, la période de
+  retour, et enfin l'opérateur que dit le préfixe. "Minimum annuel du débit moyen sur 10
   jours" (`Q10JNA`), "… de période de retour 5 ans" (`Q10JNA-5`),
   "Changement moyen de X entre l'horizon {proche|moyen|lointain} et la
   période historique" (`delta-X_H`).

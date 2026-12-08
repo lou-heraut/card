@@ -72,10 +72,10 @@ Rien ici ne change ce que calcule le paquet.
 - [x] **A5. La norme consolidée.** `dev/nomenclature.md` réécrit : chaque
   règle une fois, sans les strates "Remplacé" du plan, avec ses exemples
   lus par l'analyseur. C'est la vraie vérification de cohérence.
-- [ ] **A6. Une relecture indépendante** de la norme, par un agent qui ne
+- [x] **A6. Une relecture indépendante** de la norme, par un agent qui ne
   connaît que la norme et la table, à la recherche de contradictions et
   de trous.
-- [ ] **A7. Les empreintes du corpus.** Pour chaque fiche et chaque
+- [x] **A7. Les empreintes du corpus.** Pour chaque fiche et chaque
   colonne de sortie : nombre de valeurs, de lacunes, somme, moyenne,
   écart-type, extrêmes, quartiles, sur une station des données de test.
   Un test par fiche. Au renommage, les empreintes se renomment par la
@@ -135,6 +135,34 @@ le journal, avec ce qui l'a levé.
   aurait pu en faire partie. La garder dans le nom laisse la place à une
   crue définie sur le débit rapide de Lyne et Hollick. Gardées telles
   quelles, confiance moyenne pour `dtFlood-Wal`.
+- **`BFM`, l'indice, se lit aussi comme le débit de base mensuel.** Avec
+  sa méthode, `BFM-Wal` est à la fois la magnitude du débit de base
+  (l'écart relatif entre le maximum et le minimum de son régime
+  journalier, `BFM` de `src/card/functions/baseflow.py`) et `BF` suivi du
+  pas `M` et de la variante `-Wal`. L'analyseur lit l'indice d'abord, si
+  bien que le débit de base mensuel n'a plus d'écriture. Relevé par la
+  relecture indépendante (A6), que le contrôle des recouvrements ne
+  voyait pas faute de sonder les variantes. Deux voies : renommer
+  l'indice par un nom que la grammaire ne lit pas, ou le garder et
+  laisser le débit de base mensuel sans écriture. Recommandé : renommer,
+  la règle 5 étant ce qui permet de lire tout nom sans ambiguïté. Le nom
+  est à choisir par Lou. D'ici là, `tests/test_nomenclature.py` tient la
+  collision comme exception connue (`KNOWN_OVERLAPS`).
+- **Un compte rend une lacune au lieu de 0** quand rien ne passe le
+  seuil, mesuré en A7. `apply_threshold` avec `what: length` rend NaN
+  quand aucun jour ne remplit la condition (`src/card/functions/threshold.py`,
+  et `test_apply_threshold_no_event_is_nan` le fige), là où
+  `exceedance_frequency` rend bien 0. Sur la station S001, `dtRA50mm`
+  rend une lacune pour 122 années sur 132, `dtRMA20mm_month` pour 921
+  mois, et `n-QJXA-10_H` pour l'horizon H1. Une moyenne, une médiane ou
+  une tendance de ces séries ne voient que les années qui ont un
+  événement. Treize fiches sont touchées (les `dtR*mm*`, `dtCDD*`,
+  `dtCWD*`, `n-`), sans doute comme dans le paquet R. Recommandé : un
+  compte vaut 0 quand la case a des données et qu'aucun jour ne passe le
+  seuil, une date reste une lacune. C'est un changement de calcul,
+  arbitré par Lou (R6) : il trouverait sa place en B1, sous les anciens
+  noms, avec ses versions majeures et sa trace dans `dev/r-origin.md`.
+  Noté dans `ROADMAP.md`.
 
 ## Journal
 
@@ -182,3 +210,38 @@ le journal, avec ce qui l'a levé.
   ou des exemples cités comme refusés. Aucun exemple faux. Reste au
   catalogue (`scripts/generate_catalog.py`) une légende qui dit comment
   lire un nom : elle suit le corpus, donc se réécrit en B3.
+- 2026-12-08, A6. Un agent sur un modèle plus léger, qui ne connaissait
+  que la norme, le registre, les décisions et l'analyseur, a relevé
+  quinze points. Chacun vérifié avec l'analyseur, puis réglé ainsi :
+  - réglés dans l'analyseur et la norme : la forme développée de
+    `LF-QJNA` (`startxQA_le(max-QJNA)`), illisible jusque-là, et la
+    variante de `LF` limitée aux minimums du débit journalier ou d'une
+    moyenne glissante (`QMNA` est refusé, ses épisodes se compteraient en
+    mois, et aucune décision ne l'avait retenu) ; `n-` exige un niveau de
+    retour ; le zéro s'écrit avec l'unité de seuil de la grandeur quand
+    elle en a une (`_gt0mm`, `_lt0C`), nu pour le débit ; le pas
+    saisonnier ne prend qu'une saison du calendrier (`QS_jan` est
+    `QM_jan`, `QS_summer` est `QA_summer`) ; un centile prend aussi le
+    grain `M` ou `S` (`Q10pM`), par la règle du grain ; un seuil sans
+    unité ou décimal reçoit un message juste ; le contrôle des
+    recouvrements sonde les variantes
+  - précisés dans la norme, sans changer de règle : R1 suit la hiérarchie
+    d'Oberlin et non l'ordre du nom ; `I` et `H` dans la règle du grain ;
+    `start` et `end` sans `x` ; un préfixe sur un indice ; une
+    statistique garde sa période `A` sous une fenêtre (`QJXA_jan`) ;
+    `mean-QJ_month` est un autre calcul, que le corpus ne garde pas, et
+    son nom se lit
+  - une règle de Claude, et non de Lou : la période de retour vaut au
+    moins 2 ans (à 1 an, la valeur serait atteinte chaque année). Elle
+    est écrite avec sa raison.
+  - remonté à Lou : `BFM` ("Doutes")
+- 2026-12-08, A7. `tests/fingerprints.py` fige les empreintes des 226
+  fiches dans `tests/data/corpus_fingerprints.json` (213 ko), et
+  `tests/test_corpus_fingerprints.py` les vérifie, une fiche par test, en
+  52 s sur la station S001. Tolérance relative 10⁻¹⁰ : un écart d'un
+  cent-millième sur une valeur parmi 131 se voit, un test le montre. Les
+  fiches `rp-`, qu'aucune référence ne calculait faute de la colonne de
+  seuil, reçoivent `Q_lim = 3,5` m³/s, dans la plage des minimums
+  annuels de la station (périodes de retour de 15,5, 1,5 et 3,4 ans pour
+  `rp-QMNA`, `rp-VCN10`, `rp-VCN30`). En chemin, un défaut de calcul
+  ("Doutes", un compte rend une lacune).
