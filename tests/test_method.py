@@ -48,7 +48,7 @@ def test_compress_est_ce_qui_demultiplie_et_rien_d_autre():
     assert M.produced_columns(saisonnier) == [
         "QSA_DJF", "QSA_MAM", "QSA_JJA", "QSA_SON"]
     assert M.produced_columns({**saisonnier, "compress": False}) == ["QSA"]
-    # `compress` sans dimension à aplatir n'aplatit rien (median-allLF P5).
+    # `compress` sans dimension à aplatir n'aplatit rien.
     assert M.produced_columns(
         {**saisonnier, "time_step": "none"}) == ["QSA"]
 
@@ -187,8 +187,8 @@ def _ecrire(tmp_path, method_en, method_fr):
 def test_le_collage_suit_la_colonne_demandee(tmp_path):
     """Chaque sortie reçoit SA phrase au process qui la produit.
 
-    Le process amont n'en a qu'une, il la donne aux deux : c'est le
-    défaut d'allLF, dont les P1 à P3 étaient recopiés cinq fois puis
+    Le process amont n'en a qu'une, il la donne aux deux : c'était le
+    défaut d'allLF, retiré depuis, dont les P1 à P3 étaient recopiés cinq fois puis
     édités à la main, et avaient divergé.
     """
     c = _ecrire(

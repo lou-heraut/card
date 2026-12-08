@@ -67,12 +67,13 @@ def count_label(n_cards, n_vars):
     """Le décompte tel qu'il s'écrit entre les balises du README.
 
     `n_vars` compte les variables DISTINCTES, et pas les lignes des deux
-    catalogues markdown, qui listent par fiche : vingt-huit variables
-    sont produites par deux fiches (`centerLF` vient de sa fiche et de la
-    fiche groupée `allLF`), si bien que le corpus rend 472 colonnes pour
-    444 variables. Le README annonçait les colonnes en disant
-    « variables ». Les deux nombres sont vrais, mais celui qu'un lecteur
-    cherche est le nombre de choses différentes qu'il peut calculer.
+    catalogues markdown, qui listent par fiche. Tant que des fiches
+    regroupaient des variables (`centerLF` venait de sa fiche et
+    d'`allLF`), les deux nombres différaient, et le README annonçait les
+    lignes en disant « variables ». Depuis le 2026-12-08, une variable
+    sort d'une seule fiche (le linter le tient), mais le nombre qu'un
+    lecteur cherche reste celui des choses différentes qu'il peut
+    calculer.
     """
     return f"{n_cards} cards, {n_vars} variables"
 

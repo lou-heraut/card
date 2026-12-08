@@ -55,6 +55,10 @@ au package R CARD sur données synthétiques (2 stations sur 131 ans) :
   - *`get()` sur un premier argument incorrect* (CR, CRS_season,
     RA_ratio), dans la résolution des arguments du moteur R.
 
+  `RA_ratio`, retirée le 2026-12-08 avec les fiches qui regroupaient
+  des variables, revit en `Rl_ratio` et `Rs_ratio`, toujours sans
+  référence R.
+
   Côté Python, seules les FDC plantaient, pour une raison sans rapport
   (colonne imposée par le moteur à une fonction qui n'en déclare aucune),
   corrigée le 2026-07-22. Les autres tournent.
@@ -233,6 +237,17 @@ et il tourne en mode normal.
   test, six s'écartent désormais du R et ont leur résultat de référence
   Python, trois restent égales au R à plus de 95 %, les autres n'ont
   aucune case vide.
+- **Les fiches que le R ne calculait que dans un regroupement**
+  (2026-12-08). Les étiages saisonniers (`startLF_summer` …
+  `vLF_winter`) n'avaient pas de sortie R à eux : le paquet R ne les
+  produisait que dans `allLF_summer` et `allLF_winter`. Ils n'étaient
+  donc comparés à rien. `tests/run_py_corpus.py` les compare désormais
+  aux colonnes de même nom de ces regroupements (`R_SOURCE`), comme les
+  douze fiches créées au retrait des regroupements. En mode
+  `CARD_ROLL_COMPAT=rcpp`, les dates et les durées sont égales au R
+  année par année, et les volumes s'en écartent par la correction de
+  `deficit_volume` (au manifeste). Les dix `delta-` saisonniers gardent
+  un écart que rien n'explique encore (`ROADMAP.md`).
 
 ## Noms hérités du R
 

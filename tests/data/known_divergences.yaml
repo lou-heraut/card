@@ -13,12 +13,6 @@ delta-VCN30_summer_H: 'moyenne mobile fenetre paire k=10 (pandas center=True vs 
 delta-VCN3_winter_H: 'moyenne mobile fenetre paire k=10 (pandas center=True vs RcppRoll
   align=center) : le min de la fenetre saisonniere bascule d un jour au bord ; prouve
   le 2026-07-21 (decalage -1 == golden R)'
-delta-allLF_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python en %
-  cohérente avec l unite, R sort de l absolu mal etiquete « % » ; puis deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
-delta-allLF_summer_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python
-  en % cohérente avec l unite, R sort de l absolu mal etiquete « % » ; puis deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
-delta-allLF_winter_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python
-  en % cohérente avec l unite, R sort de l absolu mal etiquete « % » ; puis deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
 delta-dtBF_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python en %
   cohérente avec l unite, R sort de l absolu mal etiquete « % » ; puis dates du debit de base cumulees sur les jours connus, le R s arretait a la premiere lacune (2026-12-08, dev/r-origin.md)'
 delta-dtFlood_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python en
@@ -44,14 +38,10 @@ fQ05A: 'denominateur de exceedance_frequency (2026-07-30, dev/r-origin.md) : le 
 fQ10A: 'denominateur de exceedance_frequency (2026-07-30, dev/r-origin.md) : le R compte
   les lacunes au denominateur alors que le numerateur les ecarte, Python ne compte
   que le temps observe'
-allLF: 'deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
-allLF_summer: 'deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
-allLF_winter: 'deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
 delta-centerBF_H: 'dates du debit de base cumulees sur les jours connus, le R s arretait a la premiere lacune (2026-12-08, dev/r-origin.md)'
 delta-endBF_H: 'dates du debit de base cumulees sur les jours connus, le R s arretait a la premiere lacune (2026-12-08, dev/r-origin.md)'
 delta-startBF_H: 'dates du debit de base cumulees sur les jours connus, le R s arretait a la premiere lacune (2026-12-08, dev/r-origin.md)'
 delta-vLF_H: 'deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
-median-allLF: 'deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
 median-vLF: 'deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
 vLF: 'deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
 dtRA50mm: 'un compte vaut 0 quand la case a des donnees et qu aucun jour ne passe le seuil, comme climdex.pcic et xclim, le R rend une lacune (2026-12-08, dev/r-origin.md)'
@@ -60,3 +50,15 @@ dtRMA50mm_month: 'un compte vaut 0 quand la case a des donnees et qu aucun jour 
 dtRSA20mm_season: 'un compte vaut 0 quand la case a des donnees et qu aucun jour ne passe le seuil, comme climdex.pcic et xclim, le R rend une lacune (2026-12-08, dev/r-origin.md)'
 dtRSA50mm_season: 'un compte vaut 0 quand la case a des donnees et qu aucun jour ne passe le seuil, comme climdex.pcic et xclim, le R rend une lacune (2026-12-08, dev/r-origin.md)'
 n-QJXA-10_H: 'un compte vaut 0 quand la case a des donnees et qu aucun jour ne passe le seuil, comme climdex.pcic et xclim, le R rend une lacune (2026-12-08, dev/r-origin.md)'
+vLF_summer: 'deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
+delta-vLF_summer_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python en % coherente avec l unite, R sort de l absolu mal etiquete « % » ; puis deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
+delta-startLF_summer_H: 'reprise de delta-allLF_summer_H, au manifeste pour vLF : pour S001, un ecart au R constant sur les trois horizons, donc dans la periode de reference, alors que la serie saisonniere de base est egale au R en mode CARD_ROLL_COMPAT=rcpp ; cause non etablie (2026-12-08)'
+delta-centerLF_summer_H: 'reprise de delta-allLF_summer_H, au manifeste pour vLF : pour S001, un ecart au R constant sur les trois horizons, donc dans la periode de reference, alors que la serie saisonniere de base est egale au R en mode CARD_ROLL_COMPAT=rcpp ; cause non etablie (2026-12-08)'
+delta-endLF_summer_H: 'reprise de delta-allLF_summer_H, au manifeste pour vLF : pour S001, un ecart au R constant sur les trois horizons, donc dans la periode de reference, alors que la serie saisonniere de base est egale au R en mode CARD_ROLL_COMPAT=rcpp ; cause non etablie (2026-12-08)'
+delta-dtLF_summer_H: 'reprise de delta-allLF_summer_H, au manifeste pour vLF : pour S001, un ecart au R constant sur les trois horizons, donc dans la periode de reference, alors que la serie saisonniere de base est egale au R en mode CARD_ROLL_COMPAT=rcpp ; cause non etablie (2026-12-08)'
+vLF_winter: 'deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
+delta-vLF_winter_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python en % coherente avec l unite, R sort de l absolu mal etiquete « % » ; puis deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
+delta-startLF_winter_H: 'reprise de delta-allLF_winter_H, au manifeste pour vLF : pour S001, un ecart au R constant sur les trois horizons, donc dans la periode de reference, alors que la serie saisonniere de base est egale au R en mode CARD_ROLL_COMPAT=rcpp ; cause non etablie (2026-12-08)'
+delta-centerLF_winter_H: 'reprise de delta-allLF_winter_H, au manifeste pour vLF : pour S001, un ecart au R constant sur les trois horizons, donc dans la periode de reference, alors que la serie saisonniere de base est egale au R en mode CARD_ROLL_COMPAT=rcpp ; cause non etablie (2026-12-08)'
+delta-endLF_winter_H: 'reprise de delta-allLF_winter_H, au manifeste pour vLF : pour S001, un ecart au R constant sur les trois horizons, donc dans la periode de reference, alors que la serie saisonniere de base est egale au R en mode CARD_ROLL_COMPAT=rcpp ; cause non etablie (2026-12-08)'
+delta-dtLF_winter_H: 'reprise de delta-allLF_winter_H, au manifeste pour vLF : pour S001, un ecart au R constant sur les trois horizons, donc dans la periode de reference, alors que la serie saisonniere de base est egale au R en mode CARD_ROLL_COMPAT=rcpp ; cause non etablie (2026-12-08)'

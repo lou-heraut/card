@@ -2,9 +2,9 @@
 > la nomenclature décidée dans `dev/plans/2026-12-06_nomenclature.md`
 > ("Ce qui est décidé"), dans l'ordre, avec ce qui garde chaque étape.
 > **État au soir du 2026-12-08** : phase A faite et poussée sur `main`
-> (CI vert). Sur la branche `nomenclature`, B1 et B2 sont faites, et
-> aucun doute n'attend plus Lou. **Reprendre par B5, puis B3** (ce que
-> B3 a relevé dit pourquoi B5 vient avant). Les décisions
+> (CI vert). Sur la branche `nomenclature`, B1, B2 et B5 sont faites, et
+> aucun doute n'attend plus Lou. **Reprendre par B3**, le renommage.
+> Les décisions
 > vivent dans le plan de nomenclature et dans `dev/nomenclature.md`,
 > révisé à l'étape A5. Ce fichier porte
 > l'ordre du travail, ce qu'il a mesuré et les doutes à remonter à Lou.
@@ -158,7 +158,7 @@ Rien ici ne change ce que calcule le paquet.
 - [ ] **B4. Les calculs que les nouveaux noms imposent** :
   `mean-Q10J_yearday`, `median-Q10J_yearday`, `mean-QM_month` en douze
   membres.
-- [ ] **B5. Le retrait des regroupements** et les douze fiches créées.
+- [x] **B5. Le retrait des regroupements** et les douze fiches créées.
   Le linter refuse qu'une variable sorte de deux fiches.
 - [ ] **B6. Le registre lu par le paquet.** `inputs.yaml` s'y fond,
   l'analyseur passe dans `src/card/`, le linter lit chaque nom.
@@ -394,3 +394,25 @@ le journal, avec ce qui l'a levé. Aucun n'est ouvert au soir du
     besoin, et l'analyseur refuse déjà `LF-QMNA`. Lou ne voit pas l'usage
     d'un tel indicateur et clôt le point, sans changer la règle ni la
     norme
+- 2026-12-08, B5. Les douze fiches sont créées à partir du texte de leur
+  fiche de base : les dix `delta-` saisonniers de l'étiage reprennent la
+  chaîne de `startLF_summer` … `vLF_winter` et l'étape `delta` du
+  regroupement, `Rl_ratio` et `Rs_ratio` la moitié de `RA_ratio`.
+  Chacune rend exactement la colonne qu'elle reprend, sur la station
+  S001 et pour les trois horizons. Les 38 autres colonnes des
+  regroupements ont les mêmes empreintes que la fiche seule qui les
+  produit : rien n'est perdu. Puis les neuf regroupements sont retirés,
+  avec leurs pages de catalogue et leurs résultats de référence. Le
+  linter refuse qu'une variable sorte de deux fiches
+  (`_check_une_fiche_par_variable`, `src/card/schema.py`), à la place de
+  la vérification des libellés partagés, qui n'a plus d'objet. Les
+  tests de la figure prennent `alpha-QA` comme fiche à sorties de
+  natures différentes, et `startLF` pour la condition d'un seuil. La
+  comparaison au R suit les colonnes des regroupements dans leur
+  dossier R (`R_SOURCE`, `tests/run_py_corpus.py`) : les étiages
+  saisonniers, qui n'avaient jamais été comparés, sont égaux au R en
+  mode `rcpp` hors du volume. Les dix `delta-` saisonniers s'écartent
+  du R pour S001 d'une constante sur les trois horizons, un écart que
+  le regroupement cachait au manifeste. Ils y entrent, avec `vLF_summer`
+  et `vLF_winter`, et l'écart va à la feuille de route. Le test des
+  copies de chaîne couvre les dix nouvelles fiches sans exception.

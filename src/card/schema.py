@@ -1070,32 +1070,24 @@ def _check_path_coherence(card, path, issues):
         )
 
 
-# Ce qu'une variable EST, et qui ne peut donc pas dépendre de la fiche
-# qui la produit. Le reste (`method`, `functions`, `input_vars`, `swhid`,
-# `version`, `family`) diverge légitimement : une fiche groupée calcule
-# plus de choses, lit plus d'entrées, et doit désambiguïser ses phrases
-# de méthode (« sum » seul contre « sum of total precipitation »).
-_PARTAGES_LANG = ("name", "description", "unit")
-_PARTAGES_CLASS = ("domain", "phenomenon", "aspect", "statistic",
-                   "season", "output", "purpose")
-_PARTAGES_GLOBAL = ("is_date", "relative", "palette")
+def _check_une_fiche_par_variable(root, report):
+    """Une variable sort d'une seule fiche.
 
-
-def _libelles_par_variable(root):
-    """{(variable, champ): {valeur: [fiches]}} sur tout le corpus.
-
-    Une fiche multi-sorties apparie ses listes par INDICE : la n-ième
-    variable porte le n-ième name. Une métadonnée scalaire vaut pour
-    toutes les sorties de la fiche.
+    Des fiches regroupaient des variables que d'autres fiches produisaient
+    aussi seules (`allLF` et `vLF`), pour calculer une fois leurs étapes
+    communes. Rien n'obligeait les deux à s'accorder, et le corpus avait
+    dérivé : sept variables portaient deux `name` anglais, `RAs` était
+    classée dans deux phénomènes, six variables recevaient deux `is_date`
+    et deux palettes (trouvé le 2026-08-12 par `tests/test_skos.py`, qui
+    voyait deux `prefLabel` dans une même langue). Une règle vérifiait
+    alors que les deux fiches en disaient la même chose. Les regroupements
+    sont retirés depuis le 2026-12-08
+    (`dev/plans/2026-12-06_nomenclature.md`, point 12) : une variable a
+    une fiche, donc une définition et un libellé, et la règle devient
+    celle-ci. Elle est inter-fiches, d'où sa place ici et non dans
+    `validate_card`.
     """
-    table = {}
-
-    def note(var, champ, valeur, fiche):
-        if valeur is None or (isinstance(valeur, str) and not valeur.strip()):
-            return
-        table.setdefault((str(var), champ), {}) \
-             .setdefault(str(valeur), []).append(fiche)
-
+    sources = {}
     for p in sorted(root.rglob("*.yaml")):
         try:
             card = yaml.safe_load(p.read_text(encoding="utf-8"))
@@ -1103,77 +1095,17 @@ def _libelles_par_variable(root):
             continue          # la fiche est déjà en défaut par ailleurs
         if not isinstance(card, dict):
             continue
-        meta = card.get("meta") or {}
-        reference = (meta.get("global") or {}).get("variable")
-        n = len(reference) if isinstance(reference, list) else 1
-
-        def ieme(v, i):
-            """La i-ème valeur d'une liste appariée aux variables ; une
-            valeur scalaire vaut pour toutes les sorties."""
-            if isinstance(v, list):
-                return v[i] if i < len(v) else None
-            return v
-
-        for lang in ("en", "fr"):
-            bloc = meta.get(lang) or {}
-            if reference is None:
-                continue
-            variables = reference if isinstance(reference, list) \
-                else [reference]
-            classification = bloc.get("classification") or {}
-            for i, var in enumerate(variables):
-                for champ in _PARTAGES_LANG:
-                    note(var, f"meta.{lang}.{champ}",
-                         ieme(bloc.get(champ), i), p.stem)
-                for champ in _PARTAGES_CLASS:
-                    note(var, f"classification.{lang}.{champ}",
-                         ieme(classification.get(champ), i), p.stem)
-
-        # `meta.global` n'est pas traduit : indexé sur les variables `en`
-        gl = meta.get("global") or {}
-        variables = reference if isinstance(reference, list) else [reference]
-        for i, var in enumerate(variables):
-            for champ in _PARTAGES_GLOBAL:
-                v = gl.get(champ)
-                if champ == "palette" and isinstance(v, list) \
-                        and v and not isinstance(v[0], list):
-                    v = [v] * n           # une seule palette pour toutes
-                note(var, f"meta.global.{champ}", ieme(v, i), p.stem)
-    return table
-
-
-def _check_libelles_partages(root, report):
-    """Deux fiches produisant la MÊME variable en disent la même chose.
-
-    Le corpus produit exprès certaines variables deux fois, par une fiche
-    seule et par une fiche groupée (`vLF` et `allLF`), parce qu'on veut
-    parfois un lot et parfois une variable seule. Rien n'obligeait alors
-    les deux à s'accorder, et le corpus avait dérivé de trois façons :
-    sept variables portaient deux `name` ou `description` anglais (le
-    français restant d'accord avec lui-même, donc une dérive de
-    traduction) ; `RAs` était classée dans deux phénomènes ; six
-    variables recevaient deux `is_date` et deux palettes.
-
-    Rien de tout cela n'était visible fiche par fiche : chacune était
-    valide, seul le corpus vu d'ensemble ne l'était pas. C'est pourquoi
-    la règle vit ici et non dans `validate_card`. Les conséquences se
-    voyaient en aval : un catalogue affichant deux noms pour une variable,
-    et le vocabulaire SKOS deux `prefLabel` dans une même langue, ce
-    qu'interdit la norme. Trouvé le 2026-08-12 par `tests/test_skos.py`,
-    élargi le 2026-08-13 à tout ce qui décrit ce qu'une variable EST.
-    """
-    for (var, champ), valeurs in sorted(_libelles_par_variable(root).items()):
-        if len(valeurs) < 2:
+        v = ((card.get("meta") or {}).get("global") or {}).get("variable")
+        for var in (v if isinstance(v, list) else [v]):
+            if var is not None:
+                sources.setdefault(str(var), set()).add(p.stem)
+    for var, fiches in sorted(sources.items()):
+        if len(fiches) < 2:
             continue
-        versions = "  |  ".join(
-            f"{'/'.join(fiches)}: {t!r}" for t, fiches in sorted(valeurs.items())
-        )
-        for fiches in valeurs.values():
-            for fiche in fiches:
-                report.setdefault(fiche, []).append(
-                    f"{champ} de '{var}': deux valeurs selon la fiche qui "
-                    f"la produit  ->  {versions}"
-                )
+        for fiche in sorted(fiches):
+            report.setdefault(fiche, []).append(
+                f"la variable '{var}' sort de plusieurs fiches : "
+                + ", ".join(sorted(fiches)) + " (une variable, une fiche)")
 
 
 def _check_alt_variable_corpus(root, report):
@@ -1215,7 +1147,7 @@ def lint_cards(CARD_path=None) -> dict:
         issues = validate_card(p)
         if issues:
             report[p.stem] = issues
-    _check_libelles_partages(root, report)
+    _check_une_fiche_par_variable(root, report)
     _check_alt_variable_corpus(root, report)
     return report
 

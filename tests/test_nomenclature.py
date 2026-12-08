@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"
 import agreement  # noqa: E402
 import grammar  # noqa: E402
 from card.method import columns_and_entries, output_columns  # noqa: E402
-from conversion import GROUPS, LOCAL, card_id, convert, corpus_rows  # noqa: E402
+from conversion import LOCAL, card_id, convert, corpus_rows  # noqa: E402
 from inventory import corpus, signatures  # noqa: E402
 
 G = grammar.default()
@@ -372,10 +372,8 @@ def test_un_nom_designe_un_seul_calcul():
 
 def test_les_identifiants_des_fiches():
     """Le nom de ce qu'elle produit, suivi de _H pour une fiche à
-    horizon. Les regroupements disparaissent, et aucun identifiant ne
-    sert deux fois."""
+    horizon. Aucun identifiant ne sert deux fois."""
     ids = {c["id"]: card_id(c) for c in CARDS}
-    assert {old for old, new in ids.items() if new is None} == GROUPS
     news = [n for n in ids.values() if n]
     assert len(news) == len(set(news))
     for c in CARDS:

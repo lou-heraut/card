@@ -3,7 +3,7 @@ hide:
   - toc
 ---
 
-# `RA_all`
+# `Rs_ratio`
 
 The card as `card.info()` prints it, as `card4r` prints it, and as card-api serves it. One drawing, read in three places.
 
@@ -12,29 +12,18 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 </div>
 
 <pre class="fig" lang="en" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
-  │  RA_all                                                       3 outputs  │
+  │  Rs_ratio                         Ratio of solid to total precipitation  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ RA
-       Annual total precipitation
-
-     ◇ RAl
-       Annual liquid precipitation
-
-     ◇ RAs
-       Annual solid precipitation
-
-     phenomenon ─ mean precipitation
+     phenomenon ─ snow
          season ─ annual
-           form ─ series
-           unit ─ mm
-         inputs ─ R [mm], Rl [mm], Rs [mm]
+           form ─ scalar
+           unit ─ without unit
+         inputs ─ R [mm], Rs [mm]
 
             ╷
             ├── RA = nansum_strict(R)
             │   └─ Sum of total precipitation
-            ├── RAl = nansum_strict(Rl)
-            │   └─ Sum of liquid precipitation
             ├── RAs = nansum_strict(Rs)
             │   └─ Sum of solid precipitation
             │    ◦ One value per year
@@ -44,35 +33,39 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
             │      ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓┃▓▓▓▓▓▓▓▓▓▓▓
             │      Window from 09-01 to 08-31
             ▼
-           RA, RAl, RAs
+           RA, RAs
+            ╷
+            ├── mean-RA = nanmean(RA)
+            │   └─ Inter-annual mean
+            ├── mean-RAs = nanmean(RAs)
+            │   └─ Inter-annual mean
+            │    ◦ No temporal aggregation
+            ▼
+           mean-RA, mean-RAs
+            ╷
+            ├── ratio(mean-RAs, mean-RA)
+            │   └─ Solid/total ratio
+            │    ◦ No temporal aggregation
+            ▼
+           Rs_ratio
 
   ──────────────────────────────────────────────────────────────────────────
-  v2.0   precipitation/mean-precipitation/series/RA_all.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a807d7ed2211e94d4da5270050a9855013f6a1b9</pre>
+  v1.0   precipitation/snow/scalar/Rs_ratio.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:c61fb586adb86c5def5392a1a37c45beeb19b9b2</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
-  │  RA_all                                                       3 sorties  │
+  │  Rs_ratio         Rapport des précipitations solides aux précipitations  │
+  │                                                                 totales  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ RA
-       Cumul annuel des précipitations totales
-
-     ◇ RAl
-       Cumul annuel des précipitations liquides
-
-     ◇ RAs
-       Cumul annuel des précipitations solides
-
-      phénomène ─ précipitations moyennes
+      phénomène ─ neige
          saison ─ annuelle
-          forme ─ série
-          unité ─ mm
-        entrées ─ R [mm], Rl [mm], Rs [mm]
+          forme ─ scalaire
+          unité ─ sans unité
+        entrées ─ R [mm], Rs [mm]
 
             ╷
             ├── RA = nansum_strict(R)
             │   └─ Somme des précipitations totales
-            ├── RAl = nansum_strict(Rl)
-            │   └─ Somme des précipitations liquides
             ├── RAs = nansum_strict(Rs)
             │   └─ Somme des précipitations solides
             │    ◦ Une valeur par année
@@ -82,14 +75,28 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
             │      ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓┃▓▓▓▓▓▓▓▓▓▓▓
             │      Fenêtre du 01-09 au 31-08
             ▼
-           RA, RAl, RAs
+           RA, RAs
+            ╷
+            ├── mean-RA = nanmean(RA)
+            │   └─ Moyenne inter-annuelle
+            ├── mean-RAs = nanmean(RAs)
+            │   └─ Moyenne inter-annuelle
+            │    ◦ Aucune agrégation temporelle
+            ▼
+           mean-RA, mean-RAs
+            ╷
+            ├── ratio(mean-RAs, mean-RA)
+            │   └─ Rapport solide/total
+            │    ◦ Aucune agrégation temporelle
+            ▼
+           Rs_ratio
 
   ──────────────────────────────────────────────────────────────────────────
-  v2.0   precipitation/mean-precipitation/series/RA_all.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a807d7ed2211e94d4da5270050a9855013f6a1b9</pre>
+  v1.0   precipitation/snow/scalar/Rs_ratio.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:c61fb586adb86c5def5392a1a37c45beeb19b9b2</pre>
 
 **Variables produced**
 
-<dl class="card-vars"><dt><a href="../../catalogue/#RA"><code>RA</code></a></dt><dd><span lang="en">Annual total precipitation</span><span lang="fr">Cumul annuel des précipitations totales</span><span class="u">mm</span></dd><dt><a href="../../catalogue/#RAl"><code>RAl</code></a></dt><dd><span lang="en">Annual liquid precipitation</span><span lang="fr">Cumul annuel des précipitations liquides</span><span class="u">mm</span></dd><dt><a href="../../catalogue/#RAs"><code>RAs</code></a></dt><dd><span lang="en">Annual solid precipitation</span><span lang="fr">Cumul annuel des précipitations solides</span><span class="u">mm</span></dd></dl>
+<dl class="card-vars"><dt><a href="../../catalogue/#Rs_ratio"><code>Rs_ratio</code></a></dt><dd><span lang="en">Ratio of solid to total precipitation</span><span lang="fr">Rapport des précipitations solides aux précipitations totales</span><span class="u">without unit</span></dd></dl>
 
-[The card itself, on GitHub](https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/mean-precipitation/series/RA_all.yaml) &middot; [back to the catalogue](../catalogue.md)
+[The card itself, on GitHub](https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/snow/scalar/Rs_ratio.yaml) &middot; [back to the catalogue](../catalogue.md)

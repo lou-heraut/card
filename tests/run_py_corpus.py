@@ -59,6 +59,22 @@ KNOWN_DIVERGENCES = (yaml.safe_load(_div_path.read_text(encoding="utf-8"))
                      if _div_path.exists() else {})
 
 
+# Fiches que le paquet R ne calculait qu'à l'intérieur d'une fiche qui
+# regroupait des variables : les étiages saisonniers, et celles créées le
+# 2026-12-08 au retrait des regroupements. Leurs sorties R se lisent dans
+# le dossier de ce regroupement, dont elles prennent les colonnes de même
+# nom.
+R_SOURCE = {
+    **{f"{m}LF_{s}": f"allLF_{s}"
+       for m in ("start", "center", "end", "dt", "v")
+       for s in ("summer", "winter")},
+    **{f"delta-{m}LF_{s}_H": f"delta-allLF_{s}_H"
+       for m in ("start", "center", "end", "dt", "v")
+       for s in ("summer", "winter")},
+    "Rl_ratio": "RA_ratio", "Rs_ratio": "RA_ratio",
+}
+
+
 def to_float(s):
     return pd.Series(s).astype("Float64").to_numpy(dtype=float, na_value=np.nan)
 
@@ -164,8 +180,10 @@ def main(only=None):
     rows = []
     names = sorted(yaml_cards) if only is None else only
     for name in names:
-        r_ok = name in r_status.index and r_status.loc[name, "status"] == "ok"
-        r_dir = R_ROOT / name
+        r_name = R_SOURCE.get(name, name)
+        r_ok = (r_name in r_status.index
+                and r_status.loc[r_name, "status"] == "ok")
+        r_dir = R_ROOT / r_name
 
         try:
             if name.endswith("_H"):

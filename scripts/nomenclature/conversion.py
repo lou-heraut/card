@@ -60,10 +60,6 @@ LF = {"startLF": "startx", "endLF": "endx", "dtLF": "dtx",
       "centerLF": "tx", "vLF": "vdx"}
 # Noms locaux : la grammaire ne les lit pas, et c'est voulu.
 LOCAL = {"lowLim", "Qlim", "QlimM", "BiasA"}
-# Les fiches qui regroupent des variables disparaissent (point 12).
-GROUPS = {"allLF", "allLF_summer", "allLF_winter", "median-allLF",
-          "delta-allLF_H", "delta-allLF_summer_H", "delta-allLF_winter_H",
-          "RA_all", "RA_ratio"}
 
 _PREFIX = r"((?:(?:mean|median|min|max|alpha|hyp|delta|n|rp)-)*)"
 _MEMBERS = ("jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|DJF|MAM|JJA|SON|"
@@ -144,10 +140,8 @@ def convert_in_card(col, entry, card):
 
 
 def card_id(card):
-    """Identifiant décidé d'une fiche, ou None si elle disparaît."""
+    """Identifiant décidé d'une fiche."""
     old = card["id"]
-    if old in GROUPS:
-        return None
     horizon = old.endswith("_H")
     base = old[:-2] if horizon else old
     if base in ("FDC",):

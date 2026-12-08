@@ -137,46 +137,37 @@ def test_linter_refuse_une_metadonnee_en_liste_pour_une_variable_unique(tmp_path
     assert any("seul le premier serait publié" in i for i in issues), issues
 
 
-def test_linter_catches_two_wordings_for_one_variable(tmp_path):
-    """Deux fiches produisant la même variable en disent la même chose.
+def test_linter_refuses_a_variable_from_two_cards(tmp_path):
+    """Une variable sort d'une seule fiche.
 
-    Défaut réel du corpus, trouvé le 2026-08-12 : sept variables portaient
-    deux `name` ou `description` anglais selon la fiche qui les produit,
-    le français restant d'accord. Aucune fiche prise seule n'était fautive,
-    donc `validate_card` ne pouvait rien voir : la règle est inter-fiches
-    et vit dans `lint_cards`.
+    Les fiches qui regroupaient des variables (`allLF`, `RA_all`) en
+    produisaient que d'autres fiches produisaient seules, et le corpus
+    avait dérivé : deux `name` anglais pour sept variables, deux
+    classements pour `RAs`. Elles sont retirées depuis le 2026-12-08, et
+    la règle est inter-fiches : `validate_card` ne peut pas la voir.
     """
     commun = ("meta:\n  en: {{name: {nom}}}\n"
-              "  global: {{variable: vX}}\nprocess: {{}}\n")
-    for fiche, nom in (("seule", "Deficit volume of low flows"),
-                       ("groupee", "Low flow deficit volume")):
-        (tmp_path / f"{fiche}.yaml").write_text(
-            f'id: {fiche}\nversion: "1.0"\n' + commun.format(nom=nom))
-    report = lint_cards(tmp_path)
-    for fiche in ("seule", "groupee"):
-        assert any("meta.en.name de 'vX'" in i for i in report[fiche]), report
-
-    # même variable, même libellé : la règle se tait
+              "  global: {{variable: {var}}}\nprocess: {{}}\n")
+    (tmp_path / "seule.yaml").write_text(
+        'id: seule\nversion: "1.0"\n'
+        + commun.format(nom="Deficit volume", var="vX"))
     (tmp_path / "groupee.yaml").write_text(
         'id: groupee\nversion: "1.0"\n'
-        + commun.format(nom="Deficit volume of low flows"))
+        + commun.format(nom="Deficit volume", var="[vX, dX]"))
     report = lint_cards(tmp_path)
-    assert not any("deux valeurs selon la fiche" in i
+    for fiche in ("seule", "groupee"):
+        assert any("'vX' sort de plusieurs fiches" in i
+                   for i in report[fiche]), report
+    assert not any("'dX'" in i for issues in report.values()
+                   for i in issues), report
+
+    # chaque variable dans sa fiche : la règle se tait
+    (tmp_path / "groupee.yaml").write_text(
+        'id: groupee\nversion: "1.0"\n'
+        + commun.format(nom="Deficit duration", var="dX"))
+    report = lint_cards(tmp_path)
+    assert not any("plusieurs fiches" in i
                    for issues in report.values() for i in issues), report
-
-
-def test_linter_catches_two_classifications_for_one_variable(tmp_path):
-    """`RAs` était `snow` dans sa fiche seule et `mean precipitation`
-    dans la fiche groupée `RA_all` : la même variable rangée dans deux
-    phénomènes selon qui la produit (corrigé le 2026-08-13)."""
-    for fiche, phen in (("RAs", "snow"), ("RA_all", "mean precipitation")):
-        (tmp_path / f"{fiche}.yaml").write_text(
-            f'id: {fiche}\nversion: "1.0"\nmeta:\n'
-            f"  en: {{classification: {{phenomenon: {phen}}}}}\n"
-            "  global: {variable: RAs}\nprocess: {}\n")
-    report = lint_cards(tmp_path)
-    assert any("classification.en.phenomenon de 'RAs'" in i
-               for i in report["RAs"]), report
 
 
 def test_linter_catches_a_stale_global_list(tmp_path):

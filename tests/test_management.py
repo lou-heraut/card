@@ -29,11 +29,20 @@ def test_what_is_listed_can_be_extracted():
 
 
 def test_list_all_covers_corpus():
+    """Toutes les fiches, et une ligne par variable déclarée : une fiche
+    _H expose sa variable de base, l'horizon étant un suffixe. Compté sur
+    les fiches elles-mêmes, et non sur un nombre écrit ici, qui
+    retarderait sur le corpus."""
+    import yaml
+    from card.extraction import _DEFAULT_CARD_DIR
+    fiches = sorted(_DEFAULT_CARD_DIR.rglob("*.yaml"))
+    n_vars = 0
+    for p in fiches:
+        v = yaml.safe_load(p.read_text(encoding="utf-8"))["meta"]["global"]["variable"]
+        n_vars += len(v) if isinstance(v, list) else 1
     meta = CARD_list_all()
-    assert meta.script_path.nunique() >= 210
-    # une ligne par variable ; les fiches _H collapsées exposent leur
-    # variable de base (l'horizon est devenu un suffixe), d'où ~482
-    assert len(meta) >= 470
+    assert meta.script_path.nunique() == len(fiches)
+    assert len(meta) == n_vars
     assert not meta.variable.isna().any()
 
 

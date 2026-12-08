@@ -1,66 +1,56 @@
-id: RA_ratio
-version: "1.1"
+id: Rl_ratio
+version: "1.0"
 authors: ["Louis Héraut (INRAE, UR RiverLy)"]
-date: "2026-04-26"
+date: "2026-12-08"
 
 meta:
   global:
-    variable: [Rl_ratio, Rs_ratio]
-    input_vars: "R, Rl, Rs"
+    variable: Rl_ratio
+    input_vars: "R, Rl"
     is_date: false
     relative: false
 
   en:
-    unit: [without unit, without unit]
-    name:
-      - "Ratio of liquid to total precipitation"
-      - "Ratio of solid to total precipitation"
+    unit: without unit
+    name: "Ratio of liquid to total precipitation"
     description: ""
     method:
       P1:
         RA: annual aggregation [09-01, 08-31] - sum of total precipitation
         RAl: annual aggregation [09-01, 08-31] - sum of liquid precipitation
-        RAs: annual aggregation [09-01, 08-31] - sum of solid precipitation
       P2:
         mean-RA: no temporal aggregation - inter-annual mean
         mean-RAl: no temporal aggregation - inter-annual mean
-        mean-RAs: no temporal aggregation - inter-annual mean
       P3:
         Rl_ratio: no temporal aggregation - liquid/total ratio
-        Rs_ratio: no temporal aggregation - solid/total ratio
     sampling_period: ["09-01", "08-31"]
     classification:
       domain: precipitation
       phenomenon: snow
       aspect: magnitude
-      statistic: [ratio, ratio]
+      statistic: ratio
       season: annual
       output: scalar
 
   fr:
-    unit: [sans unité, sans unité]
-    name:
-      - "Rapport des précipitations liquides aux précipitations totales"
-      - "Rapport des précipitations solides aux précipitations totales"
+    unit: sans unité
+    name: "Rapport des précipitations liquides aux précipitations totales"
     description: ""
     method:
       P1:
         RA: agrégation annuelle [01-09, 31-08] - somme des précipitations totales
         RAl: agrégation annuelle [01-09, 31-08] - somme des précipitations liquides
-        RAs: agrégation annuelle [01-09, 31-08] - somme des précipitations solides
       P2:
         mean-RA: aucune agrégation temporelle - moyenne inter-annuelle
         mean-RAl: aucune agrégation temporelle - moyenne inter-annuelle
-        mean-RAs: aucune agrégation temporelle - moyenne inter-annuelle
       P3:
         Rl_ratio: aucune agrégation temporelle - rapport liquide/total
-        Rs_ratio: aucune agrégation temporelle - rapport solide/total
     sampling_period: ["01-09", "31-08"]
     classification:
       domain: précipitations
       phenomenon: neige
       aspect: intensité
-      statistic: [rapport, rapport]
+      statistic: rapport
       season: annuelle
       output: scalaire
 
@@ -69,7 +59,6 @@ process:
     func:
       RA:  [nansum_strict, "R"]
       RAl: [nansum_strict, "Rl"]
-      RAs: [nansum_strict, "Rs"]
     time_step: year
     sampling_period: "09-01"
     max_na_pct: 3
@@ -78,10 +67,8 @@ process:
     func:
       mean-RA:  [nanmean, "RA"]
       mean-RAl: [nanmean, "RAl"]
-      mean-RAs: [nanmean, "RAs"]
     time_step: none
   P3:
     func:
       Rl_ratio: [ratio, "mean-RAl", "mean-RA"]
-      Rs_ratio: [ratio, "mean-RAs", "mean-RA"]
     time_step: none

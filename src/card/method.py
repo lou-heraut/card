@@ -85,9 +85,8 @@ def produced_columns(process):
     reproduit exactement `meta.en.variable` sur les 226 fiches, donc la
     publication et le linter parlent de la même liste.
 
-    `compress` avec un pas de temps sans saison ni mois (le P5 de
-    median-allLF) ne démultiplie rien : il n'y a pas de dimension à
-    aplatir.
+    `compress` avec un pas de temps sans saison ni mois ne démultiplie
+    rien : il n'y a pas de dimension à aplatir.
     """
     return [colonne for colonne, _ in columns_and_entries(process)]
 
@@ -193,9 +192,10 @@ def _steps_for(card, table, colonne):
 
     On remonte la chaîne, du dernier process au premier, en gardant les
     colonnes dont dépend la sortie demandée. C'est nécessaire dès qu'un
-    process amont produit plusieurs colonnes : `delta-allLF_H` calcule
+    process amont produit plusieurs colonnes. `delta-allLF_H`, retiré le
+    2026-12-08 avec les fiches qui regroupaient des variables, calculait
     cinq dates en P4 et cinq changements en P5, et la méthode de
-    `delta-startLF` ne doit citer que `startLF`, pas les cinq. Prendre
+    `delta-startLF` ne devait citer que `startLF`, pas les cinq. Prendre
     « les colonnes produites ici » aurait recollé les cinq phrases.
 
     Les liens sont ceux que la fiche DÉCLARE : une entrée `func` dit de

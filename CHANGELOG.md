@@ -77,6 +77,20 @@ des deux endroits.
   `meta.global` vient en tête de `meta`, et le linter refuse un nom dans
   `meta.en` ou `meta.fr`, et une notation égale au nom de sa variable ou
   à celui d'une autre (`dev/nomenclature.md`, "Le nom dans la fiche").
+- **Une variable sort d'une seule fiche (2026-12-08).** Les neuf fiches
+  qui regroupaient des variables sont retirées : `allLF`,
+  `allLF_summer`, `allLF_winter`, `median-allLF`, `delta-allLF_H`,
+  `delta-allLF_summer_H`, `delta-allLF_winter_H`, `RA_all`, `RA_ratio`.
+  Leurs variables restent, chacune dans sa fiche, aux valeurs
+  identiques : les dix `delta-` saisonniers de l'étiage
+  (`delta-startLF_summer_H` … `delta-vLF_winter_H`) et `Rl_ratio`,
+  `Rs_ratio` sont créés pour celles qui n'existaient que dans un
+  regroupement. Le linter refuse qu'une variable sorte de deux fiches, ce
+  qui remplace la vérification des libellés partagés. Demander les cinq
+  fiches de l'étiage calcule cinq fois leurs étapes communes, en
+  attendant que l'extraction les partage (`ROADMAP.md`, "Ne rien calculer
+  deux fois"). Raisons : `dev/plans/2026-12-06_nomenclature.md`,
+  point 12.
 
 ### Ajouté
 

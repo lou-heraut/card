@@ -329,6 +329,26 @@
     iop:hasProperty theia:c_7742e5f0 ;
     iop:hasStatisticalModifier <https://example.invalid/card/statistic/mean> .
 
+<https://example.invalid/card/variable/RA> a skos:Concept,
+        iop:Variable ;
+    dcterms:subject <https://example.invalid/card/aspect/magnitude>,
+        <https://example.invalid/card/domain/precipitation>,
+        <https://example.invalid/card/output/series>,
+        <https://example.invalid/card/phenomenon/mean-precipitation>,
+        <https://example.invalid/card/season/annual> ;
+    ns1:statisticalMeasure <https://example.invalid/card/measure/sum.year-from-09-01> ;
+    qudt:hasQuantityKind quantitykind:Length ;
+    qudt:hasUnit unit:MilliM ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/RA> ;
+    skos:broader <https://example.invalid/card/phenomenon/mean-precipitation> ;
+    skos:inScheme card: ;
+    skos:notation "RA" ;
+    skos:prefLabel "Annual total precipitation"@en,
+        "Cumul annuel des précipitations totales"@fr ;
+    iop:hasObjectOfInterest theia:c_2b48133e ;
+    iop:hasProperty theia:c_fb752be1 ;
+    iop:hasStatisticalModifier <https://example.invalid/card/statistic/sum> .
+
 <https://example.invalid/card/variable/RAT_ET0> a skos:Concept,
         iop:Variable ;
     dcterms:subject <https://example.invalid/card/domain/evapotranspiration>,
@@ -395,6 +415,27 @@
         theia:c_7742e5f0 ;
     iop:hasStatisticalModifier <https://example.invalid/card/statistic/correlation> .
 
+<https://example.invalid/card/variable/RAl> a skos:Concept,
+        iop:Variable ;
+    dcterms:subject <https://example.invalid/card/aspect/magnitude>,
+        <https://example.invalid/card/domain/precipitation>,
+        <https://example.invalid/card/output/series>,
+        <https://example.invalid/card/phenomenon/mean-precipitation>,
+        <https://example.invalid/card/season/annual> ;
+    ns1:statisticalMeasure <https://example.invalid/card/measure/sum.year-from-09-01> ;
+    qudt:hasQuantityKind quantitykind:Length ;
+    qudt:hasUnit unit:MilliM ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/RAl> ;
+    skos:broader <https://example.invalid/card/phenomenon/mean-precipitation> ;
+    skos:inScheme card: ;
+    skos:notation "RAl" ;
+    skos:prefLabel "Annual liquid precipitation"@en,
+        "Cumul annuel des précipitations liquides"@fr ;
+    iop:hasConstraint <https://example.invalid/card/constraint/liquid-phase> ;
+    iop:hasObjectOfInterest theia:c_2b48133e ;
+    iop:hasProperty theia:c_fb752be1 ;
+    iop:hasStatisticalModifier <https://example.invalid/card/statistic/sum> .
+
 <https://example.invalid/card/variable/RAl_ratio> a skos:Concept,
         iop:Variable ;
     dcterms:subject <https://example.invalid/card/aspect/magnitude>,
@@ -425,15 +466,13 @@
     ns1:statisticalMeasure <https://example.invalid/card/measure/sum.year-from-09-01> ;
     qudt:hasQuantityKind quantitykind:Length ;
     qudt:hasUnit unit:MilliM ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/RA_all>,
-        <https://example.invalid/card/card/RAs> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/RAs> ;
     skos:broader <https://example.invalid/card/phenomenon/snow> ;
     skos:inScheme card: ;
     skos:notation "RAs" ;
     skos:prefLabel "Annual solid precipitation"@en,
         "Cumul annuel des précipitations solides"@fr ;
-    iop:hasConstraint <https://example.invalid/card/constraint/liquid-phase>,
-        <https://example.invalid/card/constraint/solid-phase> ;
+    iop:hasConstraint <https://example.invalid/card/constraint/solid-phase> ;
     iop:hasObjectOfInterest theia:c_2b48133e ;
     iop:hasProperty theia:c_fb752be1 ;
     iop:hasStatisticalModifier <https://example.invalid/card/statistic/sum> .
@@ -453,6 +492,46 @@
     skos:notation "RAs_ratio" ;
     skos:prefLabel "Ratio of annual solid precipitation to total annual precipitation"@en,
         "Ratio des précipitations annuelles solides sur les précipitations annuelles totales"@fr ;
+    iop:hasConstraint <https://example.invalid/card/constraint/solid-phase> ;
+    iop:hasObjectOfInterest theia:c_2b48133e ;
+    iop:hasProperty theia:c_fb752be1 ;
+    iop:hasStatisticalModifier <https://example.invalid/card/statistic/ratio> .
+
+<https://example.invalid/card/variable/Rl_ratio> a skos:Concept,
+        iop:Variable ;
+    dcterms:subject <https://example.invalid/card/aspect/magnitude>,
+        <https://example.invalid/card/domain/precipitation>,
+        <https://example.invalid/card/output/scalar>,
+        <https://example.invalid/card/phenomenon/snow>,
+        <https://example.invalid/card/season/annual> ;
+    qudt:hasQuantityKind quantitykind:Dimensionless ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/Rl_ratio> ;
+    skos:broader <https://example.invalid/card/phenomenon/snow> ;
+    skos:inScheme card: ;
+    skos:notation "Rl_ratio" ;
+    skos:prefLabel "Ratio of liquid to total precipitation"@en,
+        "Rapport des précipitations liquides aux précipitations totales"@fr ;
+    iop:hasConstraint <https://example.invalid/card/constraint/liquid-phase> ;
+    iop:hasObjectOfInterest theia:c_2b48133e ;
+    iop:hasProperty theia:c_fb752be1 ;
+    iop:hasStatisticalModifier <https://example.invalid/card/statistic/ratio> .
+
+<https://example.invalid/card/variable/Rs_ratio> a skos:Concept,
+        iop:Variable ;
+    dcterms:subject <https://example.invalid/card/aspect/magnitude>,
+        <https://example.invalid/card/domain/precipitation>,
+        <https://example.invalid/card/output/scalar>,
+        <https://example.invalid/card/phenomenon/snow>,
+        <https://example.invalid/card/season/annual> ;
+    qudt:hasQuantityKind quantitykind:Dimensionless ;
+    qudt:hasUnit unit:NUM ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/Rs_ratio> ;
+    skos:broader <https://example.invalid/card/phenomenon/snow> ;
+    skos:inScheme card: ;
+    skos:notation "Rs_ratio" ;
+    skos:prefLabel "Ratio of solid to total precipitation"@en,
+        "Rapport des précipitations solides aux précipitations totales"@fr ;
     iop:hasConstraint <https://example.invalid/card/constraint/solid-phase> ;
     iop:hasObjectOfInterest theia:c_2b48133e ;
     iop:hasProperty theia:c_fb752be1 ;
@@ -647,8 +726,7 @@
         <https://example.invalid/card/season/annual> ;
     qudt:hasQuantityKind quantitykind:Time ;
     qudt:hasUnit unit:DAY ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/delta-allLF_H>,
-        <https://example.invalid/card/card/delta-dtLF_H> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/delta-dtLF_H> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "Duration of the longest continuous sequence with 10-day mean flows below the threshold set at the maximum of VCN10"@en,
         "Durée de la plus longue séquence continue avec des débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10"@fr ;
@@ -670,7 +748,7 @@
         <https://example.invalid/card/season/summer> ;
     qudt:hasQuantityKind quantitykind:Time ;
     qudt:hasUnit unit:DAY ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/delta-allLF_summer_H> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/delta-dtLF_summer_H> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "In summer, duration of the longest continuous sequence with 10-day mean flows below the threshold set at the maximum of VCN10 (May to November)"@en,
         "En été, durée de la plus longue séquence continue avec des débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10 (mois de mai à novembre)"@fr ;
@@ -678,6 +756,7 @@
     skos:notation "delta-dtLF_summer" ;
     skos:prefLabel "Average change of duration of summer low flows between the target horizon and historical period"@en,
         "Changement moyen de la durée des basses eaux estivales entre l'horizon cible et la période historique"@fr ;
+    iop:hasConstraint <https://example.invalid/card/constraint/rolling-window-10> ;
     iop:hasObjectOfInterest theia:c_97bb7b91 ;
     iop:hasProperty theia:c_7742e5f0 ;
     iop:hasStatisticalModifier <https://example.invalid/card/statistic/change> .
@@ -691,7 +770,7 @@
         <https://example.invalid/card/season/winter> ;
     qudt:hasQuantityKind quantitykind:Time ;
     qudt:hasUnit unit:DAY ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/delta-allLF_winter_H> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/delta-dtLF_winter_H> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "In winter, duration of the longest continuous sequence with 10-day mean flows below the threshold set at the maximum of VCN10 (November to April)"@en,
         "En hiver, durée de la plus longue séquence continue avec des débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10 (mois de novembre à avril)"@fr ;
@@ -699,6 +778,7 @@
     skos:notation "delta-dtLF_winter" ;
     skos:prefLabel "Average change of duration of winter low flows between the target horizon and historical period"@en,
         "Changement moyen de la durée des basses eaux hivernales entre l'horizon cible et la période historique"@fr ;
+    iop:hasConstraint <https://example.invalid/card/constraint/rolling-window-10> ;
     iop:hasObjectOfInterest theia:c_97bb7b91 ;
     iop:hasProperty theia:c_7742e5f0 ;
     iop:hasStatisticalModifier <https://example.invalid/card/statistic/change> .
@@ -803,8 +883,7 @@
     ns1:statisticalMeasure <https://example.invalid/card/measure/threshold-exceedance.adaptive-year> ;
     qudt:hasQuantityKind quantitykind:Time ;
     qudt:hasUnit unit:DAY ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/allLF>,
-        <https://example.invalid/card/card/dtLF> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/dtLF> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "Duration of the longest continuous sequence with 10-day mean flows below the threshold set at the maximum of VCN10"@en,
         "Durée de la plus longue séquence continue avec des débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10"@fr ;
@@ -827,8 +906,7 @@
     ns1:statisticalMeasure <https://example.invalid/card/measure/threshold-exceedance.from-05-01-to-11-30> ;
     qudt:hasQuantityKind quantitykind:Time ;
     qudt:hasUnit unit:DAY ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/allLF_summer>,
-        <https://example.invalid/card/card/dtLF_summer> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/dtLF_summer> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "In summer, duration of the longest continuous sequence with 10-day mean flows below the threshold set at the maximum of VCN10 (May to November)"@en,
         "En été, durée de la plus longue séquence continue avec des débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10 (mois de mai à novembre)"@fr ;
@@ -851,8 +929,7 @@
     ns1:statisticalMeasure <https://example.invalid/card/measure/threshold-exceedance.from-11-01-to-04-30> ;
     qudt:hasQuantityKind quantitykind:Time ;
     qudt:hasUnit unit:DAY ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/allLF_winter>,
-        <https://example.invalid/card/card/dtLF_winter> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/dtLF_winter> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "In winter, duration of the longest continuous sequence with 10-day mean flows below the threshold set at the maximum of VCN10 (November to April)"@en,
         "En hiver, durée de la plus longue séquence continue avec des débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10 (mois de novembre à avril)"@fr ;
@@ -1076,8 +1153,7 @@
         <https://example.invalid/card/season/annual> ;
     qudt:hasQuantityKind quantitykind:Time ;
     qudt:hasUnit unit:DAY ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/median-allLF>,
-        <https://example.invalid/card/card/median-dtLF> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/median-dtLF> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "Median of the durations of the longest continuous sequence with 10-day mean flows below the threshold set at the maximum of VCN10"@en,
         "Médiane des durées de la plus longue séquence continue avec des débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10"@fr ;
@@ -1120,8 +1196,7 @@
         <https://example.invalid/card/season/annual> ;
     qudt:hasQuantityKind quantitykind:Volume ;
     qudt:hasUnit <https://example.invalid/card/unit/hm3> ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/median-allLF>,
-        <https://example.invalid/card/card/median-vLF> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/median-vLF> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "Median of the sums of the differences between the 10-day mean and the maximum of VCN10, over the longest sequence below this threshold"@en,
         "Médiane des sommes des écarts entre la moyenne sur 10 jours et le maximum des VCN10, sur la séquence la plus longue sous ce seuil"@fr ;
@@ -1292,8 +1367,7 @@
     ns1:statisticalMeasure <https://example.invalid/card/measure/sum.adaptive-year> ;
     qudt:hasQuantityKind quantitykind:Volume ;
     qudt:hasUnit <https://example.invalid/card/unit/hm3> ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/allLF>,
-        <https://example.invalid/card/card/vLF> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/vLF> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "Sum of the differences between the 10-day mean and the maximum of VCN10, over the longest sequence below this threshold"@en,
         "Somme des écarts entre la moyenne sur 10 jours et le maximum des VCN10, sur la séquence la plus longue sous ce seuil"@fr ;
@@ -1316,8 +1390,7 @@
     ns1:statisticalMeasure <https://example.invalid/card/measure/sum.from-05-01-to-11-30> ;
     qudt:hasQuantityKind quantitykind:Volume ;
     qudt:hasUnit <https://example.invalid/card/unit/hm3> ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/allLF_summer>,
-        <https://example.invalid/card/card/vLF_summer> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/vLF_summer> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "In summer, sum of the differences between the 10-day mean and the maximum of VCN10, over the longest sequence below this threshold (May to November)"@en,
         "En été, somme des écarts entre la moyenne sur 10 jours et le maximum des VCN10, sur la séquence la plus longue sous ce seuil (mois de mai à novembre)"@fr ;
@@ -1340,8 +1413,7 @@
     ns1:statisticalMeasure <https://example.invalid/card/measure/sum.from-11-01-to-04-30> ;
     qudt:hasQuantityKind quantitykind:Volume ;
     qudt:hasUnit <https://example.invalid/card/unit/hm3> ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/allLF_winter>,
-        <https://example.invalid/card/card/vLF_winter> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/vLF_winter> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "In winter, sum of the differences between the 10-day mean and the maximum of VCN10, over the longest sequence below this threshold (November to April)"@en,
         "En hiver, somme des écarts entre la moyenne sur 10 jours et le maximum des VCN10, sur la séquence la plus longue sous ce seuil (mois de novembre à avril)"@fr ;
@@ -2294,21 +2366,6 @@
     iop:hasApplicableProperty theia:c_fb752be1 ;
     iop:hasApplicableStatisticalModifier <https://example.invalid/card/statistic/mean> .
 
-<https://example.invalid/card/array/precipitation.mean-precipitation.magnitude.sum.annual.series.r+rl+rs> a isothes:ThesaurusArray,
-        iop:VariableSet ;
-    isothes:superOrdinate <https://example.invalid/card/phenomenon/mean-precipitation> ;
-    skos:altLabel "magnitude · sum · annual · series"@en,
-        "intensité · somme · annuelle · série"@fr ;
-    skos:editorialNote "Thesaurus array (ISO 25964): its members differ only by a parameter. A node label is not a concept, so it carries no skos:broader; the members are narrower than the phenomenon."@en ;
-    skos:inScheme card: ;
-    skos:member <https://example.invalid/card/variable/RA>,
-        <https://example.invalid/card/variable/RAl> ;
-    skos:prefLabel "Total (annual, series, liquid phase, solid phase)"@en,
-        "Cumul (annuelle, série, phase liquide, phase solide)"@fr ;
-    iop:hasApplicableObjectOfInterest theia:c_2b48133e ;
-    iop:hasApplicableProperty theia:c_fb752be1 ;
-    iop:hasApplicableStatisticalModifier <https://example.invalid/card/statistic/sum> .
-
 <https://example.invalid/card/array/precipitation.mean-precipitation.magnitude.sum.by-month.series.r> a isothes:ThesaurusArray,
         iop:VariableSet ;
     isothes:superOrdinate <https://example.invalid/card/phenomenon/mean-precipitation> ;
@@ -2406,21 +2463,6 @@
         <https://example.invalid/card/variable/CRS_SON> ;
     skos:prefLabel "Ratio (precipitation, by season, scalar)"@en,
         "Rapport (précipitations, par saison, scalaire)"@fr ;
-    iop:hasApplicableObjectOfInterest theia:c_2b48133e ;
-    iop:hasApplicableProperty theia:c_fb752be1 ;
-    iop:hasApplicableStatisticalModifier <https://example.invalid/card/statistic/ratio> .
-
-<https://example.invalid/card/array/precipitation.snow.magnitude.ratio.annual.scalar.r+rl+rs> a isothes:ThesaurusArray,
-        iop:VariableSet ;
-    isothes:superOrdinate <https://example.invalid/card/phenomenon/snow> ;
-    skos:altLabel "magnitude · ratio · annual · scalar"@en,
-        "intensité · rapport · annuelle · scalaire"@fr ;
-    skos:editorialNote "Thesaurus array (ISO 25964): its members differ only by a parameter. A node label is not a concept, so it carries no skos:broader; the members are narrower than the phenomenon."@en ;
-    skos:inScheme card: ;
-    skos:member <https://example.invalid/card/variable/Rl_ratio>,
-        <https://example.invalid/card/variable/Rs_ratio> ;
-    skos:prefLabel "Ratio (annual, scalar, liquid phase, solid phase)"@en,
-        "Rapport (annuelle, scalaire, phase liquide, phase solide)"@fr ;
     iop:hasApplicableObjectOfInterest theia:c_2b48133e ;
     iop:hasApplicableProperty theia:c_fb752be1 ;
     iop:hasApplicableStatisticalModifier <https://example.invalid/card/statistic/ratio> .
@@ -3191,6 +3233,34 @@
         """1. aucune agrégation temporelle - somme mobile centrée sur 5 jours
 2. agrégation annuelle [mois du minimum des précipitations mensuelles] - maximum"""@fr .
 
+<https://example.invalid/card/card/Rl_ratio> dcterms:created "2026-12-08" ;
+    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+    dcterms:identifier "swh:1:cnt:03fe39f9c017a71210925a1bc9302c4d995db284" ;
+    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/snow/scalar/Rl_ratio.yaml> ;
+    dcterms:title "Rl_ratio" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:03fe39f9c017a71210925a1bc9302c4d995db284> ;
+    owl:versionInfo "1.0" ;
+    card:method """1. annual aggregation [09-01, 08-31] - sum of total precipitation ; sum of liquid precipitation
+2. no temporal aggregation - inter-annual mean
+3. no temporal aggregation - liquid/total ratio"""@en,
+        """1. agrégation annuelle [01-09, 31-08] - somme des précipitations totales ; somme des précipitations liquides
+2. aucune agrégation temporelle - moyenne inter-annuelle
+3. aucune agrégation temporelle - rapport liquide/total"""@fr .
+
+<https://example.invalid/card/card/Rs_ratio> dcterms:created "2026-12-08" ;
+    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+    dcterms:identifier "swh:1:cnt:c61fb586adb86c5def5392a1a37c45beeb19b9b2" ;
+    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/snow/scalar/Rs_ratio.yaml> ;
+    dcterms:title "Rs_ratio" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:c61fb586adb86c5def5392a1a37c45beeb19b9b2> ;
+    owl:versionInfo "1.0" ;
+    card:method """1. annual aggregation [09-01, 08-31] - sum of total precipitation ; sum of solid precipitation
+2. no temporal aggregation - inter-annual mean
+3. no temporal aggregation - solid/total ratio"""@en,
+        """1. agrégation annuelle [01-09, 31-08] - somme des précipitations totales ; somme des précipitations solides
+2. aucune agrégation temporelle - moyenne inter-annuelle
+3. aucune agrégation temporelle - rapport solide/total"""@fr .
+
 <https://example.invalid/card/card/STD_ratio> dcterms:created "2026-04-26" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:416800cb95bb255d3b4a4a60f44e36ebddffbe33" ;
@@ -3883,6 +3953,42 @@
 4. agrégation annuelle [mois du maximum des débits mensuels] - date du minimum de VC10 sur la plus longue période sous upLim
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
+<https://example.invalid/card/card/delta-centerLF_summer_H> dcterms:created "2026-12-08" ;
+    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+    dcterms:identifier "swh:1:cnt:4ab8569b77b4d9de51399e93e44156a76663f497" ;
+    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-centerLF_summer_H.yaml> ;
+    dcterms:title "delta-centerLF_summer_H" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:4ab8569b77b4d9de51399e93e44156a76663f497> ;
+    owl:versionInfo "1.0" ;
+    card:method """1. no temporal aggregation - 10-day centered moving average (VC10)
+2. annual aggregation [05-01, 11-30] - minimum of VC10 (VCN10_summer)
+3. no temporal aggregation - maximum of VCN10_summer, taken as the threshold (upLim)
+4. annual aggregation [05-01, 11-30] - date of the minimum of VC10 over the longest period below upLim
+5. no temporal aggregation - calculation of the average change between the historical period and the target horizon"""@en,
+        """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (VC10)
+2. agrégation annuelle [01-05, 30-11] - minimum de VC10 (VCN10_summer)
+3. aucune agrégation temporelle - maximum de VCN10_summer, pris comme seuil (upLim)
+4. agrégation annuelle [01-05, 30-11] - date du minimum de VC10 sur la plus longue période sous upLim
+5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
+
+<https://example.invalid/card/card/delta-centerLF_winter_H> dcterms:created "2026-12-08" ;
+    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+    dcterms:identifier "swh:1:cnt:9757e79511b7f4d3e2d60eb4cbe83e599922372c" ;
+    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-centerLF_winter_H.yaml> ;
+    dcterms:title "delta-centerLF_winter_H" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:9757e79511b7f4d3e2d60eb4cbe83e599922372c> ;
+    owl:versionInfo "1.0" ;
+    card:method """1. no temporal aggregation - 10-day centered moving average (VC10)
+2. annual aggregation [11-01, 04-30] - minimum of VC10 (VCN10_winter)
+3. no temporal aggregation - maximum of VCN10_winter, taken as the threshold (upLim)
+4. annual aggregation [11-01, 04-30] - date of the minimum of VC10 over the longest period below upLim
+5. no temporal aggregation - calculation of the average change between the historical period and the target horizon"""@en,
+        """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (VC10)
+2. agrégation annuelle [01-11, 30-04] - minimum de VC10 (VCN10_winter)
+3. aucune agrégation temporelle - maximum de VCN10_winter, pris comme seuil (upLim)
+4. agrégation annuelle [01-11, 30-04] - date du minimum de VC10 sur la plus longue période sous upLim
+5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
+
 <https://example.invalid/card/card/delta-dtBF_H> dcterms:created "2026-12-08" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:8e3861bc368e45ee305ea753ee2925269434129a" ;
@@ -3931,6 +4037,42 @@
 4. agrégation annuelle [mois du maximum des débits mensuels] - nombre de jours de la plus longue période sous upLim
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
+<https://example.invalid/card/card/delta-dtLF_summer_H> dcterms:created "2026-12-08" ;
+    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+    dcterms:identifier "swh:1:cnt:7edb2b45a0a29f74a0c245928ecda5356046bb6d" ;
+    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-dtLF_summer_H.yaml> ;
+    dcterms:title "delta-dtLF_summer_H" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:7edb2b45a0a29f74a0c245928ecda5356046bb6d> ;
+    owl:versionInfo "1.0" ;
+    card:method """1. no temporal aggregation - 10-day centered moving average (VC10)
+2. annual aggregation [05-01, 11-30] - minimum of VC10 (VCN10_summer)
+3. no temporal aggregation - maximum of VCN10_summer, taken as the threshold (upLim)
+4. annual aggregation [05-01, 11-30] - number of days in the longest period below upLim
+5. no temporal aggregation - calculation of the average change between the historical period and the target horizon"""@en,
+        """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (VC10)
+2. agrégation annuelle [01-05, 30-11] - minimum de VC10 (VCN10_summer)
+3. aucune agrégation temporelle - maximum de VCN10_summer, pris comme seuil (upLim)
+4. agrégation annuelle [01-05, 30-11] - nombre de jours de la plus longue période sous upLim
+5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
+
+<https://example.invalid/card/card/delta-dtLF_winter_H> dcterms:created "2026-12-08" ;
+    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+    dcterms:identifier "swh:1:cnt:d9640c3e14af1454436e640e1ad89af2ee1b209c" ;
+    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-dtLF_winter_H.yaml> ;
+    dcterms:title "delta-dtLF_winter_H" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:d9640c3e14af1454436e640e1ad89af2ee1b209c> ;
+    owl:versionInfo "1.0" ;
+    card:method """1. no temporal aggregation - 10-day centered moving average (VC10)
+2. annual aggregation [11-01, 04-30] - minimum of VC10 (VCN10_winter)
+3. no temporal aggregation - maximum of VCN10_winter, taken as the threshold (upLim)
+4. annual aggregation [11-01, 04-30] - number of days in the longest period below upLim
+5. no temporal aggregation - calculation of the average change between the historical period and the target horizon"""@en,
+        """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (VC10)
+2. agrégation annuelle [01-11, 30-04] - minimum de VC10 (VCN10_winter)
+3. aucune agrégation temporelle - maximum de VCN10_winter, pris comme seuil (upLim)
+4. agrégation annuelle [01-11, 30-04] - nombre de jours de la plus longue période sous upLim
+5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
+
 <https://example.invalid/card/card/delta-endBF_H> dcterms:created "2026-12-08" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:e2a84a2f5657ecd851b34f50aa0ccc771dfa20fa" ;
@@ -3959,6 +4101,42 @@
 2. agrégation annuelle [mois du maximum des débits mensuels] - minimum de VC10 (VCN10)
 3. aucune agrégation temporelle - maximum de VCN10, pris comme seuil (upLim)
 4. agrégation annuelle [mois du maximum des débits mensuels] - date du dernier jour de la plus longue période sous upLim
+5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
+
+<https://example.invalid/card/card/delta-endLF_summer_H> dcterms:created "2026-12-08" ;
+    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+    dcterms:identifier "swh:1:cnt:e11d09f485e2ecd13e0dc762e0c465becd253dde" ;
+    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-endLF_summer_H.yaml> ;
+    dcterms:title "delta-endLF_summer_H" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:e11d09f485e2ecd13e0dc762e0c465becd253dde> ;
+    owl:versionInfo "1.0" ;
+    card:method """1. no temporal aggregation - 10-day centered moving average (VC10)
+2. annual aggregation [05-01, 11-30] - minimum of VC10 (VCN10_summer)
+3. no temporal aggregation - maximum of VCN10_summer, taken as the threshold (upLim)
+4. annual aggregation [05-01, 11-30] - date of the last day of the longest period below upLim
+5. no temporal aggregation - calculation of the average change between the historical period and the target horizon"""@en,
+        """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (VC10)
+2. agrégation annuelle [01-05, 30-11] - minimum de VC10 (VCN10_summer)
+3. aucune agrégation temporelle - maximum de VCN10_summer, pris comme seuil (upLim)
+4. agrégation annuelle [01-05, 30-11] - date du dernier jour de la plus longue période sous upLim
+5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
+
+<https://example.invalid/card/card/delta-endLF_winter_H> dcterms:created "2026-12-08" ;
+    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+    dcterms:identifier "swh:1:cnt:9afe5946d9b934326d9e6ea1693af8b9a778132d" ;
+    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-endLF_winter_H.yaml> ;
+    dcterms:title "delta-endLF_winter_H" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:9afe5946d9b934326d9e6ea1693af8b9a778132d> ;
+    owl:versionInfo "1.0" ;
+    card:method """1. no temporal aggregation - 10-day centered moving average (VC10)
+2. annual aggregation [11-01, 04-30] - minimum of VC10 (VCN10_winter)
+3. no temporal aggregation - maximum of VCN10_winter, taken as the threshold (upLim)
+4. annual aggregation [11-01, 04-30] - date of the last day of the longest period below upLim
+5. no temporal aggregation - calculation of the average change between the historical period and the target horizon"""@en,
+        """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (VC10)
+2. agrégation annuelle [01-11, 30-04] - minimum de VC10 (VCN10_winter)
+3. aucune agrégation temporelle - maximum de VCN10_winter, pris comme seuil (upLim)
+4. agrégation annuelle [01-11, 30-04] - date du dernier jour de la plus longue période sous upLim
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
 <https://example.invalid/card/card/delta-fQ01A_H> dcterms:created "2026-07-21" ;
@@ -4031,6 +4209,42 @@
 2. agrégation annuelle [mois du maximum des débits mensuels] - minimum de VC10 (VCN10)
 3. aucune agrégation temporelle - maximum de VCN10, pris comme seuil (upLim)
 4. agrégation annuelle [mois du maximum des débits mensuels] - date du premier jour de la plus longue période sous upLim
+5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
+
+<https://example.invalid/card/card/delta-startLF_summer_H> dcterms:created "2026-12-08" ;
+    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+    dcterms:identifier "swh:1:cnt:8ffd338cb94c802e68fe96c69de528d3dac30e24" ;
+    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-startLF_summer_H.yaml> ;
+    dcterms:title "delta-startLF_summer_H" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:8ffd338cb94c802e68fe96c69de528d3dac30e24> ;
+    owl:versionInfo "1.0" ;
+    card:method """1. no temporal aggregation - 10-day centered moving average (VC10)
+2. annual aggregation [05-01, 11-30] - minimum of VC10 (VCN10_summer)
+3. no temporal aggregation - maximum of VCN10_summer, taken as the threshold (upLim)
+4. annual aggregation [05-01, 11-30] - date of the first day of the longest period below upLim
+5. no temporal aggregation - calculation of the average change between the historical period and the target horizon"""@en,
+        """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (VC10)
+2. agrégation annuelle [01-05, 30-11] - minimum de VC10 (VCN10_summer)
+3. aucune agrégation temporelle - maximum de VCN10_summer, pris comme seuil (upLim)
+4. agrégation annuelle [01-05, 30-11] - date du premier jour de la plus longue période sous upLim
+5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
+
+<https://example.invalid/card/card/delta-startLF_winter_H> dcterms:created "2026-12-08" ;
+    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+    dcterms:identifier "swh:1:cnt:d620022b630a5da3e872f33ee2d13c8bc56090c7" ;
+    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-startLF_winter_H.yaml> ;
+    dcterms:title "delta-startLF_winter_H" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:d620022b630a5da3e872f33ee2d13c8bc56090c7> ;
+    owl:versionInfo "1.0" ;
+    card:method """1. no temporal aggregation - 10-day centered moving average (VC10)
+2. annual aggregation [11-01, 04-30] - minimum of VC10 (VCN10_winter)
+3. no temporal aggregation - maximum of VCN10_winter, taken as the threshold (upLim)
+4. annual aggregation [11-01, 04-30] - date of the first day of the longest period below upLim
+5. no temporal aggregation - calculation of the average change between the historical period and the target horizon"""@en,
+        """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (VC10)
+2. agrégation annuelle [01-11, 30-04] - minimum de VC10 (VCN10_winter)
+3. aucune agrégation temporelle - maximum de VCN10_winter, pris comme seuil (upLim)
+4. agrégation annuelle [01-11, 30-04] - date du premier jour de la plus longue période sous upLim
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
 <https://example.invalid/card/card/delta-tQJXA_H> dcterms:created "2026-07-21" ;
@@ -4143,6 +4357,42 @@
 2. agrégation annuelle [mois du maximum des débits mensuels] - minimum de VC10 (VCN10)
 3. aucune agrégation temporelle - maximum de VCN10, pris comme seuil (upLim)
 4. agrégation annuelle [mois du maximum des débits mensuels] - somme des écarts entre upLim et VC10 sur la plus longue période sous upLim
+5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
+
+<https://example.invalid/card/card/delta-vLF_summer_H> dcterms:created "2026-12-08" ;
+    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+    dcterms:identifier "swh:1:cnt:ff3dd281da920d82e273f7446b60b82601dbd7b6" ;
+    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-vLF_summer_H.yaml> ;
+    dcterms:title "delta-vLF_summer_H" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:ff3dd281da920d82e273f7446b60b82601dbd7b6> ;
+    owl:versionInfo "1.0" ;
+    card:method """1. no temporal aggregation - 10-day centered moving average (VC10)
+2. annual aggregation [05-01, 11-30] - minimum of VC10 (VCN10_summer)
+3. no temporal aggregation - maximum of VCN10_summer, taken as the threshold (upLim)
+4. annual aggregation [05-01, 11-30] - sum of the gaps between upLim and VC10 over the longest period below upLim
+5. no temporal aggregation - calculation of the average change between the historical period and the target horizon"""@en,
+        """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (VC10)
+2. agrégation annuelle [01-05, 30-11] - minimum de VC10 (VCN10_summer)
+3. aucune agrégation temporelle - maximum de VCN10_summer, pris comme seuil (upLim)
+4. agrégation annuelle [01-05, 30-11] - somme des écarts entre upLim et VC10 sur la plus longue période sous upLim
+5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
+
+<https://example.invalid/card/card/delta-vLF_winter_H> dcterms:created "2026-12-08" ;
+    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+    dcterms:identifier "swh:1:cnt:733269b670ed68073c601baaa3f0e0e871f91c09" ;
+    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-vLF_winter_H.yaml> ;
+    dcterms:title "delta-vLF_winter_H" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:733269b670ed68073c601baaa3f0e0e871f91c09> ;
+    owl:versionInfo "1.0" ;
+    card:method """1. no temporal aggregation - 10-day centered moving average (VC10)
+2. annual aggregation [11-01, 04-30] - minimum of VC10 (VCN10_winter)
+3. no temporal aggregation - maximum of VCN10_winter, taken as the threshold (upLim)
+4. annual aggregation [11-01, 04-30] - sum of the gaps between upLim and VC10 over the longest period below upLim
+5. no temporal aggregation - calculation of the average change between the historical period and the target horizon"""@en,
+        """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (VC10)
+2. agrégation annuelle [01-11, 30-04] - minimum de VC10 (VCN10_winter)
+3. aucune agrégation temporelle - maximum de VCN10_winter, pris comme seuil (upLim)
+4. agrégation annuelle [01-11, 30-04] - somme des écarts entre upLim et VC10 sur la plus longue période sous upLim
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
 <https://example.invalid/card/card/dtBF> dcterms:created "2026-12-08" ;
@@ -6630,52 +6880,6 @@
     iop:hasProperty theia:c_7742e5f0 ;
     iop:hasStatisticalModifier <https://example.invalid/card/statistic/mean> .
 
-<https://example.invalid/card/variable/RA> a skos:Concept,
-        iop:Variable ;
-    dcterms:subject <https://example.invalid/card/aspect/magnitude>,
-        <https://example.invalid/card/domain/precipitation>,
-        <https://example.invalid/card/output/series>,
-        <https://example.invalid/card/phenomenon/mean-precipitation>,
-        <https://example.invalid/card/season/annual> ;
-    ns1:statisticalMeasure <https://example.invalid/card/measure/sum.year-from-09-01> ;
-    qudt:hasQuantityKind quantitykind:Length ;
-    qudt:hasUnit unit:MilliM ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/RA>,
-        <https://example.invalid/card/card/RA_all> ;
-    skos:broader <https://example.invalid/card/phenomenon/mean-precipitation> ;
-    skos:inScheme card: ;
-    skos:notation "RA" ;
-    skos:prefLabel "Annual total precipitation"@en,
-        "Cumul annuel des précipitations totales"@fr ;
-    iop:hasConstraint <https://example.invalid/card/constraint/liquid-phase>,
-        <https://example.invalid/card/constraint/solid-phase> ;
-    iop:hasObjectOfInterest theia:c_2b48133e ;
-    iop:hasProperty theia:c_fb752be1 ;
-    iop:hasStatisticalModifier <https://example.invalid/card/statistic/sum> .
-
-<https://example.invalid/card/variable/RAl> a skos:Concept,
-        iop:Variable ;
-    dcterms:subject <https://example.invalid/card/aspect/magnitude>,
-        <https://example.invalid/card/domain/precipitation>,
-        <https://example.invalid/card/output/series>,
-        <https://example.invalid/card/phenomenon/mean-precipitation>,
-        <https://example.invalid/card/season/annual> ;
-    ns1:statisticalMeasure <https://example.invalid/card/measure/sum.year-from-09-01> ;
-    qudt:hasQuantityKind quantitykind:Length ;
-    qudt:hasUnit unit:MilliM ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/RA_all>,
-        <https://example.invalid/card/card/RAl> ;
-    skos:broader <https://example.invalid/card/phenomenon/mean-precipitation> ;
-    skos:inScheme card: ;
-    skos:notation "RAl" ;
-    skos:prefLabel "Annual liquid precipitation"@en,
-        "Cumul annuel des précipitations liquides"@fr ;
-    iop:hasConstraint <https://example.invalid/card/constraint/liquid-phase>,
-        <https://example.invalid/card/constraint/solid-phase> ;
-    iop:hasObjectOfInterest theia:c_2b48133e ;
-    iop:hasProperty theia:c_fb752be1 ;
-    iop:hasStatisticalModifier <https://example.invalid/card/statistic/sum> .
-
 <https://example.invalid/card/variable/RCXA1> a skos:Concept,
         iop:Variable ;
     dcterms:subject <https://example.invalid/card/aspect/magnitude>,
@@ -7733,48 +7937,6 @@
     iop:hasProperty theia:c_fb752be1 ;
     iop:hasStatisticalModifier <https://example.invalid/card/statistic/sum> .
 
-<https://example.invalid/card/variable/Rl_ratio> a skos:Concept,
-        iop:Variable ;
-    dcterms:subject <https://example.invalid/card/aspect/magnitude>,
-        <https://example.invalid/card/domain/precipitation>,
-        <https://example.invalid/card/output/scalar>,
-        <https://example.invalid/card/phenomenon/snow>,
-        <https://example.invalid/card/season/annual> ;
-    qudt:hasQuantityKind quantitykind:Dimensionless ;
-    qudt:hasUnit unit:NUM ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/RA_ratio> ;
-    skos:broader <https://example.invalid/card/phenomenon/snow> ;
-    skos:inScheme card: ;
-    skos:notation "Rl_ratio" ;
-    skos:prefLabel "Ratio of liquid to total precipitation"@en,
-        "Rapport des précipitations liquides aux précipitations totales"@fr ;
-    iop:hasConstraint <https://example.invalid/card/constraint/liquid-phase>,
-        <https://example.invalid/card/constraint/solid-phase> ;
-    iop:hasObjectOfInterest theia:c_2b48133e ;
-    iop:hasProperty theia:c_fb752be1 ;
-    iop:hasStatisticalModifier <https://example.invalid/card/statistic/ratio> .
-
-<https://example.invalid/card/variable/Rs_ratio> a skos:Concept,
-        iop:Variable ;
-    dcterms:subject <https://example.invalid/card/aspect/magnitude>,
-        <https://example.invalid/card/domain/precipitation>,
-        <https://example.invalid/card/output/scalar>,
-        <https://example.invalid/card/phenomenon/snow>,
-        <https://example.invalid/card/season/annual> ;
-    qudt:hasQuantityKind quantitykind:Dimensionless ;
-    qudt:hasUnit unit:NUM ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/RA_ratio> ;
-    skos:broader <https://example.invalid/card/phenomenon/snow> ;
-    skos:inScheme card: ;
-    skos:notation "Rs_ratio" ;
-    skos:prefLabel "Ratio of solid to total precipitation"@en,
-        "Rapport des précipitations solides aux précipitations totales"@fr ;
-    iop:hasConstraint <https://example.invalid/card/constraint/liquid-phase>,
-        <https://example.invalid/card/constraint/solid-phase> ;
-    iop:hasObjectOfInterest theia:c_2b48133e ;
-    iop:hasProperty theia:c_fb752be1 ;
-    iop:hasStatisticalModifier <https://example.invalid/card/statistic/ratio> .
-
 <https://example.invalid/card/variable/TMA_apr> a skos:Concept,
         iop:Variable ;
     dcterms:subject <https://example.invalid/card/aspect/magnitude>,
@@ -8418,8 +8580,7 @@
         <https://example.invalid/card/phenomenon/low-flows>,
         <https://example.invalid/card/season/annual> ;
     ns1:statisticalMeasure <https://example.invalid/card/measure/threshold-exceedance.adaptive-year> ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/allLF>,
-        <https://example.invalid/card/card/centerLF> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/centerLF> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "Date of the minimal 10-day mean flow value below the threshold set at the maximum of VCN10"@en,
         "Date de la valeur minimale des débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10"@fr ;
@@ -8441,8 +8602,7 @@
         <https://example.invalid/card/phenomenon/low-flows>,
         <https://example.invalid/card/season/summer> ;
     ns1:statisticalMeasure <https://example.invalid/card/measure/threshold-exceedance.from-05-01-to-11-30> ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/allLF_summer>,
-        <https://example.invalid/card/card/centerLF_summer> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/centerLF_summer> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "In summer, date of the minimal 10-day mean flow value below the threshold set at the maximum of VCN10 (May to November)"@en,
         "En été, date de la valeur minimale des débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10 (mois de mai à novembre)"@fr ;
@@ -8464,8 +8624,7 @@
         <https://example.invalid/card/phenomenon/low-flows>,
         <https://example.invalid/card/season/winter> ;
     ns1:statisticalMeasure <https://example.invalid/card/measure/threshold-exceedance.from-11-01-to-04-30> ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/allLF_winter>,
-        <https://example.invalid/card/card/centerLF_winter> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/centerLF_winter> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "In winter, date of the minimal 10-day mean flow value below the threshold set at the maximum of VCN10 (November to April)"@en,
         "En hiver, date de la valeur minimale des débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10 (mois de novembre à avril)"@fr ;
@@ -9456,8 +9615,7 @@
         <https://example.invalid/card/season/annual> ;
     qudt:hasQuantityKind quantitykind:Time ;
     qudt:hasUnit unit:DAY ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/delta-allLF_H>,
-        <https://example.invalid/card/card/delta-centerLF_H> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/delta-centerLF_H> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "Date of the minimal 10-day mean flow value below the threshold set at the maximum of VCN10"@en,
         "Date de la valeur minimale des débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10"@fr ;
@@ -9479,7 +9637,7 @@
         <https://example.invalid/card/season/summer> ;
     qudt:hasQuantityKind quantitykind:Time ;
     qudt:hasUnit unit:DAY ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/delta-allLF_summer_H> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/delta-centerLF_summer_H> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "In summer, date of the minimal 10-day mean flow value below the threshold set at the maximum of VCN10 (May to November)"@en,
         "En été, date de la valeur minimale des débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10 (mois de mai à novembre)"@fr ;
@@ -9487,6 +9645,7 @@
     skos:notation "delta-centerLF_summer" ;
     skos:prefLabel "Average change of the center of summer low flows between the target horizon and historical period"@en,
         "Changement moyen du centre des basses eaux estivales entre l'horizon cible et la période historique"@fr ;
+    iop:hasConstraint <https://example.invalid/card/constraint/rolling-window-10> ;
     iop:hasObjectOfInterest theia:c_97bb7b91 ;
     iop:hasProperty theia:c_7742e5f0 ;
     iop:hasStatisticalModifier <https://example.invalid/card/statistic/change> .
@@ -9500,7 +9659,7 @@
         <https://example.invalid/card/season/winter> ;
     qudt:hasQuantityKind quantitykind:Time ;
     qudt:hasUnit unit:DAY ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/delta-allLF_winter_H> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/delta-centerLF_winter_H> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "In winter, date of the minimal 10-day mean flow value below the threshold set at the maximum of VCN10 (November to April)"@en,
         "En hiver, date de la valeur minimale des débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10 (mois de novembre à avril)"@fr ;
@@ -9508,6 +9667,7 @@
     skos:notation "delta-centerLF_winter" ;
     skos:prefLabel "Average change of the center of winter low flows between the target horizon and historical period"@en,
         "Changement moyen du centre des basses eaux hivernales entre l'horizon cible et la période historique"@fr ;
+    iop:hasConstraint <https://example.invalid/card/constraint/rolling-window-10> ;
     iop:hasObjectOfInterest theia:c_97bb7b91 ;
     iop:hasProperty theia:c_7742e5f0 ;
     iop:hasStatisticalModifier <https://example.invalid/card/statistic/change> .
@@ -9543,8 +9703,7 @@
         <https://example.invalid/card/season/annual> ;
     qudt:hasQuantityKind quantitykind:Time ;
     qudt:hasUnit unit:DAY ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/delta-allLF_H>,
-        <https://example.invalid/card/card/delta-endLF_H> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/delta-endLF_H> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "Date of the last 10-day mean flow value below the threshold set at the maximum of VCN10"@en,
         "Date de la dernière valeur de débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10"@fr ;
@@ -9566,7 +9725,7 @@
         <https://example.invalid/card/season/summer> ;
     qudt:hasQuantityKind quantitykind:Time ;
     qudt:hasUnit unit:DAY ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/delta-allLF_summer_H> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/delta-endLF_summer_H> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "In summer, date of the last 10-day mean flow value below the threshold set at the maximum of VCN10 (May to November)"@en,
         "En été, date de la dernière valeur de débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10 (mois de mai à novembre)"@fr ;
@@ -9574,6 +9733,7 @@
     skos:notation "delta-endLF_summer" ;
     skos:prefLabel "Average change of the end of summer low flows between the target horizon and historical period"@en,
         "Changement moyen de la fin des basses eaux estivales entre l'horizon cible et la période historique"@fr ;
+    iop:hasConstraint <https://example.invalid/card/constraint/rolling-window-10> ;
     iop:hasObjectOfInterest theia:c_97bb7b91 ;
     iop:hasProperty theia:c_7742e5f0 ;
     iop:hasStatisticalModifier <https://example.invalid/card/statistic/change> .
@@ -9587,7 +9747,7 @@
         <https://example.invalid/card/season/winter> ;
     qudt:hasQuantityKind quantitykind:Time ;
     qudt:hasUnit unit:DAY ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/delta-allLF_winter_H> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/delta-endLF_winter_H> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "In winter, date of the last 10-day mean flow value below the threshold set at the maximum of VCN10 (November to April)"@en,
         "En hiver, date de la dernière valeur de débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10 (mois de novembre à avril)"@fr ;
@@ -9595,6 +9755,7 @@
     skos:notation "delta-endLF_winter" ;
     skos:prefLabel "Average change of the end of winter low flows between the target horizon and historical period"@en,
         "Changement moyen de la fin des basses eaux hivernales entre l'horizon cible et la période historique"@fr ;
+    iop:hasConstraint <https://example.invalid/card/constraint/rolling-window-10> ;
     iop:hasObjectOfInterest theia:c_97bb7b91 ;
     iop:hasProperty theia:c_7742e5f0 ;
     iop:hasStatisticalModifier <https://example.invalid/card/statistic/change> .
@@ -9696,8 +9857,7 @@
         <https://example.invalid/card/season/annual> ;
     qudt:hasQuantityKind quantitykind:Time ;
     qudt:hasUnit unit:DAY ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/delta-allLF_H>,
-        <https://example.invalid/card/card/delta-startLF_H> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/delta-startLF_H> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "Date of the first 10-day mean flow value below the threshold set at the maximum of VCN10"@en,
         "Date de la première valeur de débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10"@fr ;
@@ -9719,7 +9879,7 @@
         <https://example.invalid/card/season/summer> ;
     qudt:hasQuantityKind quantitykind:Time ;
     qudt:hasUnit unit:DAY ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/delta-allLF_summer_H> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/delta-startLF_summer_H> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "In summer, date of the first 10-day mean flow value below the threshold set at the maximum of VCN10 (May to November)"@en,
         "En été, date de la première valeur de débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10 (mois de mai à novembre)"@fr ;
@@ -9741,7 +9901,7 @@
         <https://example.invalid/card/season/winter> ;
     qudt:hasQuantityKind quantitykind:Time ;
     qudt:hasUnit unit:DAY ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/delta-allLF_winter_H> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/delta-startLF_winter_H> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "In winter, date of the first 10-day mean flow value below the threshold set at the maximum of VCN10 (November to April)"@en,
         "En hiver, date de la première valeur de débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10 (mois de novembre à avril)"@fr ;
@@ -9886,8 +10046,7 @@
         <https://example.invalid/card/season/annual> ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     qudt:hasUnit unit:PERCENT ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/delta-allLF_H>,
-        <https://example.invalid/card/card/delta-vLF_H> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/delta-vLF_H> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "Sum of the differences between the 10-day mean and the maximum of VCN10, over the longest sequence below this threshold"@en,
         "Somme des écarts entre la moyenne sur 10 jours et le maximum des VCN10, sur la séquence la plus longue sous ce seuil"@fr ;
@@ -9909,7 +10068,7 @@
         <https://example.invalid/card/season/summer> ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     qudt:hasUnit unit:PERCENT ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/delta-allLF_summer_H> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/delta-vLF_summer_H> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "In summer, sum of the differences between the 10-day mean and the maximum of VCN10, over the longest sequence below this threshold (May to November)"@en,
         "En été, somme des écarts entre la moyenne sur 10 jours et le maximum des VCN10, sur la séquence la plus longue sous ce seuil (mois de mai à novembre)"@fr ;
@@ -9917,6 +10076,7 @@
     skos:notation "delta-vLF_summer" ;
     skos:prefLabel "Average change of the deficit volume of summer low flows between the target horizon and historical period"@en,
         "Changement moyen du volume de déficit des basses eaux estivales entre l'horizon cible et la période historique"@fr ;
+    iop:hasConstraint <https://example.invalid/card/constraint/rolling-window-10> ;
     iop:hasObjectOfInterest theia:c_97bb7b91 ;
     iop:hasProperty theia:c_7742e5f0 ;
     iop:hasStatisticalModifier <https://example.invalid/card/statistic/change> .
@@ -9930,7 +10090,7 @@
         <https://example.invalid/card/season/winter> ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     qudt:hasUnit unit:PERCENT ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/delta-allLF_winter_H> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/delta-vLF_winter_H> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "In winter, sum of the differences between the 10-day mean and the maximum of VCN10, over the longest sequence below this threshold (November to April)"@en,
         "En hiver, somme des écarts entre la moyenne sur 10 jours et le maximum des VCN10, sur la séquence la plus longue sous ce seuil (mois de novembre à avril)"@fr ;
@@ -9938,6 +10098,7 @@
     skos:notation "delta-vLF_winter" ;
     skos:prefLabel "Average change of the deficit volume of winter low flows between the target horizon and historical period"@en,
         "Changement moyen du volume de déficit des basses eaux hivernales entre l'horizon cible et la période historique"@fr ;
+    iop:hasConstraint <https://example.invalid/card/constraint/rolling-window-10> ;
     iop:hasObjectOfInterest theia:c_97bb7b91 ;
     iop:hasProperty theia:c_7742e5f0 ;
     iop:hasStatisticalModifier <https://example.invalid/card/statistic/change> .
@@ -11834,8 +11995,7 @@
         <https://example.invalid/card/phenomenon/low-flows>,
         <https://example.invalid/card/season/annual> ;
     ns1:statisticalMeasure <https://example.invalid/card/measure/threshold-exceedance.adaptive-year> ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/allLF>,
-        <https://example.invalid/card/card/endLF> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/endLF> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "Date of the last 10-day mean flow value below the threshold set at the maximum of VCN10"@en,
         "Date de la dernière valeur de débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10"@fr ;
@@ -11857,8 +12017,7 @@
         <https://example.invalid/card/phenomenon/low-flows>,
         <https://example.invalid/card/season/summer> ;
     ns1:statisticalMeasure <https://example.invalid/card/measure/threshold-exceedance.from-05-01-to-11-30> ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/allLF_summer>,
-        <https://example.invalid/card/card/endLF_summer> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/endLF_summer> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "In summer, date of the last 10-day mean flow value below the threshold set at the maximum of VCN10 (May to November)"@en,
         "En été, date de la dernière valeur de débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10 (mois de mai à novembre)"@fr ;
@@ -11880,8 +12039,7 @@
         <https://example.invalid/card/phenomenon/low-flows>,
         <https://example.invalid/card/season/winter> ;
     ns1:statisticalMeasure <https://example.invalid/card/measure/threshold-exceedance.from-11-01-to-04-30> ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/allLF_winter>,
-        <https://example.invalid/card/card/endLF_winter> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/endLF_winter> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "In winter, date of the last 10-day mean flow value below the threshold set at the maximum of VCN10 (November to April)"@en,
         "En hiver, date de la dernière valeur de débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10 (mois de novembre à avril)"@fr ;
@@ -12872,8 +13030,7 @@
         <https://example.invalid/card/output/scalar>,
         <https://example.invalid/card/phenomenon/low-flows>,
         <https://example.invalid/card/season/annual> ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/median-allLF>,
-        <https://example.invalid/card/card/median-centerLF> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/median-centerLF> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "Median of the dates of the minimal 10-day mean flow value below the threshold set at the maximum of VCN10"@en,
         "Médiane des dates de la valeur minimale des débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10"@fr ;
@@ -12915,8 +13072,7 @@
         <https://example.invalid/card/output/scalar>,
         <https://example.invalid/card/phenomenon/low-flows>,
         <https://example.invalid/card/season/annual> ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/median-allLF>,
-        <https://example.invalid/card/card/median-endLF> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/median-endLF> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "Median of the dates of the last 10-day mean flow value below the threshold set at the maximum of VCN10"@en,
         "Médiane des dates de la dernière valeur de débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10"@fr ;
@@ -12958,8 +13114,7 @@
         <https://example.invalid/card/output/scalar>,
         <https://example.invalid/card/phenomenon/low-flows>,
         <https://example.invalid/card/season/annual> ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/median-allLF>,
-        <https://example.invalid/card/card/median-startLF> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/median-startLF> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "Median of the dates of the first 10-day mean flow value below the threshold set at the maximum of VCN10"@en,
         "Médiane des dates de la première valeur de débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10"@fr ;
@@ -13122,8 +13277,7 @@
         <https://example.invalid/card/phenomenon/low-flows>,
         <https://example.invalid/card/season/annual> ;
     ns1:statisticalMeasure <https://example.invalid/card/measure/threshold-exceedance.adaptive-year> ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/allLF>,
-        <https://example.invalid/card/card/startLF> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/startLF> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "Date of the first 10-day mean flow value below the threshold set at the maximum of VCN10"@en,
         "Date de la première valeur de débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10"@fr ;
@@ -13145,8 +13299,7 @@
         <https://example.invalid/card/phenomenon/low-flows>,
         <https://example.invalid/card/season/summer> ;
     ns1:statisticalMeasure <https://example.invalid/card/measure/threshold-exceedance.from-05-01-to-11-30> ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/allLF_summer>,
-        <https://example.invalid/card/card/startLF_summer> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/startLF_summer> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "In summer, date of the first 10-day mean flow value below the threshold set at the maximum of VCN10 (May to November)"@en,
         "En été, date de la première valeur de débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10 (mois de mai à novembre)"@fr ;
@@ -13168,8 +13321,7 @@
         <https://example.invalid/card/phenomenon/low-flows>,
         <https://example.invalid/card/season/winter> ;
     ns1:statisticalMeasure <https://example.invalid/card/measure/threshold-exceedance.from-11-01-to-04-30> ;
-    rdfs:isDefinedBy <https://example.invalid/card/card/allLF_winter>,
-        <https://example.invalid/card/card/startLF_winter> ;
+    rdfs:isDefinedBy <https://example.invalid/card/card/startLF_winter> ;
     skos:broader <https://example.invalid/card/phenomenon/low-flows> ;
     skos:definition "In winter, date of the first 10-day mean flow value below the threshold set at the maximum of VCN10 (November to April)"@en,
         "En hiver, date de la première valeur de débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10 (mois de novembre à avril)"@fr ;
@@ -13251,20 +13403,6 @@
     owl:versionInfo "2.0" ;
     card:method "1. no temporal aggregation over the whole record - exceedance probabilities of the 1000 points of the flow duration curve, spaced according to a centered reduced normal distribution"@en,
         "1. aucune agrégation temporelle sur la chronique entière - probabilités de dépassement des 1000 points de la courbe des débits classés, espacés selon une loi normale centrée réduite"@fr .
-
-<https://example.invalid/card/card/RA_ratio> dcterms:created "2026-04-26" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:c16f17c3c49c2cf6c0b49e4c21506808cc31d8b8" ;
-    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/snow/scalar/RA_ratio.yaml> ;
-    dcterms:title "RA_ratio" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:c16f17c3c49c2cf6c0b49e4c21506808cc31d8b8> ;
-    owl:versionInfo "1.1" ;
-    card:method """1. annual aggregation [09-01, 08-31] - sum of total precipitation ; sum of liquid precipitation
-2. no temporal aggregation - inter-annual mean
-3. no temporal aggregation - liquid/total ratio"""@en,
-        """1. agrégation annuelle [01-09, 31-08] - somme des précipitations totales ; somme des précipitations liquides
-2. aucune agrégation temporelle - moyenne inter-annuelle
-3. aucune agrégation temporelle - rapport liquide/total"""@fr .
 
 <https://example.invalid/card/card/alpha-QA> dcterms:created "2026-07-18" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
@@ -13388,16 +13526,6 @@
     skos:prefLabel "slope"@en,
         "pente"@fr ;
     skos:topConceptOf <https://example.invalid/card/scheme/statistic> .
-
-<https://example.invalid/card/card/RA_all> dcterms:created "2026-04-26" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:a807d7ed2211e94d4da5270050a9855013f6a1b9" ;
-    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/mean-precipitation/series/RA_all.yaml> ;
-    dcterms:title "RA_all" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:a807d7ed2211e94d4da5270050a9855013f6a1b9> ;
-    owl:versionInfo "2.0" ;
-    card:method "1. annual aggregation [09-01, 08-31] - sum of total precipitation"@en,
-        "1. agrégation annuelle [01-09, 31-08] - somme des précipitations totales"@fr .
 
 <https://example.invalid/card/constraint-family/phase> a skos:Concept,
         iop:Constraint ;
@@ -13821,126 +13949,6 @@
         "pente de tendance"@fr ;
     skos:topConceptOf <https://example.invalid/card/scheme/statistic> .
 
-<https://example.invalid/card/card/allLF> dcterms:created "2026-12-08" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:ff61102e365396e82d6b00355649f202f08a77c7" ;
-    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/allLF.yaml> ;
-    dcterms:title "allLF" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:ff61102e365396e82d6b00355649f202f08a77c7> ;
-    owl:versionInfo "2.0" ;
-    card:method """1. no temporal aggregation - 10-day centered moving average (VC10)
-2. annual aggregation [month of maximum monthly flows] - minimum of VC10 (VCN10)
-3. no temporal aggregation - maximum of VCN10, taken as the threshold (upLim)
-4. annual aggregation [month of maximum monthly flows] - date of the first day of the longest period below upLim"""@en,
-        """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (VC10)
-2. agrégation annuelle [mois du maximum des débits mensuels] - minimum de VC10 (VCN10)
-3. aucune agrégation temporelle - maximum de VCN10, pris comme seuil (upLim)
-4. agrégation annuelle [mois du maximum des débits mensuels] - date du premier jour de la plus longue période sous upLim"""@fr .
-
-<https://example.invalid/card/card/allLF_summer> dcterms:created "2026-12-08" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:f19a3385d8261d5b199793781e4a60c77bf72f10" ;
-    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/allLF_summer.yaml> ;
-    dcterms:title "allLF_summer" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:f19a3385d8261d5b199793781e4a60c77bf72f10> ;
-    owl:versionInfo "2.0" ;
-    card:method """1. no temporal aggregation - 10-day centered moving average (VC10)
-2. annual aggregation [05-01, 11-30] - minimum of VC10 (VCN10_summer)
-3. no temporal aggregation - maximum of VCN10_summer, taken as the threshold (upLim)
-4. annual aggregation [05-01, 11-30] - date of the first day of the longest period below upLim"""@en,
-        """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (VC10)
-2. agrégation annuelle [01-05, 30-11] - minimum de VC10 (VCN10_summer)
-3. aucune agrégation temporelle - maximum de VCN10_summer, pris comme seuil (upLim)
-4. agrégation annuelle [01-05, 30-11] - date du premier jour de la plus longue période sous upLim"""@fr .
-
-<https://example.invalid/card/card/allLF_winter> dcterms:created "2026-12-08" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:c08f94ece80e69acb70a1aa22b5276eb3d7051be" ;
-    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/allLF_winter.yaml> ;
-    dcterms:title "allLF_winter" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:c08f94ece80e69acb70a1aa22b5276eb3d7051be> ;
-    owl:versionInfo "2.0" ;
-    card:method """1. no temporal aggregation - 10-day centered moving average (VC10)
-2. annual aggregation [11-01, 04-30] - minimum of VC10 (VCN10_winter)
-3. no temporal aggregation - maximum of VCN10_winter, taken as the threshold (upLim)
-4. annual aggregation [11-01, 04-30] - date of the first day of the longest period below upLim"""@en,
-        """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (VC10)
-2. agrégation annuelle [01-11, 30-04] - minimum de VC10 (VCN10_winter)
-3. aucune agrégation temporelle - maximum de VCN10_winter, pris comme seuil (upLim)
-4. agrégation annuelle [01-11, 30-04] - date du premier jour de la plus longue période sous upLim"""@fr .
-
-<https://example.invalid/card/card/delta-allLF_H> dcterms:created "2026-12-08" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:9c7edc5fa4e288fdb7d90962f2446d1ddc6f1de6" ;
-    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-allLF_H.yaml> ;
-    dcterms:title "delta-allLF_H" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:9c7edc5fa4e288fdb7d90962f2446d1ddc6f1de6> ;
-    owl:versionInfo "4.0" ;
-    card:method """1. no temporal aggregation - 10-day centered moving average (VC10)
-2. annual aggregation [month of maximum monthly flows] - minimum of VC10 (VCN10)
-3. no temporal aggregation - maximum of VCN10, taken as the threshold (upLim)
-4. annual aggregation [month of maximum monthly flows] - date of the first day of the longest period below upLim
-5. no temporal aggregation - calculation of the average change between the historical period and the target horizon"""@en,
-        """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (VC10)
-2. agrégation annuelle [mois du maximum des débits mensuels] - minimum de VC10 (VCN10)
-3. aucune agrégation temporelle - maximum de VCN10, pris comme seuil (upLim)
-4. agrégation annuelle [mois du maximum des débits mensuels] - date du premier jour de la plus longue période sous upLim
-5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
-
-<https://example.invalid/card/card/delta-allLF_summer_H> dcterms:created "2026-12-08" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:620efbff5ec6d18314fb6c3b3ad04f192d5464c6" ;
-    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-allLF_summer_H.yaml> ;
-    dcterms:title "delta-allLF_summer_H" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:620efbff5ec6d18314fb6c3b3ad04f192d5464c6> ;
-    owl:versionInfo "4.0" ;
-    card:method """1. no temporal aggregation - 10-day centered moving average (VC10)
-2. annual aggregation [05-01, 11-30] - minimum of VC10 (VCN10_summer)
-3. no temporal aggregation - maximum of VCN10_summer, taken as the threshold (upLim)
-4. annual aggregation [05-01, 11-30] - date of the first day of the longest period below upLim
-5. no temporal aggregation - calculation of the average change between the historical period and the target horizon"""@en,
-        """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (VC10)
-2. agrégation annuelle [01-05, 30-11] - minimum de VC10 (VCN10_summer)
-3. aucune agrégation temporelle - maximum de VCN10_summer, pris comme seuil (upLim)
-4. agrégation annuelle [01-05, 30-11] - date du premier jour de la plus longue période sous upLim
-5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
-
-<https://example.invalid/card/card/delta-allLF_winter_H> dcterms:created "2026-12-08" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:ed962219e9323e225ce15d886c79cc15077a9a68" ;
-    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-allLF_winter_H.yaml> ;
-    dcterms:title "delta-allLF_winter_H" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:ed962219e9323e225ce15d886c79cc15077a9a68> ;
-    owl:versionInfo "4.0" ;
-    card:method """1. no temporal aggregation - 10-day centered moving average (VC10)
-2. annual aggregation [11-01, 04-30] - minimum of VC10 (VCN10_winter)
-3. no temporal aggregation - maximum of VCN10_winter, taken as the threshold (upLim)
-4. annual aggregation [11-01, 04-30] - date of the first day of the longest period below upLim
-5. no temporal aggregation - calculation of the average change between the historical period and the target horizon"""@en,
-        """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (VC10)
-2. agrégation annuelle [01-11, 30-04] - minimum de VC10 (VCN10_winter)
-3. aucune agrégation temporelle - maximum de VCN10_winter, pris comme seuil (upLim)
-4. agrégation annuelle [01-11, 30-04] - date du premier jour de la plus longue période sous upLim
-5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
-
-<https://example.invalid/card/card/median-allLF> dcterms:created "2026-12-08" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:5d57de636c09b168fd4fc050056335c048b4bdcf" ;
-    dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/median-allLF.yaml> ;
-    dcterms:title "median-allLF" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:5d57de636c09b168fd4fc050056335c048b4bdcf> ;
-    owl:versionInfo "2.0" ;
-    card:method """1. no temporal aggregation - 10-day centered moving average (VC10)
-2. annual aggregation [month of maximum monthly flows] - minimum of VC10 (VCN10)
-3. no temporal aggregation - maximum of VCN10, taken as the threshold (upLim)
-4. annual aggregation [month of maximum monthly flows] - date of the first day of the longest period below upLim
-5. no temporal aggregation - inter-annual median"""@en,
-        """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (VC10)
-2. agrégation annuelle [mois du maximum des débits mensuels] - minimum de VC10 (VCN10)
-3. aucune agrégation temporelle - maximum de VCN10, pris comme seuil (upLim)
-4. agrégation annuelle [mois du maximum des débits mensuels] - date du premier jour de la plus longue période sous upLim
-5. aucune agrégation temporelle - médiane inter-annuelle"""@fr .
-
 <https://example.invalid/card/constraint-family/rolling-window> a skos:Concept,
         iop:Constraint ;
     skos:inScheme <https://example.invalid/card/scheme/constraint> ;
@@ -14352,6 +14360,13 @@
     skos:prefLabel "sum · 1 season"@en,
         "somme · 1 saison"@fr .
 
+<https://example.invalid/card/statistic/ratio> a skos:Concept,
+        iop:StatisticalModifier ;
+    skos:inScheme <https://example.invalid/card/scheme/statistic> ;
+    skos:prefLabel "ratio"@en,
+        "rapport"@fr ;
+    skos:topConceptOf <https://example.invalid/card/scheme/statistic> .
+
 <https://example.invalid/card/scheme/period> a skos:ConceptScheme ;
     rdfs:label "aggregation period"@en,
         "période d'agrégation"@fr ;
@@ -14367,12 +14382,19 @@
         <https://example.invalid/card/period/year-from-01-01>,
         <https://example.invalid/card/period/year-from-09-01> .
 
-<https://example.invalid/card/statistic/ratio> a skos:Concept,
-        iop:StatisticalModifier ;
-    skos:inScheme <https://example.invalid/card/scheme/statistic> ;
-    skos:prefLabel "ratio"@en,
-        "rapport"@fr ;
-    skos:topConceptOf <https://example.invalid/card/scheme/statistic> .
+<https://example.invalid/card/constraint/liquid-phase> a skos:Concept,
+        iop:Constraint ;
+    skos:broader <https://example.invalid/card/constraint-family/phase> ;
+    skos:inScheme <https://example.invalid/card/scheme/constraint> ;
+    skos:prefLabel "liquid phase"@en,
+        "phase liquide"@fr .
+
+<https://example.invalid/card/constraint/solid-phase> a skos:Concept,
+        iop:Constraint ;
+    skos:broader <https://example.invalid/card/constraint-family/phase> ;
+    skos:inScheme <https://example.invalid/card/scheme/constraint> ;
+    skos:prefLabel "solid phase"@en,
+        "phase solide"@fr .
 
 <https://example.invalid/card/domain/evapotranspiration> a skos:Concept,
         iop:VariableSet ;
@@ -14400,20 +14422,6 @@
     skos:prefLabel "median"@en,
         "médiane"@fr ;
     skos:topConceptOf <https://example.invalid/card/scheme/statistic> .
-
-<https://example.invalid/card/constraint/liquid-phase> a skos:Concept,
-        iop:Constraint ;
-    skos:broader <https://example.invalid/card/constraint-family/phase> ;
-    skos:inScheme <https://example.invalid/card/scheme/constraint> ;
-    skos:prefLabel "liquid phase"@en,
-        "phase liquide"@fr .
-
-<https://example.invalid/card/constraint/solid-phase> a skos:Concept,
-        iop:Constraint ;
-    skos:broader <https://example.invalid/card/constraint-family/phase> ;
-    skos:inScheme <https://example.invalid/card/scheme/constraint> ;
-    skos:prefLabel "solid phase"@en,
-        "phase solide"@fr .
 
 <https://example.invalid/card/season/winter> a skos:Concept ;
     skos:inScheme <https://example.invalid/card/scheme/season> ;
@@ -14536,8 +14544,7 @@
     skos:topConceptOf card: .
 
 <https://example.invalid/card/phenomenon/snow> a skos:Concept ;
-    isothes:subordinateArray <https://example.invalid/card/array/precipitation.snow.magnitude.ratio.annual.scalar.r+rl+rs>,
-        <https://example.invalid/card/array/precipitation.snow.magnitude.sum.by-month.series.rs>,
+    isothes:subordinateArray <https://example.invalid/card/array/precipitation.snow.magnitude.sum.by-month.series.rs>,
         <https://example.invalid/card/array/precipitation.snow.magnitude.sum.by-season.series.rs> ;
     skos:broader <https://example.invalid/card/domain/precipitation> ;
     skos:inScheme card: ;
@@ -14695,7 +14702,6 @@
 <https://example.invalid/card/phenomenon/mean-precipitation> a skos:Concept ;
     isothes:subordinateArray <https://example.invalid/card/array/precipitation.mean-precipitation.magnitude.mean.by-month.scalar.r>,
         <https://example.invalid/card/array/precipitation.mean-precipitation.magnitude.mean.by-season.scalar.r>,
-        <https://example.invalid/card/array/precipitation.mean-precipitation.magnitude.sum.annual.series.r+rl+rs>,
         <https://example.invalid/card/array/precipitation.mean-precipitation.magnitude.sum.by-month.series.r>,
         <https://example.invalid/card/array/precipitation.mean-precipitation.magnitude.sum.by-month.series.rl>,
         <https://example.invalid/card/array/precipitation.mean-precipitation.magnitude.sum.by-season.series.r>,

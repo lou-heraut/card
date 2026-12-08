@@ -60,8 +60,6 @@ def main():
     print(f"  fiches dont une sortie change              {len(changed_out)}")
     print(f"  fiches dont seuls des intermédiaires changent "
           f"{len(changed_inner - changed_out)}")
-    print(f"  fiches retirées                            "
-          f"{sum(1 for c in cards if card_id(c) is None)}")
     print("  noms qui fusionnent : " + ("; ".join(
         f"{', '.join(sorted(o))} → {n}" for n, o in sorted(news.items())
         if len(o) > 1) or "aucun"))

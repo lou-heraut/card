@@ -21,10 +21,8 @@ L'application est suivie dans
 `dev/plans/2026-12-08_nomenclature-application.md` : la cohérence des
 décisions et les gardes sur `main` (faites le 2026-12-08), puis
 l'application sur la branche `nomenclature`, fusionnée quand card-api
-et card4r sont prêts. **Le plan à jour est sur cette branche**, qui
-porte déjà deux corrections de calcul et le nouveau format des fiches. Les fiches qui regroupent des
-variables (`allLF`, `RA_all`…) se retirent avec le renommage (Lou,
-2026-12-08).
+et card4r sont prêts. **Le plan à jour est sur cette branche**, où se
+fait le travail.
 
 ## Des adresses stables pour le thésaurus (attend la nomenclature)
 
@@ -47,9 +45,9 @@ Deux parts, un même principe, ne pas recalculer ce qui est déjà connu.
 procédure (`dev/decisions.md`), si bien que 91 fiches sur 226 recopient
 à l'identique la chaîne d'une autre avant leur dernière étape (55
 `delta-`, 15 `median-`, 8 `mean-`…, mesuré le 2026-12-08). Les fiches qui
-regroupent des variables, comme `allLF`, n'existaient que pour calculer
-une fois des étapes communes, et elles disparaissent avec le renommage
-(`dev/plans/2026-12-06_nomenclature.md`, point 12). Mesuré le 2026-12-08
+regroupaient des variables, comme `allLF`, n'existaient que pour calculer
+une fois des étapes communes, et elles sont retirées sur la branche
+`nomenclature` (`dev/plans/2026-12-06_nomenclature.md`, point 12). Mesuré le 2026-12-08
 sur les données de test, avec un prototype jetable : `allLF` prend
 1,4 s, ses cinq fiches 4,1 s, et 1,7 s quand l'extraction calcule une
 seule fois les étapes identiques des fiches demandées ensemble, aux
@@ -314,6 +312,18 @@ La référence croisée est dans le dépôt depuis le 2026-08-05
   référence est versionnée, mais demande de refabriquer les 18 Mo
   d'entrée à chaque exécution. Bonus, pas un manque : la garde de
   non-régression est `test_py_golden.py`, et elle tourne déjà.
+
+## Un écart au R que rien n'explique encore (2026-12-08)
+
+Relevé en retirant `delta-allLF_summer_H` et `delta-allLF_winter_H`, qui
+étaient au manifeste des divergences pour leur seul volume `vLF`. Leurs
+dates et leurs durées s'écartaient aussi du R sans que rien ne le
+montre, et les dix fiches qui les reprennent en héritent : pour la
+station S001 des données de test, d'une même constante sur les trois
+horizons (de 0,01 à 0,37 jour), donc dans la période de référence. Les
+séries saisonnières dont elles partent sont pourtant égales au R année
+par année en mode `CARD_ROLL_COMPAT=rcpp`. Cause non établie. Les dix
+fiches sont au manifeste en attendant (`tests/data/known_divergences.yaml`).
 
 ## Références externes : la bibliographie, et les notations officielles
 
@@ -623,10 +633,8 @@ pour l'instant (décision : se limiter au lot climatologique
 mean-QSA_season, mean-TMA_month, mean-RMA_month, ETPSA_season,
 ETPMA_month et aux cases isolées median-centerLF, median-tVCX3,
 median-tVCX10, faits le 2026-07-18). Les dix `delta-` saisonniers des
-caractéristiques d'étiage en sortent le 2026-12-08 : ils seront créés au
-retrait de `delta-allLF_summer_H` et `delta-allLF_winter_H`
-(`dev/plans/2026-12-06_nomenclature.md`, point 12). À reprendre si le
-besoin se confirme :
+caractéristiques d'étiage sont créés depuis le 2026-12-08
+(`CHANGELOG.md`). À reprendre si le besoin se confirme :
 
 - **compagnons de niveaux de retour** (4 fiches) : delta-VCN30-2_H et
   delta-QMNA-5_H (modèle delta-VCN10-5_H), n-VCN30-2_H et n-QMNA-5_H
@@ -652,7 +660,7 @@ durées de crue), vert vers marron (durées et volumes d'étiage, ETP :
 assèchement).
 
 - **Scores de performance et indices sans unité** (KGE, NSE et
-  variantes, Bias, STD_ratio, epsilon_R/T, RAT_*, QR_ratio, RA_ratio,
+  variantes, Bias, STD_ratio, epsilon_R/T, RAT_*, QR_ratio, Rl_ratio, Rs_ratio,
   BFI-LH/Wal et leurs deltas, BFM, a-FDC) : laissés sans palette
   volontairement. Si on les équipe un jour, il faudra une palette
   divergente centrée sur la valeur de référence (1 pour KGE/NSE, 0 pour

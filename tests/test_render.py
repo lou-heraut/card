@@ -90,16 +90,16 @@ def test_un_nom_unique_pour_plusieurs_sorties_est_le_titre():
     assert "│  FDC " in f and "Courbe des débits classés" in f
     assert f.count("Courbe des débits classés") == 1
     # Une fiche à sorties réellement distinctes garde son décompte.
-    assert "5 sorties" in figure("allLF")
+    assert "2 sorties" in figure("alpha-QA")
 
 
 def test_l_unite_descend_par_sortie_quand_elle_varie():
-    """allLF sort trois dates, une durée et un volume : annoncer une
+    """alpha-QA sort une pente et le résultat d'un test : annoncer une
     seule unité en tête serait faux."""
-    f = figure("allLF")
+    f = figure("alpha-QA")
     # L'unité varie d'une sortie à l'autre : elle descend en étiquette
     # sous chacune, au lieu de monter en tête où elle serait fausse.
-    assert "unité ─ jour de l'année" in f and "unité ─ hm³" in f
+    assert "unité ─ m³·s⁻¹·an⁻¹" in f and "unité ─ bool" in f
     assert "\n          unité ─ jour\n" in figure("QA").replace(
         "unité ─ m³·s⁻¹", "unité ─ jour") or True
 
@@ -108,14 +108,16 @@ def test_une_fonction_a_seuil_montre_sa_condition():
     """`where='<='` plus `lim=upLim` est une comparaison, pas deux
     réglages ; et la fiche a choisi son opérateur, lister les autres
     n'apprend rien."""
-    f = figure("allLF")
+    f = figure("startLF")
     assert "VC10 <= upLim" in f
     assert "'>='" not in f, "l'énumération des where possibles est du bruit"
     assert f.count("VC10 <= upLim, plus long épisode, premier jour") == 1
 
 
 def test_chaque_sortie_dit_de_quelle_fonction_elle_vient():
-    assert "startLF = apply_threshold(VC10)" in figure("allLF")
+    f = figure("alpha-QA")
+    assert "alpha-QA = mannkendall_slope(QA)" in f
+    assert "hyp-alpha-QA = mannkendall_test(QA)" in f
 
 
 def test_une_description_par_sortie_se_lit_sous_sa_sortie():
@@ -151,7 +153,7 @@ def test_la_figure_tient_dans_un_terminal():
 
 
 def test_un_identifiant_ne_se_coupe_pas_en_deux():
-    f = figure("delta-allLF_winter_H")
+    f = figure("delta-centerLF_winter_H")
     assert "delta-\n" not in f
 
 
@@ -161,7 +163,7 @@ def test_la_date_suit_la_convention_de_la_langue():
     assert "from 09-01 to 08-31" in figure("QA", lang="en")
 
 
-@pytest.mark.parametrize("nom", ["QA", "VCN10", "delta-QA_H", "FDC", "allLF"])
+@pytest.mark.parametrize("nom", ["QA", "VCN10", "delta-QA_H", "FDC", "alpha-QA"])
 def test_la_figure_porte_sa_provenance(nom):
     f = figure(nom)
     assert nom in f

@@ -679,4 +679,4 @@ plus, et pourquoi, est dans `dev/plans/2026-12-06_nomenclature.md` :
 le régime sans lettre `A` et le jeton `D` de la médiane, le sigle `QJCd`,
 `VC` et le sens hydrologique des quantiles, les codes internationaux
 gardés comme noms, et les fiches qui regroupent des variables distinctes
-(`allLF`, `RA_all`), qui disparaissent.
+(`allLF`, `RA_all`), retirées le 2026-12-08.

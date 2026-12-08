@@ -28,13 +28,14 @@ def test_catalogue_et_decompte_a_jour():
             f"{chemin.name} ne correspond plus aux fiches du dépôt : {RELANCE}"
         )
 
-    # Le décompte du README compte les variables DISTINCTES, pas les
-    # lignes de ces deux catalogues, qui listent par fiche et comptent
-    # donc deux fois les vingt-huit variables produites par deux fiches.
+    # Le décompte du README compte les variables DISTINCTES, et les deux
+    # catalogues listent par fiche. Depuis le 2026-12-08, une variable
+    # sort d'une seule fiche (le linter le tient), donc les deux comptes
+    # coïncident : s'ils divergent, une variable sort de deux fiches.
     _, n_vars = gc.render_site()
-    assert n_vars < n_colonnes, (
-        "si les deux comptes coïncident, plus rien ne distingue une "
-        "variable d'une colonne, et ce test ne garde plus rien"
+    assert n_vars == n_colonnes, (
+        f"{n_colonnes} lignes de catalogue pour {n_vars} variables : une "
+        "variable sort de plusieurs fiches (python -m card.schema le dit)"
     )
 
     m = gc.README_COUNT.search(gc.README.read_text(encoding="utf-8"))
@@ -66,12 +67,14 @@ def test_page_catalogue_du_site_a_jour():
 
 
 def test_une_entree_par_variable_et_une_seule():
-    """Une variable produite par DEUX fiches reste une seule entrée.
+    """Une variable a une seule entrée du catalogue.
 
-    Vingt-huit le sont, et c'est voulu (`centerLF` vient de sa fiche et
-    de la fiche groupée `allLF`). En faire deux entrées donnerait deux
-    lignes pour un même concept et, surtout, deux fois la même ancre :
-    `#centerLF` ne désignerait plus rien de précis.
+    Tant que des fiches regroupaient des variables, vingt-huit sortaient
+    de deux fiches (`centerLF` de sa fiche et d'`allLF`). En faire deux
+    entrées aurait donné deux lignes pour un même concept et, surtout,
+    deux fois la même ancre : `#centerLF` ne désignerait plus rien de
+    précis. Le linter refuse depuis le 2026-12-08 qu'une variable sorte
+    de deux fiches, et ce test garde le catalogue.
     """
     from card.management import list_cards
 
