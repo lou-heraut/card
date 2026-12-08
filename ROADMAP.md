@@ -79,6 +79,30 @@ Indépendants de la nomenclature.
   eaux". Corriger l'anglais, et voir si le linter doit refuser deux
   variables qui partagent un libellé.
 
+## Les dates du débit de base devant une lacune (2026-12-08)
+
+Un défaut de calcul, mesuré : un seul jour manquant dans l'année déplace
+les dates de `startBF`, `centerBF`, `endBF` et `dtBF` de plusieurs mois,
+le cumul du débit de base s'arrêtant à la première lacune. Douze fiches,
+le paquet R fait de même. La mesure, la cause et la correction (une
+ligne) sont dans `dev/audits/2026-12-08_names-and-computations.md`.
+Version majeure des douze fiches, parité R rompue et consignée, version
+publiée le jour même. À faire avec le renommage de ces fiches
+(`tBFA-Wal_10p` …), ou avant si Lou le préfère.
+
+## Ce que l'état des lieux du 2026-12-08 demande en plus
+
+`dev/audits/2026-12-08_names-and-computations.md` confronte chaque sortie
+à son calcul. Hors du défaut ci-dessus, il relève deux choses à faire
+avec le renommage, les fiches étant réécrites de toute façon :
+
+- trois fonctions dont le nom ne dit pas le calcul, `snowmelt_*` et
+  `runoff_coefficient`, à renommer avec une trace dans
+  `dev/renaming.md`
+- des `method` et des libellés qui taisent une part du calcul (`dtFlood`,
+  l'opérateur de l'épisode `LF`, le dénominateur de `fQ01A`) ou
+  s'écartent de leurs voisins.
+
 ## La séparation du débit de base, par année ou sur la chronique (2026-12-08)
 
 Relevé en vérifiant `vBF` contre sa source. L'OMM recommande de séparer

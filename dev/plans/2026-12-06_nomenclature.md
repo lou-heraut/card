@@ -314,9 +314,10 @@ vient et ce qui le fonde, avec une confiance, pour être relu et défait un
    est le centile 95 des seuls jours d'au moins 1 mm, celui de l'ETCCDI.
    `Tx90p_yearday` est le centile de chaque jour calendaire. Ces deux-là
    n'ont pas d'écriture comme seuil d'une condition, faute d'une fiche
-   qui en ait besoin. Leurs indices de l'ETCCDI s'alignent donc comme
-   notations proches, la différence écrite, et non comme équivalentes.
-   Confiance élevée sur la règle, la forme est réservée.
+   qui en ait besoin. Une notation dit le même calcul : un indice de
+   l'ETCCDI dont le centile diffère n'est pas une notation d'une variable
+   de card, une note de portée peut dire l'écart. Confiance élevée sur la
+   règle, la forme est réservée.
 4. **La mesure `c`, contribution au cumul** : la part du cumul de la
    période tombée les jours retenus. `cRA_gtR95p`, et le `PFL90` de
    DRIAS, `cRA_gtR90pA`. `f` ne convient pas, une condition après lui
@@ -373,6 +374,16 @@ vient et ce qui le fonde, avec une confiance, pour être relu et défait un
     rôles, et les indices avec leurs exceptions écrites (`BFI`).
     `inputs.yaml` s'y fond : une entrée devient une grandeur et une place.
     Confiance élevée sur le principe, le nom du fichier est à choisir.
+12. **Une question, sans proposition ferme : les identifiants des fiches
+    à plusieurs variables** (`dev/audits/2026-12-08_names-and-computations.md`).
+    `allLF`, `RA_all` et `RA_ratio` n'ont pas de règle, et `all` change
+    de place d'une famille à l'autre. Pour l'épisode, `all` à la place de
+    la mesure se lit bien : `allLF-VCN10`, `median-allLF-VCN10`,
+    `delta-allLF-VCN10_H`, `allLF-VCN10_summer`. Pour `RA_all` (`RA`,
+    `RlA`, `RsA`, qui ont chacun leur fiche) et `RA_ratio` (`fRl`, `fRs`),
+    deux voies : les garder sous une règle à écrire, ou retirer `RA_all`
+    et faire de `RA_ratio` deux fiches. Le retrait touche ceux qui
+    appellent ces fiches par leur nom, card-api compris.
 
 ## Ce que les règles doivent prévoir
 
