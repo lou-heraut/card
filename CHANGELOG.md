@@ -101,6 +101,17 @@ des deux endroits.
 
 ### Corrigé
 
+- **Un compte vaut 0 quand aucun jour ne passe le seuil (2026-12-08).
+  Rupture de sorties.** `apply_threshold` rendait une lacune pour une
+  durée quand aucun jour ne remplissait la condition, comme le paquet R.
+  Une année complète sans jour de 50 mm était rendue comme une année sans
+  données : sur la station S001 des données de test, la moyenne de
+  `dtRA50mm` passe de 1 jour par an, calculée sur les 10 années qui en
+  ont un, à 0,08 sur 130 années. La durée vaut désormais 0 quand la case
+  a des données, comme dans climdex.pcic et xclim, et reste une lacune
+  sinon ; une date reste une lacune. Dix-sept fiches en version majeure
+  (les `dtR*mm*`, `dtCDD*`, `dtCWD*`, `n-QJXA-10_H`, `n-VCN10-5_H`) ;
+  parité R rompue et consignée (`dev/r-origin.md`).
 - **`vLF` et sa famille rendent un déficit (2026-12-08). Rupture de
   sorties.** `deficit_volume` additionnait le débit écoulé pendant le plus
   long épisode sous le seuil, comme le paquet R, alors que le nom et la

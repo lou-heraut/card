@@ -38,8 +38,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            dtCDDA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   precipitation/dry-spells/series/dtCDDA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:737d4a3036398dfce2193db0aeff6f26ae0469a2</pre>
+  v2.0   precipitation/dry-spells/series/dtCDDA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:639347760f9393cd6731c718d73b9c7c8d5561b4</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtCDDA           Nombre maximal de jours secs consécutifs dans l'année  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -68,8 +68,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            dtCDDA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   precipitation/dry-spells/series/dtCDDA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:737d4a3036398dfce2193db0aeff6f26ae0469a2</pre>
+  v2.0   precipitation/dry-spells/series/dtCDDA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:639347760f9393cd6731c718d73b9c7c8d5561b4</pre>
 
 **Variables produced**
 

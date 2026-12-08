@@ -72,10 +72,37 @@ def test_apply_threshold_first_last_zero_based():
     assert apply_threshold(x, 2, "<=", "last", "longest") == 6.0
 
 
-def test_apply_threshold_no_event_is_nan():
-    assert np.isnan(apply_threshold(np.array([5.0, 6, 7]), 2,
-                                    where="<=", what="length",
-                                    select="longest"))
+def test_apply_threshold_no_event_counts_zero_days():
+    """Une case qui a des données et où aucun jour ne passe le seuil
+    compte 0 jour, comme climdex.pcic et xclim (Lou, 2026-12-08)."""
+    x = np.array([5.0, 6, np.nan, 7])
+    for select in ("all", "longest", "shortest", 1.0):
+        assert apply_threshold(x, 2, where="<=", what="length",
+                               select=select) == 0.0, select
+
+
+def test_apply_threshold_value_outside_every_episode_counts_zero_days():
+    """L'épisode qui contient une valeur n'existe pas quand ce jour ne
+    passe pas le seuil : sa durée vaut 0."""
+    x = np.array([1.0, 1, 5, 6])
+    assert apply_threshold(x, 2, where="<=", what="length", select=6.0) == 0.0
+
+
+def test_apply_threshold_no_event_has_no_date():
+    """Une position n'existe pas sans épisode : elle reste une lacune."""
+    x = np.array([5.0, 6, 7])
+    for what in ("first", "last", "nanargmin"):
+        for select in ("all", "longest"):
+            assert np.isnan(apply_threshold(x, 2, where="<=", what=what,
+                                            select=select)), (what, select)
+
+
+def test_apply_threshold_empty_box_is_missing():
+    """Une case sans aucune donnée ne compte rien : elle reste une lacune."""
+    x = np.array([np.nan, np.nan, np.nan])
+    for select in ("all", "longest"):
+        assert np.isnan(apply_threshold(x, 2, where="<=", what="length",
+                                        select=select)), select
 
 
 def test_deficit_volume_counts_what_lacks_below_the_threshold():

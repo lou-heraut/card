@@ -92,8 +92,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            dtCDDMA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   precipitation/dry-spells/series/dtCDDMA_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:359957e5ec3a1dbd53f70863a9d7aa811f017c1b</pre>
+  v2.0   precipitation/dry-spells/series/dtCDDMA_month.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:adf466bfa859ad51d57d8f567b2d8bda84c8429c</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtCDDMA_month                                               12 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -176,8 +176,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            dtCDDMA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   precipitation/dry-spells/series/dtCDDMA_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:359957e5ec3a1dbd53f70863a9d7aa811f017c1b</pre>
+  v2.0   precipitation/dry-spells/series/dtCDDMA_month.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:adf466bfa859ad51d57d8f567b2d8bda84c8429c</pre>
 
 **Variables produced**
 

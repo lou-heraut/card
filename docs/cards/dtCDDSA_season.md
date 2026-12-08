@@ -52,8 +52,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            dtCDDSA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   precipitation/dry-spells/series/dtCDDSA_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:6a08bb07febb203b08031297200340cc3dc0f1b2</pre>
+  v2.0   precipitation/dry-spells/series/dtCDDSA_season.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:7b50f6d545ae8ba847f845e33cbe79a1ff87ed2e</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtCDDSA_season                                               4 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -96,8 +96,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            dtCDDSA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   precipitation/dry-spells/series/dtCDDSA_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:6a08bb07febb203b08031297200340cc3dc0f1b2</pre>
+  v2.0   precipitation/dry-spells/series/dtCDDSA_season.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:7b50f6d545ae8ba847f845e33cbe79a1ff87ed2e</pre>
 
 **Variables produced**
 

@@ -80,8 +80,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            dtRMA20mm
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   precipitation/heavy-rain/series/dtRMA20mm_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:4d774d78e3b1c3734a61d31afea190366ca38201</pre>
+  v2.0   precipitation/heavy-rain/series/dtRMA20mm_month.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:8373b47d3dd5e98c8c23bd9c6e409618c1caa4bd</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtRMA20mm_month                                             12 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -154,8 +154,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            dtRMA20mm
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   precipitation/heavy-rain/series/dtRMA20mm_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:4d774d78e3b1c3734a61d31afea190366ca38201</pre>
+  v2.0   precipitation/heavy-rain/series/dtRMA20mm_month.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:8373b47d3dd5e98c8c23bd9c6e409618c1caa4bd</pre>
 
 **Variables produced**
 

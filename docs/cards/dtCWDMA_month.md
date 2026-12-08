@@ -93,8 +93,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            dtCWDMA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   precipitation/wet-days/series/dtCWDMA_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a1ba5d8426d2715e187149a16b3848e3992c4eb4</pre>
+  v2.0   precipitation/wet-days/series/dtCWDMA_month.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:820dccfb90e848d030c31e015f77a9f63f38b79a</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtCWDMA_month                                               12 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -177,8 +177,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            dtCWDMA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   precipitation/wet-days/series/dtCWDMA_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a1ba5d8426d2715e187149a16b3848e3992c4eb4</pre>
+  v2.0   precipitation/wet-days/series/dtCWDMA_month.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:820dccfb90e848d030c31e015f77a9f63f38b79a</pre>
 
 **Variables produced**
 

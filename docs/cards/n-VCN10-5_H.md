@@ -63,8 +63,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
                            ├─ horizon_start ─── horizon_end ─┤
 
   ──────────────────────────────────────────────────────────────────────────
-  v2.0   flow/low-flows/scalar/n-VCN10-5_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:2142b5165226d4441526e73948c20bd92bb0f19f</pre>
+  v3.0   flow/low-flows/scalar/n-VCN10-5_H.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:034d206b4c4b7db0d0f46242c3f11d6154a504db</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  n-VCN10-5_H         Nombre d'années de l'horizon cible où le VCN10 est  │
   │                   inférieur ou égal au VCN10-5 de la période historique  │
@@ -117,8 +117,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
                            ├─ horizon_start ─── horizon_end ─┤
 
   ──────────────────────────────────────────────────────────────────────────
-  v2.0   flow/low-flows/scalar/n-VCN10-5_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:2142b5165226d4441526e73948c20bd92bb0f19f</pre>
+  v3.0   flow/low-flows/scalar/n-VCN10-5_H.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:034d206b4c4b7db0d0f46242c3f11d6154a504db</pre>
 
 **Variables produced**
 

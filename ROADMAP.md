@@ -128,6 +128,15 @@ lissage dans `median-tVCN10` et `VCN10_summer`, après dans `tVCN10`.
 Même résultat sur les données de test, qui n'ont pas de lacune de dix
 ans. L'effet sur une vraie lacune n'est pas mesuré.
 
+Une piste notée par Lou le 2026-12-08 : climdex.pcic, qui calcule les
+indices de l'ETCCDI, écarte une année de plus de 15 jours manquants, ou
+dont un seul mois en a plus de 3 : le masque de l'année est multiplié
+par ceux de ses mois (`max.missing.days`, `R/climdexInput_class.R`,
+https://github.com/pacificclimate/climdex.pcic). Le second critère voit
+des lacunes groupées, ce que card ne sait pas faire : à 3 % par an, une
+année peut perdre dix jours d'un même mois sans être écartée. card n'a qu'un seuil par case, en part de jours
+manquants (`max_na_pct`), et aucun critère qui croise deux pas de temps.
+
 C'est une passe à part, d'uniformisation et de consolidation du procédé
 scientifique, où d'autres incohérences restent sans doute à trouver,
 rien de cela n'étant encore testé (Lou, 2026-12-08). Rien n'est décidé,
@@ -157,25 +166,12 @@ voisin, le calcul de `vLF`, est corrigé (`CHANGELOG.md`).
   eaux". Corriger l'anglais, et voir si le linter doit refuser deux
   variables qui partagent un libellé.
 
-## Un compte vaut zéro, pas une lacune (2026-12-08)
-
-Mesuré en figeant les empreintes du corpus : quand aucun jour ne remplit
-la condition, `apply_threshold` rend une lacune au lieu de 0 pour une
-durée (`what: length`, `src/card/functions/threshold.py`). Sur la
-station S001 des données de test, `dtRA50mm` rend une lacune pour 122
-années sur 132, `dtRMA20mm_month` pour 921 mois. Une moyenne, une
-médiane ou une tendance de ces séries ne voient que les années qui ont un
-événement. Treize fiches sont touchées, sans doute comme dans le paquet
-R. Lou a décidé le 2026-12-08 qu'un compte ou une durée vaut 0 quand la
-case a des données, comme le font climdex.pcic et xclim. La correction
-se fait sur la branche `nomenclature`, avec ses sources
-(`dev/plans/2026-12-08_nomenclature-application.md`, B1 et journal).
-
 ## Ce que l'état des lieux du 2026-12-08 demande en plus
 
 `dev/audits/2026-12-08_names-and-computations.md` confronte chaque sortie
-à son calcul. Hors du défaut ci-dessus, il relève deux choses à faire
-avec le renommage, les fiches étant réécrites de toute façon :
+à son calcul. Hors des défauts déjà corrigés (`CHANGELOG.md`), il relève
+deux choses à faire avec le renommage, les fiches étant réécrites de
+toute façon :
 
 - trois fonctions dont le nom ne dit pas le calcul, `snowmelt_*` et
   `runoff_coefficient`, à renommer avec une trace dans

@@ -52,8 +52,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            dtRSA01mm
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   precipitation/wet-days/series/dtRSA01mm_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:5b3db20109a60c0fa731a2c022a7161363331458</pre>
+  v2.0   precipitation/wet-days/series/dtRSA01mm_season.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:6df6e0dde76c74e8a0421d9584821b178bb7afe1</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtRSA01mm_season                                             4 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -95,8 +95,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            dtRSA01mm
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   precipitation/wet-days/series/dtRSA01mm_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:5b3db20109a60c0fa731a2c022a7161363331458</pre>
+  v2.0   precipitation/wet-days/series/dtRSA01mm_season.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:6df6e0dde76c74e8a0421d9584821b178bb7afe1</pre>
 
 **Variables produced**
 

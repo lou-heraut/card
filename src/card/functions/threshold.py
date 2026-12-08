@@ -100,6 +100,10 @@ def apply_threshold(X, lim, where="<=", what="X", select="all",
     Returns
     -------
     The quantity named by `what`, over the episodes named by `select`.
+    When no day is selected, a `"length"` is 0 if X holds at least one
+    known value, as climate indices count a year without a wet day
+    (climdex.pcic, xclim), and missing otherwise. A position or a value
+    does not exist, and is missing.
     """
     X = _to_float_array(X)
 
@@ -141,7 +145,7 @@ def apply_threshold(X, lim, where="<=", what="X", select="all",
     if select_val is not None or select in ("longest", "shortest"):
         periods = _contiguous_periods(ID)
         if not periods:
-            return np.nan
+            return _nothing_selected(X, what)
 
         period_select = None
         if select_val is not None:
@@ -157,7 +161,7 @@ def apply_threshold(X, lim, where="<=", what="X", select="all",
             period_select = periods[int(np.argmin(lengths))]
 
         if period_select is None:
-            return np.nan
+            return _nothing_selected(X, what)
         return _extract_what(X, period_select, what)
 
     elif select == "all":
@@ -166,11 +170,20 @@ def apply_threshold(X, lim, where="<=", what="X", select="all",
     raise ValueError(f"'select' invalide : {select!r}")
 
 
+def _nothing_selected(X: np.ndarray, what: str):
+    # Aucun jour retenu : une durée vaut 0 si la case a des données (une
+    # année complète sans jour de 50 mm compte 0 jour, et non une lacune),
+    # une position n'existe pas. Décidé par Lou le 2026-12-08.
+    if what == "length" and not np.all(np.isnan(X)):
+        return 0.0
+    return np.nan
+
+
 def _extract_what(X: np.ndarray, idx: np.ndarray, what: str):
     if what == "X":
         return X[idx]
     if len(idx) == 0:
-        return np.nan
+        return _nothing_selected(X, what)
     if what == "length":
         return float(len(idx))
     if what == "last":

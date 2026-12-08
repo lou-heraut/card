@@ -37,8 +37,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            dtRA50mm
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   precipitation/heavy-rain/series/dtRA50mm.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:134ba9cdfd97a174f0fa91e21d1e02f8300b87bc</pre>
+  v2.0   precipitation/heavy-rain/series/dtRA50mm.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:b1d149693710e1301d3b98c299511f73e822e892</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtRA50mm                 Nombre de jours de pluie extrême dans l'année  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -65,8 +65,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            dtRA50mm
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   precipitation/heavy-rain/series/dtRA50mm.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:134ba9cdfd97a174f0fa91e21d1e02f8300b87bc</pre>
+  v2.0   precipitation/heavy-rain/series/dtRA50mm.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:b1d149693710e1301d3b98c299511f73e822e892</pre>
 
 **Variables produced**
 

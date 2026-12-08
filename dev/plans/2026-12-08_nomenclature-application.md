@@ -2,13 +2,12 @@
 > la nomenclature décidée dans `dev/plans/2026-12-06_nomenclature.md`
 > ("Ce qui est décidé"), dans l'ordre, avec ce qui garde chaque étape.
 > **État au soir du 2026-12-08** : phase A faite et poussée sur `main`
-> (CI vert). Sur la branche `nomenclature`, poussée, B2 est faite, et
-> B1 attend sa troisième correction, le compte qui vaut 0, décidée par
-> Lou le soir même. Deux points restent dans "Doutes" : `BFM`, que Lou
-> veut régler sur le fond avant le nom, et la variante de `LF`, où il
-> est proposé de retirer une règle. **Reprendre par B5 et la troisième
-> correction de B1**, qui ne dépendent ni de l'un ni de l'autre, puis B3
-> une fois `BFM` réglé (ce que B3 a relevé dit pourquoi B5 vient
+> (CI vert). Sur la branche `nomenclature`, B1 et B2 sont faites. Deux
+> points restent dans "Doutes" : `BFM`, dont la fiche se reprend sur le
+> fond quand Lou aura donné la thèse de Horner, et la variante de `LF`,
+> où une forme développée qui ne s'écrit pas change la question.
+> **Reprendre par B5**, qui ne dépend ni de l'un ni de l'autre, puis B3
+> une fois les deux réglés (ce que B3 a relevé dit pourquoi B5 vient
 > avant). Les décisions
 > vivent dans le plan de nomenclature et dans `dev/nomenclature.md`,
 > révisé à l'étape A5. Ce fichier porte
@@ -94,17 +93,15 @@ Rien ici ne change ce que calcule le paquet.
 
 ### B. Sur la branche `nomenclature` : l'application
 
-- [ ] **B1. Les corrections de calcul, sous les anciens noms**, une par
+- [x] **B1. Les corrections de calcul, sous les anciens noms**, une par
   commit, chacune avec ses références re-figées, sa trace dans
   `dev/r-origin.md` et la version majeure de ses fiches : les dates du
   débit de base devant une lacune
   (`dev/audits/2026-12-08_names-and-computations.md`), puis `vLF` qui
-  devient un déficit (`ROADMAP.md`, "Deux libellés"), toutes deux
-  faites. Reste la troisième, décidée le 2026-12-08 (journal) : un
-  compte ou une durée vaut 0 quand la case a des données et qu'aucun
-  jour ne passe le seuil (`apply_threshold`,
-  `src/card/functions/threshold.py`), sur les treize fiches relevées en
-  A7. Une date reste une lacune.
+  devient un déficit (`ROADMAP.md`, "Deux libellés"), puis une durée
+  qui vaut 0 quand la case a des données et qu'aucun jour ne passe le
+  seuil (`apply_threshold`, `src/card/functions/threshold.py`), une date
+  restant une lacune.
 - [x] **B2. Le format, sans changer un nom.** `variable` passe dans
   `meta.global`, `alt_variable` entre dans `meta.en` et `meta.fr`,
   `meta.global` vient sous `id`, la table de métadonnées porte une
@@ -234,13 +231,17 @@ y sont.
     (`mean-BFJ-Wal_yearday`), que la grammaire ne sait pas écrire, comme
     le `QME` d'Oberlin : c'est un indice
 
-  Proposé à Lou : le calcul et le nom anglais tiennent, c'est la fiche
-  qui est à reprendre. Sa source devient Horner (2020), et sa description
-  dit l'écart avec la signature de même nom de TOSSH (`dev/decisions.md`,
-  "La description guide le choix"). Pour le nom, `BFmag-Wal` reprend la
-  notation de la source, `BFamp-Wal` serait un jeton que personne
-  n'emploie. Recommandé : `BFmag-Wal`, avec `BFM` en notation
-  d'affichage. En attente de Lou.
+  **Lou, le 2026-12-08 : Horner est bien la référence, la fiche se
+  reprend sur le fond.** Sa source devient Horner (2020), et sa
+  description dit l'écart avec la signature de même nom de TOSSH
+  (`dev/decisions.md`, "La description guide le choix"). Lou donne le PDF
+  de la thèse (https://theses.hal.science/tel-02928272), dont la
+  définition se lit avant d'écrire, et relit le texte. Pour le nom, Lou
+  hésite entre `BFmag-Wal`, la notation de la source, et `BFm-Wal`.
+  Recommandé : `BFmag-Wal`. `BFm-Wal` ne se distingue du débit de base
+  mensuel `BFM-Wal` que par la casse : à l'oral, et pour un fichier de
+  fiche, puisque les systèmes de fichiers de macOS et de Windows
+  confondent par défaut `BFm-Wal.yaml` et `BFM-Wal.yaml`.
 - **La variante de `LF`, limitée au minimum annuel d'un débit journalier
   ou d'une moyenne glissante, `QMNA` refusé** (règle de Claude, relecture
   A6). **Lou, le 2026-12-08 : "oui, mais"**, avec la crainte d'une fausse
@@ -254,7 +255,21 @@ y sont.
   une fiche, et non à la grammaire. Proposé : retirer la restriction, la
   variante étant un minimum annuel quelconque et la série comparée celle
   dont il est le minimum. Aucune fiche ne change, les 35 noms `LF` de la
-  table prenant tous `Q10JNA`. En attente de Lou.
+  table prenant tous `Q10JNA`.
+  **Lou, le 2026-12-08 : d'accord pour retirer.** Mais en l'écrivant,
+  Claude a vu ce que son analyse avait manqué. Une abréviation se définit
+  par sa forme développée, et celle de `LF-QMNA` ne s'écrit pas : la
+  série comparée serait la suite des débits mensuels de chaque année, et
+  `QMA` est illisible pour l'analyseur. `startxQA_le(max-QMNA)` se lit,
+  mais compare le débit journalier, ce qui est une autre définition. Le
+  refus tient donc à la notation et non au sens. Proposé à Lou : garder
+  le refus, mais le fonder sur une règle générale, "une abréviation
+  n'existe que là où sa forme développée s'écrit", que l'analyseur
+  vérifierait en écrivant cette forme, au lieu de la liste des
+  minimums admis. `LF-QMNA` deviendrait lisible le jour où la grammaire
+  saurait écrire sa forme développée, sans autre changement. L'autre
+  voie, définir la série comparée comme journalière pour toute variante,
+  serait une définition nouvelle de `LF`. En attente de Lou.
 
 ## Journal
 
@@ -410,3 +425,27 @@ y sont.
     aucun changement de résultat), après avoir aligné la tolérance des
     empreintes sur celle des résultats de référence, que le CI éprouve
     déjà
+- 2026-12-08, B1, la troisième correction. `apply_threshold` rend 0
+  pour une durée quand aucun jour n'est retenu et que la case a au moins
+  une donnée, une lacune sinon, et une lacune pour une position. Quatre
+  tests, dont celui qui figeait la lacune, retourné. Dix-sept fiches en
+  version majeure, toutes celles dont une case peut être vide (les
+  `dtR*mm*`, `dtCDD*`, `dtCWD*` et les deux `n-`). Les épisodes `LF` et
+  `Flood` ne le peuvent pas : le seuil de `LF` est le plus grand des
+  minimums annuels, que chaque année atteint, et la crue contient le
+  maximum qui la définit. Sur la station S001, neuf fiches bougent, et
+  la moyenne de `dtRA50mm` passe de 1 jour par an à 0,08. Comparé au R,
+  dans le même mode avant et après, sur les dix-sept : six s'écartent
+  désormais (`dtRA50mm`, `dtRMA20mm_month`, `dtRMA50mm_month`,
+  `dtRSA20mm_season`, `dtRSA50mm_season`, `n-QJXA-10_H`) et reçoivent
+  leur résultat de référence Python au manifeste. `dtRA20mm` et
+  `dtRMA01mm_month` passent de l'égalité à plus de 95 % d'égalité. Le
+  reste ne bouge pas. Relevé en chemin : `deficit_volume` rend aussi une
+  lacune sans épisode, ce qui ne se produit pour aucune fiche
+  aujourd'hui, le plus long épisode de `LF` n'étant jamais vide. Et une
+  correction de l'entrée B1 ci-dessus : `tests/data/corpus_report.csv`
+  n'est pas versionné, `.gitignore` l'écarte. C'est la sortie du dernier
+  passage du script, qui le réécrit à chaque fois.
+- 2026-12-08, Lou sur la période de retour d'au moins 2 ans : une
+  impossibilité scientifique plus qu'une impossibilité de notation, mais
+  la règle est générale et ne coûte rien. Elle reste.

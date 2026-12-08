@@ -4155,23 +4155,23 @@
     card:method "1. annual aggregation [09-01, 08-31] - number of days between the dates when the baseflow (Wallingford) sum corresponds to 10 % and 90 % of the total sum"@en,
         "1. agrégation annuelle [01-09, 31-08] - nombre de jours entre les dates auxquelles la somme du débit de base (Wallingford) correspond à 10 % et 90 % de la somme totale"@fr .
 
-<https://example.invalid/card/card/dtCDDA> dcterms:created "2026-04-26" ;
+<https://example.invalid/card/card/dtCDDA> dcterms:created "2026-12-08" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:737d4a3036398dfce2193db0aeff6f26ae0469a2" ;
+    dcterms:identifier "swh:1:cnt:639347760f9393cd6731c718d73b9c7c8d5561b4" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/dry-spells/series/dtCDDA.yaml> ;
     dcterms:title "dtCDDA" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:737d4a3036398dfce2193db0aeff6f26ae0469a2> ;
-    owl:versionInfo "1.0" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:639347760f9393cd6731c718d73b9c7c8d5561b4> ;
+    owl:versionInfo "2.0" ;
     card:method "1. annual aggregation [09-01, 08-31] - length of the longest period with precipitation below 1 mm"@en,
         "1. agrégation annuelle [01-09, 31-08] - durée de la plus longue période avec des précipitations inférieures à 1 mm"@fr .
 
-<https://example.invalid/card/card/dtCWDA> dcterms:created "2026-04-26" ;
+<https://example.invalid/card/card/dtCWDA> dcterms:created "2026-12-08" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:bebae7fe6e51b8ca5677eef5163447e6e0622ecb" ;
+    dcterms:identifier "swh:1:cnt:2ea54e8f6dd5580d8a33e9b2f71ae8fddf8c6d4c" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/wet-days/series/dtCWDA.yaml> ;
     dcterms:title "dtCWDA" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:bebae7fe6e51b8ca5677eef5163447e6e0622ecb> ;
-    owl:versionInfo "1.0" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:2ea54e8f6dd5580d8a33e9b2f71ae8fddf8c6d4c> ;
+    owl:versionInfo "2.0" ;
     card:method "1. annual aggregation [09-01, 08-31] - length of the longest period with precipitation of at least 1 mm"@en,
         "1. agrégation annuelle [01-09, 31-08] - durée de la plus longue période avec des précipitations d'au moins 1 mm"@fr .
 
@@ -4239,33 +4239,33 @@
 3. aucune agrégation temporelle - maximum de VCN10_winter, pris comme seuil (upLim)
 4. agrégation annuelle [01-11, 30-04] - nombre de jours de la plus longue période sous upLim"""@fr .
 
-<https://example.invalid/card/card/dtRA01mm> dcterms:created "2026-04-26" ;
+<https://example.invalid/card/card/dtRA01mm> dcterms:created "2026-12-08" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:4d92e3aade687a4ccd8208a6ba0272524e6cfc89" ;
+    dcterms:identifier "swh:1:cnt:b275d72c27a262134b3e0e6240c859a05766b07c" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/wet-days/series/dtRA01mm.yaml> ;
     dcterms:title "dtRA01mm" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:4d92e3aade687a4ccd8208a6ba0272524e6cfc89> ;
-    owl:versionInfo "1.0" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:b275d72c27a262134b3e0e6240c859a05766b07c> ;
+    owl:versionInfo "2.0" ;
     card:method "1. annual aggregation [09-01, 08-31] - number of days with precipitation of at least 1 mm"@en,
         "1. agrégation annuelle [01-09, 31-08] - nombre de jours avec des précipitations d'au moins 1 mm"@fr .
 
-<https://example.invalid/card/card/dtRA20mm> dcterms:created "2026-04-26" ;
+<https://example.invalid/card/card/dtRA20mm> dcterms:created "2026-12-08" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:6b7328bc861a68ffc7256051890bfc418203c75f" ;
+    dcterms:identifier "swh:1:cnt:026bde4d423bfff5029b87e37296e36395e1a809" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/heavy-rain/series/dtRA20mm.yaml> ;
     dcterms:title "dtRA20mm" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:6b7328bc861a68ffc7256051890bfc418203c75f> ;
-    owl:versionInfo "1.0" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:026bde4d423bfff5029b87e37296e36395e1a809> ;
+    owl:versionInfo "2.0" ;
     card:method "1. annual aggregation [09-01, 08-31] - number of days with precipitation of at least 20 mm"@en,
         "1. agrégation annuelle [01-09, 31-08] - nombre de jours avec des précipitations d'au moins 20 mm"@fr .
 
-<https://example.invalid/card/card/dtRA50mm> dcterms:created "2026-04-26" ;
+<https://example.invalid/card/card/dtRA50mm> dcterms:created "2026-12-08" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:134ba9cdfd97a174f0fa91e21d1e02f8300b87bc" ;
+    dcterms:identifier "swh:1:cnt:b1d149693710e1301d3b98c299511f73e822e892" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/heavy-rain/series/dtRA50mm.yaml> ;
     dcterms:title "dtRA50mm" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:134ba9cdfd97a174f0fa91e21d1e02f8300b87bc> ;
-    owl:versionInfo "1.0" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:b1d149693710e1301d3b98c299511f73e822e892> ;
+    owl:versionInfo "2.0" ;
     card:method "1. annual aggregation [09-01, 08-31] - number of days with precipitation of at least 50 mm"@en,
         "1. agrégation annuelle [01-09, 31-08] - nombre de jours avec des précipitations d'au moins 50 mm"@fr .
 
@@ -4645,13 +4645,13 @@
 4. agrégation annuelle [mois du maximum des débits mensuels] - somme des écarts entre upLim et VC10 sur la plus longue période sous upLim
 5. aucune agrégation temporelle - médiane inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/n-QJXA-10_H> dcterms:created "2026-07-21" ;
+<https://example.invalid/card/card/n-QJXA-10_H> dcterms:created "2026-12-08" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:a6be868dc0fb886a869562ea0f3232ebf95f8d5d" ;
+    dcterms:identifier "swh:1:cnt:804fc3b9b03695ea1acede15011b51559614fc13" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/n-QJXA-10_H.yaml> ;
     dcterms:title "n-QJXA-10_H" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:a6be868dc0fb886a869562ea0f3232ebf95f8d5d> ;
-    owl:versionInfo "2.0" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:804fc3b9b03695ea1acede15011b51559614fc13> ;
+    owl:versionInfo "3.0" ;
     card:method """1. annual aggregation [month of minimum monthly flows] - maximum of Q (QJXA)
 2. no temporal aggregation - calculation of the flow with a 10-year return period using the Gumbel distribution from the historical period (QJXA-10)
 3. no temporal aggregation - counting the number of QJXA in the target horizon above QJXA-10"""@en,
@@ -4659,13 +4659,13 @@
 2. aucune agrégation temporelle - calcul du débit de période de retour 10 ans avec la loi de Gumbel sur la période historique (QJXA-10)
 3. aucune agrégation temporelle - décompte du nombre de QJXA de l'horizon cible au dessus du QJXA-10"""@fr .
 
-<https://example.invalid/card/card/n-VCN10-5_H> dcterms:created "2026-07-21" ;
+<https://example.invalid/card/card/n-VCN10-5_H> dcterms:created "2026-12-08" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:2142b5165226d4441526e73948c20bd92bb0f19f" ;
+    dcterms:identifier "swh:1:cnt:034d206b4c4b7db0d0f46242c3f11d6154a504db" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/n-VCN10-5_H.yaml> ;
     dcterms:title "n-VCN10-5_H" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:2142b5165226d4441526e73948c20bd92bb0f19f> ;
-    owl:versionInfo "2.0" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:034d206b4c4b7db0d0f46242c3f11d6154a504db> ;
+    owl:versionInfo "3.0" ;
     card:method """1. no temporal aggregation - 10-day centered moving average
 2. annual aggregation [month of maximum monthly flows] - minimum (VCN10)
 3. no temporal aggregation - calculation of the 5-year return period flow with the log-normal distribution from the historical period (VCN10-5)
@@ -13569,53 +13569,53 @@
         """1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - moyenne
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/dtCDDSA_season> dcterms:created "2026-04-26" ;
+<https://example.invalid/card/card/dtCDDSA_season> dcterms:created "2026-12-08" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:6a08bb07febb203b08031297200340cc3dc0f1b2" ;
+    dcterms:identifier "swh:1:cnt:7b50f6d545ae8ba847f845e33cbe79a1ff87ed2e" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/dry-spells/series/dtCDDSA_season.yaml> ;
     dcterms:title "dtCDDSA_season" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:6a08bb07febb203b08031297200340cc3dc0f1b2> ;
-    owl:versionInfo "1.0" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:7b50f6d545ae8ba847f845e33cbe79a1ff87ed2e> ;
+    owl:versionInfo "2.0" ;
     card:method "1. seasonal annual aggregation [12-01, 02-28(29)] - length of the longest period with precipitation below 1 mm"@en,
         "1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - durée de la plus longue période avec des précipitations inférieures à 1 mm"@fr .
 
-<https://example.invalid/card/card/dtCWDSA_season> dcterms:created "2026-04-26" ;
+<https://example.invalid/card/card/dtCWDSA_season> dcterms:created "2026-12-08" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:6fcfe4f35843f8d5897134a08b0d51a08d73c936" ;
+    dcterms:identifier "swh:1:cnt:854e198d12fc68e7ec612ef3bd0e282e573a80f6" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/wet-days/series/dtCWDSA_season.yaml> ;
     dcterms:title "dtCWDSA_season" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:6fcfe4f35843f8d5897134a08b0d51a08d73c936> ;
-    owl:versionInfo "1.0" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:854e198d12fc68e7ec612ef3bd0e282e573a80f6> ;
+    owl:versionInfo "2.0" ;
     card:method "1. seasonal annual aggregation [12-01, 02-28(29)] - length of the longest period with precipitation of at least 1 mm"@en,
         "1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - durée de la plus longue période avec des précipitations d'au moins 1 mm"@fr .
 
-<https://example.invalid/card/card/dtRSA01mm_season> dcterms:created "2026-04-26" ;
+<https://example.invalid/card/card/dtRSA01mm_season> dcterms:created "2026-12-08" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:5b3db20109a60c0fa731a2c022a7161363331458" ;
+    dcterms:identifier "swh:1:cnt:6df6e0dde76c74e8a0421d9584821b178bb7afe1" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/wet-days/series/dtRSA01mm_season.yaml> ;
     dcterms:title "dtRSA01mm_season" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:5b3db20109a60c0fa731a2c022a7161363331458> ;
-    owl:versionInfo "1.0" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:6df6e0dde76c74e8a0421d9584821b178bb7afe1> ;
+    owl:versionInfo "2.0" ;
     card:method "1. seasonal annual aggregation [12-01, 02-28(29)] - number of days with precipitation of at least 1 mm"@en,
         "1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - nombre de jours avec des précipitations d'au moins 1 mm"@fr .
 
-<https://example.invalid/card/card/dtRSA20mm_season> dcterms:created "2026-04-26" ;
+<https://example.invalid/card/card/dtRSA20mm_season> dcterms:created "2026-12-08" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:f8550f2bb838d69657ab62ed56f2570383b2dcca" ;
+    dcterms:identifier "swh:1:cnt:4f6d147998c4048849075bbd5bf624ac559b6860" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/heavy-rain/series/dtRSA20mm_season.yaml> ;
     dcterms:title "dtRSA20mm_season" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:f8550f2bb838d69657ab62ed56f2570383b2dcca> ;
-    owl:versionInfo "1.0" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:4f6d147998c4048849075bbd5bf624ac559b6860> ;
+    owl:versionInfo "2.0" ;
     card:method "1. seasonal annual aggregation [12-01, 02-28(29)] - number of days with precipitation of at least 20 mm"@en,
         "1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - nombre de jours avec des précipitations d'au moins 20 mm"@fr .
 
-<https://example.invalid/card/card/dtRSA50mm_season> dcterms:created "2026-04-26" ;
+<https://example.invalid/card/card/dtRSA50mm_season> dcterms:created "2026-12-08" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:fe8487785b4150dd17d3505ec0822b98728dbf5a" ;
+    dcterms:identifier "swh:1:cnt:c6ce0430b79c73f6592cc9b014993ee01c81a150" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/heavy-rain/series/dtRSA50mm_season.yaml> ;
     dcterms:title "dtRSA50mm_season" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:fe8487785b4150dd17d3505ec0822b98728dbf5a> ;
-    owl:versionInfo "1.0" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:c6ce0430b79c73f6592cc9b014993ee01c81a150> ;
+    owl:versionInfo "2.0" ;
     card:method "1. seasonal annual aggregation [12-01, 02-28(29)] - number of days with precipitation of at least 50 mm"@en,
         "1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - nombre de jours avec des précipitations d'au moins 50 mm"@fr .
 
@@ -14242,53 +14242,53 @@
         """1. agrégation mensuelle par année - moyenne
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/dtCDDMA_month> dcterms:created "2026-04-26" ;
+<https://example.invalid/card/card/dtCDDMA_month> dcterms:created "2026-12-08" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:359957e5ec3a1dbd53f70863a9d7aa811f017c1b" ;
+    dcterms:identifier "swh:1:cnt:adf466bfa859ad51d57d8f567b2d8bda84c8429c" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/dry-spells/series/dtCDDMA_month.yaml> ;
     dcterms:title "dtCDDMA_month" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:359957e5ec3a1dbd53f70863a9d7aa811f017c1b> ;
-    owl:versionInfo "1.0" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:adf466bfa859ad51d57d8f567b2d8bda84c8429c> ;
+    owl:versionInfo "2.0" ;
     card:method "1. monthly aggregation for each year - length of the longest period with precipitation below 1 mm"@en,
         "1. agrégation mensuelle par année - durée de la plus longue période avec des précipitations inférieures à 1 mm"@fr .
 
-<https://example.invalid/card/card/dtCWDMA_month> dcterms:created "2026-04-26" ;
+<https://example.invalid/card/card/dtCWDMA_month> dcterms:created "2026-12-08" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:a1ba5d8426d2715e187149a16b3848e3992c4eb4" ;
+    dcterms:identifier "swh:1:cnt:820dccfb90e848d030c31e015f77a9f63f38b79a" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/wet-days/series/dtCWDMA_month.yaml> ;
     dcterms:title "dtCWDMA_month" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:a1ba5d8426d2715e187149a16b3848e3992c4eb4> ;
-    owl:versionInfo "1.0" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:820dccfb90e848d030c31e015f77a9f63f38b79a> ;
+    owl:versionInfo "2.0" ;
     card:method "1. monthly aggregation for each year - length of the longest period with precipitation of at least 1 mm"@en,
         "1. agrégation mensuelle par année - durée de la plus longue période avec des précipitations d'au moins 1 mm"@fr .
 
-<https://example.invalid/card/card/dtRMA01mm_month> dcterms:created "2026-04-26" ;
+<https://example.invalid/card/card/dtRMA01mm_month> dcterms:created "2026-12-08" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:e79b5f0c032f5942afaecc856b6b34f641273401" ;
+    dcterms:identifier "swh:1:cnt:29f41bb26432e40b0185a06ad962e63f7598be0e" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/wet-days/series/dtRMA01mm_month.yaml> ;
     dcterms:title "dtRMA01mm_month" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:e79b5f0c032f5942afaecc856b6b34f641273401> ;
-    owl:versionInfo "1.0" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:29f41bb26432e40b0185a06ad962e63f7598be0e> ;
+    owl:versionInfo "2.0" ;
     card:method "1. monthly aggregation for each year - number of days with precipitation of at least 1 mm"@en,
         "1. agrégation mensuelle par année - nombre de jours avec des précipitations d'au moins 1 mm"@fr .
 
-<https://example.invalid/card/card/dtRMA20mm_month> dcterms:created "2026-04-26" ;
+<https://example.invalid/card/card/dtRMA20mm_month> dcterms:created "2026-12-08" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:4d774d78e3b1c3734a61d31afea190366ca38201" ;
+    dcterms:identifier "swh:1:cnt:8373b47d3dd5e98c8c23bd9c6e409618c1caa4bd" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/heavy-rain/series/dtRMA20mm_month.yaml> ;
     dcterms:title "dtRMA20mm_month" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:4d774d78e3b1c3734a61d31afea190366ca38201> ;
-    owl:versionInfo "1.0" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:8373b47d3dd5e98c8c23bd9c6e409618c1caa4bd> ;
+    owl:versionInfo "2.0" ;
     card:method "1. monthly aggregation for each year - number of days with precipitation of at least 20 mm"@en,
         "1. agrégation mensuelle par année - nombre de jours avec des précipitations d'au moins 20 mm"@fr .
 
-<https://example.invalid/card/card/dtRMA50mm_month> dcterms:created "2026-04-26" ;
+<https://example.invalid/card/card/dtRMA50mm_month> dcterms:created "2026-12-08" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:dbb03fa1819f203e5f13ba1eaa09e028909fb316" ;
+    dcterms:identifier "swh:1:cnt:171a25e276cc1b4e79d33b23181ab6ef30ff33f1" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/heavy-rain/series/dtRMA50mm_month.yaml> ;
     dcterms:title "dtRMA50mm_month" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:dbb03fa1819f203e5f13ba1eaa09e028909fb316> ;
-    owl:versionInfo "1.0" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:171a25e276cc1b4e79d33b23181ab6ef30ff33f1> ;
+    owl:versionInfo "2.0" ;
     card:method "1. monthly aggregation for each year - number of days with precipitation of at least 50 mm"@en,
         "1. agrégation mensuelle par année - nombre de jours avec des précipitations d'au moins 50 mm"@fr .
 

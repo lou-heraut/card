@@ -219,6 +219,20 @@ et il tourne en mode normal.
   à lacune changent : `startBF`, `centerBF`, `endBF` et `dtBF` restent à
   plus de 95 % égales au R, leurs `delta-` ont leur résultat de
   référence Python.
+- **Un compte vaut 0 quand aucun jour ne passe le seuil** (2026-12-08,
+  décidé par Lou le même jour). Le R (`apply_threshold`) et le portage
+  rendaient une lacune pour une durée (`what: length`) quand aucun jour
+  ne remplissait la condition : une année complète sans jour de 50 mm
+  était rendue comme une année sans données, et une moyenne ne voyait
+  que les années qui ont un épisode. Les indices climatiques comptent
+  0 : climdex.pcic (`number.days.op.threshold`, `spell.length.max`,
+  `R/threshold_utils.R`) et xclim (`xclim/compute/run_length.py`), sur
+  les définitions de l'ETCCDI. Une case sans aucune donnée reste une
+  lacune, une date aussi. Dix-sept fiches en version majeure (les
+  `dtR*mm*`, `dtCDD*`, `dtCWD*` et les deux `n-`). Sur les données de
+  test, six s'écartent désormais du R et ont leur résultat de référence
+  Python, trois restent égales au R à plus de 95 %, les autres n'ont
+  aucune case vide.
 
 ## Noms hérités du R
 

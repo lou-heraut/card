@@ -57,8 +57,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
                            ├─ horizon_start ─── horizon_end ─┤
 
   ──────────────────────────────────────────────────────────────────────────
-  v2.0   flow/high-flows/scalar/n-QJXA-10_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a6be868dc0fb886a869562ea0f3232ebf95f8d5d</pre>
+  v3.0   flow/high-flows/scalar/n-QJXA-10_H.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:804fc3b9b03695ea1acede15011b51559614fc13</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  n-QJXA-10_H          Nombre d'années de l'horizon cible où le QJXA est  │
   │                           supérieur au QJXA-10 de la période historique  │
@@ -105,8 +105,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
                            ├─ horizon_start ─── horizon_end ─┤
 
   ──────────────────────────────────────────────────────────────────────────
-  v2.0   flow/high-flows/scalar/n-QJXA-10_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a6be868dc0fb886a869562ea0f3232ebf95f8d5d</pre>
+  v3.0   flow/high-flows/scalar/n-QJXA-10_H.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:804fc3b9b03695ea1acede15011b51559614fc13</pre>
 
 **Variables produced**
 

@@ -53,8 +53,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            dtCWDSA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   precipitation/wet-days/series/dtCWDSA_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:6fcfe4f35843f8d5897134a08b0d51a08d73c936</pre>
+  v2.0   precipitation/wet-days/series/dtCWDSA_season.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:854e198d12fc68e7ec612ef3bd0e282e573a80f6</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtCWDSA_season                                               4 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -97,8 +97,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            dtCWDSA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   precipitation/wet-days/series/dtCWDSA_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:6fcfe4f35843f8d5897134a08b0d51a08d73c936</pre>
+  v2.0   precipitation/wet-days/series/dtCWDSA_season.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:854e198d12fc68e7ec612ef3bd0e282e573a80f6</pre>
 
 **Variables produced**
 
