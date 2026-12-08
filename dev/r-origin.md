@@ -244,10 +244,19 @@ et il tourne en mode normal.
   donc comparés à rien. `tests/run_py_corpus.py` les compare désormais
   aux colonnes de même nom de ces regroupements (`R_SOURCE`), comme les
   douze fiches créées au retrait des regroupements. En mode
-  `CARD_ROLL_COMPAT=rcpp`, les dates et les durées sont égales au R
-  année par année, et les volumes s'en écartent par la correction de
-  `deficit_volume` (au manifeste). Les dix `delta-` saisonniers gardent
-  un écart que rien n'explique encore (`ROADMAP.md`).
+  `CARD_ROLL_COMPAT=rcpp`, les dates et les durées sont égales au R sur
+  toutes les années que les deux gardent, et les volumes s'en écartent
+  par la correction de `deficit_volume` (au manifeste). Les `delta-`
+  saisonniers s'écartent pour une seule année de leur période de
+  référence, que le R garde et que Python écarte pour lacunes : l'été
+  1990 de S002 (14 % de jours manquants, que le R ne voit pas après la
+  moyenne glissante) et l'hiver 1984-1985 de S001 (2,8 % de jours
+  manquants, que la moyenne glissante porte au-delà de 3 % pour Python).
+  C'est le comptage des lacunes plus haut. Une fois cette année remise,
+  les huit `delta-` de dates et de durées sont égaux au R sur les trois
+  horizons (vérifié le 2026-12-09). La comparaison ne voyait pas ces
+  années : elle ne compare que les lignes où les deux côtés ont une
+  valeur.
 
 ## Noms hérités du R
 

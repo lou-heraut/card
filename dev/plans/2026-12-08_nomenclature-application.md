@@ -416,3 +416,14 @@ le journal, avec ce qui l'a levé. Aucun n'est ouvert au soir du
   le regroupement cachait au manifeste. Ils y entrent, avec `vLF_summer`
   et `vLF_winter`, et l'écart va à la feuille de route. Le test des
   copies de chaîne couvre les dix nouvelles fiches sans exception.
+- 2026-12-09, l'écart des `delta-` saisonniers au R, expliqué. L'entrée
+  B5 le disait sans cause et le situait à S001 : c'est en été S002, en
+  hiver S001. Une seule année de la période de référence diffère, que le
+  R garde et que Python écarte pour lacunes (l'été 1990 de S002, 14 % de
+  jours manquants ; l'hiver 1984-1985 de S001, 2,8 % que la moyenne
+  glissante porte au-delà de 3 %). C'est le comptage des lacunes de
+  `dev/r-origin.md`. Avec la valeur R de cette année, les huit `delta-`
+  de dates et de durées retombent sur le R aux trois horizons. Le motif
+  du manifeste le dit, et la section de la feuille de route est retirée.
+  "Égales au R année par année" était trop dire : la comparaison ignore
+  les lignes où un seul côté a une valeur.

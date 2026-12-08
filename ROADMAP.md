@@ -313,18 +313,6 @@ La référence croisée est dans le dépôt depuis le 2026-08-05
   d'entrée à chaque exécution. Bonus, pas un manque : la garde de
   non-régression est `test_py_golden.py`, et elle tourne déjà.
 
-## Un écart au R que rien n'explique encore (2026-12-08)
-
-Relevé en retirant `delta-allLF_summer_H` et `delta-allLF_winter_H`, qui
-étaient au manifeste des divergences pour leur seul volume `vLF`. Leurs
-dates et leurs durées s'écartaient aussi du R sans que rien ne le
-montre, et les dix fiches qui les reprennent en héritent : pour la
-station S001 des données de test, d'une même constante sur les trois
-horizons (de 0,01 à 0,37 jour), donc dans la période de référence. Les
-séries saisonnières dont elles partent sont pourtant égales au R année
-par année en mode `CARD_ROLL_COMPAT=rcpp`. Cause non établie. Les dix
-fiches sont au manifeste en attendant (`tests/data/known_divergences.yaml`).
-
 ## Références externes : la bibliographie, et les notations officielles
 
 Deux choses distinctes, longtemps confondues ici, et elles n'ont pas le
