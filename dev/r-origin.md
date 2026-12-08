@@ -103,9 +103,19 @@ confondre trompe. En mode normal, la comparaison juge Python contre R et
 laisse voir la divergence de rolling. En mode `CARD_ROLL_COMPAT=rcpp`,
 elle s'aligne sur R et cette divergence disparaît, mais les fiches à
 fenêtre paire ne correspondent alors plus à leur golden Python, figé en
-mode normal : le script les marque « RÉGRESSION », ce qui n'en est pas
-une. La garde de non-régression, c'est `pytest tests/test_py_golden.py`,
-et il tourne en mode normal.
+mode normal. Depuis le 2026-12-09, le script juge donc les fiches du
+manifeste contre le R dans ce mode, et un écart y est une « divergence »
+connue : il les marquait « RÉGRESSION », ce qui n'en était pas une. La
+garde de non-régression, c'est `pytest tests/test_py_golden.py`, et il
+tourne en mode normal.
+
+Le rapport compte aussi, par variable, les lignes où un seul côté a une
+valeur (`r_only`, `py_only`), et la synthèse les liste à part, hors des
+fiches du manifeste. Elles
+entrent dans la part des valeurs identiques sans être des écarts de
+valeur, si bien qu'un "ok_approx" peut cacher une année que le R garde
+et que Python écarte : c'est ce qui a fait dire à tort que les étiages
+saisonniers étaient égaux au R année par année.
 
 ## Divergences assumées avec le R
 

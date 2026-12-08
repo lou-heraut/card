@@ -435,3 +435,15 @@ le journal, avec ce qui l'a levé. Aucun n'est ouvert au soir du
   du manifeste le dit, et la section de la feuille de route est retirée.
   "Égales au R année par année" était trop dire : la comparaison ignore
   les lignes où un seul côté a une valeur.
+- 2026-12-09, B3, la comparaison au R avant le renommage. En mode
+  `CARD_ROLL_COMPAT=rcpp`, les fiches du manifeste sont jugées contre le
+  R, et un écart y est une "divergence" : les 25 "RÉGRESSION" de ce mode
+  disparaissent, et les trois fiches à fenêtre paire du manifeste
+  (`delta-VCN10_summer_H`, `delta-VCN30_summer_H`,
+  `delta-tVCN10_summer_H`) y sont égales au R, ce qui confirme leur motif.
+  Le rapport compte les lignes d'un seul côté (`r_only`, `py_only`), que
+  la synthèse liste hors manifeste : onze variables dans chaque mode,
+  dont les étiages saisonniers et leur année écartée. En mode normal, le
+  rapport est identique à celui d'avant, statut par statut. Il ne reste
+  à examiner, en mode `rcpp`, que `mean-RSA_season`, que le renommage
+  règle.

@@ -2,17 +2,30 @@
 et compare aux sorties R (tests/data/R_corpus/).
 
 Produit tests/data/corpus_report.csv avec une ligne par (fiche, variable) :
-    status ∈ ok | ok_approx | diff | py_error | r_error | r_missing | empty
-et imprime une synthèse par statut.
+    status ∈ ok | ok_approx | diff | divergence | RÉGRESSION | py_error
+             | r_error | r_missing | empty | no_common_cols
+et imprime une synthèse par statut, puis ce qui reste à examiner.
 
 Comparaison générique :
 - jointure sur id (+ date exacte si présente des deux côtés) ;
 - colonnes numériques communes comparées à tolérance relative 1e-6 ;
 - ok_approx : ≥ 95 %% des valeurs identiques (divergences de bord attendues,
-  ex. convention rolling pandas vs RcppRoll pour k pair).
+  ex. convention rolling pandas vs RcppRoll pour k pair) ;
+- `r_only`, `py_only` : les lignes où un seul côté a une valeur. Elles
+  comptent dans la part des valeurs identiques, et la synthèse les liste à
+  part, hors des fiches du manifeste : sans elles, une année que le R
+  garde et que Python écarte passe pour une égalité (l'été 1990 de S002,
+  dev/r-origin.md).
+
+Les fiches du manifeste (tests/data/known_divergences.yaml) sont jugées
+contre leur résultat Python figé en mode normal. En mode
+`CARD_ROLL_COMPAT=rcpp`, ce résultat ne vaut plus, puisqu'il a été figé
+dans l'autre mode : elles sont jugées contre le R, et un écart y est une
+`divergence` connue, pas une régression.
 """
 
 import hashlib
+import os
 import sys
 import traceback
 import warnings
@@ -35,6 +48,7 @@ CARD_YML = _DEFAULT_CARD_DIR
 
 RTOL = 1e-6
 ATOL = 1e-9
+RCPP = os.environ.get("CARD_ROLL_COMPAT") == "rcpp"
 
 # Fiches par horizon (delta-*_H, n-*_H) : les dates d'horizon sont désormais
 # des colonnes d'ENTRÉE (comme Q_lim pour rp-*), fournies par l'appelant, et
@@ -107,8 +121,9 @@ def compare_frames(r_df, p_df, id_col="id"):
     num_p = set(p_df.columns) - {id_col, p_date, "_date"}
     common = sorted(num_r & num_p)
     if not common:
-        return [{"variable": "", "n_common": 0, "n_equal": 0,
-                 "max_diff": np.nan, "status": "no_common_cols"}]
+        return [{"variable": "", "n_common": 0, "n_equal": 0, "r_only": 0,
+                 "py_only": 0, "max_diff": np.nan,
+                 "status": "no_common_cols"}]
 
     # doublons de clés (ex. sorties ragged sans date) → alignement par rang
     if (r_df.duplicated(keys).any() or p_df.duplicated(keys).any()):
@@ -123,11 +138,14 @@ def compare_frames(r_df, p_df, id_col="id"):
         rv = to_float(m[f"{c}_R"])
         pv = to_float(m[f"{c}_P"])
         both = ~np.isnan(rv) & ~np.isnan(pv)
-        na_mismatch = int((np.isnan(rv) != np.isnan(pv)).sum())
+        r_only = int((~np.isnan(rv) & np.isnan(pv)).sum())
+        py_only = int((np.isnan(rv) & ~np.isnan(pv)).sum())
+        na_mismatch = r_only + py_only
         n_common = int(both.sum())
         if n_common == 0 and na_mismatch == 0:
             out.append({"variable": c, "n_common": 0, "n_equal": 0,
-                        "max_diff": np.nan, "status": "empty"})
+                        "r_only": 0, "py_only": 0, "max_diff": np.nan,
+                        "status": "empty"})
             continue
         eq = np.isclose(rv[both], pv[both], rtol=RTOL, atol=ATOL)
         n_eq = int(eq.sum())
@@ -140,6 +158,7 @@ def compare_frames(r_df, p_df, id_col="id"):
         else:
             status = "diff"
         out.append({"variable": c, "n_common": n_common, "n_equal": n_eq,
+                    "r_only": r_only, "py_only": py_only,
                     "max_diff": max_diff, "status": status})
     return out
 
@@ -204,8 +223,10 @@ def main(only=None):
 
         # Divergence connue de R : on juge contre le golden PYTHON
         # (non-régression), pas contre R. 'divergence' = attendu (matche le
-        # golden Python) ; 'RÉGRESSION' = la sortie Python a changé.
-        if name in KNOWN_DIVERGENCES:
+        # golden Python) ; 'RÉGRESSION' = la sortie Python a changé. Le
+        # golden est figé en mode normal : en mode rcpp, on juge contre R.
+        known = name in KNOWN_DIVERGENCES
+        if known and not RCPP:
             if p_df is None:
                 rows.append({"card": name, "variable": "", "status": "py_error",
                              "detail": py_status[:200]})
@@ -251,8 +272,11 @@ def main(only=None):
                 r_df = r_df.merge(other, on=on, how="outer")
 
         for cmp_row in compare_frames(r_df, p_df):
-            rows.append({"card": name, **cmp_row,
-                         "detail": ""})
+            detail = ""
+            if known and cmp_row["status"] != "ok":
+                cmp_row["status"] = "divergence"
+                detail = KNOWN_DIVERGENCES[name][:70]
+            rows.append({"card": name, **cmp_row, "detail": detail})
         print(f"[done] {name}")
 
     report = pd.DataFrame(rows)
@@ -269,6 +293,17 @@ def main(only=None):
     if len(bad):
         print("\n=== À investiguer ===")
         print(bad.to_string(index=False, max_colwidth=80))
+    # Une ligne où un seul côté a une valeur n'est pas une valeur fausse,
+    # mais elle n'est pas une égalité non plus : elle se montre, hors des
+    # fiches du manifeste, dont l'écart a déjà sa raison écrite.
+    one_side = report[((report["r_only"].fillna(0)
+                        + report["py_only"].fillna(0)) > 0)
+                      & (report["status"] != "divergence")]
+    if len(one_side):
+        print("\n=== Valeurs d'un seul côté (r_only : le R seul, "
+              "py_only : Python seul) ===")
+        print(one_side[["card", "variable", "n_common", "n_equal", "r_only",
+                        "py_only", "status"]].to_string(index=False))
 
 
 if __name__ == "__main__":
