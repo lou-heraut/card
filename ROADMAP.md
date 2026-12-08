@@ -6,7 +6,7 @@
 > fichier renvoie tant qu'il est en cours. Les sections portent des titres
 > et non des numéros : un numéro ne se cite pas durablement.
 
-# Feuille de route de card (mise à jour 2026-12-06)
+# Feuille de route de card (mise à jour 2026-12-08)
 
 ## Une nomenclature qui tienne (en cours depuis le 2026-12-06)
 
@@ -24,8 +24,8 @@ Claude seul a lu DRIAS et ClimPACT, proposé une réponse à chaque point
 ouvert, mis le prototype à jour et écrit la table de renommage. Lou a
 relu les points 1 à 10 le même jour ("Ce qui est décidé" du plan).
 Reprendre par les points 11 à 13 de "Proposé en autonomie", puis le
-report dans le prototype et la table, la révision de
-`dev/nomenclature.md` et l'application.
+report dans le prototype, la révision de `dev/nomenclature.md` et
+l'application.
 
 ## Des adresses stables pour le thésaurus (attend la nomenclature)
 
@@ -113,7 +113,7 @@ Indépendants de la nomenclature.
   même. Confirmé le 2026-12-08 après vérification : le volume écoulé
   pendant l'épisode n'est un indice publié nulle part (recherche en
   anglais et en français), il ne devient donc pas une fiche à part. Le
-  nom suit la nomenclature, `vdLF-VCN10`.
+  nom suit la nomenclature, `vdxLF-Q10JNA`.
 - `startBF`, `centerBF`, `dtBF`, `delta-startBF` et `delta-centerBF`
   portent le libellé anglais de leurs voisines de `LF` ("Start of low
   flows"…). Le français les distingue, "écoulements lents" et "basses
@@ -143,14 +143,6 @@ avec le renommage, les fiches étant réécrites de toute façon :
 - des `method` et des libellés qui taisent une part du calcul (`dtFlood`,
   l'opérateur de l'épisode `LF`, le dénominateur de `fQ01A`) ou
   s'écartent de leurs voisins.
-
-## La docstring d'`apply_threshold` décrit mal `select` (2026-12-08)
-
-Elle annonce qu'un `select` numérique est "a target duration". Le code
-choisit l'épisode qui contient cette valeur
-(`src/card/functions/threshold.py`, `if select_val in X[p]`), et c'est
-ainsi que `dtFlood` retient l'épisode du maximum annuel
-(`select: dQXA`). Corriger la docstring.
 
 ## La séparation du débit de base, par année ou sur la chronique (2026-12-08)
 
@@ -340,15 +332,6 @@ n'ont pas pu être tranchés faute d'information :
   description s'arrête donc au fait, le rapport simulé sur observé.
 - Celle d'`a-FDC` lit la pente comme une mesure de variabilité du régime,
   ce qui est la lecture usuelle mais reste une lecture.
-
-## Si une moyenne de pluie devient une SORTIE (veille)
-
-`RA-mean` règle trois colonnes intermédiaires, et c'est proportionné.
-Mais Oberlin n'a pas de case pour la moyenne temporelle d'une pluie :
-pour lui ce n'est pas une variate, la position 3 vide valant « totale »
-(cf. `dev/nomenclature.md`). Le jour où une telle moyenne devient une
-sortie publiée, il faudra un jeton de position 3 plutôt qu'un suffixe de
-variante, donc une extension du système et non un contournement.
 
 ## Deux fonctions circulaires sans usage
 

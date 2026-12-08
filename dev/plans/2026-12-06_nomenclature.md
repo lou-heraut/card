@@ -1,31 +1,23 @@
 > **Statut : en cours, ouvert le 2026-12-06.** Fixer une fois pour toutes
 > les règles qui nomment une variable de card, avant que les adresses du
-> thésaurus ne figent les noms : `dev/plans/2026-12-06_stable-identifiers.md`
-> attend ce plan. La direction est validée par Lou le 2026-12-06
-> (`dev/decisions.md`, "La nomenclature d'abord"). L'inventaire est fait
-> (`dev/audits/2026-12-06_nomenclature.md`). Les règles sont proposées
-> plus bas, et une partie est tranchée ("Ce qui est décidé"). Le
-> 2026-12-07, la revue type par type a réglé le mois, les régimes, les
-> saisons, les fenêtres, les séries de base et les rôles, les épisodes et
-> la place de l'indice. Une prise de recul sur la zone de `f`, `dt`, `v`
-> et `_ratio` a suivi le même jour (`dev/plans/2026-12-07_grammar-review.md`),
-> et Lou y a tranché les points 2, 4 et 7, les groupes et leurs
-> variantes, et l'écriture des conditions. Le 2026-12-08 : le nom ne
-> classe pas, la lettre de pas de temps dit le grain, `t` est la date de
-> l'extrême, `x` le plus long épisode, `v` et `vd` les deux volumes, et le
-> nom est exact sous une notation d'affichage simple. Le même jour, Claude
-> seul a lu DRIAS et ClimPACT, et proposé une réponse aux points restants
-> ("Proposé en autonomie", à relire par Lou). Lou l'a relue le
-> 2026-12-08 et a tranché les points 1 à 10, en les élargissant : le nom
-> suit la grammaire partout (`VCN10`, `BFI` et `fQ01A` deviennent des
-> notations), `p` partout, les seuils composés entre parenthèses, les
-> abréviations (`LF`, classe d'épisodes avec `x`), les mesures `n`, `c`
-> et `i`. **Reprendre par les points 11 à 13**, puis reporter les
-> décisions du jour dans le prototype et la table de renommage, qui ne
-> les suivent pas encore. La section "La proposition" date pour partie d'avant ces
-> décisions : en cas d'écart, "Ce qui est décidé" fait foi. La norme en vigueur reste `dev/nomenclature.md`
-> jusqu'à sa révision. Ce fichier reste en place une fois terminé, avec
-> son état ici.
+> thésaurus ne figent les noms (`dev/plans/2026-12-06_stable-identifiers.md`
+> attend ce plan). Direction validée par Lou le 2026-12-06
+> (`dev/decisions.md`, "La nomenclature d'abord"), inventaire fait
+> (`dev/audits/2026-12-06_nomenclature.md`). Les décisions sont dans "Ce
+> qui est décidé", dans l'ordre où elles ont été prises, la recherche qui
+> les fonde dans `dev/plans/2026-12-07_grammar-review.md`. Le 2026-12-08,
+> Lou a relu les propositions de Claude et tranché les points 1 à 10, en
+> les élargissant : le nom suit la grammaire partout (`VCN10`, `BFI` et
+> `fQ01A` deviennent des notations d'affichage), `p` pour tous les
+> quantiles, les seuils composés entre parenthèses, les abréviations
+> (`LF`, classe d'épisodes que `x` sélectionne), les mesures `n`, `c` et
+> `i`. **Reprendre par les points 11 à 13 de "Proposé en autonomie"**,
+> puis reporter les décisions dans le prototype (`scripts/nomenclature/`),
+> qui ne les suit pas encore : la table de renommage est tenue à la main
+> d'ici là. La section "La proposition" date d'avant ces décisions, et en
+> cas d'écart "Ce qui est décidé" fait foi. La norme en vigueur reste
+> `dev/nomenclature.md` jusqu'à sa révision. Ce fichier reste en place une
+> fois terminé, avec son état ici.
 
 # Une nomenclature qui tienne
 
@@ -60,6 +52,9 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
 
 ## Ce qui est décidé
 
+Dans l'ordre où les décisions ont été prises. Une décision remplacée le
+dit en tête, en gras, et renvoie à celle qui la remplace.
+
 - Une seule famille de variables (`dev/decisions.md`). Séries de base et
   valeurs calculées se nomment par la même grammaire.
 - Les séries de base prennent leur sigle dans la grammaire : `QJ` pour le
@@ -70,7 +65,9 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   janvier, une par année. C'est ce qu'entendent les hydrologues (Lou,
   2026-12-06). Le régime mensuel actuel prend un autre nom, et la même
   règle donne `RM_month`, `TS_season`, `QS_JJASO` (point 1 plus bas).
-- Le sens d'un quantile suit sa discipline, et le nom le montre (Lou,
+- **Remplacé le 2026-12-08** : `p` partout, au sens du non-dépassement
+  (plus bas).
+  Le sens d'un quantile suit sa discipline, et le nom le montre (Lou,
   2026-12-06). En hydrologie, `Q90` est l'étiage, débit dépassé 90 % du
   temps, et les noms des débits classés restent (`Q90`, `Q10A`, `fQ01A`).
   Pour les grandeurs dont la discipline parle en centiles (température,
@@ -78,14 +75,17 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   registre fixe le sens de chaque grandeur, si bien qu'un même chiffre
   n'a qu'une écriture (`Q10p` est refusé, c'est `Q90`). La notation du
   SCHAPI, en non-dépassement (`QJ0,1`), reste une correspondance.
-- La moyenne glissante du débit garde le nom `VC10`, qui se lit dans sa
+- **Remplacé le 2026-12-08** : `VC10` devient `Q10J` (plus bas).
+  La moyenne glissante du débit garde le nom `VC10`, qui se lit dans sa
   famille (`VC10`, son minimum annuel `VCN10`, sa date `tVCN10`). `Q10J`,
   proposé d'abord, se confondait avec `Q10` (Lou, 2026-12-06).
 - Les quantiles non entiers (le `DCE` du Sandre, 2,74 %) restent une
   limite acceptée : la courbe `FDC` les donne tous, et une écriture comme
   `Q2.74` ou en jours par an pourra venir si le besoin se présente (Lou,
   2026-12-06).
-- Nos noms de variables s'alignent sur ceux du SCHAPI. `VCN10` reste,
+- **Remplacé en partie le 2026-12-08** : `VCN10` devient la notation de
+  `Q10JNA` (plus bas).
+  Nos noms de variables s'alignent sur ceux du SCHAPI. `VCN10` reste,
   HydroPortail l'affichant toujours (Lou, 2026-12-07).
 - Le mois, revu le 2026-12-07 (Lou). La série mensuelle, intermédiaire
   aujourd'hui, prend le nom de la grammaire : `QMA` devient `QM`, et de
@@ -153,7 +153,9 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   petit ou égal, plus petit) : le corpus emploie déjà `≥`, `≤` et `<`, et
   sur une pluie mesurée au dixième de millimètre, `≥` et `>` ne comptent
   pas les mêmes jours.
-- Les codes établis sont des notations, jamais des noms, après la prise
+- **Remplacé en partie le 2026-12-08** : le registre nomme aussi des
+  abréviations, et `BFI` devient `fBF-Wal` (plus bas).
+  Les codes établis sont des notations, jamais des noms, après la prise
   de recul (Lou, 2026-12-07, `dev/plans/2026-12-07_grammar-review.md`) :
   ils se contredisent d'une source à l'autre (`CDD` est un nombre de
   jours secs pour l'ETCCDI, des degrés-jours pour DRIAS). Un registre ne
@@ -162,7 +164,9 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   épisodes : `dtCDDA` devient `dtxRA_lt1mm`, `dtCWDA` `dtxRA_ge1mm`, et
   `CDD`, `CWD`, `PXCDD`, `PXCWD` sont leurs notations. Cela remplace ce
   que le point suivant disait de `CDD` et `CWD`.
-- Les épisodes, revus le 2026-12-07 (Lou). `LF`, `Flood`, `CDD`, `CWD` et
+- **Complété le 2026-12-08** : `LF` devient une classe d'épisodes, que
+  `x` sélectionne (plus bas).
+  Les épisodes, revus le 2026-12-07 (Lou). `LF`, `Flood`, `CDD`, `CWD` et
   `BF` (la saison des écoulements lents) gardent leur nom, définis au
   registre. `dtCDDA` devient `dtCDD`, `dtCWDA` devient `dtCWD` : un
   épisode donne déjà une valeur par an. Le jour même, `CDD` et `CWD`
@@ -175,7 +179,8 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   annuel, quand `LF` est une période, les basses eaux sous un seuil.
   `HF` est réservé au vrai symétrique de `LF`, la période de hautes eaux
   au-dessus d'un seuil, le jour où une fiche la mesurera.
-- Les parts et `BFI`, revus le 2026-12-07 (Lou), puis **rouverts le même
+- **Remplacé le jour même** par le point suivant.
+  Les parts et `BFI`, revus le 2026-12-07 (Lou), puis **rouverts le même
   jour** : les mots fraction, rapport et fréquence se reprennent à partir
   des normes et de la recherche, avant toute décision. `f` reste la fréquence
   des jours, comme dans `fQ01A`, et ne sert pas aux parts. La part d'une
@@ -191,7 +196,9 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   une réduction sur la chronique, après, une variante ou une période de
   retour. Le grain du résultat est dit par la lettre de pas de temps
   (règle du grain, 2026-12-08).
-- Les parts, reprises après la prise de recul (Lou, 2026-12-07). `f` est
+- **Remplacé en partie le 2026-12-08** : `fQ01A` devient `fQA_gtQ99p`,
+  `BFI` devient `fBF-Wal` (plus bas).
+  Les parts, reprises après la prise de recul (Lou, 2026-12-07). `f` est
   une fraction, la part d'un tout : du temps quand une condition ou un
   quantile suit (`fQ01A`, inchangé), de la grandeur mère quand une
   grandeur partielle suit. `Rl_ratio` et `Rs_ratio` deviennent `fRl` et
@@ -201,7 +208,9 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   CF, l'OMM et la norme ISO 80000-1 réservent "fraction" à la part d'un
   tout, et `_ratio` aurait eu deux sens. `BFI` reste le nom, `fBF` est
   refusé avec un renvoi.
-- Une définition parmi d'autres d'une même notion se nomme par un suffixe
+- **Noms remplacés le 2026-12-08**, la règle tient : `startxLF-Q10JNA`,
+  `txLF-Q10JNA`, `fBF-Wal` (plus bas).
+  Une définition parmi d'autres d'une même notion se nomme par un suffixe
   de variante, sans membre par défaut (Lou, 2026-12-07). Le nom ne classe
   pas : ce qui réunit les définitions d'une notion est la classification
   (Lou, 2026-12-08, point 1 de la prise de recul). La définition
@@ -222,11 +231,15 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   reste `lim` en minuscule et le seuil négatif s'écrit `m` (`_ltm2C`,
   comme `TNltm2`) : la casse d'un jeton ne dépend pas de sa position,
   même si `_ltlim` se lit moins bien.
-- Le faux ami des centiles reste (Lou, 2026-12-07) : dans card, `Tx90pA`
+- **Écriture remplacée le 2026-12-08**, le faux ami tient :
+  `fTxA_gtTx90p` (plus bas).
+  Le faux ami des centiles reste (Lou, 2026-12-07) : dans card, `Tx90pA`
   est la valeur du centile 90 de `Tx`, quand le `TX90p` de l'ETCCDI est
   la part des jours au-dessus, que card écrit `fTx90pA`. Les codes de
   l'ETCCDI sont des étiquettes, pas une grammaire. Le registre le note.
-- Le grain du résultat (Lou, 2026-12-08). La lettre de pas de temps qui
+- **Remplacé en partie le même jour** : `fQ01A` devient `fQA_gtQ99p`, et
+  `VCN10` n'est plus un nom (plus bas).
+  Le grain du résultat (Lou, 2026-12-08). La lettre de pas de temps qui
   suit la grandeur dit le grain du résultat : `A` une valeur par an, `M`
   par mois, `J` par jour, aucune lettre pour la chronique entière. La
   série journalière est sous-entendue, comme dans `QA`, `QM`, `Q90A` et
@@ -238,7 +251,9 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   (`VCN10`) gardent leur `A` sous-entendu. Cela remplace "collé, c'est
   une valeur par an" du 2026-12-07 : ni `t`, ni `dt`, ni `f` ne disent le
   grain, et le `A` ne dit plus qu'une chose.
-- Les dates de l'étiage et du débit de base (Lou, 2026-12-08, point 3 de
+- **Nom remplacé le même jour** : `tLF-VCN10` devient `txLF-Q10JNA`
+  (plus bas).
+  Les dates de l'étiage et du débit de base (Lou, 2026-12-08, point 3 de
   la prise de recul). `t` est la date de l'extrême : du maximum dans
   `tQJXA`, du minimum dans `tVCN10`, du minimum de l'épisode dans
   `tLF-VCN10`, qui remplace `centerLF`. Ce dernier donnait la date du
@@ -270,7 +285,9 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   les deux (`dtxTxA_gt25C`). Des tirets entre les étapes ont été
   envisagés (`median-start-x-QA`) et écartés : le tiret marque déjà une
   réduction sur la chronique, une variante et une période de retour.
-- Le volume écoulé et le volume d'écart au seuil (Lou, 2026-12-08, point
+- **Nom remplacé le même jour** : `vdLF-VCN10` devient `vdxLF-Q10JNA`
+  (plus bas).
+  Le volume écoulé et le volume d'écart au seuil (Lou, 2026-12-08, point
   5 de la prise de recul). Le calcul de `vBF` est juste, unité comprise :
   c'est le `Vbase` de la procédure du BFI de l'OMM, "the sum of the daily
   base-flow values multiplied by the timespan in seconds per day"
@@ -532,7 +549,7 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   nombre après le tiret étant une période de retour. `STD_ratio` reste le
   α de `KGE-Gupta`.
 
-## Proposé en autonomie le 2026-12-08, à relire par Lou
+## Proposé en autonomie le 2026-12-08, relu par Lou (points 1 à 10)
 
 Lou a laissé Claude avancer seul le 2026-12-08, en gardant les doutes
 pour la fin. Ce qui suit n'est pas décidé : chaque point dit d'où il
@@ -663,6 +680,11 @@ vient et ce qui le fonde, avec une confiance, pour être relu et défait un
     rôles, et les indices avec leurs exceptions écrites (`BFI`).
     `inputs.yaml` s'y fond : une entrée devient une grandeur et une place.
     Confiance élevée sur le principe, le nom du fichier est à choisir.
+    À relire avec les décisions du 2026-12-08 : le sens des quantiles
+    sort des grandeurs (`p` partout), `BFI` n'est plus une exception, et
+    le registre porte en plus les abréviations avec leur forme
+    développée (`LF`), les objets que la grammaire n'écrit pas (`Flood`,
+    `GS`), les mesures `n`, `c`, `i`, et la grandeur dérivée `Tr`.
 12. **Une question, sans proposition ferme : les identifiants des fiches
     à plusieurs variables** (`dev/audits/2026-12-08_names-and-computations.md`).
     `allLF`, `RA_all` et `RA_ratio` n'ont pas de règle, et `all` change
@@ -677,7 +699,9 @@ vient et ce qui le fonde, avec une confiance, pour être relu et défait un
     aucune autre fiche : retirer ces deux-là demanderait les dix fiches
     saisonnières que `ROADMAP.md` liste sous "Complétion de symétrie".
     `FDC` produit deux colonnes, mais d'un même objet, et garde son nom
-    (`dev/nomenclature.md`, §9, point 7).
+    (`dev/nomenclature.md`, §9, point 7). Les exemples sont à relire avec
+    les noms du 2026-12-08 : les mesures de `LF` prennent `x` et la
+    variante `-Q10JNA` (`startxLF-Q10JNA`).
 13. **La notation d'affichage** (forme à concevoir, décision du
     2026-12-08) : un champ `display` de `meta.global`, une valeur par
     variable comme `variable`, facultatif, le nom tenant lieu de notation
@@ -686,7 +710,21 @@ vient et ce qui le fonde, avec une confiance, pour être relu et défait un
     identifiant. Le linter refuse une notation d'affichage qui est le nom
     d'une autre variable du corpus : `QJ` pour le régime moyen
     reconstruirait le faux ami que la nomenclature défait. Confiance
-    moyenne.
+    moyenne. Trois choses à y ajouter, relevées le 2026-12-08 :
+    - les codes devenus notations d'affichage ce jour-là (`VCN10`,
+      `Q90`, `BFI`, `fQ01A`), et ceux du climat (`FD` pour
+      `dtTnA_lt0C`)
+    - une notation d'affichage se cherche : qui tape `FD` doit trouver
+      `dtTnA_lt0C` (`card.list_cards` cherche aujourd'hui dans
+      `variable_en` et `variable_fr`, `src/card/management.py`)
+    - 89 fiches ont déjà un nom de variable français différent de
+      l'anglais, dans `meta.fr.variable` (`debutBE` pour `startLF`, `QB`
+      pour `BF`, `CDC_p` pour `FDC_p`, `moyenne-QA`, `Biais`,
+      `KGEracine`, `QMA_janv`). Il s'affiche dans le catalogue et se
+      cherche, une notation d'affichage française en pratique, que
+      l'inventaire de la nomenclature n'a pas lue (il ne lit que
+      `variable_en`). Décider ce qu'il devient : une notation d'affichage
+      par langue, ou le même nom dans les deux langues.
 
 ## Ce que les règles doivent prévoir
 
@@ -1105,15 +1143,16 @@ Deux questions en dépendent :
     indice à la fin s'éloigne de sa grandeur et se lit comme un
     qualificatif du maximum (`RJXAl` contre `RlJXA`).
 
-### La table de renommage (étape 3), au 2026-12-08
+### La table de renommage (étape 3), au soir du 2026-12-08
 
 Elle remplace le brouillon du 2026-12-06. Par familles, une ligne par
-règle. La table entière, membres et intermédiaires compris, est donnée
-par `python scripts/nomenclature/trial.py --table`, qui convertit chaque
-nom du corpus et le fait lire par l'analyseur. La source dit d'où vient
-la ligne : une décision de Lou ("Ce qui est décidé"), une conséquence
-d'une décision que personne n'avait encore écrite, ou une proposition du
-2026-12-08 ("Proposé en autonomie", son numéro).
+règle. La source dit d'où vient la ligne : une décision de Lou ("Ce qui
+est décidé"), ou une conséquence d'une décision que personne n'avait
+encore écrite. Elle est tenue à la main depuis la relecture du
+2026-12-08 : `python scripts/nomenclature/trial.py --table`, qui donne
+la table entière, membres et intermédiaires compris, suit encore l'état
+d'avant la relecture (`VCN10`, `Q90`, `startLF-VCN10`). Une fois les
+décisions reportées dans le prototype, c'est lui qui fait foi.
 
 ```
 aujourd'hui                     proposé                         source       confiance  valeurs
@@ -1122,36 +1161,45 @@ Q_obs, Q_sim, R_obs, T_obs …    QJ_obs, QJ_sim, RJ_obs, TJ_obs  décidé      
 ET0_obs                         ETPJ_obs                        décidé       haute      inchangées
 QJ, QJD                         mean-QJ_yearday,                décidé       haute      inchangées
                                 median-QJ_yearday
-QJC10                           mean-VC10_yearday               décidé       haute      à la marge
-QJDC10                          median-VC10_yearday             décidé       haute      changent
+QJC10                           mean-Q10J_yearday               décidé       haute      à la marge
+QJDC10                          median-Q10J_yearday             décidé       haute      changent
 QM (une courbe)                 mean-QM_month (12 membres)      décidé       haute      à la marge
 QMA_month, QSA_season           QM_month, QS_season             décidé       haute      inchangées
 QSA_JJASO                       QS_JJASO                        décidé       haute      inchangées
 RMA_month, TSA_season, ETP…     RM_month, TS_season, ETP…       décidé       haute      inchangées
 RAl, RAs, RMAl_month …          RlA, RsA, RlM_month …           décidé       haute      inchangées
 QNA (_summer, _winter)          QJNA                            décidé       haute      inchangées
+VCN3, VCN10, VCN30 (fenêtres)   Q3JNA, Q10JNA, Q30JNA           décidé       haute      inchangées
+VCX3, VCX10                     Q3JXA, Q10JXA                   décidé       haute      inchangées
+tVCN10, tVCX3, tVCX10           tQ10JNA, tQ3JXA, tQ10JXA        décidé       haute      inchangées
+VCN10-5, VCN30-2                Q10JNA-5, Q30JNA-2              décidé       haute      inchangées
+Q90, Q50, Q10                   Q10p, Q50p, Q90p                décidé       haute      inchangées
+Q01A, Q05A … Q99A               Q99pA, Q95pA … Q01pA            décidé       haute      inchangées
 RCXA1, RCXA5                    RJXA, R5JXA                     décidé       haute      inchangées
 dtRA20mm, dtRMA20mm_month …     dtRA_ge20mm, dtRM_ge20mm_month  décidé       haute      inchangées
 dtCDDA, dtCWDA et déclinaisons  dtxRA_lt1mm, dtxRA_ge1mm …      décidé       haute      inchangées
 Rl_ratio, Rs_ratio              fRl, fRs                        décidé       haute      inchangées
 RAl_ratio, RAs_ratio            fRlA, fRsA                      décidé       haute      inchangées
-startLF, endLF, dtLF            startLF-VCN10, endLF-VCN10,     décidé       haute      inchangées
-                                dtLF-VCN10
-centerLF                        tLF-VCN10                       décidé       haute      inchangées
-vLF                             vdLF-VCN10                      décidé       haute      changent
+startLF, endLF, dtLF            startxLF-Q10JNA,                décidé       haute      inchangées
+                                endxLF-Q10JNA, dtxLF-Q10JNA
+centerLF                        txLF-Q10JNA                     décidé       haute      inchangées
+vLF                             vdxLF-Q10JNA                    décidé       haute      changent
 startBF, centerBF, endBF        tBFA-Wal_10p, _50p, _90p        décidé       haute      voir (a)
 dtBF                            dtBFA-Wal_10p90p                décidé       haute      voir (a)
 vBF                             vBFA-Wal                        décidé       haute      inchangées
 BF-Wal, BF-LH                   BFJ-Wal, BFJ-LH                 décidé       haute      inchangées
-RAT_ET0                         RAT_ETP                         décidé       haute      inchangées
-fQ01A, fQ05A, fQ10A             fQA_gtQ01, _gtQ05, _gtQ10       proposé 1    haute      inchangées
+BFI-Wal, BFI-LH                 fBF-Wal, fBF-LH                 décidé       haute      inchangées
+fQ01A, fQ05A, fQ10A             fQA_gtQ99p, _gtQ95p, _gtQ90p    décidé       haute      inchangées
+KGE, KGEsqrt                    KGE-Gupta, KGEsqrt-Gupta        décidé       haute      inchangées
+epsilon_R, epsilon_T …          epsilon-R, epsilon-T …          décidé       haute      inchangées
+RAT_R, RAT_T, RAT_ET0           RAT-R, RAT-T, RAT-ETP           décidé       haute      inchangées
 BFM                             BFM-Wal                         conséquence  haute      inchangées
 dtFlood                         dtFlood-Wal                     conséquence  moyenne    inchangées
 ```
 
 Les formes préfixées suivent leur base (`delta-QNA` devient
 `delta-QJNA`, `median-centerBF` devient `median-tBFA-Wal_50p`), et les
-fenêtres suivent la variante (`startLF-VCN10_summer`).
+fenêtres suivent la variante (`startxLF-Q10JNA_summer`).
 
 (a) Inchangées par le renommage. Le défaut de calcul relevé le même jour
 les changera pour les années à lacune
@@ -1168,14 +1216,15 @@ aujourd'hui                proposé                          source            c
 RC5                        R5J                              décidé            haute
 QMA                        QM                               décidé            haute
 QSA_DJF, RSA_DJF, TSA_DJF  QS_DJF, RS_DJF, TS_DJF …         décidé            haute
-upLim                      max-VCN10 (_summer, _winter)     décidé            haute
-lowLim (fQ01A …)           Q01, Q05, Q10                    décidé            haute
+upLim                      max-Q10JNA (_summer, _winter)    décidé            haute
+lowLim (fQ01A …)           Q99p, Q95p, Q90p                 décidé            haute
 lowLim (dtFlood)           reste local                      décidé            haute
 Qlim, QlimM                restent locaux                   décidé            haute
 BFA (dans BFM)             mean-BFJ-Wal_yearday             décidé            haute
 dQ, dQXA                   QrJ-Wal, QrJXA-Wal               conséquence       haute
-RA-mean, RSA-mean_DJF …    iRA, iRS_DJF …                   proposé 5 et 6    moyenne
-ET0A                       iETPA                            proposé 5 et 6    moyenne
+VC10 (et VC3, VC30)        Q10J (Q3J, Q30J)                 décidé            haute
+RA-mean, RSA-mean_DJF …    iRA, iRS_DJF …                   décidé            haute
+ET0A                       iETPA                            décidé            haute
 ```
 
 `dQ` est le débit rapide, débit moins débit de base de Wallingford
@@ -1184,16 +1233,16 @@ l'épisode `Flood`, qui le lit. Garder `dtFlood` nu en ferait le membre
 par défaut, ce que la décision du 2026-12-07 refuse. Une saison
 s'écrit toujours avec sa saison (`QS_DJF`) : `QS` seul est refusé.
 
-Ne changent pas : `QA`, `QMNA`, `QJXA`, les `VCN` et `VCX`, `VC10`, les
-débits classés (`Q90`, `Q10A` …), `tQJXA`, `tVCN10`, les niveaux de
-retour, `mean-QA`, les tendances, les scores, les
-élasticités, `CR`, `QR_ratio`, `FDC`, `a-FDC`, `BFI-Wal`, `BFI-LH`.
+Ne changent pas : `QA`, `QMNA`, `QJXA`, `tQJXA`, `QMNA-5`, `QJXA-10`,
+`mean-QA`, les tendances, `NSE` et ses voisins, `Bias`, `STD_ratio`,
+`CR`, `QR_ratio`, `FDC`, `a-FDC`.
 
 Les identifiants des fiches à plusieurs variables (`allLF`, `RA_all`,
 `RA_ratio`) attendent la question 12 des propositions.
 
-Mesuré le 2026-12-08 par `scripts/nomenclature/trial.py`, mis aux
-décisions et aux propositions du jour, puis repris après une relecture
+Mesuré le 2026-12-08, avant la relecture de Lou, par
+`scripts/nomenclature/trial.py`, mis aux décisions et aux propositions
+du matin, puis repris après une relecture
 indépendante (deux écritures d'un même calcul acceptées, `Flood` sans
 sa méthode, une condition double lue sans règle) : les 505 noms du
 corpus se lisent tous une fois convertis, 113 fiches changent de sortie

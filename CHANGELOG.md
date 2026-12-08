@@ -90,6 +90,10 @@ des deux endroits.
   `KGE`, qui sait calculer les deux, cite leurs références. Vérifié sur
   la documentation de hydroGOF, dont le détail est dans
   `dev/plans/2026-12-06_nomenclature.md`.
+- **`apply_threshold` dit ce que fait un `select` numérique
+  (2026-12-08).** Sa docstring y voyait une durée visée. Le code retient
+  le premier épisode qui contient la valeur, et c'est ainsi que
+  `dtFlood` prend l'épisode du maximum annuel.
 - **Les documents de développement prennent la structure commune aux
   dépôts de l'écosystème (2026-11-06).** `docs/dev/` sort du dossier du
   site et devient `dev/`, avec des noms en anglais ; le registre devient

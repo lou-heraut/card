@@ -86,8 +86,10 @@ def apply_threshold(X, lim, where="<=", what="X", select="all",
         Quantity returned: `"X"` for the values, `"length"` for the
         duration of the episodes, `"first"` or `"last"` for the 0-based
         index of their start or end.
-    select : str or int, default "all"
-        `"all"`, `"longest"`, `"shortest"`, or a target duration.
+    select : str or float, default "all"
+        `"all"` for every episode, `"longest"` or `"shortest"` for one of
+        them, or a value: the first episode whose values contain it (the
+        episode of the annual maximum, when given that maximum).
     dates : array-like, optional
         Column of dates, aligned on X.
     period : list, optional

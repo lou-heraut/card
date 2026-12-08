@@ -832,11 +832,14 @@ moyenne des Tx des jours de ces vagues    TxA_gt30C_ge3J
   grandeurs à la fois), celle de Météo-France (trois seuils), le facteur
   d'excès de chaleur. `HW` serait une abréviation à variantes, comme `LF`
 
-**Deux sortes d'objets.** L'objet de l'année se mesure sans `x` : `LF`,
-défini comme le plus long épisode sous le seuil, `Flood`, la crue du
-maximum annuel, `GS`, la saison de croissance. Une classe d'épisodes en
-compte plusieurs par an, et se mesure par leur nombre, leurs jours, le
-plus long.
+**Deux sortes d'objets**, tranché par Lou le même jour (plan de
+nomenclature, "Ce qui est décidé"). Une abréviation ne contient que sa
+condition : c'est une classe d'épisodes, plusieurs par an, qui se mesure
+par leur nombre (`n`), leurs jours (`dt`), le plus long (`x`). `LF` en
+est une, comme le seront `HW` et `CW` : `startxLF-Q10JNA`,
+`nLF-Q10JNA`. Un objet que la grammaire n'écrit pas porte toute sa
+définition, sélection comprise, et se mesure sans `x` : `Flood`, la crue
+du maximum annuel, `GS`, la saison de croissance.
 
 **card aujourd'hui**, côté climat : des températures moyennes, des cumuls
 et des jours de pluie, les suites sèches et humides, la part de neige,
@@ -875,10 +878,11 @@ Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
    (méthode des deux fiches). Le groupe nommé par le nom nu (`startLF`)
    n'a plus de raison d'être. Le point 2 y perd son enjeu, le nom
    n'ayant plus à dire l'appartenance.
-2. [ ] **Les définitions d'étiage à seuil fixe** : des variantes du
+2. [x] **Les définitions d'étiage à seuil fixe** : des variantes du
    groupe (`startLF-Q70`) ou la forme grammaticale (`startXQJ_ltQ70`) ?
    Proposé le 2026-12-08 : la forme grammaticale, `startxQA_ltQ70`
-   (plan de nomenclature, "Proposé en autonomie", point 7).
+   (plan de nomenclature, "Proposé en autonomie", point 7). Tranché par
+   Lou le 2026-12-08, avec `p` partout : `startxQA_ltQ30p`.
 3. [x] **Les dates du volume du débit de base.** `startBF`, `centerBF`,
    `endBF`, `dtBF` ne mesurent pas une saison : ce sont les dates où 10,
    50 et 90 % du volume annuel du débit de base sont écoulés, l'idée du
@@ -889,17 +893,19 @@ Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
    noms sont dans "Ce qui est décidé" du plan de nomenclature, avec la
    règle du grain qui en est sortie (`tBFA-Wal_50p`, `tLF-VCN10`,
    `dtRA_ge20mm`).
-4. [ ] **Le cumul sur les jours retenus** (`R95p`, `PRCPTOT`) : un
+4. [x] **Le cumul sur les jours retenus** (`R95p`, `PRCPTOT`) : un
    agrégat restreint par une condition (`RA_gt95p`), proposé, pas
    discuté jusqu'au bout. Repris le 2026-12-08 : DRIAS et ClimPACT lus
    (sections du même nom), et ce qui en sort est proposé dans le plan de
-   nomenclature, "Proposé en autonomie", points 1 à 6 et 8 à 9.
+   nomenclature, "Proposé en autonomie", points 1 à 6 et 8 à 9. Tranché
+   par Lou le 2026-12-08 : les mesures `c` et `i`, le seuil nommé, les
+   seuils composés entre parenthèses ("Ce qui est décidé" du plan).
 5. [x] **Le nom de `vBF`**, le volume annuel du débit de base : `BFA-Wal`
    (une moyenne, en m³/s) est proposé, pas tranché. Réglé le 2026-12-08
    autrement : le calcul est juste et reste, vérifié contre l'OMM, et le
    nom devient `vBFA-Wal`, `v` étant le volume écoulé et `vd` le volume
    d'écart au seuil ("Ce qui est décidé" du plan de nomenclature).
-6. [ ] **Les six points de la revue de l'échantillon** (section du même
+6. [x] **Les six points de la revue de l'échantillon** (section du même
    nom) : le `J` de `Tn` et `Tx`, le sens de l'absence de `A` après `f`,
    `Flood`, les séparateurs dans les noms d'indices, les capitales
    serrées après `X`, les empilements. Le sens du `A` est réglé le
@@ -908,7 +914,7 @@ Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
    elle-même (`TnJ`). Les capitales serrées sont réglées le même jour :
    le plus long épisode s'écrit `x` (`dtxRA_lt1mm`). Le reste est proposé
    le 2026-12-08 (plan de nomenclature, "Proposé en autonomie", point
-   10).
+   10), et tranché par Lou le même jour.
 7. [x] **Le report dans le prototype** (`scripts/nomenclature/`), qui
    suit encore la grammaire du 2026-12-06. Fait le 2026-12-08, avec les
    propositions du jour : l'analyseur lit tout le corpus converti, et
@@ -926,9 +932,15 @@ Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
    `vd` volume d'écart au seuil, `BF` seulement grandeur.
 8. [ ] **Les points 5 et 10 du plan de nomenclature**, jamais abordés,
    puis la table de renommage (étape 3 du plan). Les deux points sont
-   proposés le 2026-12-08 ("Proposé en autonomie", points 6 et 11).
+   proposés le 2026-12-08 ("Proposé en autonomie", points 6 et 11). Le
+   point 5 est tranché par Lou le même jour (la mesure `i`), le registre
+   reste à relire.
 
 ### Où reprendre (fin de session du 2026-12-08)
+
+Réglé le soir même : les six points ci-dessous ont reçu une réponse, que
+Lou a relue et tranchée ("Ce qui est décidé" du plan de nomenclature).
+Ce qui suit garde la trace de la question telle qu'elle se posait.
 
 Le point 4 est ouvert, et la passe sur l'ETCCDI (section "Les 27
 indices") en a fait sortir d'autres. Ce que Lou a dit, et ce qui
