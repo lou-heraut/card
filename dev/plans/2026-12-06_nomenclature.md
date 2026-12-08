@@ -783,6 +783,10 @@ pas que chaque étape interne soit retraçable (Lou, 2026-12-06).
 
 ## La proposition (étape 2)
 
+> Écrite le 2026-12-06 et gardée pour la trace du raisonnement. Une
+> bonne part en est dépassée (`VC`, les débits classés sans `p`, `BFI`,
+> `fQ01A`) : "Ce qui est décidé" fait foi.
+
 Lou a demandé le 2026-12-06 un système lisible par un humain et fiable
 pour une machine, éprouvé en nommant bien plus que le corpus, et a
 autorisé tout changement justifié. Le lien avec les anciens noms vient
