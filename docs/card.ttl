@@ -4799,11 +4799,11 @@
 
 <https://example.invalid/card/card/tVCN10_summer> dcterms:created "2026-04-30" ;
     dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:70989038eb9804a507e21f3f913dc6af41a16b34" ;
+    dcterms:identifier "swh:1:cnt:eded7ef09cae3e89f23048220542c7b372fc3dc3" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/tVCN10_summer.yaml> ;
     dcterms:title "tVCN10_summer" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:70989038eb9804a507e21f3f913dc6af41a16b34> ;
-    owl:versionInfo "1.0" ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:eded7ef09cae3e89f23048220542c7b372fc3dc3> ;
+    owl:versionInfo "1.0.1" ;
     card:method """1. no temporal aggregation - 10-day centered moving average
 2. annual aggregation [05-01, 11-30] - date of the minimum"""@en,
         """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours

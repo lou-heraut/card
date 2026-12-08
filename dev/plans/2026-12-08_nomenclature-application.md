@@ -80,7 +80,7 @@ Rien ici ne change ce que calcule le paquet.
   écart-type, extrêmes, quartiles, sur une station des données de test.
   Un test par fiche. Au renommage, les empreintes se renomment par la
   table et doivent rester égales.
-- [ ] **A8. Les copies de chaîne gardées par un test** (`ROADMAP.md`,
+- [x] **A8. Les copies de chaîne gardées par un test** (`ROADMAP.md`,
   "Les copies de chaîne"). Chaque fiche à préfixe comparée à sa fiche de
   base, étape par étape, avec ses exceptions écrites.
 
@@ -245,3 +245,14 @@ le journal, avec ce qui l'a levé.
   annuels de la station (périodes de retour de 15,5, 1,5 et 3,4 ans pour
   `rp-QMNA`, `rp-VCN10`, `rp-VCN30`). En chemin, un défaut de calcul
   ("Doutes", un compte rend une lacune).
+- 2026-12-08, A8. `tests/test_chain_copies.py` compare 89 fiches à
+  préfixe à leur fiche de base, étape par étape et colonne par colonne.
+  78 la recopient à l'identique, dix s'en écartent pour une raison écrite
+  (les `delta-` d'un niveau de retour ou du BFI recalculent par période,
+  les `n-` prennent le niveau de retour de la période de référence, les
+  `rp-` ajoutent la colonne de seuil, `median-tVCN10` place son
+  `max_na_years` ailleurs, en attendant la passe sur le seuil de
+  lacunes). Le onzième écart, un `is_date` d'étape sans effet dans
+  `tVCN10_summer`, est retiré (version 1.0.1), et le linter refuse
+  désormais une clé d'étape inconnue. La phase A est terminée : la suite
+  compte 2434 tests, contre 1034 le matin.

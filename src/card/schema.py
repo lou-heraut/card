@@ -46,7 +46,7 @@ import yaml
 from . import method as _method
 from . import suffix as _sfx
 from .extraction import _DEFAULT_CARD_DIR, resolve
-from .loader import load_card
+from .loader import _PROCESS_DEFAULTS, load_card
 
 _VOCAB_PATH = Path(__file__).parent / "topics.yaml"
 _VOCAB = None
@@ -723,8 +723,18 @@ _AMBIGUOUS_FN_NAMES = {"mean", "median", "std", "var", "sum", "max",
                        "min", "amax", "amin", "argmax", "argmin"}
 
 
+# Ce qu'une étape peut porter. Une clé de plus est ignorée par le moteur,
+# donc ne dit rien : `tVCN10_summer` portait un `is_date` d'étape, sans
+# effet et sans que rien le signale (relevé le 2026-12-08 en comparant
+# les copies de chaîne, cf. tests/test_chain_copies.py).
+_PROCESS_KEYS = {"name", "func", *_PROCESS_DEFAULTS}
+
+
 def _check_process(proc, issues):
     name = proc["name"]
+    for key in sorted(set(proc) - _PROCESS_KEYS):
+        issues.append(f"{name}: clé d'étape inconnue '{key}', que le moteur "
+                      "ignore")
     if proc["time_step"] not in _VALID_TIME_STEPS:
         issues.append(f"{name}.time_step invalide : {proc['time_step']!r}")
 
@@ -765,7 +775,7 @@ def _check_process(proc, issues):
         except KeyError:
             issues.append(
                 f"{name}.sampling_period: fonction inconnue "
-                f"'{sp['funct']['fn_name']}'"
+                f"'{sp['func']['fn_name']}'"
             )
 
 

@@ -44,6 +44,19 @@ def test_linter_catches_unknown_function(tmp_path):
     assert any("fonction inconnue" in i for i in issues), issues
 
 
+def test_linter_catches_unknown_process_key(tmp_path):
+    """Une clé d'étape que le moteur ignore ne doit pas passer en silence
+    (un `is_date` d'étape dans tVCN10_summer, relevé le 2026-12-08)."""
+    bad = tmp_path / "X.yaml"
+    bad.write_text(
+        "id: X\nmeta: {en: {variable: X}, fr: {variable: X}, global: {}}\n"
+        "process:\n  P1:\n    func:\n      X: [nanmean, \"Q\"]\n"
+        "    is_date: true\n"
+    )
+    issues = validate_card(bad)
+    assert any("clé d'étape inconnue 'is_date'" in i for i in issues), issues
+
+
 def test_linter_catches_malformed_version(tmp_path):
     """La version d'une fiche est majeur.mineur[.patch], et citée : sans
     guillemets, YAML lit 1.10 comme le nombre 1.1 et deux versions

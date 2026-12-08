@@ -63,7 +63,34 @@ des deux endroits.
 
 ## Non publié
 
+### Ajouté
+
+- **Les valeurs de toutes les fiches sont gardées par la suite
+  (2026-12-08).** Une empreinte par colonne de sortie (nombre de valeurs
+  et de lacunes, somme, moyenne, écart-type, extrêmes, quartiles) fige
+  les 226 fiches sur une station des données de test
+  (`tests/fingerprints.py`, `tests/test_corpus_fingerprints.py`). La
+  suite ne gardait que 18 fiches par leurs valeurs, celles qui divergent
+  du paquet R. Les fiches `rp-` sont calculées par un test pour la
+  première fois, avec un seuil fourni. Chaque fiche à préfixe est aussi
+  comparée, étape par étape, à la fiche de base dont elle recopie la
+  chaîne, avec ses écarts voulus écrits et leur raison
+  (`tests/test_chain_copies.py`). Préparé pour appliquer la nomenclature
+  (`dev/plans/2026-12-08_nomenclature-application.md`).
+- **La grammaire des noms a son registre et son analyseur
+  (2026-12-08).** `src/card/nomenclature.yaml` porte le vocabulaire,
+  `dev/nomenclature.md` est révisé, et `scripts/nomenclature/` lit,
+  convertit et confronte chaque nom à son calcul. Le paquet ne les lit
+  pas encore, et le corpus garde ses noms jusqu'au renommage
+  (`dev/plans/2026-12-08_nomenclature-application.md`).
+
 ### Corrigé
+
+- **Le linter refuse une clé d'étape inconnue (2026-12-08).** Le moteur
+  l'ignorait en silence : `tVCN10_summer` (1.0.1) portait un `is_date`
+  d'étape sans effet, retiré, ses valeurs ne changent pas. Un message
+  d'erreur du linter, pour une fonction adaptative inconnue, lisait une
+  clé qui n'existe pas et aurait levé une `KeyError`.
 
 - **Les auteurs disent qui a fait quoi (2026-11-06).** card a un auteur,
   Louis Héraut, dont c'est l'idée et qui en a écrit le code, en R comme

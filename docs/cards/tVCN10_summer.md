@@ -42,8 +42,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            tVCN10_summer
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   flow/low-flows/series/tVCN10_summer.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:70989038eb9804a507e21f3f913dc6af41a16b34</pre>
+  v1.0.1   flow/low-flows/series/tVCN10_summer.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:eded7ef09cae3e89f23048220542c7b372fc3dc3</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  tVCN10_summer   Date du minimum estival des débits moyens sur 10 jours  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -75,8 +75,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            tVCN10_summer
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   flow/low-flows/series/tVCN10_summer.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:70989038eb9804a507e21f3f913dc6af41a16b34</pre>
+  v1.0.1   flow/low-flows/series/tVCN10_summer.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:eded7ef09cae3e89f23048220542c7b372fc3dc3</pre>
 
 **Variables produced**
 

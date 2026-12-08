@@ -205,24 +205,6 @@ avec le renommage, les fiches étant réécrites de toute façon :
   l'opérateur de l'épisode `LF`, le dénominateur de `fQ01A`) ou
   s'écartent de leurs voisins.
 
-## Les copies de chaîne, gardées par un test (2026-12-08)
-
-Une fiche décrit toute sa procédure (`dev/decisions.md`), si bien que 91
-fiches recopient la chaîne d'une autre, et une copie peut s'en écarter
-sans que rien ne le signale. Un test comparera chaque fiche à préfixe
-(`delta-`, `median-`, `mean-`, `alpha-`, `n-`, `rp-`) à sa fiche de
-base, étape par étape, avec ses exceptions écrites et leur raison : les
-`rp-` font passer la colonne de seuil, les niveaux de retour et `BFI` se
-recalculent par période dans les `delta-`. La comparaison faite le
-2026-12-08 trouve un écart sans raison : `tVCN10_summer` porte un
-`is_date` d'étape, que le moteur ignore et que le linter laisse passer.
-Elle trouve aussi `median-tVCN10`, qui place son `max_na_years` ailleurs
-que `tVCN10`. Cela relève du seuil de lacunes (plus haut), où les deux
-habitudes du corpus se trancheront.
-
-À faire avant d'appliquer le renommage, qui réécrira les fiches et leurs
-copies.
-
 ## La séparation du débit de base, par année ou sur la chronique (2026-12-08)
 
 Relevé en vérifiant `vBF` contre sa source. L'OMM recommande de séparer
