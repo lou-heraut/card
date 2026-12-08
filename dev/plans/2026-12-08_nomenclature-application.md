@@ -69,7 +69,7 @@ Rien ici ne change ce que calcule le paquet.
   pas de temps), ce que le linter reprendra en B6.
 - [x] **A4. La table régénérée et confrontée** à la table tenue à la main
   du plan de nomenclature. Les écarts sont résolus ou remontés.
-- [ ] **A5. La norme consolidée.** `dev/nomenclature.md` réécrit : chaque
+- [x] **A5. La norme consolidée.** `dev/nomenclature.md` réécrit : chaque
   règle une fois, sans les strates "Remplacé" du plan, avec ses exemples
   lus par l'analyseur. C'est la vraie vérification de cohérence.
 - [ ] **A6. Une relecture indépendante** de la norme, par un agent qui ne
@@ -174,3 +174,11 @@ le journal, avec ce qui l'a levé.
     fiche a deux places de la même grandeur : `iRA` dans `RAT-R`, qui ne
     prend que `RJ_obs`, et `RA_obs` dans `CR`, qui prend aussi `RJ_sim`.
     C'est la pratique du corpus, et la table du plan la suit.
+- 2026-12-08, A5. `dev/nomenclature.md` réécrit : chaque règle une fois,
+  des sections à titre et non à numéro, R1 à R7 et `relative` gardés
+  avec des exemples aux nouveaux noms. Chaque nom cité entre accents
+  graves a été lu par l'analyseur : ceux qu'il refuse sont des jetons
+  seuls, des codes d'autres référentiels, d'anciens noms, des noms locaux
+  ou des exemples cités comme refusés. Aucun exemple faux. Reste au
+  catalogue (`scripts/generate_catalog.py`) une légende qui dit comment
+  lire un nom : elle suit le corpus, donc se réécrit en B3.

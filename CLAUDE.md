@@ -26,9 +26,10 @@ ne jamais recopier d'un fichier à l'autre, renvoyer.
 - `dev/decisions.md` : les repères du dépôt avec leur date et leur raison
   (principes documentaires, cadrage des placeholders, et ce qu'a coûté le
   silence d'une fiche).
-- Normes en vigueur : `dev/nomenclature.md` (nommage, règles R1-R7,
-  Oberlin ; en révision, `dev/plans/2026-12-06_nomenclature.md`, ne pas
-  créer de sigle avant), `dev/topics.md` (classification à facettes),
+- Normes en vigueur : `dev/nomenclature.md` (nommage, règles R1-R7 ;
+  révisée le 2026-12-08, le corpus garde ses anciens noms jusqu'au
+  renommage de `dev/plans/2026-12-08_nomenclature-application.md`, ne pas
+  créer de fiche avant), `dev/topics.md` (classification à facettes),
   `dev/renaming.md` (noms R vers Python, et sorties modifiées
   volontairement), `dev/r-origin.md` (origine, validation croisée,
   divergences assumées). La source d'Oberlin est dans `dev/references/`.
@@ -241,7 +242,8 @@ Règles clés (détail : dev/nomenclature.md) :
   ait à connaître un défaut de code.
   - `time_step`, le cœur de l'agrégation, un choix parmi sept valeurs ;
   - `is_date`, de quel axe parle la variable (`true` ssi `aspect: timing`) ;
-  - `relative`, ce que la GRANDEUR autorise, cf. NOMENCLATURE §7 bis ;
+  - `relative`, ce que la GRANDEUR autorise, cf. `dev/nomenclature.md`,
+    "Ce que la grandeur autorise" ;
   - `max_na_pct` **et seulement sur un process qui range du JOURNALIER
     dans des cases**, avec `max_na_years` **une fois par fiche**, parce
     que c'est un critère sur la chronique et non sur un pas de temps.
