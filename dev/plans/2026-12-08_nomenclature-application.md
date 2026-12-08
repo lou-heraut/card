@@ -2,13 +2,9 @@
 > la nomenclature décidée dans `dev/plans/2026-12-06_nomenclature.md`
 > ("Ce qui est décidé"), dans l'ordre, avec ce qui garde chaque étape.
 > **État au soir du 2026-12-08** : phase A faite et poussée sur `main`
-> (CI vert). Sur la branche `nomenclature`, B1 et B2 sont faites. Deux
-> points restent dans "Doutes" : `BFM`, dont la fiche se reprend sur le
-> fond quand Lou aura donné la thèse de Horner, et la variante de `LF`,
-> où une forme développée qui ne s'écrit pas change la question.
-> **Reprendre par B5**, qui ne dépend ni de l'un ni de l'autre, puis B3
-> une fois les deux réglés (ce que B3 a relevé dit pourquoi B5 vient
-> avant). Les décisions
+> (CI vert). Sur la branche `nomenclature`, B1 et B2 sont faites, et
+> aucun doute n'attend plus Lou. **Reprendre par B5, puis B3** (ce que
+> B3 a relevé dit pourquoi B5 vient avant). Les décisions
 > vivent dans le plan de nomenclature et dans `dev/nomenclature.md`,
 > révisé à l'étape A5. Ce fichier porte
 > l'ordre du travail, ce qu'il a mesuré et les doutes à remonter à Lou.
@@ -159,8 +155,6 @@ Rien ici ne change ce que calcule le paquet.
     nomment une fiche ou une variable, le README, `docs/`, la légende du
     catalogue (`scripts/generate_catalog.py`), puis catalogue et
     thésaurus régénérés
-  - `BFM-Wal` garde le nom de la table tant que Lou n'a pas tranché
-    ("Doutes")
 - [ ] **B4. Les calculs que les nouveaux noms imposent** :
   `mean-Q10J_yearday`, `median-Q10J_yearday`, `mean-QM_month` en douze
   membres.
@@ -186,100 +180,8 @@ Le partage des étapes communes, les adresses stables
 ## Doutes à remonter à Lou
 
 Rempli au fil du travail. Un doute levé en chemin sort d'ici et va dans
-le journal, avec ce qui l'a levé. Ceux que Lou a tranchés le 2026-12-08
-y sont.
-
-- **`BFM`, l'indice, se lit aussi comme le débit de base mensuel.** Avec
-  sa méthode, `BFM-Wal` est à la fois la magnitude du débit de base
-  (l'écart relatif entre le maximum et le minimum de son régime
-  journalier, `BFM` de `src/card/functions/baseflow.py`) et `BF` suivi du
-  pas `M` et de la variante `-Wal`. L'analyseur lit l'indice d'abord, si
-  bien que le débit de base mensuel n'a plus d'écriture. D'ici là,
-  `tests/test_nomenclature.py` tient la collision comme exception connue
-  (`KNOWN_OVERLAPS`).
-  **Lou, le 2026-12-08 : renommer, mais régler d'abord le fond.** Si ce
-  que card calcule n'était pas la magnitude de la source, la fiche ne
-  devrait pas s'appeler ainsi, quel que soit le nom. Cherché le soir
-  même :
-  - la signature vient de la thèse d'Ivan Horner (2020, Université
-    Grenoble Alpes, aujourd'hui INRAE RiverLy), seule référence que
-    TOSSH donne pour la sienne. Le texte de la thèse n'est pas lu, HAL
-    refusant les accès automatiques (tel-02928272)
-  - la présentation tirée de la thèse à l'EGU 2020 (Branger, Horner,
-    Marçais, Caballero et Braud, "Diagnostic of a regional distributed
-    hydrological model through hydrological signatures", diapositive 8,
-    https://presentations.copernicus.org/EGU2020/EGU2020-7416_presentation.pdf)
-    écrit `BFmag = (BFmax − BFmin) / BFmax`, sur un débit de base extrait
-    par l'algorithme de Gustard, les minimums lissés de Wallingford
-  - le paquet R de Horner, hsa, calcule la même chose
-    (`baseflow_regime_magnitude`,
-    https://rdrr.io/github/IvanHeriver/hsa-R-package/src/R/baseflow.R) :
-    l'écart au maximum, rapporté au maximum, du régime journalier moyen,
-    lissé sur `n` jours avec `n = 1` par défaut, donc sans lissage. C'est
-    le calcul de card à l'identique, que la fonction R d'origine dit
-    "sans lissage" (`get_BFM`, `CARD-R/R/baseflow.R`). La version
-    précédente de ce point disait le régime de hsa lissé, c'était
-    inexact
-  - TOSSH cite Horner (2020) mais calcule l'écart brut, sans le diviser,
-    en mm (`sig_BaseflowMagnitude.m`,
-    https://raw.githubusercontent.com/TOSSHtoolbox/TOSSH/master/TOSSH_code/signature_functions/sig_BaseflowMagnitude.m).
-    C'est TOSSH qui s'écarte de sa source, et non card
-  - la fiche cite Tallaksen et van Lanen (2004), repris de la fiche R
-    (`CARD-R/inst/__all__/Flow/Baseflow/criteria/BFM.R`). Le livre n'est
-    pas lu ici, et ni TOSSH ni hsa ne le citent pour cette signature
-  - ce que calcule card reste une réduction sur un éclatement
-    (`mean-BFJ-Wal_yearday`), que la grammaire ne sait pas écrire, comme
-    le `QME` d'Oberlin : c'est un indice
-
-  **Lou, le 2026-12-08 : Horner est bien la référence, la fiche se
-  reprend sur le fond.** Sa source devient Horner (2020), et sa
-  description dit l'écart avec la signature de même nom de TOSSH
-  (`dev/decisions.md`, "La description guide le choix"). La thèse, que
-  Lou a déposée dans `dev/references/` (hors git, comme tout PDF), le
-  confirme le soir même. Elle définit le régime du débit de base comme la
-  moyenne inter-annuelle de chaque jour de l'année hydrologique, sans
-  lissage, 366e jour omis (section 4.3.1.2, p. 120-121), sur le débit de
-  base de Gustard et al. (1992) avec `d = 5` et `k = 0.9`, les réglages
-  de card. Elle pose `SBFR.mag = (QBFR.max − QBFR.min) / QBFR.max`
-  (section 4.3.2.2, équation 4.11, p. 122), sans citer d'auteur avant
-  elle : la signature est la sienne. Dans l'analyse de sensibilité de son
-  modèle, une valeur plus forte est liée presque seulement à une vidange
-  plus rapide des eaux souterraines (section 5.3.2.3, p. 170). Le
-  texte de la source et de la description est proposé à Lou, à relire en
-  une passe avant d'entrer dans la fiche (version mineure). Pour le nom, Lou
-  hésite entre `BFmag-Wal`, la notation de la source, et `BFm-Wal`.
-  Recommandé : `BFmag-Wal`. `BFm-Wal` ne se distingue du débit de base
-  mensuel `BFM-Wal` que par la casse : à l'oral, et pour un fichier de
-  fiche, puisque les systèmes de fichiers de macOS et de Windows
-  confondent par défaut `BFm-Wal.yaml` et `BFM-Wal.yaml`.
-- **La variante de `LF`, limitée au minimum annuel d'un débit journalier
-  ou d'une moyenne glissante, `QMNA` refusé** (règle de Claude, relecture
-  A6). **Lou, le 2026-12-08 : "oui, mais"**, avec la crainte d'une fausse
-  contrainte. La règle vise un cas particulier, et un autre indicateur
-  qui ne devrait pas y entrer, sous un autre nom, passerait quand même.
-  Ce qu'en pense Claude : l'analyseur refuse deux sortes de noms, ceux
-  qui se lisent de deux façons et ceux qui doublent un autre nom
-  (`tLF-Q10JNA` est `tQ10JNA`, `_gt2J` est `_ge3J`). `LF-QMNA` n'est ni
-  l'un ni l'autre, il se lit d'une seule façon, avec des épisodes comptés
-  en mois. Le refuser est un jugement de sens, qui revient à qui écrit
-  une fiche, et non à la grammaire. Proposé : retirer la restriction, la
-  variante étant un minimum annuel quelconque et la série comparée celle
-  dont il est le minimum. Aucune fiche ne change, les 35 noms `LF` de la
-  table prenant tous `Q10JNA`.
-  **Lou, le 2026-12-08 : d'accord pour retirer.** Mais en l'écrivant,
-  Claude a vu ce que son analyse avait manqué. Une abréviation se définit
-  par sa forme développée, et celle de `LF-QMNA` ne s'écrit pas : la
-  série comparée serait la suite des débits mensuels de chaque année, et
-  `QMA` est illisible pour l'analyseur. `startxQA_le(max-QMNA)` se lit,
-  mais compare le débit journalier, ce qui est une autre définition. Le
-  refus tient donc à la notation et non au sens. Proposé à Lou : garder
-  le refus, mais le fonder sur une règle générale, "une abréviation
-  n'existe que là où sa forme développée s'écrit", que l'analyseur
-  vérifierait en écrivant cette forme, au lieu de la liste des
-  minimums admis. `LF-QMNA` deviendrait lisible le jour où la grammaire
-  saurait écrire sa forme développée, sans autre changement. L'autre
-  voie, définir la série comparée comme journalière pour toute variante,
-  serait une définition nouvelle de `LF`. En attente de Lou.
+le journal, avec ce qui l'a levé. Aucun n'est ouvert au soir du
+2026-12-08.
 
 ## Journal
 
@@ -467,3 +369,28 @@ y sont.
   rapport complet de comparaison au R, relancé après la troisième
   correction de B1, ne montre aucune régression : ses onze écarts sont
   ceux des moyennes glissantes à fenêtre paire, déjà connus.
+- 2026-12-08, les deux derniers doutes, réglés par Lou :
+  - **`BFM` devient `BFmag-Wal`**, la notation de Horner (2020), qui a
+    introduit la signature. La thèse, déposée par Lou dans
+    `dev/references/` (hors git, comme tout PDF), confirme le calcul de
+    card point par point. Elle définit le régime du débit de base comme la
+    moyenne inter-annuelle de chaque jour de l'année hydrologique, sans
+    lissage, 366e jour omis (section 4.3.1.2, p. 120-121), sur le débit de
+    base de Gustard et al. (1992) avec `d = 5` et `k = 0.9`, les réglages
+    de card. Elle pose `SBFR.mag = (QBFR.max − QBFR.min) / QBFR.max`
+    (section 4.3.2.2, équation 4.11, p. 122), sans citer d'auteur avant
+    elle. Dans l'analyse de sensibilité de son modèle, une valeur plus
+    forte est liée presque seulement à une vidange plus rapide des eaux
+    souterraines (section 5.3.2.3, p. 170). La présentation de l'EGU 2020
+    (diapositive 8) et le paquet R de Horner, hsa, calculent la même
+    chose. TOSSH, qui ne cite qu'elle, calcule l'écart brut en mm. La
+    fiche cite désormais la thèse au lieu de Tallaksen et van Lanen
+    (2004), et sa description dit ces faits (version 1.3, texte relu par
+    Lou). Le registre, l'analyseur et la table suivent : `BFM-Wal` se lit
+    désormais comme le débit de base mensuel, et le registre n'a plus de
+    recouvrement connu. `BFmag-Wal` est préféré à `BFm-Wal`, qui ne se
+    distinguait du débit de base mensuel que par la casse
+  - **la variante de `LF` reste comme elle est.** Aucune fiche n'en a
+    besoin, et l'analyseur refuse déjà `LF-QMNA`. Lou ne voit pas l'usage
+    d'un tel indicateur et clôt le point, sans changer la règle ni la
+    norme

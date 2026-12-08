@@ -58,12 +58,11 @@ def test_chaque_jeton_a_ses_deux_sens(section):
     assert not sans, f"{section} : sans libellé fr et en : {sans}"
 
 
-# L'indice BFM, la magnitude du débit de base, se lit aussi comme le débit
-# de base mensuel quand il prend sa méthode (BFM-Wal). Relevé par la
-# relecture indépendante du 2026-12-08, remonté à Lou
-# (dev/plans/2026-12-08_nomenclature-application.md, "Doutes").
-KNOWN_OVERLAPS = {"quantities/BF : BFM-Wal se lit sans lui",
-                  "indices/BFM : BFM-Wal se lit sans lui"}
+# Aucun recouvrement connu. L'indice de magnitude du débit de base
+# s'appelait BFM, qui se lisait aussi comme le débit de base mensuel avec
+# sa méthode (BFM-Wal) : il devient BFmag, la notation de Horner (2020),
+# décidé par Lou le 2026-12-08.
+KNOWN_OVERLAPS = set()
 
 
 def test_le_registre_ne_se_recouvre_pas():
@@ -151,7 +150,7 @@ TJ TA TxJ TnJ TxA TnA TxJXA TnJNA TnJXA_month TxJNA_month T7JXA mean-TxA
 delta-TxJXA TM_month Tx90pA Tn10pA R90pA R99pA RJXA-10 R3JXA RJXA_season
 RJXA_month R5JXA_month RlA RsA fRsA fRsS_DJF RsM_month ETPJ ETPA
 ETPS_JJASO mean-ETPA BFJ-LH BFA-LH vBFA-LH tQA_50p tBFA-Wal_50p
-dtBFA-LH_10p90p QrJ-Wal tQrJXA-Wal fBF-LH fBFA-Wal BFM-Wal QJ_obs QJ_sim
+dtBFA-LH_10p90p QrJ-Wal tQrJXA-Wal fBF-LH fBFA-Wal BFmag-Wal BFM-Wal QJ_obs QJ_sim
 RA_obs mean-RA_sim KGE-Gupta_season NSE_DJF dtTnA_lt0C dtTxA_lt0C
 dtTxA_gt25C dtTnA_gt20C dtTxA_ge30C dtTnA_ltm2C dtRA_ge1mm dtRA_ge10mm
 dtRM_ge20mm_month dtxRA_lt1mm dtxRA_ge1mm dtxRS_lt1mm_season fRA_ge1mm

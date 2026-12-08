@@ -101,6 +101,12 @@ des deux endroits.
 
 ### Corrigé
 
+- **`BFM` cite sa source (2026-12-08).** La fiche citait Tallaksen et van
+  Lanen (2004), repris du paquet R. La signature vient de la thèse
+  d'Ivan Horner (2020), qui la définit comme card la calcule
+  (équation 4.11). La description dit désormais d'où elle vient, ce
+  qu'elle mesure et ce qui la distingue de la signature de même nom de
+  TOSSH, un écart brut en mm (version 1.3, valeurs inchangées).
 - **Un compte vaut 0 quand aucun jour ne passe le seuil (2026-12-08).
   Rupture de sorties.** `apply_threshold` rendait une lacune pour une
   durée quand aucun jour ne remplissait la condition, comme le paquet R.

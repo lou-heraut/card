@@ -260,7 +260,7 @@ indices:
   CR:        {fr: coefficient correctif, en: correction coefficient}
   CRS:       {fr: coefficient correctif saisonnier, en: seasonal correction coefficient}
   QR_ratio:  {fr: rapport du débit aux précipitations, en: ratio of discharge to precipitation}
-  BFM:       {fr: magnitude du débit de base, en: baseflow magnitude,
+  BFmag:     {fr: magnitude du débit de base, en: baseflow magnitude,
               variant: method, methods: [Wal, LH]}
   FDC:       {fr: courbe des débits classés, en: flow duration curve}
   FDC_p:     {fr: fréquence de dépassement de la courbe des débits classés,

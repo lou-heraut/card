@@ -16,7 +16,16 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
   ╰──────────────────────────────────────────────────────────────────────────╯
 
      Relative amplitude of the inter-annual daily regime of base flow: the gap
-     between its maximum and its minimum, divided by the maximum
+     between its maximum and its minimum, divided by the maximum. It ranges
+     from 0, for a base flow that stays the same all year, to 1, for a base
+     flow that falls to zero in the dry season. Horner (2020) introduced it as
+     a signature of how much slow flow varies between the wet and the dry
+     season, computed on base flow separated by the Wallingford method
+     (Gustard et al., 1992). In his sensitivity analysis of a distributed
+     hydrological model, a higher value is linked almost only to a faster
+     depletion of groundwater. The TOSSH toolbox computes a signature of the
+     same name as the raw gap between maximum and minimum, in mm, without
+     dividing by the maximum.
 
      phenomenon ─ baseflow
          season ─ record
@@ -47,14 +56,23 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            BFM
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.2   flow/baseflow/scalar/BFM.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:85c2c7cc2b8ebab3528e0042ddca98ad832fe894</pre>
+  v1.3   flow/baseflow/scalar/BFM.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:9491ca79e24065257569947cd5a08631e5e883f1</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  BFM                                         Magnitude du débit de base  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
      Amplitude relative du régime journalier inter-annuel du débit de base :
-     écart entre son maximum et son minimum, rapporté au maximum
+     écart entre son maximum et son minimum, rapporté au maximum. Elle va de
+     0, pour un débit de base constant dans l'année, à 1, pour un débit de
+     base qui s'annule en saison sèche. Horner (2020) l'a introduite comme
+     signature de la variation des écoulements lents entre saison humide et
+     saison sèche, calculée sur le débit de base séparé par la méthode de
+     Wallingford (Gustard et al., 1992). Dans son analyse de sensibilité d'un
+     modèle hydrologique distribué, une valeur plus forte est liée presque
+     seulement à une vidange plus rapide des eaux souterraines. La boîte à
+     outils TOSSH calcule une signature de même nom comme l'écart brut entre
+     maximum et minimum, en mm, sans le rapporter au maximum.
 
       phénomène ─ débit de base
          saison ─ chronique
@@ -85,8 +103,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            BFM
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.2   flow/baseflow/scalar/BFM.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:85c2c7cc2b8ebab3528e0042ddca98ad832fe894</pre>
+  v1.3   flow/baseflow/scalar/BFM.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:9491ca79e24065257569947cd5a08631e5e883f1</pre>
 
 **Variables produced**
 

@@ -42,7 +42,7 @@ FIXED = {
     "RAl_ratio": "fRlA", "RAs_ratio": "fRsA",
     "RA-mean": "iRA", "RSA-mean": "iRS", "ET0A": "iETPA",
     # débit de base et débit rapide : aucune méthode par défaut
-    "BF-Wal": "BFJ-Wal", "BF-LH": "BFJ-LH", "BFM": "BFM-Wal",
+    "BF-Wal": "BFJ-Wal", "BF-LH": "BFJ-LH", "BFM": "BFmag-Wal",
     "BFI-Wal": "fBF-Wal", "BFI-LH": "fBF-LH",
     "dQ": "QrJ-Wal", "dQXA": "QrJXA-Wal", "vBF": "vBFA-Wal",
     "startBF": "tBFA-Wal_10p", "centerBF": "tBFA-Wal_50p",

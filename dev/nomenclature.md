@@ -442,7 +442,7 @@ rp-       période de retour d'un seuil
 Ce que la grammaire ne décompose pas, et qui a un nom établi, est lu en
 entier par le registre (`indices`) : `KGE`, `KGEsqrt`, `NSE`, `NSElog`,
 `NSEsqrt`, `NSEinv`, `Bias`, `STD_ratio` (le α de `KGE-Gupta`), `CR`,
-`CRS`, `QR_ratio`, `BFM`, `FDC` et ses colonnes `FDC_p` et `FDC_Q`,
+`CRS`, `QR_ratio`, `BFmag`, `FDC` et ses colonnes `FDC_p` et `FDC_Q`,
 `a-FDC`, `epsilon` et `RAT`. Le registre refuse un indice que la
 grammaire saurait lire.
 
@@ -451,15 +451,15 @@ grammaire saurait lire.
   une condition ni une période de retour.
 - Les variantes déclarées : `KGE` et `KGEsqrt` prennent la version de
   leur définition (`-Gupta` pour Gupta et al., 2009, `-Kling` pour
-  Kling et al., 2012, `-Tang` pour Tang et al., 2021), `BFM` sa méthode
+  Kling et al., 2012, `-Tang` pour Tang et al., 2021), `BFmag` sa méthode
   de débit de base, `epsilon` et `RAT` la grandeur de référence
   (`epsilon-R`, `RAT-ETP`).
 - Un indice pris chaque année n'a pas d'écriture. `BiasA`, le biais de
   chaque année dans les fiches `RAT`, reste un nom local.
-- **`BFM` est en suspens** : avec sa méthode, `BFM-Wal` se lit aussi comme
-  le débit de base mensuel (`BF`, `M`, `-Wal`), qui n'a plus d'écriture.
-  Le choix revient à Lou (`dev/plans/2026-12-08_nomenclature-application.md`,
-  "Doutes").
+- La magnitude du débit de base s'écrit `BFmag`, la notation de Horner
+  (2020), qui l'a introduite. Son ancien nom, `BFM`, se lisait avec sa
+  méthode comme le débit de base mensuel (`BFM-Wal` : `BF`, `M`, `-Wal`),
+  qui garde cette écriture.
 
 ## Les places, les paramètres et les intermédiaires
 
