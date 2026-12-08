@@ -71,6 +71,10 @@ python3 run_py_corpus.py        # rapport dans data/corpus_report.csv
 CARD_ROLL_COMPAT=rcpp python3 run_py_corpus.py   # mode parité RcppRoll
 ```
 
+Chaque passage réécrit `data/corpus_report.csv`, hors git, y compris un
+passage sur quelques fiches (`run_py_corpus.py QA VCN10`) : relancer sur
+tout le corpus pour retrouver le rapport entier.
+
 ### La référence R est GELÉE dans le dépôt (2026-08-05)
 
 `tests/data/R_corpus/` (206 fiches) et `R_out/` sont désormais versionnés.

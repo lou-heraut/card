@@ -313,6 +313,17 @@ La référence croisée est dans le dépôt depuis le 2026-08-05
   d'entrée à chaque exécution. Bonus, pas un manque : la garde de
   non-régression est `test_py_golden.py`, et elle tourne déjà.
 
+## Le jour de l'année, rangé par date du calendrier (2026-12-09)
+
+Le pas `yearday` de stase range chaque jour d'une année bissextile, du
+1er mars au 30 décembre, avec le lendemain des autres années, et écarte
+le 31 décembre, quand sa docstring dit écarter le 29 février. Lou
+préfère la date du calendrier, le 29 février écarté. Le message est
+dans `../../EXstat_project/stase/dev/messages/2026-12-08_card.md`, avec
+la mesure de l'effet sur un régime. C'est à stase de changer d'abord.
+Côté card, toutes les fiches `_yearday` et `BFM` changeront alors de
+sorties, en version majeure, et la parité R sera rompue sur ce point.
+
 ## Références externes : la bibliographie, et les notations officielles
 
 Deux choses distinctes, longtemps confondues ici, et elles n'ont pas le
@@ -330,7 +341,10 @@ net. Mesuré le 2026-12-08 : 35 fiches citent 9 textes, dans des styles
 qui ne s'accordent pas (capitales, guillemets français, DOI tantôt là,
 tantôt non), et Sankarasubramanian et al. y sont datés de 1991 dans 4
 fiches, pour 2001 (Water Resources Research 37, comme le dit la
-docstring d'`elasticity`). Chantier à part, après la relecture de la
+docstring d'`elasticity`). Une source reprise du paquet R peut aussi ne
+pas être la bonne : `BFM` citait Tallaksen et van Lanen (2004) pour une
+signature introduite par Horner (2020), corrigé le 2026-12-08. Chaque
+source se vérifie donc sur le texte qu'elle cite. Chantier à part, après la relecture de la
 nomenclature : le format, le linter, le catalogue, l'export SKOS.
 
 **La notation officielle du SCHAPI est alignée depuis le 2026-08-14**,

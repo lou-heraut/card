@@ -32,7 +32,8 @@ ne jamais recopier d'un fichier à l'autre, renvoyer.
   créer de fiche avant), `dev/topics.md` (classification à facettes),
   `dev/renaming.md` (noms R vers Python, et sorties modifiées
   volontairement), `dev/r-origin.md` (origine, validation croisée,
-  divergences assumées). La source d'Oberlin est dans `dev/references/`.
+  divergences assumées). Les sources lues sont dans `dev/references/`
+  (Oberlin, la thèse de Horner), les PDF hors git.
 - `dev/plans/` : les plans datés, chacun avec son état en tête. Deux
   portent seuls une matière de référence : `2026-08-11_site-skos.md`
   (l'audit des vocabulaires, référence du MODÈLE) et

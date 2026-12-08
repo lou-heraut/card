@@ -242,3 +242,36 @@ C'est un repère et non une règle définitive (Lou). Il tient tant
 qu'aucun besoin ne demande qu'une fiche parte d'une autre. Si un tel
 besoin vient, le peser contre ce que la dépendance entre fiches coûte à
 la traçabilité, et redire ici ce qui a été choisi.
+
+## Une variable sort d'une seule fiche (2026-12-08)
+
+Les fiches qui regroupaient des variables (`allLF`, `RA_all`…)
+existaient pour calculer une fois des étapes communes. Elles faisaient
+sortir des variables de deux fiches, et le corpus avait dérivé : deux
+libellés pour une variable, deux classements pour `RAs`, deux variables
+publiées comme des dates. Lou les a retirées le 2026-12-08
+(`dev/plans/2026-12-06_nomenclature.md`, point 12) : une variable a une
+fiche, donc une définition, un libellé et une version. Réunir des
+variables revient à la classification, et ne plus calculer deux fois
+les mêmes étapes revient au moteur (`ROADMAP.md`, "Ne rien calculer
+deux fois"). Le linter le garde (`_check_une_fiche_par_variable`,
+`src/card/schema.py`). Une fiche garde plusieurs sorties quand elles
+forment un seul objet (`FDC`), un éclatement (`QMA_month`), ou une
+variable et son test (`alpha-QA`).
+
+## Une durée sans événement vaut 0, une date reste une lacune (2026-12-08)
+
+Quand aucun jour d'une case ne passe le seuil, un nombre de jours ou la
+longueur d'une suite vaut 0 si la case a des données, et une lacune
+sinon. Une date n'existe pas et reste une lacune (Lou, 2026-12-08). Une
+année complète sans jour de 50 mm compte 0 jour : la rendre comme une
+lacune faisait porter moyennes et tendances sur les seules années qui ont
+un épisode. C'est la pratique des indices climatiques : climdex.pcic,
+qui calcule ceux de l'ETCCDI, et xclim rendent 0
+(`dev/plans/2026-12-08_nomenclature-application.md`, journal). Le
+seuil de lacunes de la fiche joue le rôle de leur masque. Toute
+fonction nouvelle qui compte des jours ou des épisodes suit la même
+règle. `deficit_volume` rend encore une lacune sans épisode, ce qui
+n'arrive dans aucune fiche aujourd'hui : un volume de déficit sans
+épisode vaut aussi 0, à corriger le jour où une fiche y arrive.
+
