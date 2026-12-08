@@ -234,9 +234,19 @@ y sont.
   **Lou, le 2026-12-08 : Horner est bien la référence, la fiche se
   reprend sur le fond.** Sa source devient Horner (2020), et sa
   description dit l'écart avec la signature de même nom de TOSSH
-  (`dev/decisions.md`, "La description guide le choix"). Lou donne le PDF
-  de la thèse (https://theses.hal.science/tel-02928272), dont la
-  définition se lit avant d'écrire, et relit le texte. Pour le nom, Lou
+  (`dev/decisions.md`, "La description guide le choix"). La thèse, que
+  Lou a déposée dans `dev/references/` (hors git, comme tout PDF), le
+  confirme le soir même. Elle définit le régime du débit de base comme la
+  moyenne inter-annuelle de chaque jour de l'année hydrologique, sans
+  lissage, 366e jour omis (section 4.3.1.2, p. 120-121), sur le débit de
+  base de Gustard et al. (1992) avec `d = 5` et `k = 0.9`, les réglages
+  de card. Elle pose `SBFR.mag = (QBFR.max − QBFR.min) / QBFR.max`
+  (section 4.3.2.2, équation 4.11, p. 122), sans citer d'auteur avant
+  elle : la signature est la sienne. Dans l'analyse de sensibilité de son
+  modèle, une valeur plus forte est liée presque seulement à une vidange
+  plus rapide des eaux souterraines (section 5.3.2.3, p. 170). Le
+  texte de la source et de la description est proposé à Lou, à relire en
+  une passe avant d'entrer dans la fiche (version mineure). Pour le nom, Lou
   hésite entre `BFmag-Wal`, la notation de la source, et `BFm-Wal`.
   Recommandé : `BFmag-Wal`. `BFm-Wal` ne se distingue du débit de base
   mensuel `BFM-Wal` que par la casse : à l'oral, et pour un fichier de
@@ -449,3 +459,11 @@ y sont.
 - 2026-12-08, Lou sur la période de retour d'au moins 2 ans : une
   impossibilité scientifique plus qu'une impossibilité de notation, mais
   la règle est générale et ne coûte rien. Elle reste.
+- 2026-12-08, en lisant la thèse de Horner : stase range un jour de
+  l'année par `dt.day_of_year` et écarte le jour 366, soit le
+  31 décembre des années bissextiles, quand sa docstring dit le
+  29 février. Message déposé dans
+  `../../EXstat_project/stase/dev/messages/2026-12-08_card.md`. Le
+  rapport complet de comparaison au R, relancé après la troisième
+  correction de B1, ne montre aucune régression : ses onze écarts sont
+  ceux des moyennes glissantes à fenêtre paire, déjà connus.
