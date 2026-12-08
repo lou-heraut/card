@@ -680,6 +680,20 @@ dit en tête, en gras, et renvoie à celle qui la remplace.
     courbe des débits classés (`CDC`), sans doute les caractéristiques
     d'étiage, et pas `QB`. La liste est présentée à Lou en une passe à
     l'application.
+  - Dans le YAML, `meta.global` vient juste sous `id`, avant `meta.en` et
+    `meta.fr` : la signature se lit d'abord (Lou, 2026-12-08). Aucun code
+    ne dépend de l'ordre des blocs, vérifié le même jour : le loader lit
+    `meta` par clé, et aucun script ne réécrit les fiches.
+- La version des fiches au renommage (Claude, 2026-12-08, laissé à son
+  jugement par Lou). Une fiche dont le nom d'une sortie change passe à
+  la version majeure, même à valeurs identiques : c'est le précédent de
+  `median-QJ` devenu `QJD`, de 1.1.1 à 2.0 (`dev/renaming.md`), et la
+  règle des versions de fiche, majeure quand les sorties changent. Une
+  fiche dont seuls l'entrée (`Q` devenu `QJ`) et les intermédiaires
+  changent de nom passe à la version mineure : son `method` change, ses
+  sorties non. Le paquet coupe une version le jour où le renommage est
+  livré, comme toute rupture de sorties (`CHANGELOG.md`, "Versions, en
+  cinq phrases").
 
 ## Proposé en autonomie le 2026-12-08, relu par Lou (points 1 à 13)
 
