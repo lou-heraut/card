@@ -80,7 +80,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/mean-flows/scalar/delta-QSA_season_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:16343d715b7fed52531da7fd8257ffbab5833f1f</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:dcbea12df9ee8544aa48cb8a5c5d3d7a86e94bef</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-QSA_season_H                                           4 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -150,7 +150,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/mean-flows/scalar/delta-QSA_season_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:16343d715b7fed52531da7fd8257ffbab5833f1f</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:dcbea12df9ee8544aa48cb8a5c5d3d7a86e94bef</pre>
 
 **Variables produced**
 

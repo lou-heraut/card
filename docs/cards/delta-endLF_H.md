@@ -75,7 +75,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.5   flow/low-flows/scalar/delta-endLF_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:95ed6995e69d00d71d42f81af318b23b736b1574</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:738280cffee9862e5deca914ae678870642e61be</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-endLF_H         Changement moyen de la fin des basses eaux entre  │
   │                                l'horizon cible et la période historique  │
@@ -140,7 +140,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.5   flow/low-flows/scalar/delta-endLF_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:95ed6995e69d00d71d42f81af318b23b736b1574</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:738280cffee9862e5deca914ae678870642e61be</pre>
 
 **Variables produced**
 

@@ -61,7 +61,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/low-flows/series/dtLF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:dc49b55ca6bce101e298762b784ac7bfff20b1d1</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:e68dba4be793f79eed95233e2604c866ebcf2bbe</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtLF                                             Durée des basses eaux  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -112,7 +112,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/low-flows/series/dtLF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:dc49b55ca6bce101e298762b784ac7bfff20b1d1</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:e68dba4be793f79eed95233e2604c866ebcf2bbe</pre>
 
 **Variables produced**
 

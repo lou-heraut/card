@@ -92,10 +92,27 @@ Rien ici ne change ce que calcule le paquet.
   débit de base devant une lacune
   (`dev/audits/2026-12-08_names-and-computations.md`), puis `vLF` qui
   devient un déficit (`ROADMAP.md`, "Deux libellés").
-- [ ] **B2. Le format, sans changer un nom.** `variable` passe dans
+- [x] **B2. Le format, sans changer un nom.** `variable` passe dans
   `meta.global`, `alt_variable` entre dans `meta.en` et `meta.fr`,
   `meta.global` vient sous `id`, la table de métadonnées porte une
   colonne `variable` (point 13 du plan de nomenclature).
+  Comment, arrêté le 2026-12-08 :
+  - un script de migration textuelle des 226 fiches, gardé dans
+    `scripts/nomenclature/`, qui retire `variable` de `meta.en` et
+    `meta.fr`, écrit `meta.global.variable` (la valeur anglaise
+    d'aujourd'hui) et remonte le bloc `global` en tête de `meta`. Les
+    noms français d'aujourd'hui ne sont pas recopiés (décidé) : aucune
+    `alt_variable` n'est écrite ici, les propositions viennent en B8
+  - le paquet : `extraction._meta_rows` (colonnes `variable`,
+    `alt_variable_en`, `alt_variable_fr`, la notation résolue valant le
+    nom en son absence), `schema` (le nom exigé dans `meta.global`, refusé
+    dans `meta.en` et `meta.fr`, et les règles d'`alt_variable`),
+    `method`, `management` (`list_cards` cherche dans `variable` et
+    `alt_variable_*`), `trend`, `render` ; puis `generate_catalog.py`,
+    `generate_skos.py` (`skos:altLabel`), `analyse_classification.py`, et
+    les tests qui lisent `variable_en`
+  - preuve : les empreintes ne bougent pas (les valeurs ne dépendent pas
+    des métadonnées), `make check` vert
 - [ ] **B3. Le renommage, par un script**, à valeurs identiques à travers
   la table : entrées, intermédiaires, sorties, identifiants et chemins
   des fiches, `method`, versions des fiches (majeure si une sortie change
@@ -270,3 +287,16 @@ le journal, avec ce qui l'a levé.
   pour ces fiches. Relevé en chemin, sans rapport avec B1 :
   `allLF_summer` s'écartait déjà du R sur `vLF_summer` (6,69 hm³) sans
   figurer au manifeste ; la fiche disparaît en B5.
+- 2026-12-08, B2. `scripts/nomenclature/migrate_format.py` a déplacé le
+  nom des 226 fiches, en vérifiant chacune (même contenu au déplacement
+  près). Le paquet, le linter, le catalogue, le thésaurus
+  (`skos:altLabel` depuis `alt_variable`) et les tests suivent. Le
+  linter refuse un nom dans un bloc de langue et une notation qui
+  referait un faux ami, avec un test chaque règle. Les empreintes n'ont
+  pas bougé. Aucune version de fiche ne monte ici : le changement de
+  format ne touche ni les sorties ni les phrases, et toutes les versions
+  montent en B3, sur la même branche, avant toute publication. Les
+  figures n'affichent plus le nom français entre parenthèses, faute
+  d'`alt_variable`, jusqu'à B8. Hors de card, `variable_en` est lu par
+  card-api (`src/card_api/main.py`) et par un test de card4r : à dire
+  dans leurs messages (B9).

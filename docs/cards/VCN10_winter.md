@@ -41,7 +41,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/low-flows/series/VCN10_winter.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:e48aa9b5f7f10c1dca3c2dd51ad065b43b0ca07a</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:d7d3bfe51c7121c182bf12d4c6dfc53af3c54716</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  VCN10_winter      Minimum hivernal de la moyenne sur 10 jours du débit  │
   │                                                              journalier  │
@@ -73,7 +73,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/low-flows/series/VCN10_winter.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:e48aa9b5f7f10c1dca3c2dd51ad065b43b0ca07a</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:d7d3bfe51c7121c182bf12d4c6dfc53af3c54716</pre>
 
 **Variables produced**
 

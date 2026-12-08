@@ -60,24 +60,24 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   temperature/mean-temperatures/scalar/mean-TSA_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:461a9ace1d2521f074a791d7e60ab730e081578d</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:561f332457a0b46b4cae4ae7e47075018abffb9f</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  mean-TSA_season                                              4 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ mean-TSA_DJF (moyenne-TSA_DJF)
+     ◇ mean-TSA_DJF
        Moyenne inter-annuelle des températures moyennes d'hiver
        Mois de décembre, janvier et février
 
-     ◇ mean-TSA_MAM (moyenne-TSA_MAM)
+     ◇ mean-TSA_MAM
        Moyenne inter-annuelle des températures moyennes de printemps
        Mois de mars, avril et mai
 
-     ◇ mean-TSA_JJA (moyenne-TSA_JJA)
+     ◇ mean-TSA_JJA
        Moyenne inter-annuelle des températures moyennes d'été
        Mois de juin, juillet et août
 
-     ◇ mean-TSA_SON (moyenne-TSA_SON)
+     ◇ mean-TSA_SON
        Moyenne inter-annuelle des températures moyennes d'automne
        Mois de septembre, octobre et novembre
 
@@ -110,7 +110,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   temperature/mean-temperatures/scalar/mean-TSA_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:461a9ace1d2521f074a791d7e60ab730e081578d</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:561f332457a0b46b4cae4ae7e47075018abffb9f</pre>
 
 **Variables produced**
 

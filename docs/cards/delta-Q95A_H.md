@@ -52,7 +52,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.3   flow/low-flows/scalar/delta-Q95A_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:e046a35220bb295db48972fd3b8df6e9679435e8</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:e2cf3bf6f977c4a63064acf97ecc98290513b02a</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-Q95A_H      Changement moyen du débit journalier dépassé 95 % du  │
   │                    temps de l'année entre l'horizon cible et la période  │
@@ -94,7 +94,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.3   flow/low-flows/scalar/delta-Q95A_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:e046a35220bb295db48972fd3b8df6e9679435e8</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:e2cf3bf6f977c4a63064acf97ecc98290513b02a</pre>
 
 **Variables produced**
 

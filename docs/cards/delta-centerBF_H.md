@@ -53,7 +53,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/baseflow/scalar/delta-centerBF_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:85622541f66fa9a6f68414786b80c7232f5b1040</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:f39736e3e623fbd2551ece20dbe0abb275b31e4f</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-centerBF_H      Changement moyen du centre des écoulements lents  │
   │                          entre l'horizon cible et la période historique  │
@@ -96,7 +96,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/baseflow/scalar/delta-centerBF_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:85622541f66fa9a6f68414786b80c7232f5b1040</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:f39736e3e623fbd2551ece20dbe0abb275b31e4f</pre>
 
 **Variables produced**
 

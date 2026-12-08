@@ -170,11 +170,20 @@ def _corpus_path(path):
 def _meta_rows(card) -> pd.DataFrame:
     en, fr, gl = card["meta"]["en"], card["meta"]["fr"], card["meta"]["global"]
 
-    variable_en = en.get("variable")
-    n = len(variable_en) if isinstance(variable_en, list) else 1
+    # Le nom s'écrit une fois, dans `meta.global`, neutre et non traduit ;
+    # chaque langue peut déclarer une notation d'affichage, qui vaut le
+    # nom en son absence (dev/nomenclature.md, "Le nom dans la fiche").
+    variable = gl.get("variable")
+    n = len(variable) if isinstance(variable, list) else 1
+    names = _as_list(variable, n)
 
     def field(d, key):
         return _as_list(d.get(key, ""), n)
+
+    def alt(d):
+        given = d.get("alt_variable")
+        given = _as_list(given, n) if given is not None else [None] * n
+        return [a if a not in (None, "") else v for a, v in zip(given, names)]
 
     palette = gl.get("palette")
     if isinstance(palette, list) and palette and isinstance(palette[0], list):
@@ -247,11 +256,12 @@ def _meta_rows(card) -> pd.DataFrame:
         # `mean-TMA_month`. Sans cette colonne, enchaîner `list_cards()`
         # puis `extract()` échoue, et le seul recours est de deviner le
         # nom depuis `script_path`. Le CSV de CARD-R portait déjà la
-        # colonne, où elle valait toujours `variable_en` faute de fiche
-        # multi-sorties ; elle a été perdue au portage comme une
+        # colonne, où elle valait toujours le nom de la variable faute de
+        # fiche multi-sorties ; elle a été perdue au portage comme une
         # redondance, et le fan-out l'a rendue nécessaire (dev/renaming.md).
         "card": [card.get("id") or Path(card["path"]).stem] * n,
-        "variable_en": _as_list(variable_en, n),
+        "variable": names,
+        "alt_variable_en": alt(en),
         "unit_en": field(en, "unit"),
         "name_en": field(en, "name"),
         "description_en": field(en, "description"),
@@ -264,7 +274,7 @@ def _meta_rows(card) -> pd.DataFrame:
         "season_en": cfield(en, "season"),
         "output_en": cfield(en, "output"),
         "purpose_en": cfield(en, "purpose"),
-        "variable_fr": _as_list(fr.get("variable"), n),
+        "alt_variable_fr": alt(fr),
         "unit_fr": field(fr, "unit"),
         "name_fr": field(fr, "name"),
         "description_fr": field(fr, "description"),
@@ -329,7 +339,7 @@ def _meta_frame(card, out_cols=None, keys=(), records=None, delim="_"):
                                        lang=lang, key=key)}
         df = _meta_rows({**card, "meta": meta})
         if key is not None:
-            for col in ("variable_en", "variable_fr"):
+            for col in ("variable", "alt_variable_en", "alt_variable_fr"):
                 df[col] = [f"{v}{delim}{key}" if isinstance(v, str) else v
                            for v in df[col]]
         df["suffix"] = key or ""
@@ -338,7 +348,7 @@ def _meta_frame(card, out_cols=None, keys=(), records=None, delim="_"):
     if out_cols is None:
         return frame_for(None)
 
-    base_vars = list(_meta_rows(card)["variable_en"])
+    base_vars = list(_meta_rows(card)["variable"])
     parts, kept = [], set()
 
     idx = [i for i, v in enumerate(base_vars) if v in out_cols]
@@ -591,7 +601,7 @@ def extract(data, cards=("QA", "QJXA"), path=None,
     --------
     >>> res = card.extract(data, cards=["QA", "VCN10"])
     >>> res["data"]["QA"].head(2)
-    >>> res["meta"][["card", "variable_en", "unit_en"]]
+    >>> res["meta"][["card", "variable", "unit_en"]]
     """
     if CARD_name is not None:
         cards = CARD_name

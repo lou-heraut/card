@@ -51,7 +51,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/mean-flows/scalar/delta-Q25A_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:b5e5491b89bcd60045c3104d2eb2816e70c63e84</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:36882e7039e43c019d66d101bfdf3b3dc0164132</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-Q25A_H         Changement moyen du troisième quartile annuel des  │
   │                  débits journaliers entre l'horizon cible et la période  │
@@ -93,7 +93,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/mean-flows/scalar/delta-Q25A_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:b5e5491b89bcd60045c3104d2eb2816e70c63e84</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:36882e7039e43c019d66d101bfdf3b3dc0164132</pre>
 
 **Variables produced**
 

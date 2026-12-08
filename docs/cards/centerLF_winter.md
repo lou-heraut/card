@@ -62,7 +62,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/low-flows/series/centerLF_winter.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:cade2ce2c0942d17cd85514049938f5821f9e575</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:28b82685d09225bc25764b52d2f0d9fbe4e6f017</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  centerLF_winter                      Centre des basses eaux hivernales  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -114,7 +114,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/low-flows/series/centerLF_winter.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:cade2ce2c0942d17cd85514049938f5821f9e575</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:28b82685d09225bc25764b52d2f0d9fbe4e6f017</pre>
 
 **Variables produced**
 

@@ -51,7 +51,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/high-flows/scalar/delta-QJXA-10_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:415487a515a29072bb342ed2a34543caba7c8abf</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:8de5d44054949a9624d7c51baa4665df5ed6e162</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-QJXA-10_H       Changement du débit journalier maximal annuel de  │
   │                    période de retour 10 ans entre l'horizon cible et la  │
@@ -92,7 +92,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/high-flows/scalar/delta-QJXA-10_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:415487a515a29072bb342ed2a34543caba7c8abf</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:8de5d44054949a9624d7c51baa4665df5ed6e162</pre>
 
 **Variables produced**
 

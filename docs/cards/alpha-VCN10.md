@@ -59,7 +59,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/scalar/alpha-VCN10.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:ed3525a9f7f4d3641b4094e0384087cd612b863b</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:719c3aaa10d1ffc4491a7d6c758867cdd4b99f0f</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  alpha-VCN10                                                  2 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -109,7 +109,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/scalar/alpha-VCN10.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:ed3525a9f7f4d3641b4094e0384087cd612b863b</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:719c3aaa10d1ffc4491a7d6c758867cdd4b99f0f</pre>
 
 **Variables produced**
 

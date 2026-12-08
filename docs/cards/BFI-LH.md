@@ -42,7 +42,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/baseflow/scalar/BFI-LH.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:eb4745d629bb3fddb5cf39ca37cb45db777d564d</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:568f4313fee79be49acac8374d468f276ca7071e</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  BFI-LH                       Indice de débit de base (Lyne et Hollick)  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -74,7 +74,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/baseflow/scalar/BFI-LH.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:eb4745d629bb3fddb5cf39ca37cb45db777d564d</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:568f4313fee79be49acac8374d468f276ca7071e</pre>
 
 **Variables produced**
 

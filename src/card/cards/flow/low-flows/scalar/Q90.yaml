@@ -4,8 +4,14 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-04-30"
 
 meta:
-  en:
+  global:
     variable: Q90
+    input_vars: Q
+    preferred_sampling_period: "01-01"
+    is_date: false
+    relative: true
+
+  en:
     unit: "m^{3}.s^{-1}"
     name: Daily flow exceeded 90 % of the time (whole record)
     description: "Flow with an exceedance probability of 90 % (10th percentile)"
@@ -21,7 +27,6 @@ meta:
       output: scalar
 
   fr:
-    variable: Q90
     unit: "m^{3}.s^{-1}"
     name: Débit journalier dépassé 90 % du temps (chronique entière)
     description: "Débit avec une probabilité de dépassement de 90 % (centile 10 %)"
@@ -35,12 +40,6 @@ meta:
       statistic: quantile
       season: chronique
       output: scalaire
-
-  global:
-    input_vars: Q
-    preferred_sampling_period: "01-01"
-    is_date: false
-    relative: true
 
 process:
   P1:

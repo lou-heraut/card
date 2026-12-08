@@ -4,8 +4,13 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-07-21"
 
 meta:
-  en:
+  global:
     variable: delta-BFI-LH
+    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
+    is_date: false
+    relative: false
+
+  en:
     unit: without unit
     name: "Average change of the baseflow index between the {suffix.name} horizon and historical period (Lyne and Hollick)"
     description: >-
@@ -28,7 +33,6 @@ meta:
       output: scalar
 
   fr:
-    variable: delta-BFI-LH
     unit: sans unité
     name: "Changement moyen de l'indice de débit de base entre l'horizon {suffix.name} et la période historique (Lyne et Hollick)"
     description: >-
@@ -49,11 +53,6 @@ meta:
       statistic: écart
       season: chronique
       output: scalaire
-
-  global:
-    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
-    is_date: false
-    relative: false
 
 process:
   P1:

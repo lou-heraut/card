@@ -53,7 +53,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/high-flows/scalar/alpha-QJXA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:d5b9f938eb4c362c657f5df6c938c744dc58358b</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:a6bd2e71ea4bcb1f927829f506474fbfb7ca3b35</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  alpha-QJXA                                                   2 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -96,7 +96,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/high-flows/scalar/alpha-QJXA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:d5b9f938eb4c362c657f5df6c938c744dc58358b</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:a6bd2e71ea4bcb1f927829f506474fbfb7ca3b35</pre>
 
 **Variables produced**
 

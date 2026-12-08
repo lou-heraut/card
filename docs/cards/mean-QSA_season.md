@@ -60,24 +60,24 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/mean-flows/scalar/mean-QSA_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:429b125180e763bdf7aa32161b034b7b3b5a02fe</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:279c2421bd091862974ff343e2bfdfae1f455672</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  mean-QSA_season                                              4 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ mean-QSA_DJF (moyenne-QSA_DJF)
+     ◇ mean-QSA_DJF
        Moyenne inter-annuelle des débits moyens journaliers d'hiver
        Mois de décembre, janvier et février
 
-     ◇ mean-QSA_MAM (moyenne-QSA_MAM)
+     ◇ mean-QSA_MAM
        Moyenne inter-annuelle des débits moyens journaliers de printemps
        Mois de mars, avril et mai
 
-     ◇ mean-QSA_JJA (moyenne-QSA_JJA)
+     ◇ mean-QSA_JJA
        Moyenne inter-annuelle des débits moyens journaliers d'été
        Mois de juin, juillet et août
 
-     ◇ mean-QSA_SON (moyenne-QSA_SON)
+     ◇ mean-QSA_SON
        Moyenne inter-annuelle des débits moyens journaliers d'automne
        Mois de septembre, octobre et novembre
 
@@ -110,7 +110,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/mean-flows/scalar/mean-QSA_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:429b125180e763bdf7aa32161b034b7b3b5a02fe</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:279c2421bd091862974ff343e2bfdfae1f455672</pre>
 
 **Variables produced**
 

@@ -88,7 +88,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   precipitation/model-performance/scalar/CRS_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:5d533c9113afab11612ac4ede5c1283141eac1db</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:6c7b45628bc50f75a7f148834838d5e6570800d4</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  CRS_season                                                   4 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -168,7 +168,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   precipitation/model-performance/scalar/CRS_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:5d533c9113afab11612ac4ede5c1283141eac1db</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:6c7b45628bc50f75a7f148834838d5e6570800d4</pre>
 
 **Variables produced**
 

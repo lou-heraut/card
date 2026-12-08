@@ -56,7 +56,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/low-flows/scalar/delta-QMNA_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:392ebcd0d411a788835001a4f7b36c5298ef1220</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:e61fa671555b3cabdca9b3ec8c461baf4d1fb516</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-QMNA_H    Changement moyen du minimum annuel des débits mensuels  │
   │                          entre l'horizon cible et la période historique  │
@@ -102,7 +102,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/low-flows/scalar/delta-QMNA_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:392ebcd0d411a788835001a4f7b36c5298ef1220</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:e61fa671555b3cabdca9b3ec8c461baf4d1fb516</pre>
 
 **Variables produced**
 

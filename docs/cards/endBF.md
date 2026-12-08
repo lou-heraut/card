@@ -39,7 +39,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/baseflow/series/endBF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:d2f960d0501d42c90a94453afc7cecb224d88a94</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:1aff7b2b7aad4c23da6dddaf57bc0103bd66baa0</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  endBF                                        Fin des écoulements lents  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -68,7 +68,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/baseflow/series/endBF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:d2f960d0501d42c90a94453afc7cecb224d88a94</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:1aff7b2b7aad4c23da6dddaf57bc0103bd66baa0</pre>
 
 **Variables produced**
 

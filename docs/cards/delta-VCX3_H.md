@@ -56,7 +56,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/high-flows/scalar/delta-VCX3_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:eaf3b5be6ea5a0eb7c0b872f60bc51407fb55496</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:48a30862bd5b3e0dab7f3c8ad30747e299aed9f0</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-VCX3_H   Changement moyen du maximum annuel de la moyenne mobile  │
   │                      sur 3 jours des débits journaliers entre l'horizon  │
@@ -102,7 +102,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/high-flows/scalar/delta-VCX3_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:eaf3b5be6ea5a0eb7c0b872f60bc51407fb55496</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:48a30862bd5b3e0dab7f3c8ad30747e299aed9f0</pre>
 
 **Variables produced**
 

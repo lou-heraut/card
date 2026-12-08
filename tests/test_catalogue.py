@@ -76,7 +76,7 @@ def test_une_entree_par_variable_et_une_seule():
     from card.management import list_cards
 
     page, n_entrees = gc.render_site()
-    assert n_entrees == list_cards()["variable_en"].nunique()
+    assert n_entrees == list_cards()["variable"].nunique()
     assert page.count('<details class="cat-row"') == n_entrees
 
 

@@ -143,33 +143,33 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v4.0   flow/low-flows/scalar/delta-allLF_winter_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:27378f07d8414e4216b25b7380f7e3e0f61e6a1f</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:ed962219e9323e225ce15d886c79cc15077a9a68</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-allLF_winter_H                                         5 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ delta-startLF_winter (delta-debutBE_hiver)
+     ◇ delta-startLF_winter
        Changement moyen du début des basses eaux hivernales entre l'horizon
        cible et la période historique
        En hiver, date de la première valeur de débits moyens sur 10 jours sous
        le seuil fixé au maximum des VCN10 (mois de novembre à avril)
           unité ─ jour
 
-     ◇ delta-centerLF_winter (delta-centreBE_hiver)
+     ◇ delta-centerLF_winter
        Changement moyen du centre des basses eaux hivernales entre l'horizon
        cible et la période historique
        En hiver, date de la valeur minimale des débits moyens sur 10 jours
        sous le seuil fixé au maximum des VCN10 (mois de novembre à avril)
           unité ─ jour
 
-     ◇ delta-endLF_winter (delta-finBE_hiver)
+     ◇ delta-endLF_winter
        Changement moyen de la fin des basses eaux hivernales entre l'horizon
        cible et la période historique
        En hiver, date de la dernière valeur de débits moyens sur 10 jours sous
        le seuil fixé au maximum des VCN10 (mois de novembre à avril)
           unité ─ jour
 
-     ◇ delta-dtLF_winter (delta-dtBE_hiver)
+     ◇ delta-dtLF_winter
        Changement moyen de la durée des basses eaux hivernales entre l'horizon
        cible et la période historique
        En hiver, durée de la plus longue séquence continue avec des débits
@@ -177,7 +177,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
        novembre à avril)
           unité ─ jour
 
-     ◇ delta-vLF_winter (delta-vBE_hiver)
+     ◇ delta-vLF_winter
        Changement moyen du volume de déficit des basses eaux hivernales entre
        l'horizon cible et la période historique
        En hiver, somme des écarts entre la moyenne sur 10 jours et le maximum
@@ -276,7 +276,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v4.0   flow/low-flows/scalar/delta-allLF_winter_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:27378f07d8414e4216b25b7380f7e3e0f61e6a1f</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:ed962219e9323e225ce15d886c79cc15077a9a68</pre>
 
 **Variables produced**
 

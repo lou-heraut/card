@@ -35,7 +35,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v3.0   flow/model-performance/scalar/STD_ratio.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:2a6ac53aec6f847b8c814bfe06af14dd97692b50</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:416800cb95bb255d3b4a4a60f44e36ebddffbe33</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  STD_ratio                      Rapport des écarts-types simulé/observé  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -60,7 +60,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v3.0   flow/model-performance/scalar/STD_ratio.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:2a6ac53aec6f847b8c814bfe06af14dd97692b50</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:416800cb95bb255d3b4a4a60f44e36ebddffbe33</pre>
 
 **Variables produced**
 

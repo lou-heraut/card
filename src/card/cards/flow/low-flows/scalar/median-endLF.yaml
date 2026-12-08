@@ -4,8 +4,16 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-07-18"
 
 meta:
-  en:
+  global:
     variable: median-endLF
+    input_vars: Q
+    preferred_sampling_period: "01-01"
+    is_date: true
+    relative: false
+    palette: ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec",
+              "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
+
+  en:
     unit: yearday
     name: Inter-annual median of the end of low flows
     description: Median of the dates of the last 10-day mean flow value below the threshold set at the maximum of VCN10
@@ -30,7 +38,6 @@ meta:
       output: scalar
 
   fr:
-    variable: mediane-finBE
     unit: "jour de l'année"
     name: Médiane inter-annuelle de la fin des basses eaux
     description: Médiane des dates de la dernière valeur de débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10
@@ -53,14 +60,6 @@ meta:
       statistic: médiane
       season: annuelle
       output: scalaire
-
-  global:
-    input_vars: Q
-    preferred_sampling_period: "01-01"
-    is_date: true
-    relative: false
-    palette: ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec",
-              "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
 
 process:
   P1:

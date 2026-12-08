@@ -42,7 +42,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/baseflow/scalar/BFI-Wal.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:09676c5346276258419ce22dcf2dd3c266a7ba8c</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:7eb73feed96ed39a63e4c8d0da8fe6af80f68952</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  BFI-Wal                          Indice de débit de base (Wallingford)  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -74,7 +74,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/baseflow/scalar/BFI-Wal.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:09676c5346276258419ce22dcf2dd3c266a7ba8c</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:7eb73feed96ed39a63e4c8d0da8fe6af80f68952</pre>
 
 **Variables produced**
 

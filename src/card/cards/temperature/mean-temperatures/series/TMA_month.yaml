@@ -4,7 +4,7 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-04-26"
 
 meta:
-  en:
+  global:
     variable:
       - TMA_jan
       - TMA_feb
@@ -18,6 +18,13 @@ meta:
       - TMA_oct
       - TMA_nov
       - TMA_dec
+    input_vars: T
+    is_date: false
+    relative: false
+    palette: ["#053061", "#2166AC", "#4393C3", "#92C5DE", "#D1E5F0",
+              "#FDDBC7", "#F4A582", "#D6604D", "#B2182B", "#67001F"]
+
+  en:
     unit: "°C"
     name:
       - Average daily temperatures for each January
@@ -81,19 +88,6 @@ meta:
       output: series
 
   fr:
-    variable:
-      - TMA_janv
-      - TMA_fevr
-      - TMA_mars
-      - TMA_avril
-      - TMA_mai
-      - TMA_juin
-      - TMA_juil
-      - TMA_aout
-      - TMA_sept
-      - TMA_oct
-      - TMA_nov
-      - TMA_dec
     unit: "°C"
     name:
       - Moyenne des températures journalières de chaque janvier
@@ -155,13 +149,6 @@ meta:
         - moyenne
       season: par mois
       output: série
-
-  global:
-    input_vars: T
-    is_date: false
-    relative: false
-    palette: ["#053061", "#2166AC", "#4393C3", "#92C5DE", "#D1E5F0",
-              "#FDDBC7", "#F4A582", "#D6604D", "#B2182B", "#67001F"]
 
 process:
   P1:

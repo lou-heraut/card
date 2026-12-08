@@ -4,8 +4,17 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-07-21"
 
 meta:
-  en:
+  global:
     variable: delta-BFI-Wal
+    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
+    source: >-
+      TALLAKSEN, L. et H. VAN LANEN, éd. (2004). Hydrological drought. Processes
+      and estimation methods for streamflow and groundwater. Developments in water
+      science 48. Netherlands : Elsevier. ISBN : 9780444516886.
+    is_date: false
+    relative: false
+
+  en:
     unit: without unit
     name: "Average change of the baseflow index between the {suffix.name} horizon and historical period (Wallingford)"
     description: >-
@@ -28,7 +37,6 @@ meta:
       output: scalar
 
   fr:
-    variable: delta-BFI-Wal
     unit: sans unité
     name: "Changement moyen de l'indice de débit de base entre l'horizon {suffix.name} et la période historique (Wallingford)"
     description: >-
@@ -49,15 +57,6 @@ meta:
       statistic: écart
       season: chronique
       output: scalaire
-
-  global:
-    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
-    source: >-
-      TALLAKSEN, L. et H. VAN LANEN, éd. (2004). Hydrological drought. Processes
-      and estimation methods for streamflow and groundwater. Developments in water
-      science 48. Netherlands : Elsevier. ISBN : 9780444516886.
-    is_date: false
-    relative: false
 
 process:
   P1:

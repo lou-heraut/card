@@ -51,7 +51,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.3   flow/low-flows/scalar/QMNA-5.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:cf7945b0290b6540274e8f330bb6da215c30a091</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:853be683b055150eb8f2dbd8a526242242f3c6c0</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  QMNA-5   Minimum annuel des débits mensuels de période de retour 5 ans  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -91,7 +91,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.3   flow/low-flows/scalar/QMNA-5.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:cf7945b0290b6540274e8f330bb6da215c30a091</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:853be683b055150eb8f2dbd8a526242242f3c6c0</pre>
 
 **Variables produced**
 

@@ -140,14 +140,20 @@ def _is_full_year_window(start, end):
         _dt.date(2001, 1, 1), _dt.date(2001, 12, 31))
 
 
-def _check_meta_lists(meta_lang, prefix, issues):
-    variable = meta_lang.get("variable")
+def _check_meta_lists(meta_lang, variable, prefix, issues):
+    """Les champs d'une langue s'alignent sur les noms de `meta.global`."""
+    if "variable" in meta_lang:
+        issues.append(f"{prefix}.variable : le nom s'écrit une fois, dans "
+                      "meta.global.variable ; une langue déclare sa notation "
+                      "d'affichage, alt_variable")
     if variable is None:
-        issues.append(f"{prefix}: champ 'variable' manquant")
         return
+    _check_alt_variable(meta_lang.get("alt_variable"), variable, prefix,
+                        issues)
     if isinstance(variable, list):
         n = len(variable)
-        for field in ("name", "description", "method", "sampling_period"):
+        for field in ("alt_variable", "name", "description", "method",
+                      "sampling_period"):
             v = meta_lang.get(field)
             if isinstance(v, list) and not (
                     v and isinstance(v[0], str) and len(v) == 2
@@ -165,13 +171,31 @@ def _check_meta_lists(meta_lang, prefix, issues):
     # l'horizon calculé, après leur passage à une sortie unique
     # (2026-07-22). Un choix entre plusieurs libellés se fait par
     # placeholder {suffix.X}, pas par liste.
-    for field in ("name", "description", "method"):
+    for field in ("alt_variable", "name", "description", "method"):
         v = meta_lang.get(field)
         if isinstance(v, list):
             issues.append(
                 f"{prefix}.{field}: liste de {len(v)} éléments pour une "
                 f"variable unique ; seul le premier serait publié"
             )
+
+
+def _check_alt_variable(alt, variable, prefix, issues):
+    """Une notation d'affichage dit quelque chose de plus que le nom.
+
+    Égale au nom de sa propre variable, elle ne dirait rien
+    (dev/nomenclature.md, "Le nom dans la fiche"). Égale au nom d'une
+    AUTRE variable, elle referait le faux ami `QJ` : c'est un contrôle du
+    corpus entier, `_check_alt_variable_corpus`.
+    """
+    if alt is None:
+        return
+    names = variable if isinstance(variable, list) else [variable]
+    alts = alt if isinstance(alt, list) else [alt] * len(names)
+    for name, a in zip(names, alts):
+        if a is not None and str(a) == str(name):
+            issues.append(f"{prefix}.alt_variable : '{a}' est le nom même de "
+                          "la variable, la notation ne dit rien de plus")
 
 
 # Ce que chaque unité du corpus autorise comme expression relative.
@@ -231,7 +255,7 @@ def _check_relative(card, path, prefix, issues):
     vu de la raison.
     """
     en = (card.get("meta") or {}).get("en") or {}
-    variable = en.get("variable")
+    variable = ((card.get("meta") or {}).get("global") or {}).get("variable")
     variables = variable if isinstance(variable, list) else [variable]
     n = len(variables)
     gl = (card.get("meta") or {}).get("global") or {}
@@ -359,8 +383,7 @@ def _check_global_lists(card, prefix, issues):
     des dates, alors que ce sont une durée et un volume. Rien ne
     rougissait : chaque fiche était par ailleurs valide.
     """
-    en = (card.get("meta") or {}).get("en") or {}
-    variable = en.get("variable")
+    variable = ((card.get("meta") or {}).get("global") or {}).get("variable")
     n = len(variable) if isinstance(variable, list) else 1
     gl = (card.get("meta") or {}).get("global") or {}
     for champ in ("is_date", "relative", "is_experimental", "palette", "source"):
@@ -388,7 +411,7 @@ def _check_is_date(card, path, prefix, issues):
     commande aussi sa palette.
     """
     en = (card.get("meta") or {}).get("en") or {}
-    variable = en.get("variable")
+    variable = ((card.get("meta") or {}).get("global") or {}).get("variable")
     variables = variable if isinstance(variable, list) else [variable]
     n = len(variables)
     aspect = (en.get("classification") or {}).get("aspect")
@@ -979,18 +1002,16 @@ def validate_card(path) -> list[str]:
         )
     _check_version(card, issues)
 
+    variable = card["meta"]["global"].get("variable")
+    if variable is None:
+        issues.append("meta.global : champ 'variable' manquant")
     for lang in ("en", "fr"):
-        _check_meta_lists(card["meta"][lang], f"meta.{lang}", issues)
+        _check_meta_lists(card["meta"][lang], variable, f"meta.{lang}",
+                          issues)
     _check_global_lists(card, "meta.global", issues)
     _check_is_date(card, path, "meta.global", issues)
     _check_relative(card, path, "meta.global", issues)
     _check_lacunes_ecrites(card, path, issues)
-
-    var_en = card["meta"]["en"].get("variable")
-    var_fr = card["meta"]["fr"].get("variable")
-    if isinstance(var_en, list) != isinstance(var_fr, list) or (
-            isinstance(var_en, list) and len(var_en) != len(var_fr or [])):
-        issues.append("meta: variable en/fr de formes différentes")
 
     for proc in card["processes"]:
         _check_process(proc, issues)
@@ -1083,7 +1104,7 @@ def _libelles_par_variable(root):
         if not isinstance(card, dict):
             continue
         meta = card.get("meta") or {}
-        reference = (meta.get("en") or {}).get("variable")
+        reference = (meta.get("global") or {}).get("variable")
         n = len(reference) if isinstance(reference, list) else 1
 
         def ieme(v, i):
@@ -1095,11 +1116,10 @@ def _libelles_par_variable(root):
 
         for lang in ("en", "fr"):
             bloc = meta.get(lang) or {}
-            variables = bloc.get("variable")
-            if variables is None:
+            if reference is None:
                 continue
-            if not isinstance(variables, list):
-                variables = [variables]
+            variables = reference if isinstance(reference, list) \
+                else [reference]
             classification = bloc.get("classification") or {}
             for i, var in enumerate(variables):
                 for champ in _PARTAGES_LANG:
@@ -1156,6 +1176,36 @@ def _check_libelles_partages(root, report):
                 )
 
 
+def _check_alt_variable_corpus(root, report):
+    """Une notation d'affichage n'est jamais le nom d'une autre variable.
+
+    `QJ` affiché pour le régime moyen reconstruirait le faux ami que la
+    nomenclature défait (dev/nomenclature.md, "Le nom dans la fiche").
+    """
+    cards = []
+    for p in sorted(root.rglob("*.yaml")):
+        try:
+            card = yaml.safe_load(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if isinstance(card, dict):
+            cards.append((p.stem, card.get("meta") or {}))
+    names = set()
+    for _, meta in cards:
+        v = (meta.get("global") or {}).get("variable")
+        names |= {str(x) for x in (v if isinstance(v, list) else [v]) if x}
+    for stem, meta in cards:
+        own = (meta.get("global") or {}).get("variable")
+        own = {str(x) for x in (own if isinstance(own, list) else [own])}
+        for lang in ("en", "fr"):
+            alt = (meta.get(lang) or {}).get("alt_variable")
+            for a in (alt if isinstance(alt, list) else [alt]):
+                if a is not None and str(a) in names - own:
+                    report.setdefault(stem, []).append(
+                        f"meta.{lang}.alt_variable : '{a}' est le nom d'une "
+                        "autre variable du corpus")
+
+
 def lint_cards(CARD_path=None) -> dict:
     """Valide toutes les fiches d'une arborescence.
     Retourne {nom_de_fiche: [issues]} pour les fiches en défaut."""
@@ -1166,6 +1216,7 @@ def lint_cards(CARD_path=None) -> dict:
         if issues:
             report[p.stem] = issues
     _check_libelles_partages(root, report)
+    _check_alt_variable_corpus(root, report)
     return report
 
 

@@ -4,8 +4,20 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-12-08"
 
 meta:
-  en:
+  global:
     variable: [median-startLF, median-centerLF, median-endLF, median-dtLF, median-vLF]
+    input_vars: Q
+    preferred_sampling_period: "01-01"
+    is_date: [true, true, true, false, false]
+    relative: [false, false, false, false, true]
+    palette:
+      - ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec", "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
+      - ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec", "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
+      - ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec", "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
+      - ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5", "#F6E8C3", "#DFC27D", "#BF812D", "#8C510A", "#543005"]
+      - ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5", "#F6E8C3", "#DFC27D", "#BF812D", "#8C510A", "#543005"]
+
+  en:
     unit: [yearday, yearday, yearday, day, "hm^{3}"]
     name:
       - Inter-annual median of the start of low flows
@@ -48,7 +60,6 @@ meta:
       output: scalar
 
   fr:
-    variable: [mediane-debutBE, mediane-centreBE, mediane-finBE, mediane-dtBE, mediane-vBE]
     unit: ["jour de l'année", "jour de l'année", "jour de l'année", jour, "hm^{3}"]
     name:
       - Médiane inter-annuelle du début des basses eaux
@@ -94,18 +105,6 @@ meta:
       statistic: [médiane, médiane, médiane, médiane, médiane]
       season: annuelle
       output: scalaire
-
-  global:
-    input_vars: Q
-    preferred_sampling_period: "01-01"
-    is_date: [true, true, true, false, false]
-    relative: [false, false, false, false, true]
-    palette:
-      - ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec", "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
-      - ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec", "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
-      - ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec", "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
-      - ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5", "#F6E8C3", "#DFC27D", "#BF812D", "#8C510A", "#543005"]
-      - ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5", "#F6E8C3", "#DFC27D", "#BF812D", "#8C510A", "#543005"]
 
 process:
   P1:

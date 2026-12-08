@@ -61,7 +61,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/low-flows/series/startLF_winter.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:bce6f8caf0f9128f4f2087f66afea75cd549bc20</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:afd77840385868ec7f1ea97d35a02ec9b66f401b</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  startLF_winter                        Début des basses eaux hivernales  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -112,7 +112,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/low-flows/series/startLF_winter.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:bce6f8caf0f9128f4f2087f66afea75cd549bc20</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:afd77840385868ec7f1ea97d35a02ec9b66f401b</pre>
 
 **Variables produced**
 

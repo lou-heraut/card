@@ -50,7 +50,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v3.0   flow/low-flows/scalar/delta-QNA_winter_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f97db0439d4f86ce91ddba1c0fa091b939b94e5f</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:a66862a3fb9813dbbfc2d6d249edfbfa4cf892ed</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-QNA_winter_H       Changement moyen du minimum hivernal du débit  │
   │                          journalier entre l'horizon cible et la période  │
@@ -90,7 +90,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v3.0   flow/low-flows/scalar/delta-QNA_winter_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f97db0439d4f86ce91ddba1c0fa091b939b94e5f</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:a66862a3fb9813dbbfc2d6d249edfbfa4cf892ed</pre>
 
 **Variables produced**
 

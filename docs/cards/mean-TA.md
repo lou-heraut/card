@@ -41,7 +41,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   temperature/mean-temperatures/scalar/mean-TA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:66769e374884980a8c24ac90ce349c3a00b831ee</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:6fb49b7bfa94b0152fd4296f0bac7f933595ed7c</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  mean-TA      Moyenne inter-annuelle de la température moyenne annuelle  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -72,7 +72,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   temperature/mean-temperatures/scalar/mean-TA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:66769e374884980a8c24ac90ce349c3a00b831ee</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:6fb49b7bfa94b0152fd4296f0bac7f933595ed7c</pre>
 
 **Variables produced**
 

@@ -4,8 +4,20 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-12-08"
 
 meta:
-  en:
+  global:
     variable: delta-centerBF
+    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
+    source: >-
+      TALLAKSEN, L. et H. VAN LANEN, éd. (2004). Hydrological drought. Processes
+      and estimation methods for streamflow and groundwater. Developments in water
+      science 48. Netherlands : Elsevier. ISBN : 9780444516886.
+    preferred_sampling_period: "09-01"
+    is_date: true
+    relative: false
+    palette: ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec",
+              "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
+
+  en:
     unit: day
     name: "Average change of the center of low flows between the {suffix.name} horizon and historical period"
     description: >-
@@ -27,7 +39,6 @@ meta:
       output: scalar
 
   fr:
-    variable: delta-centreQB
     unit: jour
     name: "Changement moyen du centre des écoulements lents entre l'horizon {suffix.name} et la période historique"
     description: >-
@@ -47,18 +58,6 @@ meta:
       statistic: écart
       season: annuelle
       output: scalaire
-
-  global:
-    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
-    source: >-
-      TALLAKSEN, L. et H. VAN LANEN, éd. (2004). Hydrological drought. Processes
-      and estimation methods for streamflow and groundwater. Developments in water
-      science 48. Netherlands : Elsevier. ISBN : 9780444516886.
-    preferred_sampling_period: "09-01"
-    is_date: true
-    relative: false
-    palette: ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec",
-              "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
 
 process:
   P1:

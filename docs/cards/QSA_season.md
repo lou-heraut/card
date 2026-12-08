@@ -48,7 +48,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/mean-flows/series/QSA_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:7a4abefd9fefd8ec3517dd50fd2b97893da7c289</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:e32b8493b0ea670612ff9a2ffaa1f0fefd215853</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  QSA_season                                                   4 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -86,7 +86,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/mean-flows/series/QSA_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:7a4abefd9fefd8ec3517dd50fd2b97893da7c289</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:e32b8493b0ea670612ff9a2ffaa1f0fefd215853</pre>
 
 **Variables produced**
 

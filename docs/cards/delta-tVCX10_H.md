@@ -56,7 +56,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/high-flows/scalar/delta-tVCX10_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:e499fd6a93365b86737b4aff45c98a187d803dac</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:c9729e072851e12d2a775724000089de6376aaf1</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-tVCX10_H     Changement moyen de la date du maximum annuel de la  │
   │                          moyenne sur 10 jours du débit journalier entre  │
@@ -102,7 +102,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/high-flows/scalar/delta-tVCX10_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:e499fd6a93365b86737b4aff45c98a187d803dac</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:c9729e072851e12d2a775724000089de6376aaf1</pre>
 
 **Variables produced**
 

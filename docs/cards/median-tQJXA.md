@@ -43,7 +43,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/high-flows/scalar/median-tQJXA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:833c237a36ff089f306db466f929c866587eebf4</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:dbce58482bc1ad3fc386ed8fb62ccdb05045ee0e</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  median-tQJXA      Médiane inter-annuelle des dates du débit journalier  │
   │                                                          maximal annuel  │
@@ -76,7 +76,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/high-flows/scalar/median-tQJXA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:833c237a36ff089f306db466f929c866587eebf4</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:dbce58482bc1ad3fc386ed8fb62ccdb05045ee0e</pre>
 
 **Variables produced**
 

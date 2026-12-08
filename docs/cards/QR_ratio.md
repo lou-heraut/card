@@ -36,7 +36,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/climate-sensitivity/scalar/QR_ratio.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:56ef1880488c2a748757c32c1bd2d0edf29792f9</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:3285b92d49450e3cd69b81f40bc97ac13f33116b</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  QR_ratio                   Rapport des cumuls débit sur précipitations  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -62,7 +62,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/climate-sensitivity/scalar/QR_ratio.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:56ef1880488c2a748757c32c1bd2d0edf29792f9</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:3285b92d49450e3cd69b81f40bc97ac13f33116b</pre>
 
 **Variables produced**
 

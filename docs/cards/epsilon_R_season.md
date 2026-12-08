@@ -66,7 +66,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/climate-sensitivity/scalar/epsilon_R_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:571ac3702c0b243b197e3f78842b44a0db79f430</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:4f0135ff156681e66532c6043f529285e4565a81</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  epsilon_R_season                                             4 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -122,7 +122,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/climate-sensitivity/scalar/epsilon_R_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:571ac3702c0b243b197e3f78842b44a0db79f430</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:4f0135ff156681e66532c6043f529285e4565a81</pre>
 
 **Variables produced**
 

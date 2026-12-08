@@ -4,8 +4,13 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-04-26"
 
 meta:
-  en:
+  global:
     variable: STD_ratio
+    input_vars: "Q_obs, Q_sim"
+    is_date: false
+    relative: false
+
+  en:
     unit: without unit
     name: Ratio of simulated to observed standard deviations
     description: >-
@@ -23,7 +28,6 @@ meta:
       purpose: model performance
 
   fr:
-    variable: STD_ratio
     unit: sans unité
     name: Rapport des écarts-types simulé/observé
     description: >-
@@ -39,11 +43,6 @@ meta:
       season: chronique
       output: scalaire
       purpose: performance de modèle
-
-  global:
-    input_vars: "Q_obs, Q_sim"
-    is_date: false
-    relative: false
 
 process:
   P1:

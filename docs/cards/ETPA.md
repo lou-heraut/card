@@ -35,7 +35,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1.1   evapotranspiration/evaporative-demand/series/ETPA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:b1336d286c80c8d34c8a2d3713370cb6994cd3c3</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:561afa97e21792edb750f6bbe87628c33ccfe8e3</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  ETPA                  Cumul annuel de l'évapotranspiration potentielle  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -60,7 +60,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1.1   evapotranspiration/evaporative-demand/series/ETPA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:b1336d286c80c8d34c8a2d3713370cb6994cd3c3</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:561afa97e21792edb750f6bbe87628c33ccfe8e3</pre>
 
 **Variables produced**
 

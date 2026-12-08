@@ -4,8 +4,15 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-04-26"
 
 meta:
-  en:
+  global:
     variable: [RSA_DJF, RSA_MAM, RSA_JJA, RSA_SON]
+    input_vars: R
+    is_date: false
+    relative: false
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
     unit: mm
     name:
       - Cumulative daily precipitation of each winter
@@ -37,7 +44,6 @@ meta:
       output: series
 
   fr:
-    variable: [RSA_DJF, RSA_MAM, RSA_JJA, RSA_SON]
     unit: mm
     name:
       - Cumul des précipitations journalières de chaque hiver
@@ -67,13 +73,6 @@ meta:
       statistic: [somme, somme, somme, somme]
       season: par saison
       output: série
-
-  global:
-    input_vars: R
-    is_date: false
-    relative: false
-    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
-              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
 
 process:
   P1:

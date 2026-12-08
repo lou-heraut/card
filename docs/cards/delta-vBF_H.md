@@ -55,7 +55,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/baseflow/scalar/delta-vBF_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:63346752e602f1401f35cbaf6973f14bb43d1345</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:f0a5cef9d8f96e945e04e962d8b77293598ff9dc</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-vBF_H   Changement moyen du volume annuel généré par le débit de  │
   │                     base entre l'horizon cible et la période historique  │
@@ -99,7 +99,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/baseflow/scalar/delta-vBF_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:63346752e602f1401f35cbaf6973f14bb43d1345</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:f0a5cef9d8f96e945e04e962d8b77293598ff9dc</pre>
 
 **Variables produced**
 

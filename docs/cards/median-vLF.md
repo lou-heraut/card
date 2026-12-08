@@ -68,7 +68,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/scalar/median-vLF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:1c8269c30481361c13b509b20dda198fb8e5a556</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:599c7f40771658cd87b15cfc6cc6fa20687df79c</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  median-vLF    Médiane inter-annuelle des volumes de déficit des basses  │
   │                                                                    eaux  │
@@ -127,7 +127,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/scalar/median-vLF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:1c8269c30481361c13b509b20dda198fb8e5a556</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:599c7f40771658cd87b15cfc6cc6fa20687df79c</pre>
 
 **Variables produced**
 

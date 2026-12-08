@@ -162,7 +162,7 @@ def known_names(card):
         for entree in p["func"]:
             noms.add(entree["name"])
             noms |= set(_entrees(entree))
-    variable = card["meta"]["en"].get("variable")
+    variable = card["meta"]["global"].get("variable")
     noms |= set(variable if isinstance(variable, list) else [variable])
     return {n for n in noms if n}
 

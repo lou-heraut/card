@@ -34,7 +34,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/model-performance/scalar/NSElog.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:dcea7a241d92b61c38e5aad56d887f6a3d695053</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:c05a5c150a132356db951a5c567d4238dc18a150</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  NSElog    Coefficient d'efficience de Nash-Sutcliffe du logarithme des  │
   │                                                                 données  │
@@ -59,7 +59,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/model-performance/scalar/NSElog.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:dcea7a241d92b61c38e5aad56d887f6a3d695053</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:c05a5c150a132356db951a5c567d4238dc18a150</pre>
 
 **Variables produced**
 

@@ -4,7 +4,7 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-07-18"
 
 meta:
-  en:
+  global:
     variable:
       - ETPMA_jan
       - ETPMA_feb
@@ -18,6 +18,13 @@ meta:
       - ETPMA_oct
       - ETPMA_nov
       - ETPMA_dec
+    input_vars: ETP
+    is_date: false
+    relative: false
+    palette: ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5",
+              "#F6E8C3", "#DFC27D", "#BF812D", "#8C510A", "#543005"]
+
+  en:
     unit: mm
     name:
       - Cumulative potential evapotranspiration for each January
@@ -69,19 +76,6 @@ meta:
       output: series
 
   fr:
-    variable:
-      - ETPMA_janv
-      - ETPMA_fevr
-      - ETPMA_mars
-      - ETPMA_avril
-      - ETPMA_mai
-      - ETPMA_juin
-      - ETPMA_juil
-      - ETPMA_aout
-      - ETPMA_sept
-      - ETPMA_oct
-      - ETPMA_nov
-      - ETPMA_dec
     unit: mm
     name:
       - Cumul de l'évapotranspiration potentielle de chaque janvier
@@ -143,13 +137,6 @@ meta:
         - somme
       season: par mois
       output: série
-
-  global:
-    input_vars: ETP
-    is_date: false
-    relative: false
-    palette: ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5",
-              "#F6E8C3", "#DFC27D", "#BF812D", "#8C510A", "#543005"]
 
 process:
   P1:

@@ -150,44 +150,44 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/mean-flows/scalar/delta-QMA_month_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:8441275c1a3a9c4e31bb8f909ce2865061b7a866</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:89bd1b65c2a86392fd7ef646d21c2105648ea57f</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-QMA_month_H                                           12 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ delta-QMA_jan (delta-QMA_janv)
+     ◇ delta-QMA_jan
        Changement moyen de la moyenne des débits journaliers de chaque janvier
        entre l'horizon cible et la période historique
 
-     ◇ delta-QMA_feb (delta-QMA_fevr)
+     ◇ delta-QMA_feb
        Changement moyen de la moyenne des débits journaliers de chaque février
        entre l'horizon cible et la période historique
 
-     ◇ delta-QMA_mar (delta-QMA_mars)
+     ◇ delta-QMA_mar
        Changement moyen de la moyenne des débits journaliers de chaque mars
        entre l'horizon cible et la période historique
 
-     ◇ delta-QMA_apr (delta-QMA_avril)
+     ◇ delta-QMA_apr
        Changement moyen de la moyenne des débits journaliers de chaque avril
        entre l'horizon cible et la période historique
 
-     ◇ delta-QMA_may (delta-QMA_mai)
+     ◇ delta-QMA_may
        Changement moyen de la moyenne des débits journaliers de chaque mai
        entre l'horizon cible et la période historique
 
-     ◇ delta-QMA_jun (delta-QMA_juin)
+     ◇ delta-QMA_jun
        Changement moyen de la moyenne des débits journaliers de chaque juin
        entre l'horizon cible et la période historique
 
-     ◇ delta-QMA_jul (delta-QMA_juil)
+     ◇ delta-QMA_jul
        Changement moyen de la moyenne des débits journaliers de chaque juillet
        entre l'horizon cible et la période historique
 
-     ◇ delta-QMA_aug (delta-QMA_aout)
+     ◇ delta-QMA_aug
        Changement moyen de la moyenne des débits journaliers de chaque août
        entre l'horizon cible et la période historique
 
-     ◇ delta-QMA_sep (delta-QMA_sept)
+     ◇ delta-QMA_sep
        Changement moyen de la moyenne des débits journaliers de chaque
        septembre entre l'horizon cible et la période historique
 
@@ -290,7 +290,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/mean-flows/scalar/delta-QMA_month_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:8441275c1a3a9c4e31bb8f909ce2865061b7a866</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:89bd1b65c2a86392fd7ef646d21c2105648ea57f</pre>
 
 **Variables produced**
 

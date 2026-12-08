@@ -98,45 +98,45 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   precipitation/mean-precipitation/scalar/mean-RMA_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:cc29d57b5319e51f71ff51f7f6dfcf54b6e9da01</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:9229638450df4add344227969d2365c1baf070ae</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  mean-RMA_month                                              12 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ mean-RMA_jan (moyenne-RMA_janv)
+     ◇ mean-RMA_jan
        Moyenne inter-annuelle des précipitations totales de janvier
 
-     ◇ mean-RMA_feb (moyenne-RMA_fevr)
+     ◇ mean-RMA_feb
        Moyenne inter-annuelle des précipitations totales de février
 
-     ◇ mean-RMA_mar (moyenne-RMA_mars)
+     ◇ mean-RMA_mar
        Moyenne inter-annuelle des précipitations totales de mars
 
-     ◇ mean-RMA_apr (moyenne-RMA_avril)
+     ◇ mean-RMA_apr
        Moyenne inter-annuelle des précipitations totales d'avril
 
-     ◇ mean-RMA_may (moyenne-RMA_mai)
+     ◇ mean-RMA_may
        Moyenne inter-annuelle des précipitations totales de mai
 
-     ◇ mean-RMA_jun (moyenne-RMA_juin)
+     ◇ mean-RMA_jun
        Moyenne inter-annuelle des précipitations totales de juin
 
-     ◇ mean-RMA_jul (moyenne-RMA_juil)
+     ◇ mean-RMA_jul
        Moyenne inter-annuelle des précipitations totales de juillet
 
-     ◇ mean-RMA_aug (moyenne-RMA_aout)
+     ◇ mean-RMA_aug
        Moyenne inter-annuelle des précipitations totales d'août
 
-     ◇ mean-RMA_sep (moyenne-RMA_sept)
+     ◇ mean-RMA_sep
        Moyenne inter-annuelle des précipitations totales de septembre
 
-     ◇ mean-RMA_oct (moyenne-RMA_oct)
+     ◇ mean-RMA_oct
        Moyenne inter-annuelle des précipitations totales d'octobre
 
-     ◇ mean-RMA_nov (moyenne-RMA_nov)
+     ◇ mean-RMA_nov
        Moyenne inter-annuelle des précipitations totales de novembre
 
-     ◇ mean-RMA_dec (moyenne-RMA_dec)
+     ◇ mean-RMA_dec
        Moyenne inter-annuelle des précipitations totales de décembre
 
       phénomène ─ précipitations moyennes
@@ -186,7 +186,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   precipitation/mean-precipitation/scalar/mean-RMA_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:cc29d57b5319e51f71ff51f7f6dfcf54b6e9da01</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:9229638450df4add344227969d2365c1baf070ae</pre>
 
 **Variables produced**
 

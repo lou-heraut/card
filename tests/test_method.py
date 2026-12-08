@@ -26,12 +26,12 @@ IDS = [p.stem for p in CARDS]
 def test_les_colonnes_du_dernier_process_sont_les_sorties(chemin):
     """La liste calculée doit être celle que la fiche déclare, ordre compris.
 
-    C'est le pivot de tout le dispositif : `meta.en.variable` est écrit à
+    C'est le pivot de tout le dispositif : `meta.global.variable` est écrit à
     la main, `output_columns` est déduit du `process`. Les deux disent la
     même chose ou l'un des deux ment.
     """
     c = load_card(chemin)
-    declare = c["meta"]["en"].get("variable")
+    declare = c["meta"]["global"].get("variable")
     declare = declare if isinstance(declare, list) else [declare]
     assert M.output_columns(c) == declare
 
@@ -77,17 +77,17 @@ def test_la_regle_de_chaine_rougit_sur_une_reference_pendante(tmp_path):
             'id: ' + p.stem + '\nversion: "1.0"\nauthors: ["t"]\n'
             'date: "2026-08-03"\n'
             "meta:\n"
-            "  en:\n    variable: a\n    unit: m\n    name: A\n"
+            "  en:\n    unit: m\n    name: A\n"
             "    method:\n      P1:\n        X: no temporal aggregation - "
             f"{phrase_p1}\n"
             "      P2:\n        a: annual aggregation - maximum of X\n"
             "    classification: {domain: flow, season: annual, output: series}\n"
-            "  fr:\n    variable: a\n    unit: m\n    name: A\n"
+            "  fr:\n    unit: m\n    name: A\n"
             "    method:\n      P1:\n        X: aucune agrégation temporelle - "
             f"{phrase_p1}\n"
             "      P2:\n        a: agrégation annuelle - maximum de X\n"
             "    classification: {domain: débit, season: annuelle, output: série}\n"
-            "  global:\n    input_vars: Q\n"
+            "  global:\n    variable: a\n    input_vars: Q\n"
             "process:\n"
             "  P1:\n    func:\n      X: [nanmean, \"Q\"]\n    time_step: none\n"
             "  P2:\n    func:\n      a: [nanmax, \"X\"]\n",
@@ -115,13 +115,13 @@ def test_la_moitie_gauche_est_confrontee_au_process(tmp_path):
             'id: ' + p.stem + '\nversion: "1.0"\nauthors: ["t"]\n'
             'date: "2026-08-03"\n'
             "meta:\n"
-            "  en:\n    variable: a\n    unit: m\n    name: A\n"
+            "  en:\n    unit: m\n    name: A\n"
             f"    method:\n      P1:\n        a: {gauche} - mean\n"
             "    classification: {domain: flow, season: annual, output: series}\n"
-            "  fr:\n    variable: a\n    unit: m\n    name: A\n"
+            "  fr:\n    unit: m\n    name: A\n"
             "    method:\n      P1:\n        a: agrégation annuelle - moyenne\n"
             "    classification: {domain: débit, season: annuelle, output: série}\n"
-            "  global:\n    input_vars: Q\n"
+            "  global:\n    variable: a\n    input_vars: Q\n"
             "process:\n  P1:\n    func:\n      a: [nanmean, \"Q\"]\n",
             encoding="utf-8")
         return validate_card(p)
@@ -143,17 +143,17 @@ def test_un_process_qui_n_agrege_pas_le_dit(tmp_path):
     p.write_text(
         'id: sansagreg\nversion: "1.0"\nauthors: ["t"]\ndate: "2026-08-03"\n'
         "meta:\n"
-        "  en:\n    variable: r\n    unit: m\n    name: R\n"
+        "  en:\n    unit: m\n    name: R\n"
         "    method:\n      P1:\n        a: annual aggregation - sum of Q\n"
         "        b: annual aggregation - sum of R\n"
         "      P2:\n        r: no temporal aggregation - ratio of a to b\n"
         "    classification: {domain: flow, season: annual, output: series}\n"
-        "  fr:\n    variable: r\n    unit: m\n    name: R\n"
+        "  fr:\n    unit: m\n    name: R\n"
         "    method:\n      P1:\n        a: agrégation annuelle - somme de Q\n"
         "        b: agrégation annuelle - somme de R\n"
         "      P2:\n        r: aucune agrégation temporelle - rapport de a sur b\n"
         "    classification: {domain: débit, season: annuelle, output: série}\n"
-        "  global:\n    input_vars: \"Q, R\"\n"
+        "  global:\n    variable: r\n    input_vars: \"Q, R\"\n"
         "process:\n"
         "  P1:\n    func:\n      a: [nansum, \"Q\"]\n      b: [nansum, \"R\"]\n"
         "  P2:\n    func:\n      r: [ratio, \"a\", \"b\"]\n",
@@ -168,15 +168,15 @@ def _ecrire(tmp_path, method_en, method_fr):
     p.write_text(
         'id: essai\nversion: "1.0"\nauthors: ["t"]\ndate: "2026-08-03"\n'
         "meta:\n"
-        "  en:\n    variable: [a, b]\n    unit: [m, m]\n"
+        "  en:\n    unit: [m, m]\n"
         "    name: [A, B]\n"
         f"    method:\n{method_en}"
         "    classification: {domain: flow, season: annual, output: series}\n"
-        "  fr:\n    variable: [a, b]\n    unit: [m, m]\n"
+        "  fr:\n    unit: [m, m]\n"
         "    name: [A, B]\n"
         f"    method:\n{method_fr}"
         "    classification: {domain: débit, season: annuelle, output: série}\n"
-        "  global:\n    input_vars: Q\n"
+        "  global:\n    variable: [a, b]\n    input_vars: Q\n"
         "process:\n"
         "  P1:\n    func:\n      X: [nanmean, \"Q\"]\n    time_step: none\n"
         "  P2:\n    func:\n      a: [nanmax, \"X\"]\n      b: [nanmin, \"X\"]\n",

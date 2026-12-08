@@ -35,7 +35,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/high-flows/series/tQJXA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:899c828968ff7f68c5a39a3610b3ece50951921c</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:8d04ef6000da5db2546d33903d3914725b4ab255</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  tQJXA                          Date du débit journalier maximal annuel  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -60,7 +60,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/high-flows/series/tQJXA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:899c828968ff7f68c5a39a3610b3ece50951921c</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:8d04ef6000da5db2546d33903d3914725b4ab255</pre>
 
 **Variables produced**
 

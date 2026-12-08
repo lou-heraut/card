@@ -98,45 +98,45 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   temperature/mean-temperatures/scalar/mean-TMA_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:044cf27aef228c8d2e9643fbc07d576cbf6e9fbe</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:ba078d1b320318ccbc65dc89201190fc2699ad76</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  mean-TMA_month                                              12 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ mean-TMA_jan (moyenne-TMA_janv)
+     ◇ mean-TMA_jan
        Moyenne inter-annuelle des températures moyennes de janvier
 
-     ◇ mean-TMA_feb (moyenne-TMA_fevr)
+     ◇ mean-TMA_feb
        Moyenne inter-annuelle des températures moyennes de février
 
-     ◇ mean-TMA_mar (moyenne-TMA_mars)
+     ◇ mean-TMA_mar
        Moyenne inter-annuelle des températures moyennes de mars
 
-     ◇ mean-TMA_apr (moyenne-TMA_avril)
+     ◇ mean-TMA_apr
        Moyenne inter-annuelle des températures moyennes d'avril
 
-     ◇ mean-TMA_may (moyenne-TMA_mai)
+     ◇ mean-TMA_may
        Moyenne inter-annuelle des températures moyennes de mai
 
-     ◇ mean-TMA_jun (moyenne-TMA_juin)
+     ◇ mean-TMA_jun
        Moyenne inter-annuelle des températures moyennes de juin
 
-     ◇ mean-TMA_jul (moyenne-TMA_juil)
+     ◇ mean-TMA_jul
        Moyenne inter-annuelle des températures moyennes de juillet
 
-     ◇ mean-TMA_aug (moyenne-TMA_aout)
+     ◇ mean-TMA_aug
        Moyenne inter-annuelle des températures moyennes d'août
 
-     ◇ mean-TMA_sep (moyenne-TMA_sept)
+     ◇ mean-TMA_sep
        Moyenne inter-annuelle des températures moyennes de septembre
 
-     ◇ mean-TMA_oct (moyenne-TMA_oct)
+     ◇ mean-TMA_oct
        Moyenne inter-annuelle des températures moyennes d'octobre
 
-     ◇ mean-TMA_nov (moyenne-TMA_nov)
+     ◇ mean-TMA_nov
        Moyenne inter-annuelle des températures moyennes de novembre
 
-     ◇ mean-TMA_dec (moyenne-TMA_dec)
+     ◇ mean-TMA_dec
        Moyenne inter-annuelle des températures moyennes de décembre
 
       phénomène ─ températures moyennes
@@ -186,7 +186,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   temperature/mean-temperatures/scalar/mean-TMA_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:044cf27aef228c8d2e9643fbc07d576cbf6e9fbe</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:ba078d1b320318ccbc65dc89201190fc2699ad76</pre>
 
 **Variables produced**
 

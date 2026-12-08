@@ -43,7 +43,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.3   flow/high-flows/scalar/QJXA-10.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f0a70abfca019af68bf5d7e3c3689ebdb4b16406</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:52137c52cd8047154601fb7c8ca9209d2270781d</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  QJXA-10    Débit journalier maximal annuel de période de retour 10 ans  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -76,7 +76,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.3   flow/high-flows/scalar/QJXA-10.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f0a70abfca019af68bf5d7e3c3689ebdb4b16406</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:52137c52cd8047154601fb7c8ca9209d2270781d</pre>
 
 **Variables produced**
 

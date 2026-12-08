@@ -49,7 +49,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/climate-sensitivity/scalar/RAT_ET0.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:4b2cfe98c96ddda8e6afbb2ac70b6c84836161b5</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:6615470373155002d2894e15174c336d6653d02b</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  RAT_ET0     Test de robustesse à une variation d'évapotranspiration de  │
   │                                                               référence  │
@@ -88,7 +88,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/climate-sensitivity/scalar/RAT_ET0.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:4b2cfe98c96ddda8e6afbb2ac70b6c84836161b5</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:6615470373155002d2894e15174c336d6653d02b</pre>
 
 **Variables produced**
 

@@ -47,7 +47,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/high-flows/series/fQ10A.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:db95a813e83802a746dba51de525fa0926e4a75f</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:77b25b808a11783e55f28385bc1f7b5dfe5b3e1e</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  fQ10A                         Fréquence annuelle de dépassement du Q10  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -84,7 +84,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/high-flows/series/fQ10A.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:db95a813e83802a746dba51de525fa0926e4a75f</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:77b25b808a11783e55f28385bc1f7b5dfe5b3e1e</pre>
 
 **Variables produced**
 

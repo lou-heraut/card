@@ -100,10 +100,10 @@ Silence would have been the worrying answer.
 Alongside the values, `res["meta"]` holds one row per variable produced:
 
 ```python
-res["meta"][["variable_en", "unit_en", "name_en", "output_en", "version"]]
-# variable_en      unit_en                                      name_en output_en version
-#          QA m^{3}.s^{-1}                  Annual mean daily discharge    series     1.0
-#       VCN10 m^{3}.s^{-1} Annual minimum of 10-day mean daily discharge    series     1.1
+res["meta"][["variable", "unit_en", "name_en", "output_en", "version"]]
+# variable      unit_en                                      name_en output_en version
+#       QA m^{3}.s^{-1}                  Annual mean daily discharge    series     1.0
+#    VCN10 m^{3}.s^{-1} Annual minimum of 10-day mean daily discharge    series     1.1
 ```
 
 That table is the point of the collection: the numbers never travel
@@ -265,9 +265,9 @@ them, and say so.
 **definition** that produced it and the **software** that ran:
 
 ```python
-res["meta"][["variable_en", "version", "swhid", "card_commit", "stase_commit"]]
-# variable_en version               swhid card_commit stase_commit
-#          QA     1.0 swh:1:cnt:e1197d4d…           …            …
+res["meta"][["variable", "version", "swhid", "card_commit", "stase_commit"]]
+# variable version               swhid card_commit stase_commit
+#       QA     1.0 swh:1:cnt:ce627ec6e…           …            …
 ```
 
 `version` is that of the card, which changes as soon as its outputs

@@ -37,7 +37,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/mean-flows/curve/QJ.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:96ddffbb0d485b45659f2f1fabbf221bf65b5772</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:191382b13f1d907e71f028556317258ce3539749</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  QJ             Régime journalier inter-annuel sur la chronique entière  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -64,7 +64,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/mean-flows/curve/QJ.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:96ddffbb0d485b45659f2f1fabbf221bf65b5772</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:191382b13f1d907e71f028556317258ce3539749</pre>
 
 **Variables produced**
 

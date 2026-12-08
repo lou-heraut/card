@@ -41,7 +41,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   precipitation/heavy-rain/series/RCXA5.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f156ccaf05436ff5fa40e03cd8ace2212f1c3a29</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:68783746282dcaac7c1ccab787afeb2c39fe3f76</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  RCXA5           Maximum annuel du cumul sur 5 jours des précipitations  │
   │                                                            journalières  │
@@ -73,7 +73,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   precipitation/heavy-rain/series/RCXA5.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f156ccaf05436ff5fa40e03cd8ace2212f1c3a29</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:68783746282dcaac7c1ccab787afeb2c39fe3f76</pre>
 
 **Variables produced**
 

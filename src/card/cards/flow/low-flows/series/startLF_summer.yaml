@@ -4,8 +4,16 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-07-15"
 
 meta:
-  en:
+  global:
     variable: startLF_summer
+    input_vars: Q
+    preferred_sampling_period: "01-01"
+    is_date: true
+    relative: false
+    palette: ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec",
+              "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
+
+  en:
     unit: yearday
     name: Start of summer low flows
     description: "In summer, date of the first 10-day mean flow value below the threshold set at the maximum of VCN10 (May to November)"
@@ -28,7 +36,6 @@ meta:
       output: series
 
   fr:
-    variable: debutBE_été
     unit: "jour de l'année"
     name: Début des basses eaux estivales
     description: "En été, date de la première valeur de débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10 (mois de mai à novembre)"
@@ -49,14 +56,6 @@ meta:
       statistic: dépassement de seuil
       season: estivale
       output: série
-
-  global:
-    input_vars: Q
-    preferred_sampling_period: "01-01"
-    is_date: true
-    relative: false
-    palette: ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec",
-              "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
 
 process:
   P1:

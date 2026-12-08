@@ -48,7 +48,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/baseflow/scalar/BFM.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:20cf8811bf948cddcf3b4bad0725e20243d54bde</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:85c2c7cc2b8ebab3528e0042ddca98ad832fe894</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  BFM                                         Magnitude du débit de base  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -86,7 +86,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/baseflow/scalar/BFM.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:20cf8811bf948cddcf3b4bad0725e20243d54bde</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:85c2c7cc2b8ebab3528e0042ddca98ad832fe894</pre>
 
 **Variables produced**
 

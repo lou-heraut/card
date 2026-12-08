@@ -4,8 +4,15 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-04-26"
 
 meta:
-  en:
+  global:
     variable: [mean-TSA_DJF, mean-TSA_MAM, mean-TSA_JJA, mean-TSA_SON]
+    input_vars: T
+    is_date: false
+    relative: false
+    palette: ["#053061", "#2166AC", "#4393C3", "#92C5DE", "#D1E5F0",
+              "#FDDBC7", "#F4A582", "#D6604D", "#B2182B", "#67001F"]
+
+  en:
     unit: "°C"
     name:
       - "Inter-annual mean of winter mean temperatures (months of December, January and February)"
@@ -42,7 +49,6 @@ meta:
       output: scalar
 
   fr:
-    variable: [moyenne-TSA_DJF, moyenne-TSA_MAM, moyenne-TSA_JJA, moyenne-TSA_SON]
     unit: "°C"
     name:
       - Moyenne inter-annuelle des températures moyennes d'hiver
@@ -77,13 +83,6 @@ meta:
       statistic: [moyenne, moyenne, moyenne, moyenne]
       season: par saison
       output: scalaire
-
-  global:
-    input_vars: T
-    is_date: false
-    relative: false
-    palette: ["#053061", "#2166AC", "#4393C3", "#92C5DE", "#D1E5F0",
-              "#FDDBC7", "#F4A582", "#D6604D", "#B2182B", "#67001F"]
 
 process:
   P1:

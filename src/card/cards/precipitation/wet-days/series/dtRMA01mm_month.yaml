@@ -4,7 +4,7 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-04-26"
 
 meta:
-  en:
+  global:
     variable:
       - dtRMA01mm_jan
       - dtRMA01mm_feb
@@ -18,6 +18,13 @@ meta:
       - dtRMA01mm_oct
       - dtRMA01mm_nov
       - dtRMA01mm_dec
+    input_vars: R
+    is_date: false
+    relative: false
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
     unit: day
     name:
       - Number of rainy days of each January
@@ -93,19 +100,6 @@ meta:
       output: series
 
   fr:
-    variable:
-      - dtRMA01mm_janv
-      - dtRMA01mm_fevr
-      - dtRMA01mm_mars
-      - dtRMA01mm_avril
-      - dtRMA01mm_mai
-      - dtRMA01mm_juin
-      - dtRMA01mm_juil
-      - dtRMA01mm_aout
-      - dtRMA01mm_sept
-      - dtRMA01mm_oct
-      - dtRMA01mm_nov
-      - dtRMA01mm_dec
     unit: jour
     name:
       - Nombre de jours pluvieux de chaque janvier
@@ -179,13 +173,6 @@ meta:
         - dépassement de seuil
       season: par mois
       output: série
-
-  global:
-    input_vars: R
-    is_date: false
-    relative: false
-    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
-              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
 
 process:
   P1:

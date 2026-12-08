@@ -39,7 +39,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/baseflow/series/centerBF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:4537e44c188b2e8ce14cb9a39c7b5b2cdba8203f</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:1b4f27f7a189da926fa35df60fa6d254e5363870</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  centerBF                                  Centre des écoulements lents  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -68,7 +68,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/baseflow/series/centerBF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:4537e44c188b2e8ce14cb9a39c7b5b2cdba8203f</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:1b4f27f7a189da926fa35df60fa6d254e5363870</pre>
 
 **Variables produced**
 

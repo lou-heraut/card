@@ -20,12 +20,12 @@ def test_what_is_listed_can_be_extracted():
     tout ce qui est listé ressort. Sans calcul, `metadata_only` suffit.
     """
     meta = list_cards()
-    assert (meta["card"] != meta["variable_en"]).any(), (
+    assert (meta["card"] != meta["variable"]).any(), (
         "sans fiche multi-sorties, la colonne ne prouve rien")
 
     sortie = extract(None, cards=sorted(meta["card"].unique()),
                      metadata_only=True)["meta"]
-    assert set(sortie["variable_en"]) >= set(meta["variable_en"])
+    assert set(sortie["variable"]) >= set(meta["variable"])
 
 
 def test_list_all_covers_corpus():
@@ -34,7 +34,7 @@ def test_list_all_covers_corpus():
     # une ligne par variable ; les fiches _H collapsées exposent leur
     # variable de base (l'horizon est devenu un suffixe), d'où ~482
     assert len(meta) >= 470
-    assert not meta.variable_en.isna().any()
+    assert not meta.variable.isna().any()
 
 
 def test_management_copies_without_numbering_by_default(tmp_path):

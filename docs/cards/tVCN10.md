@@ -41,7 +41,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/low-flows/series/tVCN10.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:bc6035182ce7038e603eb1378d1bc1041be58641</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:a340331e0b342223cba3576719675085905f87c1</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  tVCN10           Date du minimum annuel des débits moyens sur 10 jours  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -72,7 +72,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/low-flows/series/tVCN10.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:bc6035182ce7038e603eb1378d1bc1041be58641</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:a340331e0b342223cba3576719675085905f87c1</pre>
 
 **Variables produced**
 

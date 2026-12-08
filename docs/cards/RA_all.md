@@ -48,7 +48,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   precipitation/mean-precipitation/series/RA_all.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:2df25743a4ba39aff31d9bfca76999e66405369c</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:a807d7ed2211e94d4da5270050a9855013f6a1b9</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  RA_all                                                       3 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -86,7 +86,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   precipitation/mean-precipitation/series/RA_all.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:2df25743a4ba39aff31d9bfca76999e66405369c</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:a807d7ed2211e94d4da5270050a9855013f6a1b9</pre>
 
 **Variables produced**
 

@@ -76,7 +76,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.6   flow/low-flows/scalar/delta-centerLF_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:89663aca0f3ae21f4edcead058b2b1bfa7aad426</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:0d4e1965a30a171f59f1865cdd494af987c9d86e</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-centerLF_H      Changement moyen du centre des basses eaux entre  │
   │                                l'horizon cible et la période historique  │
@@ -142,7 +142,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.6   flow/low-flows/scalar/delta-centerLF_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:89663aca0f3ae21f4edcead058b2b1bfa7aad426</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:0d4e1965a30a171f59f1865cdd494af987c9d86e</pre>
 
 **Variables produced**
 

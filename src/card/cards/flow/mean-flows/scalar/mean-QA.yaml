@@ -4,8 +4,16 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-07-18"
 
 meta:
-  en:
+  global:
     variable: mean-QA
+    input_vars: Q
+    preferred_sampling_period: "09-01"
+    is_date: false
+    relative: true
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
     unit: "m^{3}.s^{-1}"
     name: Inter-annual mean of the annual mean daily flow
     description: ""
@@ -24,7 +32,6 @@ meta:
       output: scalar
 
   fr:
-    variable: moyenne-QA
     unit: "m^{3}.s^{-1}"
     name: Moyenne inter-annuelle du débit moyen annuel
     description: ""
@@ -41,14 +48,6 @@ meta:
       statistic: moyenne
       season: annuelle
       output: scalaire
-
-  global:
-    input_vars: Q
-    preferred_sampling_period: "09-01"
-    is_date: false
-    relative: true
-    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
-              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
 
 process:
   P1:

@@ -61,7 +61,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/low-flows/series/startLF_summer.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:62e68a408245eece6134ea9ba9d40338e956702a</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:c89bde4aa4eff5b95b7c40dc512814a455fcf794</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  startLF_summer                         Début des basses eaux estivales  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -112,7 +112,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/low-flows/series/startLF_summer.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:62e68a408245eece6134ea9ba9d40338e956702a</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:c89bde4aa4eff5b95b7c40dc512814a455fcf794</pre>
 
 **Variables produced**
 

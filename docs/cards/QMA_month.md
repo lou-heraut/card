@@ -68,36 +68,36 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/mean-flows/series/QMA_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:12859c9e0bb9417db8645687d7489db36f1e8ff0</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:5ad41b1571439b901190a50c31d4bd1cfcc38e13</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  QMA_month                                                   12 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ QMA_jan (QMA_janv)
+     ◇ QMA_jan
        Moyenne des débits journaliers de chaque janvier
 
-     ◇ QMA_feb (QMA_fevr)
+     ◇ QMA_feb
        Moyenne des débits journaliers de chaque février
 
-     ◇ QMA_mar (QMA_mars)
+     ◇ QMA_mar
        Moyenne des débits journaliers de chaque mars
 
-     ◇ QMA_apr (QMA_avril)
+     ◇ QMA_apr
        Moyenne des débits journaliers de chaque avril
 
-     ◇ QMA_may (QMA_mai)
+     ◇ QMA_may
        Moyenne des débits journaliers de chaque mai
 
-     ◇ QMA_jun (QMA_juin)
+     ◇ QMA_jun
        Moyenne des débits journaliers de chaque juin
 
-     ◇ QMA_jul (QMA_juil)
+     ◇ QMA_jul
        Moyenne des débits journaliers de chaque juillet
 
-     ◇ QMA_aug (QMA_aout)
+     ◇ QMA_aug
        Moyenne des débits journaliers de chaque août
 
-     ◇ QMA_sep (QMA_sept)
+     ◇ QMA_sep
        Moyenne des débits journaliers de chaque septembre
 
      ◇ QMA_oct
@@ -126,7 +126,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/mean-flows/series/QMA_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:12859c9e0bb9417db8645687d7489db36f1e8ff0</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:5ad41b1571439b901190a50c31d4bd1cfcc38e13</pre>
 
 **Variables produced**
 

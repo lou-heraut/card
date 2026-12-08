@@ -68,36 +68,36 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   precipitation/snow/series/RMAs_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:622a5382fedaccdab3e3d267c25b061bfa2807a0</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:00975955c690d3b8d7bf0e6c0a1fe9af0f50b73c</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  RMAs_month                                                  12 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ RMAs_jan (RMAs_janv)
+     ◇ RMAs_jan
        Cumul des précipitations solides journalières de chaque janvier
 
-     ◇ RMAs_feb (RMAs_fevr)
+     ◇ RMAs_feb
        Cumul des précipitations solides journalières de chaque février
 
-     ◇ RMAs_mar (RMAs_mars)
+     ◇ RMAs_mar
        Cumul des précipitations solides journalières de chaque mars
 
-     ◇ RMAs_apr (RMAs_avril)
+     ◇ RMAs_apr
        Cumul des précipitations solides journalières de chaque avril
 
-     ◇ RMAs_may (RMAs_mai)
+     ◇ RMAs_may
        Cumul des précipitations solides journalières de chaque mai
 
-     ◇ RMAs_jun (RMAs_juin)
+     ◇ RMAs_jun
        Cumul des précipitations solides journalières de chaque juin
 
-     ◇ RMAs_jul (RMAs_juil)
+     ◇ RMAs_jul
        Cumul des précipitations solides journalières de chaque juillet
 
-     ◇ RMAs_aug (RMAs_aout)
+     ◇ RMAs_aug
        Cumul des précipitations solides journalières de chaque août
 
-     ◇ RMAs_sep (RMAs_sept)
+     ◇ RMAs_sep
        Cumul des précipitations solides journalières de chaque septembre
 
      ◇ RMAs_oct
@@ -126,7 +126,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   precipitation/snow/series/RMAs_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:622a5382fedaccdab3e3d267c25b061bfa2807a0</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:00975955c690d3b8d7bf0e6c0a1fe9af0f50b73c</pre>
 
 **Variables produced**
 

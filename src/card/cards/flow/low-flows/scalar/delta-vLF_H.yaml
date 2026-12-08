@@ -4,8 +4,16 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-12-08"
 
 meta:
-  en:
+  global:
     variable: delta-vLF
+    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
+    preferred_sampling_period: "01-01"
+    is_date: false
+    relative: true
+    palette: ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5",
+              "#F6E8C3", "#DFC27D", "#BF812D", "#8C510A", "#543005"]
+
+  en:
     unit: "%"
     name: Average change of the deficit volume of low flows between the {suffix.name} horizon and historical period
     description: Sum of the differences between the 10-day mean and the maximum of VCN10, over the longest sequence below this threshold
@@ -32,7 +40,6 @@ meta:
       output: scalar
 
   fr:
-    variable: delta-vBE
     unit: "%"
     name: Changement moyen du volume de déficit des basses eaux entre l'horizon {suffix.name} et la période historique
     description: Somme des écarts entre la moyenne sur 10 jours et le maximum des VCN10, sur la séquence la plus longue sous ce seuil
@@ -57,14 +64,6 @@ meta:
       statistic: écart
       season: annuelle
       output: scalaire
-
-  global:
-    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
-    preferred_sampling_period: "01-01"
-    is_date: false
-    relative: true
-    palette: ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5",
-              "#F6E8C3", "#DFC27D", "#BF812D", "#8C510A", "#543005"]
 
 process:
   P1:

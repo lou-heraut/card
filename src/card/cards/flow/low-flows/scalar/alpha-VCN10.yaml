@@ -4,8 +4,20 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-07-18"
 
 meta:
-  en:
+  global:
     variable: [alpha-VCN10, hyp-alpha-VCN10]
+    input_vars: Q
+    preferred_sampling_period: "01-01"
+    source: |
+      KENDALL, M. G. (1975). « Rank Correlation Methods ». Griffin, London, UK.
+      MANN, H. (1945). « Nonparametric tests against trend ». Econometrica, 13(3):245–259.
+      SEN, P. K. (1968). « Estimates of the regression coefficient based on Kendall's tau ». In : Journal of the American Statistical Association 63, p. 1379-1389. DOI : doi:10.2307/2285891.
+    is_date: false
+    relative: [true, null]
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
     unit: ["m^{3}.s^{-1}.year^{-1}", bool]
     name:
       - "Sen's slope of the series of annual minima of 10-day mean flows
@@ -31,7 +43,6 @@ meta:
       output: scalar
 
   fr:
-    variable: [alpha-VCN10, hyp-alpha-VCN10]
     unit: ["m^{3}.s^{-1}.an^{-1}", bool]
     name:
       - "Pente de Sen de la série des minimums annuels des débits moyens
@@ -55,18 +66,6 @@ meta:
       statistic: [pente de tendance, significativité de tendance]
       season: annuelle
       output: scalaire
-
-  global:
-    input_vars: Q
-    preferred_sampling_period: "01-01"
-    source: |
-      KENDALL, M. G. (1975). « Rank Correlation Methods ». Griffin, London, UK.
-      MANN, H. (1945). « Nonparametric tests against trend ». Econometrica, 13(3):245–259.
-      SEN, P. K. (1968). « Estimates of the regression coefficient based on Kendall's tau ». In : Journal of the American Statistical Association 63, p. 1379-1389. DOI : doi:10.2307/2285891.
-    is_date: false
-    relative: [true, null]
-    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
-              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
 
 process:
   P1:

@@ -4,8 +4,16 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-07-21"
 
 meta:
-  en:
+  global:
     variable: delta-startLF
+    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
+    preferred_sampling_period: "01-01"
+    is_date: true
+    relative: false
+    palette: ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec",
+              "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
+
+  en:
     unit: day
     name: Average change of the start of low flows between the {suffix.name} horizon and historical period
     description: Date of the first 10-day mean flow value below the threshold set at the maximum of VCN10
@@ -32,7 +40,6 @@ meta:
       output: scalar
 
   fr:
-    variable: delta-debutBE
     unit: jour
     name: Changement moyen du début des basses eaux entre l'horizon {suffix.name} et la période historique
     description: Date de la première valeur de débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10
@@ -57,14 +64,6 @@ meta:
       statistic: écart
       season: annuelle
       output: scalaire
-
-  global:
-    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
-    preferred_sampling_period: "01-01"
-    is_date: true
-    relative: false
-    palette: ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec",
-              "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
 
 process:
   P1:

@@ -4,8 +4,13 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-04-26"
 
 meta:
-  en:
+  global:
     variable: a-FDC
+    input_vars: Q
+    is_date: false
+    relative: false
+
+  en:
     unit: "without unit"
     name: Slope of the segment between the 33 % and 66 % quantiles of the flow duration curve
     description: >-
@@ -23,7 +28,6 @@ meta:
       output: scalar
 
   fr:
-    variable: a-CDC
     unit: "sans unité"
     name: Pente du segment entre les quantiles des débits journaliers à 33 % et 66 % de la courbe des débits classés
     description: >-
@@ -39,11 +43,6 @@ meta:
       statistic: pente
       season: chronique
       output: scalaire
-
-  global:
-    input_vars: Q
-    is_date: false
-    relative: false
 
 process:
   P1:

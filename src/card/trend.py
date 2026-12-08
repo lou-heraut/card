@@ -48,7 +48,7 @@ def _relative_by_variable(meta: pd.DataFrame) -> dict:
     AFFICHE, qui peut alors dire « sans objet » plutôt que « non ».
     """
     return {str(v): bool(r)
-            for v, r in zip(meta["variable_en"], meta["relative"])}
+            for v, r in zip(meta["variable"], meta["relative"])}
 
 
 def _suffixes_used(meta: pd.DataFrame) -> list:

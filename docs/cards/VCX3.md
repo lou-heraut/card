@@ -41,7 +41,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/high-flows/series/VCX3.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:17908a4b7e125e2a8f5f61bddc562472b379b206</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:ac4b34db43f4d37104301211d9caefb904f4c2a1</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  VCX3        Maximum annuel de la moyenne mobile sur 3 jours des débits  │
   │                                                             journaliers  │
@@ -73,7 +73,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/high-flows/series/VCX3.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:17908a4b7e125e2a8f5f61bddc562472b379b206</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:ac4b34db43f4d37104301211d9caefb904f4c2a1</pre>
 
 **Variables produced**
 

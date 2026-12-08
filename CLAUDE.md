@@ -154,8 +154,13 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-04-30"
 
 meta:
+  global:                   # zone neutre non traduite, en tête : la signature
+    variable: QA            # le nom, une fois ; liste si plusieurs sorties
+    input_vars: Q           # doit exister dans inputs.yaml
+    preferred_sampling_period: "09-01"
+    palette: [...]
   en:
-    variable: QA            # listes si plusieurs sorties distinctes
+    # alt_variable: …       # notation d'affichage, facultative (VCN10, Q90)
     unit: "m^{3}.s^{-1}"
     name: Annual mean daily discharge      # cf. « Les trois champs humains »
     description: ""                        # vide si le name porte déjà tout
@@ -175,10 +180,6 @@ meta:
       # purpose: model performance | climate sensitivity (optionnel)
   fr:
     ...                     # mêmes champs, labels français appariés
-  global:                   # zone neutre non traduite
-    input_vars: Q           # doit exister dans inputs.yaml
-    preferred_sampling_period: "09-01"
-    palette: [...]
 
 process:
   P1:

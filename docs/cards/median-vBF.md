@@ -47,7 +47,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/baseflow/scalar/median-vBF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:49332800d31dd8b8a706c00b69b71c7cd8d2a6aa</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:ab83dee953f90d66f8f63209653d35b3de9f978b</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  median-vBF      Médiane inter-annuelle du volume annuel généré par les  │
   │                                                       écoulements lents  │
@@ -84,7 +84,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/baseflow/scalar/median-vBF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:49332800d31dd8b8a706c00b69b71c7cd8d2a6aa</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:ab83dee953f90d66f8f63209653d35b3de9f978b</pre>
 
 **Variables produced**
 

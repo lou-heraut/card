@@ -63,7 +63,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/series/vLF_summer.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a2859b5ca5f1431c8dcffb97a47ea696d0d7be79</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:8c81c4d96c54a8d53cc64c347d22dd8c9abd2a13</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  vLF_summer                 Volume de déficit des basses eaux estivales  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -116,7 +116,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/series/vLF_summer.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a2859b5ca5f1431c8dcffb97a47ea696d0d7be79</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:8c81c4d96c54a8d53cc64c347d22dd8c9abd2a13</pre>
 
 **Variables produced**
 

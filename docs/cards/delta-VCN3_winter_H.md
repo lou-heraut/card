@@ -56,7 +56,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/low-flows/scalar/delta-VCN3_winter_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f5009dd66b816d57175eba04f064f0a08cb1daaf</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:e1fb7384f8075727a7e51ea455941e68a92a7088</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-VCN3_winter_H         Changement moyen du minimum hivernal de la  │
   │                           moyenne sur 3 jours du débit journalier entre  │
@@ -102,7 +102,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/low-flows/scalar/delta-VCN3_winter_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f5009dd66b816d57175eba04f064f0a08cb1daaf</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:e1fb7384f8075727a7e51ea455941e68a92a7088</pre>
 
 **Variables produced**
 

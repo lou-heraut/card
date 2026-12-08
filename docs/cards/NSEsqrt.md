@@ -34,7 +34,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/model-performance/scalar/NSEsqrt.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:97545ccc3c650912d12467e1942f3e910969081e</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:e4be5fe8cd868389b8303b59f503970882293c22</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  NSEsqrt        Coefficient d'efficience de Nash-Sutcliffe de la racine  │
   │                                                      carrée des données  │
@@ -59,7 +59,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/model-performance/scalar/NSEsqrt.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:97545ccc3c650912d12467e1942f3e910969081e</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:e4be5fe8cd868389b8303b59f503970882293c22</pre>
 
 **Variables produced**
 

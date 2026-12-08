@@ -103,37 +103,37 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/series/allLF_summer.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f9ea2779c9a9b2adc1c491026c8a8499352e7594</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:f19a3385d8261d5b199793781e4a60c77bf72f10</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  allLF_summer                                                 5 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ startLF_summer (debutBE_été)
+     ◇ startLF_summer
        Début des basses eaux estivales
        En été, date de la première valeur de débits moyens sur 10 jours sous
        le seuil fixé au maximum des VCN10 (mois de mai à novembre)
           unité ─ jour de l'année
 
-     ◇ centerLF_summer (centreBE_été)
+     ◇ centerLF_summer
        Centre des basses eaux estivales
        En été, date de la valeur minimale des débits moyens sur 10 jours sous
        le seuil fixé au maximum des VCN10 (mois de mai à novembre)
           unité ─ jour de l'année
 
-     ◇ endLF_summer (finBE_été)
+     ◇ endLF_summer
        Fin des basses eaux estivales
        En été, date de la dernière valeur de débits moyens sur 10 jours sous
        le seuil fixé au maximum des VCN10 (mois de mai à novembre)
           unité ─ jour de l'année
 
-     ◇ dtLF_summer (dtBE_été)
+     ◇ dtLF_summer
        Durée des basses eaux estivales
        En été, durée de la plus longue séquence continue avec des débits
        moyens sur 10 jours sous le seuil fixé au maximum des VCN10 (mois de
        mai à novembre)
           unité ─ jour
 
-     ◇ vLF_summer (vBE_été)
+     ◇ vLF_summer
        Volume de déficit des basses eaux estivales
        En été, somme des écarts entre la moyenne sur 10 jours et le maximum
        des VCN10, sur la séquence la plus longue sous ce seuil (mois de mai à
@@ -197,7 +197,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/series/allLF_summer.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f9ea2779c9a9b2adc1c491026c8a8499352e7594</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:f19a3385d8261d5b199793781e4a60c77bf72f10</pre>
 
 **Variables produced**
 

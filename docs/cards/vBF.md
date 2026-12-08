@@ -40,7 +40,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/baseflow/series/vBF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a4ef346dcffffd710cb7ed720128d29e5344fe5f</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:8610bc9cc12ad361f70338948987545ab465ce6f</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  vBF                          Volume annuel généré par le débit de base  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -70,7 +70,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/baseflow/series/vBF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a4ef346dcffffd710cb7ed720128d29e5344fe5f</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:8610bc9cc12ad361f70338948987545ab465ce6f</pre>
 
 **Variables produced**
 

@@ -54,7 +54,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v4.0   flow/baseflow/scalar/delta-dtBF_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:ba577bca2f3e856faaeae555e819d359ace75731</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:8e3861bc368e45ee305ea753ee2925269434129a</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-dtBF_H        Changement moyen de la durée des écoulements lents  │
   │                          entre l'horizon cible et la période historique  │
@@ -98,7 +98,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v4.0   flow/baseflow/scalar/delta-dtBF_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:ba577bca2f3e856faaeae555e819d359ace75731</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:8e3861bc368e45ee305ea753ee2925269434129a</pre>
 
 **Variables produced**
 

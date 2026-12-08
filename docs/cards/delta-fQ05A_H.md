@@ -61,7 +61,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.5   flow/high-flows/scalar/delta-fQ05A_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:314595107d882a768557b87041e3b96505196d47</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:f1e32759f64458a1183429fd1a6f14869b183c39</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-fQ05A_H             Changement moyen de la fréquence annuelle de  │
   │                  dépassement du Q05 entre l'horizon cible et la période  │
@@ -113,7 +113,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.5   flow/high-flows/scalar/delta-fQ05A_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:314595107d882a768557b87041e3b96505196d47</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:f1e32759f64458a1183429fd1a6f14869b183c39</pre>
 
 **Variables produced**
 

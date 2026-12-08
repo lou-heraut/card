@@ -35,7 +35,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/series/QNA_summer.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:055335c867397b81bd5b89bcaf597c24cc4ccadb</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:9e1be90dfc5ce277a910a4559f1e5b7520dd767d</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  QNA_summer                         Minimum estival du débit journalier  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -60,7 +60,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/series/QNA_summer.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:055335c867397b81bd5b89bcaf597c24cc4ccadb</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:9e1be90dfc5ce277a910a4559f1e5b7520dd767d</pre>
 
 **Variables produced**
 

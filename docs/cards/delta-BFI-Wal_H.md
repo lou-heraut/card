@@ -50,7 +50,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/baseflow/scalar/delta-BFI-Wal_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:4267b9f632cc63ed3ae57184fc981395cb3cfc0b</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:70af01ca07b1ac8cc5cc74820fb69e061accdc87</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-BFI-Wal_H    Changement moyen de l'indice de débit de base entre  │
   │                                l'horizon cible et la période historique  │
@@ -91,7 +91,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/baseflow/scalar/delta-BFI-Wal_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:4267b9f632cc63ed3ae57184fc981395cb3cfc0b</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:70af01ca07b1ac8cc5cc74820fb69e061accdc87</pre>
 
 **Variables produced**
 

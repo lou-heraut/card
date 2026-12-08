@@ -41,7 +41,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/high-flows/series/tVCX3.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:681eab7247ca397ec6e20096749fe3e93b35421f</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:ae7d88eb1ab0411101cd2717b9f1fd04ce3e1d1f</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  tVCX3        Date du maximum annuel de la moyenne sur 3 jours du débit  │
   │                                                              journalier  │
@@ -73,7 +73,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/high-flows/series/tVCX3.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:681eab7247ca397ec6e20096749fe3e93b35421f</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:ae7d88eb1ab0411101cd2717b9f1fd04ce3e1d1f</pre>
 
 **Variables produced**
 

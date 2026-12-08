@@ -61,7 +61,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/low-flows/series/dtLF_winter.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:c63d6ec3388be7eadf2d62abe5735c9a669dbf0f</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:2e51d52d022cd916acfcf11cce3b968376b1acf3</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtLF_winter                           Durée des basses eaux hivernales  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -113,7 +113,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/low-flows/series/dtLF_winter.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:c63d6ec3388be7eadf2d62abe5735c9a669dbf0f</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:2e51d52d022cd916acfcf11cce3b968376b1acf3</pre>
 
 **Variables produced**
 

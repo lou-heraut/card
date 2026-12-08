@@ -4,8 +4,15 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-04-26"
 
 meta:
-  en:
+  global:
     variable: RAT_R
+    input_vars: "Q_obs, Q_sim, R_obs"
+    source: |
+      NICOLLE, P. et al. (2021). « Technical note : RAT – a robustness assessment test for calibrated and uncalibrated hydrological models ». In : Hydrol. Earth Syst. Sci. 25, p. 5013-5027. DOI : 10.5194/hess-25-5013-2021.
+    is_date: false
+    relative: null
+
+  en:
     unit: bool
     name: Robustness test to a variation in precipitation
     description: >-
@@ -28,7 +35,6 @@ meta:
       purpose: climate sensitivity
 
   fr:
-    variable: RAT_R
     unit: bool
     name: Test de robustesse à une variation de précipitations
     description: >-
@@ -49,13 +55,6 @@ meta:
       season: annuelle
       output: scalaire
       purpose: sensibilité climatique
-
-  global:
-    input_vars: "Q_obs, Q_sim, R_obs"
-    source: |
-      NICOLLE, P. et al. (2021). « Technical note : RAT – a robustness assessment test for calibrated and uncalibrated hydrological models ». In : Hydrol. Earth Syst. Sci. 25, p. 5013-5027. DOI : 10.5194/hess-25-5013-2021.
-    is_date: false
-    relative: null
 
 process:
   P1:

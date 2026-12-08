@@ -4,8 +4,17 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-07-15"
 
 meta:
-  en:
+  global:
     variable: BFI-LH
+    input_vars: Q
+    source: >-
+      LYNE, V. et M. HOLLICK (1979). Stochastic time-variable rainfall-runoff
+      modelling. Institute of Engineers Australia National Conference,
+      p. 89-93.
+    is_date: false
+    relative: false
+
+  en:
     unit: without unit
     name: Baseflow index (Lyne and Hollick)
     description: >-
@@ -26,7 +35,6 @@ meta:
       output: scalar
 
   fr:
-    variable: BFI-LH
     unit: sans unité
     name: Indice de débit de base (Lyne et Hollick)
     description: >-
@@ -45,15 +53,6 @@ meta:
       statistic: rapport
       season: chronique
       output: scalaire
-
-  global:
-    input_vars: Q
-    source: >-
-      LYNE, V. et M. HOLLICK (1979). Stochastic time-variable rainfall-runoff
-      modelling. Institute of Engineers Australia National Conference,
-      p. 89-93.
-    is_date: false
-    relative: false
 
 process:
   P1:

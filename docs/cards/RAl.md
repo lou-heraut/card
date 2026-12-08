@@ -35,7 +35,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   precipitation/mean-precipitation/series/RAl.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:cc7653aa492e221fb5baedbb228d1264947589f7</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:3e26bd07c72495fd63d135ef6b7cb83ce9e0b202</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  RAl                           Cumul annuel des précipitations liquides  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -60,7 +60,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   precipitation/mean-precipitation/series/RAl.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:cc7653aa492e221fb5baedbb228d1264947589f7</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:3e26bd07c72495fd63d135ef6b7cb83ce9e0b202</pre>
 
 **Variables produced**
 

@@ -48,7 +48,7 @@ A result carries its own provenance, and none of it is typed by hand:
 
 ```python
 res = card.extract(data, cards=["VCN10"])
-res["meta"][["variable_en", "version", "swhid", "card_commit"]]
+res["meta"][["variable", "version", "swhid", "card_commit"]]
 ```
 
 Three levels of traceability, therefore: the definition, the collection,

@@ -49,7 +49,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/mean-flows/scalar/delta-QA_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:8d21dfef027705c7a6c3b8ab337cfc59fe54771e</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:248cd8fec6cfae4befe96036ce4b62e6069d83d2</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-QA_H            Changement moyen de la moyenne annuelle du débit  │
   │               journalier entre la période historique et l'horizon cible  │
@@ -88,7 +88,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/mean-flows/scalar/delta-QA_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:8d21dfef027705c7a6c3b8ab337cfc59fe54771e</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:248cd8fec6cfae4befe96036ce4b62e6069d83d2</pre>
 
 **Variables produced**
 

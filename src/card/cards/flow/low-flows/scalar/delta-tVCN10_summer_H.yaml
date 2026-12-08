@@ -4,8 +4,16 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-07-21"
 
 meta:
-  en:
+  global:
     variable: delta-tVCN10_summer
+    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
+    preferred_sampling_period: "01-01"
+    is_date: true
+    relative: false
+    palette: ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec",
+              "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
+
+  en:
     unit: day
     name: "Average change of the date of the summer minimum of 10-day mean flows between the {suffix.name} horizon and historical period"
     description: Months from May to November
@@ -28,7 +36,6 @@ meta:
       name: target
 
   fr:
-    variable: delta-tVCN10_été
     unit: jour
     name: "Changement moyen de la date du minimum estival des débits moyens sur 10 jours entre l'horizon {suffix.name} et la période historique"
     description: Mois de mai à novembre
@@ -49,14 +56,6 @@ meta:
       output: scalaire
     suffix_default:
       name: cible
-
-  global:
-    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
-    preferred_sampling_period: "01-01"
-    is_date: true
-    relative: false
-    palette: ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec",
-              "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
 
 process:
   P1:

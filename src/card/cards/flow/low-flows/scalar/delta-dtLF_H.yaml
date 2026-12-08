@@ -4,8 +4,16 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-07-21"
 
 meta:
-  en:
+  global:
     variable: delta-dtLF
+    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
+    preferred_sampling_period: "01-01"
+    is_date: false
+    relative: false
+    palette: ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5",
+              "#F6E8C3", "#DFC27D", "#BF812D", "#8C510A", "#543005"]
+
+  en:
     unit: day
     name: Average change of duration of low flows between the {suffix.name} horizon and historical period
     description: Duration of the longest continuous sequence with 10-day mean flows below the threshold set at the maximum of VCN10
@@ -32,7 +40,6 @@ meta:
       output: scalar
 
   fr:
-    variable: delta-dtBE
     unit: jour
     name: Changement moyen de la durée des basses eaux entre l'horizon {suffix.name} et la période historique
     description: Durée de la plus longue séquence continue avec des débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10
@@ -57,14 +64,6 @@ meta:
       statistic: écart
       season: annuelle
       output: scalaire
-
-  global:
-    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
-    preferred_sampling_period: "01-01"
-    is_date: false
-    relative: false
-    palette: ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5",
-              "#F6E8C3", "#DFC27D", "#BF812D", "#8C510A", "#543005"]
 
 process:
   P1:

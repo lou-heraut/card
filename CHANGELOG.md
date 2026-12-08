@@ -63,6 +63,21 @@ des deux endroits.
 
 ## Non publié
 
+### Modifié
+
+- **Le nom d'une variable s'écrit une fois, dans `meta.global`
+  (2026-12-08). Rupture de sorties.** La table de métadonnées porte une
+  colonne `variable` au lieu de `variable_en` et `variable_fr`, et deux
+  colonnes `alt_variable_en`, `alt_variable_fr`, la notation d'affichage
+  de chaque langue, qui vaut le nom en son absence. `card.list_cards`
+  cherche dans le nom et dans les notations. Les noms français
+  d'aujourd'hui (`debutBE`, `CDC_p`, `QMA_janv`) ne sont pas repris : ils
+  formaient une seconde nomenclature, déjà divergente, et les notations
+  françaises utiles seront proposées à part. Dans les fiches,
+  `meta.global` vient en tête de `meta`, et le linter refuse un nom dans
+  `meta.en` ou `meta.fr`, et une notation égale au nom de sa variable ou
+  à celui d'une autre (`dev/nomenclature.md`, "Le nom dans la fiche").
+
 ### Ajouté
 
 - **Les valeurs de toutes les fiches sont gardées par la suite

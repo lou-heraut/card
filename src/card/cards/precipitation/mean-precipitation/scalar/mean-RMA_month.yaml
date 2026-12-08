@@ -4,7 +4,7 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-07-18"
 
 meta:
-  en:
+  global:
     variable:
       - mean-RMA_jan
       - mean-RMA_feb
@@ -18,6 +18,13 @@ meta:
       - mean-RMA_oct
       - mean-RMA_nov
       - mean-RMA_dec
+    input_vars: R
+    is_date: false
+    relative: false
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
     unit: mm
     name:
       - Inter-annual mean of January total precipitation
@@ -94,19 +101,6 @@ meta:
       output: scalar
 
   fr:
-    variable:
-      - moyenne-RMA_janv
-      - moyenne-RMA_fevr
-      - moyenne-RMA_mars
-      - moyenne-RMA_avril
-      - moyenne-RMA_mai
-      - moyenne-RMA_juin
-      - moyenne-RMA_juil
-      - moyenne-RMA_aout
-      - moyenne-RMA_sept
-      - moyenne-RMA_oct
-      - moyenne-RMA_nov
-      - moyenne-RMA_dec
     unit: mm
     name:
       - Moyenne inter-annuelle des précipitations totales de janvier
@@ -181,13 +175,6 @@ meta:
         - moyenne
       season: par mois
       output: scalaire
-
-  global:
-    input_vars: R
-    is_date: false
-    relative: false
-    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
-              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
 
 process:
   P1:

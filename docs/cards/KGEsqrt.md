@@ -35,7 +35,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/model-performance/scalar/KGEsqrt.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:d0d8be170e449eab1396fc1ab81cba9061541a41</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:1a60f6043dca871dab01e40ea1bdf766723e308f</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  KGEsqrt    Coefficient d'efficience de Kling-Gupta de la racine carrée  │
   │                                                             des données  │
@@ -61,7 +61,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/model-performance/scalar/KGEsqrt.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:d0d8be170e449eab1396fc1ab81cba9061541a41</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:1a60f6043dca871dab01e40ea1bdf766723e308f</pre>
 
 **Variables produced**
 

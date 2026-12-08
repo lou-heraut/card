@@ -4,7 +4,7 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-04-26"
 
 meta:
-  en:
+  global:
     variable:
       - RMAl_jan
       - RMAl_feb
@@ -18,6 +18,13 @@ meta:
       - RMAl_oct
       - RMAl_nov
       - RMAl_dec
+    input_vars: Rl
+    is_date: false
+    relative: false
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
     unit: mm
     name:
       - Cumulative daily liquid precipitation for each January
@@ -69,19 +76,6 @@ meta:
       output: series
 
   fr:
-    variable:
-      - RMAl_janv
-      - RMAl_fevr
-      - RMAl_mars
-      - RMAl_avril
-      - RMAl_mai
-      - RMAl_juin
-      - RMAl_juil
-      - RMAl_aout
-      - RMAl_sept
-      - RMAl_oct
-      - RMAl_nov
-      - RMAl_dec
     unit: mm
     name:
       - Cumul des précipitations liquides journalières de chaque janvier
@@ -143,13 +137,6 @@ meta:
         - somme
       season: par mois
       output: série
-
-  global:
-    input_vars: Rl
-    is_date: false
-    relative: false
-    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
-              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
 
 process:
   P1:

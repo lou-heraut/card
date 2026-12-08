@@ -56,30 +56,30 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/model-performance/scalar/Bias_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0802d419aef8b1dc32a78a4275e4a9e5233a7c71</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:ce9c6bb841df64e7ac8e4aca329bd3d8cc983d5b</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  Bias_season                                                  4 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ Bias_DJF (Biais_DJF)
+     ◇ Bias_DJF
        Biais hivernal
        Différence relative entre les données d'hiver simulées et de référence.
        Identique au Biais, ce score mesure l'écart moyen uniquement sur les
        mois d'hiver (mois de décembre, janvier et février).
 
-     ◇ Bias_MAM (Biais_MAM)
+     ◇ Bias_MAM
        Biais printanier
        Différence relative entre les données de printemps simulées et de
        référence. Identique au Biais, ce score mesure l'écart moyen uniquement
        sur les mois de printemps (mois de mars, avril et mai).
 
-     ◇ Bias_JJA (Biais_JJA)
+     ◇ Bias_JJA
        Biais estival
        Différence relative entre les données d'été simulées et de référence.
        Identique au Biais, ce score mesure l'écart moyen uniquement sur les
        mois d'été (mois de juin, juillet et août).
 
-     ◇ Bias_SON (Biais_SON)
+     ◇ Bias_SON
        Biais automnal
        Différence relative entre les données d'automne simulées et de
        référence. Identique au Biais, ce score mesure l'écart moyen uniquement
@@ -102,7 +102,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/model-performance/scalar/Bias_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0802d419aef8b1dc32a78a4275e4a9e5233a7c71</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:ce9c6bb841df64e7ac8e4aca329bd3d8cc983d5b</pre>
 
 **Variables produced**
 

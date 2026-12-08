@@ -54,7 +54,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   precipitation/model-performance/scalar/CR.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:e6c6567283641687716fff1bde3c6bb00df23e57</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:8ff4ef3bc91d584548e9ebdb8a6c4b5b46a776bc</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  CR                            Coefficient correctif des précipitations  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -98,7 +98,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   precipitation/model-performance/scalar/CR.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:e6c6567283641687716fff1bde3c6bb00df23e57</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:8ff4ef3bc91d584548e9ebdb8a6c4b5b46a776bc</pre>
 
 **Variables produced**
 

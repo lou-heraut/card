@@ -69,7 +69,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v3.0   flow/high-flows/scalar/median-dtFlood.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:84fe5d1259fe449375a07bb78c4e82c4c5abeb5d</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:1e265706ce2fae7bae003880a0aeb973d254d057</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  median-dtFlood            Médiane inter-annuelle de la durée des crues  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -128,7 +128,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v3.0   flow/high-flows/scalar/median-dtFlood.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:84fe5d1259fe449375a07bb78c4e82c4c5abeb5d</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:1e265706ce2fae7bae003880a0aeb973d254d057</pre>
 
 **Variables produced**
 

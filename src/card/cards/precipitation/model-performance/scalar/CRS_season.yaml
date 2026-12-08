@@ -4,8 +4,15 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-04-26"
 
 meta:
-  en:
+  global:
     variable: [CRS_DJF, CRS_MAM, CRS_JJA, CRS_SON]
+    input_vars: "R_obs, R_sim"
+    is_date: false
+    relative: false
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
     unit: "without unit"
     name:
       - Winter precipitation correction coefficient
@@ -58,7 +65,6 @@ meta:
       purpose: model performance
 
   fr:
-    variable: [CRS_DJF, CRS_MAM, CRS_JJA, CRS_SON]
     unit: "sans unité"
     name:
       - Coefficient correctif des précipitations hivernales
@@ -113,13 +119,6 @@ meta:
       season: par saison
       output: scalaire
       purpose: performance de modèle
-
-  global:
-    input_vars: "R_obs, R_sim"
-    is_date: false
-    relative: false
-    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
-              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
 
 process:
   P1:

@@ -48,7 +48,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0.1   temperature/mean-temperatures/series/TSA_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0f9c9445c3284a464c82876fcb0626f4f99ea262</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:5fc2b6618201316d7380d4ae5474a096a8fb3ad3</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  TSA_season                                                   4 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -86,7 +86,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0.1   temperature/mean-temperatures/series/TSA_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0f9c9445c3284a464c82876fcb0626f4f99ea262</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:5fc2b6618201316d7380d4ae5474a096a8fb3ad3</pre>
 
 **Variables produced**
 

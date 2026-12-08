@@ -139,40 +139,40 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v4.0   flow/low-flows/scalar/delta-allLF_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0cb76bc8d690d9f8ee5bc978d6a5c56647a70786</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:9c7edc5fa4e288fdb7d90962f2446d1ddc6f1de6</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-allLF_H                                                5 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ delta-startLF (delta-debutBE)
+     ◇ delta-startLF
        Changement moyen du début des basses eaux entre l'horizon cible et la
        période historique
        Date de la première valeur de débits moyens sur 10 jours sous le seuil
        fixé au maximum des VCN10
           unité ─ jour
 
-     ◇ delta-centerLF (delta-centreBE)
+     ◇ delta-centerLF
        Changement moyen du centre des basses eaux entre l'horizon cible et la
        période historique
        Date de la valeur minimale des débits moyens sur 10 jours sous le seuil
        fixé au maximum des VCN10
           unité ─ jour
 
-     ◇ delta-endLF (delta-finBE)
+     ◇ delta-endLF
        Changement moyen de la fin des basses eaux entre l'horizon cible et la
        période historique
        Date de la dernière valeur de débits moyens sur 10 jours sous le seuil
        fixé au maximum des VCN10
           unité ─ jour
 
-     ◇ delta-dtLF (delta-dtBE)
+     ◇ delta-dtLF
        Changement moyen de la durée des basses eaux entre l'horizon cible et
        la période historique
        Durée de la plus longue séquence continue avec des débits moyens sur 10
        jours sous le seuil fixé au maximum des VCN10
           unité ─ jour
 
-     ◇ delta-vLF (delta-vBE)
+     ◇ delta-vLF
        Changement moyen du volume de déficit des basses eaux entre l'horizon
        cible et la période historique
        Somme des écarts entre la moyenne sur 10 jours et le maximum des VCN10,
@@ -268,7 +268,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v4.0   flow/low-flows/scalar/delta-allLF_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0cb76bc8d690d9f8ee5bc978d6a5c56647a70786</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:9c7edc5fa4e288fdb7d90962f2446d1ddc6f1de6</pre>
 
 **Variables produced**
 

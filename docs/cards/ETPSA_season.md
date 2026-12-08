@@ -48,7 +48,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0.1   evapotranspiration/evaporative-demand/series/ETPSA_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:3b012aa1c680a0b3139909d81ab442199e68f4b5</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:20748d62db0d6af60f2627d9d8ba53c4d922c169</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  ETPSA_season                                                 4 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -86,7 +86,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0.1   evapotranspiration/evaporative-demand/series/ETPSA_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:3b012aa1c680a0b3139909d81ab442199e68f4b5</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:20748d62db0d6af60f2627d9d8ba53c4d922c169</pre>
 
 **Variables produced**
 

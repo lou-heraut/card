@@ -104,37 +104,37 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/series/allLF_winter.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:98da928075ea76cfc1fe073a97c51f9c416f161b</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:c08f94ece80e69acb70a1aa22b5276eb3d7051be</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  allLF_winter                                                 5 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ startLF_winter (debutBE_hiver)
+     ◇ startLF_winter
        Début des basses eaux hivernales
        En hiver, date de la première valeur de débits moyens sur 10 jours sous
        le seuil fixé au maximum des VCN10 (mois de novembre à avril)
           unité ─ jour de l'année
 
-     ◇ centerLF_winter (centreBE_hiver)
+     ◇ centerLF_winter
        Centre des basses eaux hivernales
        En hiver, date de la valeur minimale des débits moyens sur 10 jours
        sous le seuil fixé au maximum des VCN10 (mois de novembre à avril)
           unité ─ jour de l'année
 
-     ◇ endLF_winter (finBE_hiver)
+     ◇ endLF_winter
        Fin des basses eaux hivernales
        En hiver, date de la dernière valeur de débits moyens sur 10 jours sous
        le seuil fixé au maximum des VCN10 (mois de novembre à avril)
           unité ─ jour de l'année
 
-     ◇ dtLF_winter (dtBE_hiver)
+     ◇ dtLF_winter
        Durée des basses eaux hivernales
        En hiver, durée de la plus longue séquence continue avec des débits
        moyens sur 10 jours sous le seuil fixé au maximum des VCN10 (mois de
        novembre à avril)
           unité ─ jour
 
-     ◇ vLF_winter (vBE_hiver)
+     ◇ vLF_winter
        Volume de déficit des basses eaux hivernales
        En hiver, somme des écarts entre la moyenne sur 10 jours et le maximum
        des VCN10, sur la séquence la plus longue sous ce seuil (mois de
@@ -198,7 +198,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/series/allLF_winter.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:98da928075ea76cfc1fe073a97c51f9c416f161b</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:c08f94ece80e69acb70a1aa22b5276eb3d7051be</pre>
 
 **Variables produced**
 

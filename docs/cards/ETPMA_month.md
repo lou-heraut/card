@@ -68,36 +68,36 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0.1   evapotranspiration/evaporative-demand/series/ETPMA_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:1bc39e958c68abac9c658b85a66e27a2da556b16</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:c6fb8d5257ef52c84989a8f299c29a895b95ad07</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  ETPMA_month                                                 12 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ ETPMA_jan (ETPMA_janv)
+     ◇ ETPMA_jan
        Cumul de l'évapotranspiration potentielle de chaque janvier
 
-     ◇ ETPMA_feb (ETPMA_fevr)
+     ◇ ETPMA_feb
        Cumul de l'évapotranspiration potentielle de chaque février
 
-     ◇ ETPMA_mar (ETPMA_mars)
+     ◇ ETPMA_mar
        Cumul de l'évapotranspiration potentielle de chaque mars
 
-     ◇ ETPMA_apr (ETPMA_avril)
+     ◇ ETPMA_apr
        Cumul de l'évapotranspiration potentielle de chaque avril
 
-     ◇ ETPMA_may (ETPMA_mai)
+     ◇ ETPMA_may
        Cumul de l'évapotranspiration potentielle de chaque mai
 
-     ◇ ETPMA_jun (ETPMA_juin)
+     ◇ ETPMA_jun
        Cumul de l'évapotranspiration potentielle de chaque juin
 
-     ◇ ETPMA_jul (ETPMA_juil)
+     ◇ ETPMA_jul
        Cumul de l'évapotranspiration potentielle de chaque juillet
 
-     ◇ ETPMA_aug (ETPMA_aout)
+     ◇ ETPMA_aug
        Cumul de l'évapotranspiration potentielle de chaque août
 
-     ◇ ETPMA_sep (ETPMA_sept)
+     ◇ ETPMA_sep
        Cumul de l'évapotranspiration potentielle de chaque septembre
 
      ◇ ETPMA_oct
@@ -126,7 +126,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0.1   evapotranspiration/evaporative-demand/series/ETPMA_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:1bc39e958c68abac9c658b85a66e27a2da556b16</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:c6fb8d5257ef52c84989a8f299c29a895b95ad07</pre>
 
 **Variables produced**
 

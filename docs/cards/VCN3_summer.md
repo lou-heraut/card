@@ -41,7 +41,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/low-flows/series/VCN3_summer.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f92d325ed766573e8400ecff66cf7985cd1193b5</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:47d7559cd5ccfaee5ad214b45094f348c99a5e11</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  VCN3_summer         Minimum estival de la moyenne sur 3 jours du débit  │
   │                                                              journalier  │
@@ -73,7 +73,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/low-flows/series/VCN3_summer.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f92d325ed766573e8400ecff66cf7985cd1193b5</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:47d7559cd5ccfaee5ad214b45094f348c99a5e11</pre>
 
 **Variables produced**
 

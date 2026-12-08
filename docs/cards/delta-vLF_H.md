@@ -76,7 +76,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/scalar/delta-vLF_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a46ed1810751f69ccc708fe23aae8738013dd16b</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:a614a547d8920c4d9f6da525eab99d7e697ac104</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-vLF_H      Changement moyen du volume de déficit des basses eaux  │
   │                          entre l'horizon cible et la période historique  │
@@ -142,7 +142,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/scalar/delta-vLF_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a46ed1810751f69ccc708fe23aae8738013dd16b</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:a614a547d8920c4d9f6da525eab99d7e697ac104</pre>
 
 **Variables produced**
 

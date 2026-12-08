@@ -4,8 +4,16 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-12-08"
 
 meta:
-  en:
+  global:
     variable: vLF_summer
+    input_vars: Q
+    preferred_sampling_period: "01-01"
+    is_date: false
+    relative: true
+    palette: ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5",
+              "#F6E8C3", "#DFC27D", "#BF812D", "#8C510A", "#543005"]
+
+  en:
     unit: "hm^{3}"
     name: Deficit volume of summer low flows
     description: "In summer, sum of the differences between the 10-day mean and the maximum of VCN10, over the longest sequence below this threshold (May to November)"
@@ -28,7 +36,6 @@ meta:
       output: series
 
   fr:
-    variable: vBE_été
     unit: "hm^{3}"
     name: Volume de déficit des basses eaux estivales
     description: "En été, somme des écarts entre la moyenne sur 10 jours et le maximum des VCN10, sur la séquence la plus longue sous ce seuil (mois de mai à novembre)"
@@ -49,14 +56,6 @@ meta:
       statistic: somme
       season: estivale
       output: série
-
-  global:
-    input_vars: Q
-    preferred_sampling_period: "01-01"
-    is_date: false
-    relative: true
-    palette: ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5",
-              "#F6E8C3", "#DFC27D", "#BF812D", "#8C510A", "#543005"]
 
 process:
   P1:

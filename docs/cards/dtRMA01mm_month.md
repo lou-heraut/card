@@ -81,44 +81,44 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   precipitation/wet-days/series/dtRMA01mm_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:19fe02ff4014300fc83ec3a3056b7fdab0f58f73</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:e79b5f0c032f5942afaecc856b6b34f641273401</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtRMA01mm_month                                             12 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ dtRMA01mm_jan (dtRMA01mm_janv)
+     ◇ dtRMA01mm_jan
        Nombre de jours pluvieux de chaque janvier
        Nombre de jours avec au moins 1 mm de précipitations de chaque janvier
 
-     ◇ dtRMA01mm_feb (dtRMA01mm_fevr)
+     ◇ dtRMA01mm_feb
        Nombre de jours pluvieux de chaque février
        Nombre de jours avec au moins 1 mm de précipitations de chaque février
 
-     ◇ dtRMA01mm_mar (dtRMA01mm_mars)
+     ◇ dtRMA01mm_mar
        Nombre de jours pluvieux de chaque mars
        Nombre de jours avec au moins 1 mm de précipitations de chaque mars
 
-     ◇ dtRMA01mm_apr (dtRMA01mm_avril)
+     ◇ dtRMA01mm_apr
        Nombre de jours pluvieux de chaque avril
        Nombre de jours avec au moins 1 mm de précipitations de chaque avril
 
-     ◇ dtRMA01mm_may (dtRMA01mm_mai)
+     ◇ dtRMA01mm_may
        Nombre de jours pluvieux de chaque mai
        Nombre de jours avec au moins 1 mm de précipitations de chaque mai
 
-     ◇ dtRMA01mm_jun (dtRMA01mm_juin)
+     ◇ dtRMA01mm_jun
        Nombre de jours pluvieux de chaque juin
        Nombre de jours avec au moins 1 mm de précipitations de chaque juin
 
-     ◇ dtRMA01mm_jul (dtRMA01mm_juil)
+     ◇ dtRMA01mm_jul
        Nombre de jours pluvieux de chaque juillet
        Nombre de jours avec au moins 1 mm de précipitations de chaque juillet
 
-     ◇ dtRMA01mm_aug (dtRMA01mm_aout)
+     ◇ dtRMA01mm_aug
        Nombre de jours pluvieux de chaque août
        Nombre de jours avec au moins 1 mm de précipitations de chaque août
 
-     ◇ dtRMA01mm_sep (dtRMA01mm_sept)
+     ◇ dtRMA01mm_sep
        Nombre de jours pluvieux de chaque septembre
        Nombre de jours avec au moins 1 mm de précipitations de chaque
        septembre
@@ -153,7 +153,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   precipitation/wet-days/series/dtRMA01mm_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:19fe02ff4014300fc83ec3a3056b7fdab0f58f73</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:e79b5f0c032f5942afaecc856b6b34f641273401</pre>
 
 **Variables produced**
 

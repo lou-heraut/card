@@ -68,36 +68,36 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0.1   precipitation/mean-precipitation/series/RMA_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:99917040f1c13155c2f8c73f54bfcc92d6aa2542</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:dccc95b3cb7c93b05756387e2183685c5bd72dd9</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  RMA_month                                                   12 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ RMA_jan (RMA_janv)
+     ◇ RMA_jan
        Cumul des précipitations journalières de chaque janvier
 
-     ◇ RMA_feb (RMA_fevr)
+     ◇ RMA_feb
        Cumul des précipitations journalières de chaque février
 
-     ◇ RMA_mar (RMA_mars)
+     ◇ RMA_mar
        Cumul des précipitations journalières de chaque mars
 
-     ◇ RMA_apr (RMA_avril)
+     ◇ RMA_apr
        Cumul des précipitations journalières de chaque avril
 
-     ◇ RMA_may (RMA_mai)
+     ◇ RMA_may
        Cumul des précipitations journalières de chaque mai
 
-     ◇ RMA_jun (RMA_juin)
+     ◇ RMA_jun
        Cumul des précipitations journalières de chaque juin
 
-     ◇ RMA_jul (RMA_juil)
+     ◇ RMA_jul
        Cumul des précipitations journalières de chaque juillet
 
-     ◇ RMA_aug (RMA_aout)
+     ◇ RMA_aug
        Cumul des précipitations journalières de chaque août
 
-     ◇ RMA_sep (RMA_sept)
+     ◇ RMA_sep
        Cumul des précipitations journalières de chaque septembre
 
      ◇ RMA_oct
@@ -126,7 +126,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0.1   precipitation/mean-precipitation/series/RMA_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:99917040f1c13155c2f8c73f54bfcc92d6aa2542</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:dccc95b3cb7c93b05756387e2183685c5bd72dd9</pre>
 
 **Variables produced**
 

@@ -81,7 +81,7 @@ def resolution(d):
     groupes = collections.defaultdict(list)
     for _, ligne in d.iterrows():
         cle = tuple(str(ligne[c]) for c in FACETTES)
-        groupes[cle].append(ligne["variable_en"])
+        groupes[cle].append(ligne["variable"])
 
     seules = sum(1 for v in groupes.values() if len(v) == 1)
     print(f"   {len(d)} variables → {len(groupes)} combinaisons")

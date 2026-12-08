@@ -75,7 +75,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.6   flow/low-flows/scalar/delta-startLF_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f81cc3ece71ebf434633c2fe11f2a4df131a640f</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:2b0098d2290a73bb7a737e999fc27e6592685a57</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-startLF_H        Changement moyen du début des basses eaux entre  │
   │                                l'horizon cible et la période historique  │
@@ -140,7 +140,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.6   flow/low-flows/scalar/delta-startLF_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f81cc3ece71ebf434633c2fe11f2a4df131a640f</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:2b0098d2290a73bb7a737e999fc27e6592685a57</pre>
 
 **Variables produced**
 

@@ -55,11 +55,11 @@ def test_list_all_filters():
     by_var = list_cards(variable="VCN10")
     assert 0 < len(by_phen) < len(full)
     assert len(by_phen) == len(by_phen_en)
-    assert set(by_out.variable_en.str.replace(r"_(p|Q)$", "", regex=True))
+    assert set(by_out.variable.str.replace(r"_(p|Q)$", "", regex=True))
     assert 0 < len(by_op) < len(full)
     assert (by_op.statistic_en == "change").all()
     assert 0 < len(by_var) < len(by_phen)
-    assert by_var.variable_en.str.contains("VCN10").all()
+    assert by_var.variable.str.contains("VCN10").all()
 
 
 def test_card_info(capsys):

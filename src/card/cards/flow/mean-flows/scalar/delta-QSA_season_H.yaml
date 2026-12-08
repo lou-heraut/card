@@ -4,12 +4,19 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-07-21"
 
 meta:
-  en:
+  global:
     variable:
     - delta-QSA_DJF
     - delta-QSA_MAM
     - delta-QSA_JJA
     - delta-QSA_SON
+    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
+    is_date: false
+    relative: true
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
     unit: '%'
     name:
     - Average change of average daily flows for each winter between the {suffix.name} horizon and historical period
@@ -52,11 +59,6 @@ meta:
       name: target
 
   fr:
-    variable:
-    - delta-QSA_DJF
-    - delta-QSA_MAM
-    - delta-QSA_JJA
-    - delta-QSA_SON
     unit: '%'
     name:
     - Changement moyen de la moyenne des débits journaliers de chaque hiver entre l'horizon {suffix.name} et la période historique
@@ -97,13 +99,6 @@ meta:
       output: scalaire
     suffix_default:
       name: cible
-
-  global:
-    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
-    is_date: false
-    relative: true
-    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
-              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
 
 process:
   P1:

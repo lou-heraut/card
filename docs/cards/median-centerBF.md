@@ -47,7 +47,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/baseflow/scalar/median-centerBF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0d39b0eeec46a2018badb77a2ac1ed1b4ae7e411</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:5fa25f7f3ecfce27469055f9f00d244535e522f7</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  median-centerBF       Médiane inter-annuelle du centre des écoulements  │
   │                                                                   lents  │
@@ -85,7 +85,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/baseflow/scalar/median-centerBF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0d39b0eeec46a2018badb77a2ac1ed1b4ae7e411</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:5fa25f7f3ecfce27469055f9f00d244535e522f7</pre>
 
 **Variables produced**
 

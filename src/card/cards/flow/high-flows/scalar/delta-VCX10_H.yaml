@@ -4,8 +4,16 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-07-21"
 
 meta:
-  en:
+  global:
     variable: delta-VCX10
+    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
+    preferred_sampling_period: "09-01"
+    is_date: false
+    relative: true
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
     unit: "%"
     name: "Average change of annual maximum of the 10-day moving average of daily flows between the {suffix.name} horizon and historical period"
     description: ""
@@ -28,7 +36,6 @@ meta:
       output: scalar
 
   fr:
-    variable: delta-VCX10
     unit: "%"
     name: "Changement moyen du maximum annuel de la moyenne mobile sur 10 jours des débits journaliers entre l'horizon {suffix.name} et la période historique"
     description: ""
@@ -49,14 +56,6 @@ meta:
       statistic: écart
       season: annuelle
       output: scalaire
-
-  global:
-    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
-    preferred_sampling_period: "09-01"
-    is_date: false
-    relative: true
-    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
-              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
 
 process:
   P1:

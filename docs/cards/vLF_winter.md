@@ -63,7 +63,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/series/vLF_winter.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0e0585b91252b90d4c7c139462baad673ed8c957</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:c49ba5114ff6569e22a48bb70a46dc3c48638ff9</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  vLF_winter                Volume de déficit des basses eaux hivernales  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -116,7 +116,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/series/vLF_winter.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0e0585b91252b90d4c7c139462baad673ed8c957</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:c49ba5114ff6569e22a48bb70a46dc3c48638ff9</pre>
 
 **Variables produced**
 

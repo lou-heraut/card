@@ -81,44 +81,44 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   precipitation/heavy-rain/series/dtRMA20mm_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:2d4041b040e20fee4111a8344f38ba6a5628b05e</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:4d774d78e3b1c3734a61d31afea190366ca38201</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtRMA20mm_month                                             12 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ dtRMA20mm_jan (dtRMA20mm_janv)
+     ◇ dtRMA20mm_jan
        Nombre de jours de forte pluie de chaque janvier
        Nombre de jours avec au moins 20 mm de précipitations de chaque janvier
 
-     ◇ dtRMA20mm_feb (dtRMA20mm_fevr)
+     ◇ dtRMA20mm_feb
        Nombre de jours de forte pluie de chaque février
        Nombre de jours avec au moins 20 mm de précipitations de chaque février
 
-     ◇ dtRMA20mm_mar (dtRMA20mm_mars)
+     ◇ dtRMA20mm_mar
        Nombre de jours de forte pluie de chaque mars
        Nombre de jours avec au moins 20 mm de précipitations de chaque mars
 
-     ◇ dtRMA20mm_apr (dtRMA20mm_avril)
+     ◇ dtRMA20mm_apr
        Nombre de jours de forte pluie de chaque avril
        Nombre de jours avec au moins 20 mm de précipitations de chaque avril
 
-     ◇ dtRMA20mm_may (dtRMA20mm_mai)
+     ◇ dtRMA20mm_may
        Nombre de jours de forte pluie de chaque mai
        Nombre de jours avec au moins 20 mm de précipitations de chaque mai
 
-     ◇ dtRMA20mm_jun (dtRMA20mm_juin)
+     ◇ dtRMA20mm_jun
        Nombre de jours de forte pluie de chaque juin
        Nombre de jours avec au moins 20 mm de précipitations de chaque juin
 
-     ◇ dtRMA20mm_jul (dtRMA20mm_juil)
+     ◇ dtRMA20mm_jul
        Nombre de jours de forte pluie de chaque juillet
        Nombre de jours avec au moins 20 mm de précipitations de chaque juillet
 
-     ◇ dtRMA20mm_aug (dtRMA20mm_aout)
+     ◇ dtRMA20mm_aug
        Nombre de jours de forte pluie de chaque août
        Nombre de jours avec au moins 20 mm de précipitations de chaque août
 
-     ◇ dtRMA20mm_sep (dtRMA20mm_sept)
+     ◇ dtRMA20mm_sep
        Nombre de jours de forte pluie de chaque septembre
        Nombre de jours avec au moins 20 mm de précipitations de chaque
        septembre
@@ -155,7 +155,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   precipitation/heavy-rain/series/dtRMA20mm_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:2d4041b040e20fee4111a8344f38ba6a5628b05e</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:4d774d78e3b1c3734a61d31afea190366ca38201</pre>
 
 **Variables produced**
 

@@ -67,7 +67,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v3.0   flow/high-flows/series/dtFlood.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:005f6d5b9cbf8c3291695b5452a616e77cf7a1b8</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:458189fd3d0f6fc1260a0a1dec1a0a4ac65c0b56</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtFlood                                                Durée des crues  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -125,7 +125,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v3.0   flow/high-flows/series/dtFlood.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:005f6d5b9cbf8c3291695b5452a616e77cf7a1b8</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:458189fd3d0f6fc1260a0a1dec1a0a4ac65c0b56</pre>
 
 **Variables produced**
 

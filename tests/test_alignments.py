@@ -160,7 +160,7 @@ def test_the_official_notation_tables_name_real_variables():
     """
     import card
 
-    connues = set(card.list_cards()["variable_en"])
+    connues = set(card.list_cards()["variable"])
     entrees = set(input_registry())
     for nom, registre in ALIGNEMENTS["notations"].items():
         declarees = set(registre["variables"])

@@ -4,8 +4,15 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-07-18"
 
 meta:
-  en:
+  global:
     variable: QM
+    input_vars: "Q, period_start?, period_end?"
+    is_date: false
+    relative: true
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
     unit: "m^{3}.s^{-1}"
     name: Mean monthly discharge over {suffix.name}
     description: Mean flow of each calendar month over all the years of the period
@@ -23,7 +30,6 @@ meta:
       output: curve
 
   fr:
-    variable: QM
     unit: "m^{3}.s^{-1}"
     name: "Débit moyen mensuel sur {suffix.name}"
     description: >-
@@ -41,13 +47,6 @@ meta:
       statistic: moyenne
       season: par mois
       output: courbe
-
-  global:
-    input_vars: "Q, period_start?, period_end?"
-    is_date: false
-    relative: true
-    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
-              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
 
 process:
   P1:

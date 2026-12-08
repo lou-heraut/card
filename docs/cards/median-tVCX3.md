@@ -49,7 +49,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/high-flows/scalar/median-tVCX3.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:1e628235059135777d1d05f38738cc2eb4ba2a2b</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:58e9f022f8543022648dd898942e1ecf3e7639d4</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  median-tVCX3    Médiane inter-annuelle des dates du maximum annuel des  │
   │                                               débits moyens sur 3 jours  │
@@ -88,7 +88,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/high-flows/scalar/median-tVCX3.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:1e628235059135777d1d05f38738cc2eb4ba2a2b</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:58e9f022f8543022648dd898942e1ecf3e7639d4</pre>
 
 **Variables produced**
 

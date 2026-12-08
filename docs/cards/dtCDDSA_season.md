@@ -53,7 +53,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   precipitation/dry-spells/series/dtCDDSA_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:00b1d47f7e927d2479dbf83d1119d3b57b663d31</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:6a08bb07febb203b08031297200340cc3dc0f1b2</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtCDDSA_season                                               4 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -97,7 +97,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   precipitation/dry-spells/series/dtCDDSA_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:00b1d47f7e927d2479dbf83d1119d3b57b663d31</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:6a08bb07febb203b08031297200340cc3dc0f1b2</pre>
 
 **Variables produced**
 

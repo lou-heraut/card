@@ -4,8 +4,15 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-04-26"
 
 meta:
-  en:
+  global:
     variable: RAs
+    input_vars: Rs
+    is_date: false
+    relative: false
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
     unit: mm
     name: Annual solid precipitation
     description: ""
@@ -22,7 +29,6 @@ meta:
       output: series
 
   fr:
-    variable: RAs
     unit: mm
     name: Cumul annuel des précipitations solides
     description: ""
@@ -37,13 +43,6 @@ meta:
       statistic: somme
       season: annuelle
       output: série
-
-  global:
-    input_vars: Rs
-    is_date: false
-    relative: false
-    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
-              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
 
 process:
   P1:

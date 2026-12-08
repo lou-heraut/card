@@ -229,7 +229,7 @@ def render(lang="fr"):
             # La colonne `variables` ne dit quelque chose que si la fiche
             # sort autre chose que son propre nom : ailleurs elle répétait
             # la première colonne.
-            variables = [str(v) for v in meta["variable_en"]]
+            variables = [str(v) for v in meta["variable"]]
             sorties = ", ".join(variables) if variables != [name] else ""
             link = (f"[{name}](https://github.com/lou-heraut/card/"
                     f"blob/main/src/card/cards/{rel.as_posix()})")
@@ -332,10 +332,10 @@ def _cadre(df):
     # d'une variable, ceux qui ne diffèrent que par un paramètre.
     familles = {}
     for fam, g in df.groupby("family"):
-        familles[fam] = list(dict.fromkeys(g["variable_en"]))
+        familles[fam] = list(dict.fromkeys(g["variable"]))
 
     entrees = []
-    for var, g in df.groupby("variable_en", sort=False):
+    for var, g in df.groupby("variable", sort=False):
         r = g.iloc[0]
         facettes = {}
         for f in _FACETTES_SITE:
@@ -357,7 +357,7 @@ def _cadre(df):
                     entrees_var.append(x)
         fam = str(r["family"])
         entrees.append({
-            "var_en": var, "var_fr": str(r["variable_fr"] or var),
+            "var_en": var, "var_fr": str(r["alt_variable_fr"] or var),
             "name_en": r["name_en"], "name_fr": r["name_fr"],
             "desc_en": r["description_en"], "desc_fr": r["description_fr"],
             "unit": unite(r["unit_en"]),
@@ -548,11 +548,11 @@ def render_cards():
         # La langue cachée reste dans la page, donc dans l'index : on
         # cherche dans une langue et on lit dans l'autre.
         lignes_var = "".join(
-            f'<dt><a href="../../catalogue/#{_esc(r["variable_en"])}">'
-            f'<code>{_esc(r["variable_en"])}</code></a></dt>'
+            f'<dt><a href="../../catalogue/#{_esc(r["variable"])}">'
+            f'<code>{_esc(r["variable"])}</code></a></dt>'
             f'<dd>{_bilingue(r["name_en"], r["name_fr"])}'
             f'<span class="u">{_esc(unite(r["unit_en"]))}</span></dd>'
-            for _, r in g.drop_duplicates("variable_en").iterrows())
+            for _, r in g.drop_duplicates("variable").iterrows())
         liste = f'<dl class="card-vars">{lignes_var}</dl>'
         pages[CARTES / f"{nom}.md"] = "\n".join([
             # Le sommaire de droite n'aurait qu'une entrée, le titre, et

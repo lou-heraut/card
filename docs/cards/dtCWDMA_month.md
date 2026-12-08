@@ -94,52 +94,52 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   precipitation/wet-days/series/dtCWDMA_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:dbdb87c501523aeae51c4937adef3c17d7534baa</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:a1ba5d8426d2715e187149a16b3848e3992c4eb4</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtCWDMA_month                                               12 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ dtCWDMA_jan (dtCWDMA_janv)
+     ◇ dtCWDMA_jan
        Nombre maximal de jours pluvieux consécutifs de chaque janvier
        Nombre maximal de jours consécutifs avec au moins 1 mm de précipitation
        de chaque janvier
 
-     ◇ dtCWDMA_feb (dtCWDMA_fevr)
+     ◇ dtCWDMA_feb
        Nombre maximal de jours pluvieux consécutifs de chaque février
        Nombre maximal de jours consécutifs avec au moins 1 mm de précipitation
        de chaque février
 
-     ◇ dtCWDMA_mar (dtCWDMA_mars)
+     ◇ dtCWDMA_mar
        Nombre maximal de jours pluvieux consécutifs de chaque mars
        Nombre maximal de jours consécutifs avec au moins 1 mm de précipitation
        de chaque mars
 
-     ◇ dtCWDMA_apr (dtCWDMA_avril)
+     ◇ dtCWDMA_apr
        Nombre maximal de jours pluvieux consécutifs de chaque avril
        Nombre maximal de jours consécutifs avec au moins 1 mm de précipitation
        de chaque avril
 
-     ◇ dtCWDMA_may (dtCWDMA_mai)
+     ◇ dtCWDMA_may
        Nombre maximal de jours pluvieux consécutifs de chaque mai
        Nombre maximal de jours consécutifs avec au moins 1 mm de précipitation
        de chaque mai
 
-     ◇ dtCWDMA_jun (dtCWDMA_juin)
+     ◇ dtCWDMA_jun
        Nombre maximal de jours pluvieux consécutifs de chaque juin
        Nombre maximal de jours consécutifs avec au moins 1 mm de précipitation
        de chaque juin
 
-     ◇ dtCWDMA_jul (dtCWDMA_juil)
+     ◇ dtCWDMA_jul
        Nombre maximal de jours pluvieux consécutifs de chaque juillet
        Nombre maximal de jours consécutifs avec au moins 1 mm de précipitation
        de chaque juillet
 
-     ◇ dtCWDMA_aug (dtCWDMA_aout)
+     ◇ dtCWDMA_aug
        Nombre maximal de jours pluvieux consécutifs de chaque août
        Nombre maximal de jours consécutifs avec au moins 1 mm de précipitation
        de chaque août
 
-     ◇ dtCWDMA_sep (dtCWDMA_sept)
+     ◇ dtCWDMA_sep
        Nombre maximal de jours pluvieux consécutifs de chaque septembre
        Nombre maximal de jours consécutifs avec au moins 1 mm de précipitation
        de chaque septembre
@@ -178,7 +178,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   precipitation/wet-days/series/dtCWDMA_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:dbdb87c501523aeae51c4937adef3c17d7534baa</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:a1ba5d8426d2715e187149a16b3848e3992c4eb4</pre>
 
 **Variables produced**
 

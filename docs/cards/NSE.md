@@ -36,7 +36,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/model-performance/scalar/NSE.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:3c3ad249978bc283aa485f57904c092e2e184a8f</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:4d301e0905a4f099ea691cb3f74adec8939c0f0b</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  NSE                         Coefficient d'efficience de Nash-Sutcliffe  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -62,7 +62,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/model-performance/scalar/NSE.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:3c3ad249978bc283aa485f57904c092e2e184a8f</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:4d301e0905a4f099ea691cb3f74adec8939c0f0b</pre>
 
 **Variables produced**
 

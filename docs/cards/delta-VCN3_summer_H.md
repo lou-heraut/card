@@ -56,7 +56,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/low-flows/scalar/delta-VCN3_summer_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:4687926f60b5932c99c5a2394af6cc235dba5bfe</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:83e1cf4d6d22b52de9b245b11f56b59fca2bca7b</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-VCN3_summer_H          Changement moyen du minimum estival de la  │
   │                           moyenne sur 3 jours du débit journalier entre  │
@@ -102,7 +102,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/low-flows/scalar/delta-VCN3_summer_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:4687926f60b5932c99c5a2394af6cc235dba5bfe</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:83e1cf4d6d22b52de9b245b11f56b59fca2bca7b</pre>
 
 **Variables produced**
 

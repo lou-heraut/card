@@ -41,7 +41,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/low-flows/series/VCN10.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:bc9118d71eb6efcc1af66187a18e47a4f0fe19d9</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:4b08f3ddfa93d152ed92d5c6a416d0dae7dc65f7</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  VCN10    Minimum annuel de la moyenne sur 10 jours du débit journalier  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -72,7 +72,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/low-flows/series/VCN10.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:bc9118d71eb6efcc1af66187a18e47a4f0fe19d9</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:4b08f3ddfa93d152ed92d5c6a416d0dae7dc65f7</pre>
 
 **Variables produced**
 

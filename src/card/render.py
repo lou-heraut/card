@@ -39,12 +39,12 @@ l'appel brut fait cent caractères illisibles.
 période ; afficher son nom cacherait que la fiche calcule une moyenne.
 On montre la fonction enveloppée et la restriction en mention.
 
-**Ce qui identifie est l'identifiant de la variable**, celui des
-colonnes produites (`variable_en`), et jamais son nom traduit : un
-lecteur francophone qui lit « CDC_p » ne le retrouverait pas dans ses
-données, où la colonne s'appelle `FDC_p`. La prose est traduite, les
-identifiants ne le sont pas ; le nom traduit reste affiché entre
-parenthèses quand il diffère.
+**Ce qui identifie est le nom de la variable**, celui des colonnes
+produites (`variable`), et jamais sa notation d'affichage : un lecteur
+francophone qui lit « CDC_p » ne le retrouverait pas dans ses données,
+où la colonne s'appelle `FDC_p`. La prose est traduite, les noms ne le
+sont pas ; la notation d'affichage (`alt_variable`) reste affichée entre
+parenthèses quand elle diffère.
 
 **Un symbole, un rôle.** Le point médian sépare des informations sur une
 même ligne (et signe les unités, `m³·s⁻¹`) ; une puce ouvre un item de
@@ -429,8 +429,8 @@ def etiquette(cle, valeur, lang="fr"):
 def entete(c, meta, lang="fr"):
     """Cadre d'identité, description, puis les facettes en étiquettes."""
     r = meta.iloc[0]
-    ids = [str(v) for v in meta["variable_en"]]
-    trads = [str(v) for v in meta["variable_fr" if lang == "fr" else "variable_en"]]
+    ids = [str(v) for v in meta["variable"]]
+    trads = [str(v) for v in meta[f"alt_variable_{lang}"]]
     unites = [unite(u) for u in meta["unit_fr" if lang == "fr" else "unit_en"]]
     noms = [str(n) for n in meta["name_fr" if lang == "fr" else "name_en"]]
     une_unite = len(set(unites)) == 1

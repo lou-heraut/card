@@ -68,36 +68,36 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0.1   temperature/mean-temperatures/series/TMA_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:e3c3cab5a5c2350be2912a2b9991027a839425ee</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:76dbe53bb04a9d59f1898f23bdd2cc6df5fa8f44</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  TMA_month                                                   12 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ TMA_jan (TMA_janv)
+     ◇ TMA_jan
        Moyenne des températures journalières de chaque janvier
 
-     ◇ TMA_feb (TMA_fevr)
+     ◇ TMA_feb
        Moyenne des températures journalières de chaque février
 
-     ◇ TMA_mar (TMA_mars)
+     ◇ TMA_mar
        Moyenne des températures journalières de chaque mars
 
-     ◇ TMA_apr (TMA_avril)
+     ◇ TMA_apr
        Moyenne des températures journalières de chaque avril
 
-     ◇ TMA_may (TMA_mai)
+     ◇ TMA_may
        Moyenne des températures journalières de chaque mai
 
-     ◇ TMA_jun (TMA_juin)
+     ◇ TMA_jun
        Moyenne des températures journalières de chaque juin
 
-     ◇ TMA_jul (TMA_juil)
+     ◇ TMA_jul
        Moyenne des températures journalières de chaque juillet
 
-     ◇ TMA_aug (TMA_aout)
+     ◇ TMA_aug
        Moyenne des températures journalières de chaque août
 
-     ◇ TMA_sep (TMA_sept)
+     ◇ TMA_sep
        Moyenne des températures journalières de chaque septembre
 
      ◇ TMA_oct
@@ -126,7 +126,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0.1   temperature/mean-temperatures/series/TMA_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:e3c3cab5a5c2350be2912a2b9991027a839425ee</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:76dbe53bb04a9d59f1898f23bdd2cc6df5fa8f44</pre>
 
 **Variables produced**
 

@@ -60,24 +60,24 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.1   precipitation/mean-precipitation/scalar/mean-RSA_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:c22a5dfbe7bcab60e099dd249f0ced836463f3f8</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:813e37568437c500368dfa4a9d39ef27da58fa64</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  mean-RSA_season                                              4 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ mean-RSA_DJF (moyenne-RSA_DJF)
+     ◇ mean-RSA_DJF
        Moyenne inter-annuelle des précipitations totales d'hiver
        Mois de décembre, janvier et février
 
-     ◇ mean-RSA_MAM (moyenne-RSA_MAM)
+     ◇ mean-RSA_MAM
        Moyenne inter-annuelle des précipitations totales de printemps
        Mois de mars, avril et mai
 
-     ◇ mean-RSA_JJA (moyenne-RSA_JJA)
+     ◇ mean-RSA_JJA
        Moyenne inter-annuelle des précipitations totales d'été
        Mois de juin, juillet et août
 
-     ◇ mean-RSA_SON (moyenne-RSA_SON)
+     ◇ mean-RSA_SON
        Moyenne inter-annuelle des précipitations totales d'automne
        Mois de septembre, octobre et novembre
 
@@ -110,7 +110,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.1   precipitation/mean-precipitation/scalar/mean-RSA_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:c22a5dfbe7bcab60e099dd249f0ced836463f3f8</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:813e37568437c500368dfa4a9d39ef27da58fa64</pre>
 
 **Variables produced**
 

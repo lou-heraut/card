@@ -101,36 +101,36 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/series/allLF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0ccb7d123e2c98eed133850b1a4829095808b7de</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:ff61102e365396e82d6b00355649f202f08a77c7</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  allLF                                                        5 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ startLF (debutBE)
+     ◇ startLF
        Début des basses eaux
        Date de la première valeur de débits moyens sur 10 jours sous le seuil
        fixé au maximum des VCN10
           unité ─ jour de l'année
 
-     ◇ centerLF (centreBE)
+     ◇ centerLF
        Centre des basses eaux
        Date de la valeur minimale des débits moyens sur 10 jours sous le seuil
        fixé au maximum des VCN10
           unité ─ jour de l'année
 
-     ◇ endLF (finBE)
+     ◇ endLF
        Fin des basses eaux
        Date de la dernière valeur de débits moyens sur 10 jours sous le seuil
        fixé au maximum des VCN10
           unité ─ jour de l'année
 
-     ◇ dtLF (dtBE)
+     ◇ dtLF
        Durée des basses eaux
        Durée de la plus longue séquence continue avec des débits moyens sur 10
        jours sous le seuil fixé au maximum des VCN10
           unité ─ jour
 
-     ◇ vLF (vBE)
+     ◇ vLF
        Volume de déficit des basses eaux
        Somme des écarts entre la moyenne sur 10 jours et le maximum des VCN10,
        sur la séquence la plus longue sous ce seuil
@@ -192,7 +192,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/series/allLF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0ccb7d123e2c98eed133850b1a4829095808b7de</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:ff61102e365396e82d6b00355649f202f08a77c7</pre>
 
 **Variables produced**
 

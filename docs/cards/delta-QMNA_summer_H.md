@@ -57,7 +57,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/low-flows/scalar/delta-QMNA_summer_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a10832935afef49e42042d059a862ade72a58eac</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:e67c68e35871a78fe6f7d6e7367c3812a439d8af</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-QMNA_summer_H     Changement moyen du minimum estival des débits  │
   │                            mensuels entre l'horizon cible et la période  │
@@ -104,7 +104,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/low-flows/scalar/delta-QMNA_summer_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a10832935afef49e42042d059a862ade72a58eac</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:e67c68e35871a78fe6f7d6e7367c3812a439d8af</pre>
 
 **Variables produced**
 

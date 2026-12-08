@@ -4,7 +4,7 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-07-21"
 
 meta:
-  en:
+  global:
     variable:
     - delta-QMA_jan
     - delta-QMA_feb
@@ -18,6 +18,13 @@ meta:
     - delta-QMA_oct
     - delta-QMA_nov
     - delta-QMA_dec
+    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
+    is_date: false
+    relative: true
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
     unit: '%'
     name:
     - Average change of average daily discharge for each January between the {suffix.name} horizon and historical period
@@ -108,19 +115,6 @@ meta:
       name: target
 
   fr:
-    variable:
-    - delta-QMA_janv
-    - delta-QMA_fevr
-    - delta-QMA_mars
-    - delta-QMA_avril
-    - delta-QMA_mai
-    - delta-QMA_juin
-    - delta-QMA_juil
-    - delta-QMA_aout
-    - delta-QMA_sept
-    - delta-QMA_oct
-    - delta-QMA_nov
-    - delta-QMA_dec
     unit: '%'
     name:
     - Changement moyen de la moyenne des débits journaliers de chaque janvier entre l'horizon {suffix.name} et la période historique
@@ -209,13 +203,6 @@ meta:
       output: scalaire
     suffix_default:
       name: cible
-
-  global:
-    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
-    is_date: false
-    relative: true
-    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
-              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
 
 process:
   P1:

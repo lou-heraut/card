@@ -81,44 +81,44 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   precipitation/heavy-rain/series/dtRMA50mm_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:d7a7bb6fa82d8017fe250267728c32c36bde7895</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:dbb03fa1819f203e5f13ba1eaa09e028909fb316</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtRMA50mm_month                                             12 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ dtRMA50mm_jan (dtRMA50mm_janv)
+     ◇ dtRMA50mm_jan
        Nombre de jours de pluie extrême de chaque janvier
        Nombre de jours avec au moins 50 mm de précipitations de chaque janvier
 
-     ◇ dtRMA50mm_feb (dtRMA50mm_fevr)
+     ◇ dtRMA50mm_feb
        Nombre de jours de pluie extrême de chaque février
        Nombre de jours avec au moins 50 mm de précipitations de chaque février
 
-     ◇ dtRMA50mm_mar (dtRMA50mm_mars)
+     ◇ dtRMA50mm_mar
        Nombre de jours de pluie extrême de chaque mars
        Nombre de jours avec au moins 50 mm de précipitations de chaque mars
 
-     ◇ dtRMA50mm_apr (dtRMA50mm_avril)
+     ◇ dtRMA50mm_apr
        Nombre de jours de pluie extrême de chaque avril
        Nombre de jours avec au moins 50 mm de précipitations de chaque avril
 
-     ◇ dtRMA50mm_may (dtRMA50mm_mai)
+     ◇ dtRMA50mm_may
        Nombre de jours de pluie extrême de chaque mai
        Nombre de jours avec au moins 50 mm de précipitations de chaque mai
 
-     ◇ dtRMA50mm_jun (dtRMA50mm_juin)
+     ◇ dtRMA50mm_jun
        Nombre de jours de pluie extrême de chaque juin
        Nombre de jours avec au moins 50 mm de précipitations de chaque juin
 
-     ◇ dtRMA50mm_jul (dtRMA50mm_juil)
+     ◇ dtRMA50mm_jul
        Nombre de jours de pluie extrême de chaque juillet
        Nombre de jours avec au moins 50 mm de précipitations de chaque juillet
 
-     ◇ dtRMA50mm_aug (dtRMA50mm_aout)
+     ◇ dtRMA50mm_aug
        Nombre de jours de pluie extrême de chaque août
        Nombre de jours avec au moins 50 mm de précipitations de chaque août
 
-     ◇ dtRMA50mm_sep (dtRMA50mm_sept)
+     ◇ dtRMA50mm_sep
        Nombre de jours de pluie extrême de chaque septembre
        Nombre de jours avec au moins 50 mm de précipitations de chaque
        septembre
@@ -155,7 +155,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   precipitation/heavy-rain/series/dtRMA50mm_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:d7a7bb6fa82d8017fe250267728c32c36bde7895</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:dbb03fa1819f203e5f13ba1eaa09e028909fb316</pre>
 
 **Variables produced**
 

@@ -42,7 +42,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/low-flows/series/QMNA_winter.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:dcb1e184770f409004a7bfd8a3ec8ac5aa423688</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:9f40a2493c1cbea7f8ebf4725f0d2252e48a2c9b</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  QMNA_winter                       Minimum hivernal des débits mensuels  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -74,7 +74,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/low-flows/series/QMNA_winter.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:dcb1e184770f409004a7bfd8a3ec8ac5aa423688</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:9f40a2493c1cbea7f8ebf4725f0d2252e48a2c9b</pre>
 
 **Variables produced**
 

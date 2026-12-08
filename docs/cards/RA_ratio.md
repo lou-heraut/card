@@ -63,7 +63,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   precipitation/snow/scalar/RA_ratio.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:8ec79783e6296d5b7af0e929cea4a45a17174c95</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:c16f17c3c49c2cf6c0b49e4c21506808cc31d8b8</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  RA_ratio                                                     2 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -116,7 +116,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   precipitation/snow/scalar/RA_ratio.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:8ec79783e6296d5b7af0e929cea4a45a17174c95</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:c16f17c3c49c2cf6c0b49e4c21506808cc31d8b8</pre>
 
 **Variables produced**
 

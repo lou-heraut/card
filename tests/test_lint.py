@@ -37,7 +37,7 @@ def test_linter_catches_lost_window_bound(tmp_path):
 def test_linter_catches_unknown_function(tmp_path):
     bad = tmp_path / "X.yaml"
     bad.write_text(
-        "id: X\nmeta: {en: {variable: X}, fr: {variable: X}, global: {}}\n"
+        "id: X\nmeta: {global: {variable: X}, en: {}, fr: {}}\n"
         "process:\n  P1:\n    func:\n      X: [fonction_inconnue, \"Q\"]\n"
     )
     issues = validate_card(bad)
@@ -49,7 +49,7 @@ def test_linter_catches_unknown_process_key(tmp_path):
     (un `is_date` d'étape dans tVCN10_summer, relevé le 2026-12-08)."""
     bad = tmp_path / "X.yaml"
     bad.write_text(
-        "id: X\nmeta: {en: {variable: X}, fr: {variable: X}, global: {}}\n"
+        "id: X\nmeta: {global: {variable: X}, en: {}, fr: {}}\n"
         "process:\n  P1:\n    func:\n      X: [nanmean, \"Q\"]\n"
         "    is_date: true\n"
     )
@@ -61,7 +61,7 @@ def test_linter_catches_malformed_version(tmp_path):
     """La version d'une fiche est majeur.mineur[.patch], et citée : sans
     guillemets, YAML lit 1.10 comme le nombre 1.1 et deux versions
     distinctes se confondent."""
-    base = ("id: X\nmeta: {en: {variable: X}, fr: {variable: X}, global: {}}\n"
+    base = ("id: X\nmeta: {global: {variable: X}, en: {}, fr: {}}\n"
             "process:\n  P1:\n    func:\n      X: [nanmean, \"Q\"]\n")
     cas = {
         "version: 1.10\n": "non citée",        # nombre, pas chaîne
@@ -128,9 +128,9 @@ def test_linter_refuse_une_metadonnee_en_liste_pour_une_variable_unique(tmp_path
     bad.write_text(
         'id: X\nversion: "1.0"\n'
         "meta:\n"
-        "  en: {variable: X, name: [premier, deuxieme, troisieme]}\n"
-        "  fr: {variable: X, name: [premier, deuxieme, troisieme]}\n"
-        "  global: {}\n"
+        "  en: {name: [premier, deuxieme, troisieme]}\n"
+        "  fr: {name: [premier, deuxieme, troisieme]}\n"
+        "  global: {variable: X}\n"
         'process:\n  P1:\n    func:\n      X: [nanmean, "Q"]\n'
     )
     issues = validate_card(bad)
@@ -146,8 +146,8 @@ def test_linter_catches_two_wordings_for_one_variable(tmp_path):
     donc `validate_card` ne pouvait rien voir : la règle est inter-fiches
     et vit dans `lint_cards`.
     """
-    commun = ("meta:\n  en: {{variable: vX, name: {nom}}}\n"
-              "  global: {{}}\nprocess: {{}}\n")
+    commun = ("meta:\n  en: {{name: {nom}}}\n"
+              "  global: {{variable: vX}}\nprocess: {{}}\n")
     for fiche, nom in (("seule", "Deficit volume of low flows"),
                        ("groupee", "Low flow deficit volume")):
         (tmp_path / f"{fiche}.yaml").write_text(
@@ -172,8 +172,8 @@ def test_linter_catches_two_classifications_for_one_variable(tmp_path):
     for fiche, phen in (("RAs", "snow"), ("RA_all", "mean precipitation")):
         (tmp_path / f"{fiche}.yaml").write_text(
             f'id: {fiche}\nversion: "1.0"\nmeta:\n'
-            f"  en: {{variable: RAs, classification: {{phenomenon: {phen}}}}}\n"
-            "  global: {}\nprocess: {}\n")
+            f"  en: {{classification: {{phenomenon: {phen}}}}}\n"
+            "  global: {variable: RAs}\nprocess: {}\n")
     report = lint_cards(tmp_path)
     assert any("classification.en.phenomenon de 'RAs'" in i
                for i in report["RAs"]), report
@@ -191,9 +191,9 @@ def test_linter_catches_a_stale_global_list(tmp_path):
     bad = tmp_path / "X.yaml"
     bad.write_text(
         'id: X\nversion: "1.0"\nmeta:\n'
-        "  en: {variable: [a, b], classification: {aspect: [timing, timing]}}\n"
-        "  fr: {variable: [a, b]}\n"
-        "  global: {is_date: [true, true, true, true, true, true]}\n"
+        "  en: {classification: {aspect: [timing, timing]}}\n"
+        "  fr: {}\n"
+        "  global: {variable: [a, b], is_date: [true, true, true, true, true, true]}\n"
         "process:\n  P1:\n    time_step: year\n    func:\n"
         '      a: [nanmean, "Q"]\n      b: [nanmean, "Q"]\n')
     issues = validate_card(bad)
@@ -207,9 +207,9 @@ def test_linter_catches_is_date_disagreeing_with_aspect(tmp_path):
     bad = tmp_path / "X.yaml"
     bad.write_text(
         'id: X\nversion: "1.0"\nmeta:\n'
-        "  en: {variable: [tX, dX], classification: {aspect: [timing, duration]}}\n"
-        "  fr: {variable: [tX, dX]}\n"
-        "  global: {is_date: [true, true]}\n"
+        "  en: {classification: {aspect: [timing, duration]}}\n"
+        "  fr: {}\n"
+        "  global: {variable: [tX, dX], is_date: [true, true]}\n"
         "process:\n  P1:\n    time_step: year\n    func:\n"
         '      tX: [nanmean, "Q"]\n      dX: [nanmean, "Q"]\n')
     issues = validate_card(bad)
@@ -230,8 +230,8 @@ def test_linter_requires_relative_to_be_written(tmp_path):
     bad = tmp_path / "X.yaml"
     bad.write_text(
         'id: X\nversion: "1.0"\nmeta:\n'
-        '  en: {variable: X, unit: "m^{3}.s^{-1}"}\n'
-        "  fr: {variable: X}\n  global: {}\n"
+        '  en: {unit: "m^{3}.s^{-1}"}\n'
+        "  fr: {}\n  global: {variable: X}\n"
         'process:\n  P1:\n    time_step: year\n    func:\n'
         '      X: [nanmean, "Q"]\n'
     )
@@ -252,8 +252,8 @@ def test_linter_catches_relative_disagreeing_with_the_unit(tmp_path):
         p = tmp_path / "X.yaml"
         p.write_text(
             f'id: X\nversion: "1.0"\nmeta:\n'
-            f'  en: {{variable: X, unit: "{unit}"}}\n'
-            f"  fr: {{variable: X}}\n  global: {{relative: {relative}}}\n"
+            f'  en: {{unit: "{unit}"}}\n'
+            f"  fr: {{}}\n  global: {{variable: X, relative: {relative}}}\n"
             'process:\n  P1:\n    time_step: year\n    func:\n'
             '      X: [nanmean, "Q"]\n'
         )
@@ -276,8 +276,8 @@ def test_linter_refuses_an_unclassified_unit(tmp_path):
     bad = tmp_path / "X.yaml"
     bad.write_text(
         'id: X\nversion: "1.0"\nmeta:\n'
-        '  en: {variable: X, unit: "furlong par quinzaine"}\n'
-        "  fr: {variable: X}\n  global: {relative: true}\n"
+        '  en: {unit: "furlong par quinzaine"}\n'
+        "  fr: {}\n  global: {variable: X, relative: true}\n"
         'process:\n  P1:\n    time_step: year\n    func:\n'
         '      X: [nanmean, "Q"]\n'
     )
@@ -294,9 +294,9 @@ def test_linter_requires_is_date_to_be_written(tmp_path):
     bad = tmp_path / "X.yaml"
     bad.write_text(
         'id: X\nversion: "1.0"\nmeta:\n'
-        '  en: {variable: X, unit: "m^{3}.s^{-1}",\n'
+        '  en: {unit: "m^{3}.s^{-1}",\n'
         "       classification: {aspect: magnitude}}\n"
-        "  fr: {variable: X}\n  global: {relative: true}\n"
+        "  fr: {}\n  global: {variable: X, relative: true}\n"
         'process:\n  P1:\n    time_step: year\n    max_na_pct: 3\n'
         '    max_na_years: 10\n    func:\n      X: [nanmean, "Q"]\n'
     )
@@ -311,9 +311,9 @@ def test_linter_wants_max_na_years_once_per_card(tmp_path):
         p = tmp_path / "X.yaml"
         p.write_text(
             'id: X\nversion: "1.0"\nmeta:\n'
-            '  en: {variable: X, unit: "m^{3}.s^{-1}",\n'
+            '  en: {unit: "m^{3}.s^{-1}",\n'
             "       classification: {aspect: magnitude}}\n"
-            "  fr: {variable: X}\n  global: {is_date: false, relative: true}\n"
+            "  fr: {}\n  global: {variable: X, is_date: false, relative: true}\n"
             f'process:\n  P1:\n    time_step: none\n{p1}    func:\n'
             '      Y: [rollmean_center, "Q", 10]\n'
             f'  P2:\n    time_step: year\n    max_na_pct: 3\n{p2}    func:\n'
@@ -341,12 +341,12 @@ def test_linter_requires_max_na_pct_where_daily_data_is_bucketed(tmp_path):
         p = tmp_path / "X.yaml"
         p.write_text(
             'id: X\nversion: "1.0"\nmeta:\n'
-            '  en: {variable: X, unit: "m^{3}.s^{-1}",\n'
+            '  en: {unit: "m^{3}.s^{-1}",\n'
             "       classification: {aspect: magnitude}}\n"
-            "  fr: {variable: X}\n"
+            "  fr: {}\n"
             # `input_vars` est ce qui rend `Q` connu comme JOURNALIER :
             # sans lui, aucun process ne paraît ranger du journalier.
-            "  global: {input_vars: Q, is_date: false, relative: true}\n"
+            "  global: {variable: X, input_vars: Q, is_date: false, relative: true}\n"
             'process:\n  P1:\n    time_step: year\n    max_na_years: 10\n'
             f'{seuil}    func:\n      X: [nanmax, "Q"]\n'
         )
@@ -357,3 +357,51 @@ def test_linter_requires_max_na_pct_where_daily_data_is_bucketed(tmp_path):
     # un seuil délibérément absent s'ÉCRIT : `QJ` range par jour
     # calendaire, donc une case contient des années, pas des jours
     assert not any("max_na_pct" in i for i in fiche("    max_na_pct: null\n"))
+
+
+def _fiche(tmp_path, stem, meta):
+    p = tmp_path / f"{stem}.yaml"
+    p.write_text(f'id: {stem}\nversion: "1.0"\nmeta:\n{meta}'
+                 f'process:\n  P1:\n    time_step: year\n    func:\n'
+                 f'      {stem}: [nanmean, "Q"]\n', encoding="utf-8")
+    return p
+
+
+def test_le_nom_s_ecrit_une_fois_dans_meta_global(tmp_path):
+    """Point 13 du plan de nomenclature : le nom quitte les blocs de
+    langue, une langue ne déclare que sa notation d'affichage."""
+    p = _fiche(tmp_path, "X", "  global: {}\n  en: {variable: X}\n  fr: {}\n")
+    issues = validate_card(p)
+    assert any("meta.global : champ 'variable' manquant" in i
+               for i in issues), issues
+    assert any("meta.en.variable : le nom s'écrit une fois" in i
+               for i in issues), issues
+
+
+def test_une_notation_dit_plus_que_le_nom(tmp_path):
+    p = _fiche(tmp_path, "X", "  global: {variable: X}\n"
+               "  en: {alt_variable: X}\n  fr: {alt_variable: X bis}\n")
+    issues = validate_card(p)
+    assert any("meta.en.alt_variable : 'X' est le nom même" in i
+               for i in issues), issues
+    assert not any("meta.fr.alt_variable" in i for i in issues), issues
+
+
+def test_une_notation_alignee_sur_les_noms(tmp_path):
+    p = _fiche(tmp_path, "X", "  global: {variable: [a, b]}\n"
+               "  en: {alt_variable: [A, B, C]}\n  fr: {}\n")
+    issues = validate_card(p)
+    assert any("meta.en.alt_variable: liste de longueur 3 pour 2" in i
+               for i in issues), issues
+
+
+def test_une_notation_n_est_pas_le_nom_d_une_autre_variable(tmp_path):
+    """Le faux ami que la nomenclature défait : `QJ` affiché pour le
+    régime moyen, quand `QJ` est le débit journalier."""
+    _fiche(tmp_path, "QJ", "  global: {variable: QJ}\n  en: {}\n  fr: {}\n")
+    _fiche(tmp_path, "R", "  global: {variable: R}\n"
+           "  en: {alt_variable: QJ}\n  fr: {}\n")
+    report = lint_cards(tmp_path)
+    assert any("'QJ' est le nom d'une autre variable" in i
+               for i in report.get("R", [])), report
+    assert not any("autre variable" in i for i in report.get("QJ", [])), report

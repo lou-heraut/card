@@ -35,7 +35,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   precipitation/heavy-rain/series/RCXA1.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:cc3d70748dfc3e1f1b1658d5890110fa93942c9e</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:3e20b4a26703d64fef9db89de13b92a2b321c214</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  RCXA1                   Maximum annuel des précipitations journalières  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -60,7 +60,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   precipitation/heavy-rain/series/RCXA1.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:cc3d70748dfc3e1f1b1658d5890110fa93942c9e</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:3e20b4a26703d64fef9db89de13b92a2b321c214</pre>
 
 **Variables produced**
 

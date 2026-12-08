@@ -181,22 +181,24 @@ def list_cards(path=None, include_experimental=False,
         # Résolu AVANT tout filtrage de facette : sinon la variable citée
         # pourrait avoir déjà été écartée, et la famille serait vide sans
         # que rien ne le dise.
-        cible = metaEX[metaEX["variable_en"].astype(str) == str(family_of)]
-        if cible.empty:
-            cible = metaEX[metaEX["variable_fr"].astype(str) == str(family_of)]
+        cible = metaEX[metaEX["variable"].astype(str) == str(family_of)]
+        for col in ("alt_variable_en", "alt_variable_fr"):
+            if cible.empty:
+                cible = metaEX[metaEX[col].astype(str) == str(family_of)]
         if cible.empty:
             raise ValueError(
                 f"family_of='{family_of}' : aucune variable de ce nom. "
-                "Voir la colonne 'variable_en' de card.list_cards().")
+                "Voir la colonne 'variable' de card.list_cards().")
         metaEX = metaEX[metaEX["family"] == cible.iloc[0]["family"]]
     if family is not None:
         metaEX = metaEX[metaEX["family"].astype(str) == str(family)]
     if variable is not None:
-        metaEX = metaEX[_contains(["variable_fr", "variable_en"], variable)]
+        metaEX = metaEX[_contains(
+            ["variable", "alt_variable_fr", "alt_variable_en"], variable)]
     if search is not None:
         metaEX = metaEX[_contains(
-            ["variable_fr", "variable_en", "name_fr", "name_en",
-             "description_fr", "description_en"], search)]
+            ["variable", "alt_variable_fr", "alt_variable_en", "name_fr",
+             "name_en", "description_fr", "description_en"], search)]
     return metaEX.reset_index(drop=True)
 
 
@@ -247,7 +249,8 @@ def info(name, path=None, lang="fr", quiet=False) -> dict:
 
     info = {
         "id": card.get("id", name),
-        "variable": _fmt(meta_l.get("variable")),
+        "variable": _fmt(card["meta"]["global"].get("variable")),
+        "alt_variable": _fmt(meta_l.get("alt_variable")),
         "name": _fmt(meta_l.get("name")),
         "unit": _fmt(meta_l.get("unit")),
         "description": _fmt(meta_l.get("description")) or "",

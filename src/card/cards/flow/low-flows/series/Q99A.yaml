@@ -4,8 +4,16 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-04-28"
 
 meta:
-  en:
+  global:
     variable: Q99A
+    input_vars: Q
+    preferred_sampling_period: "01-01"
+    is_date: false
+    relative: true
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
     unit: "m^{3}.s^{-1}"
     name: Daily flow exceeded 99 % of the time within the year
     description: Annual flow with an exceedance probability of 99 % (1st percentile)
@@ -22,7 +30,6 @@ meta:
       output: series
 
   fr:
-    variable: Q99A
     unit: "m^{3}.s^{-1}"
     name: Débit journalier dépassé 99 % du temps de l'année
     description: Débit annuel avec une probabilité de dépassement de 99 % (centile 1 %)
@@ -37,14 +44,6 @@ meta:
       statistic: quantile
       season: annuelle
       output: série
-
-  global:
-    input_vars: Q
-    preferred_sampling_period: "01-01"
-    is_date: false
-    relative: true
-    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
-              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
 
 process:
   P1:

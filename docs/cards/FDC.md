@@ -50,7 +50,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/mean-flows/curve/FDC.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:d10d7bc8462f7b7eb242c5c06a5449027716e121</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:8dcd5404031c28bbbc7b6d234ac17e323bd90787</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  FDC                 Courbe des débits classés sur la chronique entière  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -59,10 +59,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
      dépassement ; la fiche produit ses deux coordonnées (FDC_p, probabilités
      sans unité ; FDC_Q, quantiles de débit)
 
-     ◇ FDC_p (CDC_p)
+     ◇ FDC_p
           unité ─ sans unité
 
-     ◇ FDC_Q (CDC_Q)
+     ◇ FDC_Q
           unité ─ m³·s⁻¹
 
       phénomène ─ moyennes eaux
@@ -89,7 +89,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/mean-flows/curve/FDC.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:d10d7bc8462f7b7eb242c5c06a5449027716e121</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:8dcd5404031c28bbbc7b6d234ac17e323bd90787</pre>
 
 **Variables produced**
 

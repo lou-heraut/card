@@ -4,8 +4,15 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-04-26"
 
 meta:
-  en:
+  global:
     variable: [epsilon_T_DJF, epsilon_T_MAM, epsilon_T_JJA, epsilon_T_SON]
+    input_vars: "Q, T"
+    source: |
+      SANKARASUBRAMANIAN, A., R. M. VOGEL et J. F. LIMBRUNNER (1991). « Climate elasticity of streamflow in the United States ». In : Water Resour. Res. 37, p. 1771-1781.
+    is_date: false
+    relative: false
+
+  en:
     unit: without unit
     name:
       - Winter flow elasticity to air temperatures
@@ -45,7 +52,6 @@ meta:
       purpose: climate sensitivity
 
   fr:
-    variable: [epsilon_T_DJF, epsilon_T_MAM, epsilon_T_JJA, epsilon_T_SON]
     unit: sans unité
     name:
       - Élasticité hivernale du débit aux températures de l'air
@@ -83,13 +89,6 @@ meta:
       season: par saison
       output: scalaire
       purpose: sensibilité climatique
-
-  global:
-    input_vars: "Q, T"
-    source: |
-      SANKARASUBRAMANIAN, A., R. M. VOGEL et J. F. LIMBRUNNER (1991). « Climate elasticity of streamflow in the United States ». In : Water Resour. Res. 37, p. 1771-1781.
-    is_date: false
-    relative: false
 
 process:
   P1:

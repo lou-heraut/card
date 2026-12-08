@@ -48,7 +48,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0.1   precipitation/mean-precipitation/series/RSAl_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:1a75a039b973ecc4596453c7d22f8c22746a303b</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:6a74648caa64e5af20054ce80db200d25d0a77af</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  RSAl_season                                                  4 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -86,7 +86,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0.1   precipitation/mean-precipitation/series/RSAl_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:1a75a039b973ecc4596453c7d22f8c22746a303b</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:6a74648caa64e5af20054ce80db200d25d0a77af</pre>
 
 **Variables produced**
 

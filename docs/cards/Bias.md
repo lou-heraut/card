@@ -34,7 +34,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/model-performance/scalar/Bias.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:143ab1ee5db271c6034aef4bd948e9b2b0a1fcc8</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:cba83388a0448778c81a26949a9a52a7ea4bfb64</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  Bias                                                             Biais  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -58,7 +58,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/model-performance/scalar/Bias.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:143ab1ee5db271c6034aef4bd948e9b2b0a1fcc8</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:cba83388a0448778c81a26949a9a52a7ea4bfb64</pre>
 
 **Variables produced**
 

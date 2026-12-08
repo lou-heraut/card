@@ -53,7 +53,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/baseflow/scalar/delta-endBF_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:b705cb103bf4c90936212e3ec6e278e950eb3480</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:e2a84a2f5657ecd851b34f50aa0ccc771dfa20fa</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-endBF_H   Changement moyen de la fin des écoulements lents entre  │
   │                                l'horizon cible et la période historique  │
@@ -96,7 +96,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/baseflow/scalar/delta-endBF_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:b705cb103bf4c90936212e3ec6e278e950eb3480</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:e2a84a2f5657ecd851b34f50aa0ccc771dfa20fa</pre>
 
 **Variables produced**
 

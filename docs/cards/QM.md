@@ -36,7 +36,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/mean-flows/curve/QM.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:5d1199d5f904228ff997cb18448b09d24d52bbdf</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:ee1ba3758e45cb05599ea41c67a88263fc37c358</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  QM                        Débit moyen mensuel sur la chronique entière  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -62,7 +62,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/mean-flows/curve/QM.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:5d1199d5f904228ff997cb18448b09d24d52bbdf</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:ee1ba3758e45cb05599ea41c67a88263fc37c358</pre>
 
 **Variables produced**
 

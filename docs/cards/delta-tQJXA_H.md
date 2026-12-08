@@ -50,7 +50,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.3   flow/high-flows/scalar/delta-tQJXA_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:581ed0822940950b067466315744b5d3ab8eff6a</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:2982674476aaa51aa47da87a0b34a6ba1bf27061</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-tQJXA_H          Changement moyen de la date du débit journalier  │
   │                      maximal annuel entre l'horizon cible et la période  │
@@ -90,7 +90,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.3   flow/high-flows/scalar/delta-tQJXA_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:581ed0822940950b067466315744b5d3ab8eff6a</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:2982674476aaa51aa47da87a0b34a6ba1bf27061</pre>
 
 **Variables produced**
 

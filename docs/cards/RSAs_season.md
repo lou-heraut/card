@@ -48,7 +48,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   precipitation/snow/series/RSAs_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a6eeb7b29d28d26e1df3d885e4753a633021f9cb</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:c245225a330982fb52581b649fdc2111b24c95e7</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  RSAs_season                                                  4 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -86,7 +86,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   precipitation/snow/series/RSAs_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a6eeb7b29d28d26e1df3d885e4753a633021f9cb</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:c245225a330982fb52581b649fdc2111b24c95e7</pre>
 
 **Variables produced**
 

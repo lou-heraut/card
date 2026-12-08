@@ -48,7 +48,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/climate-sensitivity/scalar/epsilon_T.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0fe16e6cd032458941bd8bbf32a71413d017131a</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:a48b9fc5de5073239582a9d7f6b107902485e5d6</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  epsilon_T       Élasticité annuelle du débit aux températures de l'air  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -86,7 +86,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/climate-sensitivity/scalar/epsilon_T.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0fe16e6cd032458941bd8bbf32a71413d017131a</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:a48b9fc5de5073239582a9d7f6b107902485e5d6</pre>
 
 **Variables produced**
 

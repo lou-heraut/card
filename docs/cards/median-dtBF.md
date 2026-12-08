@@ -46,7 +46,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v3.0   flow/baseflow/scalar/median-dtBF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:834a5b77088585445d45fc068da49ec71865679d</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:2b797021272622dff5b4afdc77e198b8b473b91e</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  median-dtBF   Médiane inter-annuelle de la durée des écoulements lents  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -82,7 +82,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v3.0   flow/baseflow/scalar/median-dtBF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:834a5b77088585445d45fc068da49ec71865679d</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:2b797021272622dff5b4afdc77e198b8b473b91e</pre>
 
 **Variables produced**
 

@@ -4,8 +4,13 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-04-26"
 
 meta:
-  en:
+  global:
     variable: [Rl_ratio, Rs_ratio]
+    input_vars: "R, Rl, Rs"
+    is_date: false
+    relative: false
+
+  en:
     unit: [without unit, without unit]
     name:
       - "Ratio of liquid to total precipitation"
@@ -33,7 +38,6 @@ meta:
       output: scalar
 
   fr:
-    variable: [Rl_ratio, Rs_ratio]
     unit: [sans unité, sans unité]
     name:
       - "Rapport des précipitations liquides aux précipitations totales"
@@ -59,11 +63,6 @@ meta:
       statistic: [rapport, rapport]
       season: annuelle
       output: scalaire
-
-  global:
-    input_vars: "R, Rl, Rs"
-    is_date: false
-    relative: false
 
 process:
   P1:

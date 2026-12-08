@@ -68,36 +68,36 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0.1   precipitation/mean-precipitation/series/RMAl_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0073c96689a908a0892d4c609da4866b510eb4e7</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:2748df671a3babcb0c334c73829c5b5b8dd03ae9</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  RMAl_month                                                  12 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ RMAl_jan (RMAl_janv)
+     ◇ RMAl_jan
        Cumul des précipitations liquides journalières de chaque janvier
 
-     ◇ RMAl_feb (RMAl_fevr)
+     ◇ RMAl_feb
        Cumul des précipitations liquides journalières de chaque février
 
-     ◇ RMAl_mar (RMAl_mars)
+     ◇ RMAl_mar
        Cumul des précipitations liquides journalières de chaque mars
 
-     ◇ RMAl_apr (RMAl_avril)
+     ◇ RMAl_apr
        Cumul des précipitations liquides journalières de chaque avril
 
-     ◇ RMAl_may (RMAl_mai)
+     ◇ RMAl_may
        Cumul des précipitations liquides journalières de chaque mai
 
-     ◇ RMAl_jun (RMAl_juin)
+     ◇ RMAl_jun
        Cumul des précipitations liquides journalières de chaque juin
 
-     ◇ RMAl_jul (RMAl_juil)
+     ◇ RMAl_jul
        Cumul des précipitations liquides journalières de chaque juillet
 
-     ◇ RMAl_aug (RMAl_aout)
+     ◇ RMAl_aug
        Cumul des précipitations liquides journalières de chaque août
 
-     ◇ RMAl_sep (RMAl_sept)
+     ◇ RMAl_sep
        Cumul des précipitations liquides journalières de chaque septembre
 
      ◇ RMAl_oct
@@ -126,7 +126,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0.1   precipitation/mean-precipitation/series/RMAl_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0073c96689a908a0892d4c609da4866b510eb4e7</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:2748df671a3babcb0c334c73829c5b5b8dd03ae9</pre>
 
 **Variables produced**
 

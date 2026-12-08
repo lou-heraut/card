@@ -59,7 +59,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/scalar/rp-VCN30.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f0af635092b1b1a939fb76d2f95138073a4b1d25</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:ab4a82ee925dfabf5b2f30afb6ea42cdaf00be85</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  rp-VCN30          Période de retour du débit seuil réglementaire de la  │
   │                   station dans la distribution des minimums annuels des  │
@@ -107,7 +107,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/scalar/rp-VCN30.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f0af635092b1b1a939fb76d2f95138073a4b1d25</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:ab4a82ee925dfabf5b2f30afb6ea42cdaf00be85</pre>
 
 **Variables produced**
 

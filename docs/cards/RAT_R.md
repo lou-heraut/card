@@ -48,7 +48,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/climate-sensitivity/scalar/RAT_R.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a848c82a28f2d400e2ad1be80ec3a450b9c7fa2d</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:f48154bb90a7f87f0ae5d7fd9f150621f1d50fab</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  RAT_R             Test de robustesse à une variation de précipitations  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -86,7 +86,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/climate-sensitivity/scalar/RAT_R.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a848c82a28f2d400e2ad1be80ec3a450b9c7fa2d</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:f48154bb90a7f87f0ae5d7fd9f150621f1d50fab</pre>
 
 **Variables produced**
 

@@ -81,7 +81,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v4.0   flow/high-flows/scalar/delta-dtFlood_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a19bb307fa983914216e6d02a47fd2bd3995ba87</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:94226bea51051ec21d30813ad4c7201c98b95152</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-dtFlood_H           Changement moyen de la durée des crues entre  │
   │                                l'horizon cible et la période historique  │
@@ -153,7 +153,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v4.0   flow/high-flows/scalar/delta-dtFlood_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a19bb307fa983914216e6d02a47fd2bd3995ba87</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:94226bea51051ec21d30813ad4c7201c98b95152</pre>
 
 **Variables produced**
 

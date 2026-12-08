@@ -47,7 +47,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/high-flows/series/fQ01A.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:276496f90c67f3ecb24363bf1e354cb0cd5d3eae</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:f47599811ac253d96153440607a60656020805e0</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  fQ01A                         Fréquence annuelle de dépassement du Q01  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -84,7 +84,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/high-flows/series/fQ01A.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:276496f90c67f3ecb24363bf1e354cb0cd5d3eae</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:f47599811ac253d96153440607a60656020805e0</pre>
 
 **Variables produced**
 

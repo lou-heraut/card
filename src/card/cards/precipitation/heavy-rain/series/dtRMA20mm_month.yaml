@@ -4,7 +4,7 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-04-26"
 
 meta:
-  en:
+  global:
     variable:
       - dtRMA20mm_jan
       - dtRMA20mm_feb
@@ -18,6 +18,13 @@ meta:
       - dtRMA20mm_oct
       - dtRMA20mm_nov
       - dtRMA20mm_dec
+    input_vars: R
+    is_date: false
+    relative: false
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
     unit: day
     name:
       - Number of heavy rain days for each January
@@ -93,19 +100,6 @@ meta:
       output: series
 
   fr:
-    variable:
-      - dtRMA20mm_janv
-      - dtRMA20mm_fevr
-      - dtRMA20mm_mars
-      - dtRMA20mm_avril
-      - dtRMA20mm_mai
-      - dtRMA20mm_juin
-      - dtRMA20mm_juil
-      - dtRMA20mm_aout
-      - dtRMA20mm_sept
-      - dtRMA20mm_oct
-      - dtRMA20mm_nov
-      - dtRMA20mm_dec
     unit: jour
     name:
       - Nombre de jours de forte pluie de chaque janvier
@@ -179,13 +173,6 @@ meta:
         - dépassement de seuil
       season: par mois
       output: série
-
-  global:
-    input_vars: R
-    is_date: false
-    relative: false
-    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
-              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
 
 process:
   P1:

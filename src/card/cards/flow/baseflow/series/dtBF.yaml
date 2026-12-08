@@ -4,8 +4,20 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-12-08"
 
 meta:
-  en:
+  global:
     variable: dtBF
+    input_vars: Q
+    source: >-
+      TALLAKSEN, L. et H. VAN LANEN, éd. (2004). Hydrological drought. Processes
+      and estimation methods for streamflow and groundwater. Developments in water
+      science 48. Netherlands : Elsevier. ISBN : 9780444516886.
+    preferred_sampling_period: "09-01"
+    is_date: false
+    relative: false
+    palette: ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5",
+              "#F6E8C3", "#DFC27D", "#BF812D", "#8C510A", "#543005"]
+
+  en:
     unit: day
     name: Duration of low flows
     description: Duration between the start and end of low flows
@@ -22,7 +34,6 @@ meta:
       output: series
 
   fr:
-    variable: dtQB
     unit: jour
     name: Durée des écoulements lents
     description: Durée entre le début et la fin des écoulements lents
@@ -37,18 +48,6 @@ meta:
       statistic: quantile
       season: annuelle
       output: série
-
-  global:
-    input_vars: Q
-    source: >-
-      TALLAKSEN, L. et H. VAN LANEN, éd. (2004). Hydrological drought. Processes
-      and estimation methods for streamflow and groundwater. Developments in water
-      science 48. Netherlands : Elsevier. ISBN : 9780444516886.
-    preferred_sampling_period: "09-01"
-    is_date: false
-    relative: false
-    palette: ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5",
-              "#F6E8C3", "#DFC27D", "#BF812D", "#8C510A", "#543005"]
 
 process:
   P1:

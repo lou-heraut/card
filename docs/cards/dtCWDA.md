@@ -40,7 +40,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   precipitation/wet-days/series/dtCWDA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f47be4c438c458c5827279d912d2fb69674265ee</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:bebae7fe6e51b8ca5677eef5163447e6e0622ecb</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtCWDA       Nombre maximal de jours pluvieux consécutifs dans l'année  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -70,7 +70,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   precipitation/wet-days/series/dtCWDA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f47be4c438c458c5827279d912d2fb69674265ee</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:bebae7fe6e51b8ca5677eef5163447e6e0622ecb</pre>
 
 **Variables produced**
 

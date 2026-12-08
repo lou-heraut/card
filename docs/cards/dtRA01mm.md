@@ -38,7 +38,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   precipitation/wet-days/series/dtRA01mm.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:5d1e9b90fd5838bb7489217fda2dd77b317a7ea2</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:4d92e3aade687a4ccd8208a6ba0272524e6cfc89</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtRA01mm                         Nombre de jours pluvieux dans l'année  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -66,7 +66,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   precipitation/wet-days/series/dtRA01mm.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:5d1e9b90fd5838bb7489217fda2dd77b317a7ea2</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:4d92e3aade687a4ccd8208a6ba0272524e6cfc89</pre>
 
 **Variables produced**
 

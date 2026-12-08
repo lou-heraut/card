@@ -52,7 +52,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/mean-flows/scalar/alpha-QA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0afa3d8a973f0636126f6aa5dab83e1052f9b952</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:75b3ad45fdb18ff5762301c87bd9ac958d872fda</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  alpha-QA                                                     2 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -94,7 +94,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/mean-flows/scalar/alpha-QA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0afa3d8a973f0636126f6aa5dab83e1052f9b952</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:75b3ad45fdb18ff5762301c87bd9ac958d872fda</pre>
 
 **Variables produced**
 

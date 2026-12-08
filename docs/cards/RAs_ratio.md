@@ -44,7 +44,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   precipitation/snow/series/RAs_ratio.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0b44e1c2151b9fade0ac4787d332b6755c0ff72c</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:f8e5864da66cf411919591e50916909f8c456e7c</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  RAs_ratio           Ratio des précipitations annuelles solides sur les  │
   │                                        précipitations annuelles totales  │
@@ -78,7 +78,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   precipitation/snow/series/RAs_ratio.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0b44e1c2151b9fade0ac4787d332b6755c0ff72c</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:f8e5864da66cf411919591e50916909f8c456e7c</pre>
 
 **Variables produced**
 

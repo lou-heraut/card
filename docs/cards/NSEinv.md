@@ -34,7 +34,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/model-performance/scalar/NSEinv.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:8ce54d3d85a6f6b05d9195a5b77969474ea76ee6</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:3e2c5c22a2b9aea86e0cae92d1666c35fdfef5df</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  NSEinv     Coefficient d'efficience de Nash-Sutcliffe de l'inverse des  │
   │                                                                 données  │
@@ -59,7 +59,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/model-performance/scalar/NSEinv.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:8ce54d3d85a6f6b05d9195a5b77969474ea76ee6</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:3e2c5c22a2b9aea86e0cae92d1666c35fdfef5df</pre>
 
 **Variables produced**
 

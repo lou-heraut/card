@@ -49,7 +49,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/low-flows/scalar/median-tVCN10.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0cdf7ad135147e50c7f5e416e8c105b9b4168987</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:7cffe9ed3babe99f82744cfaf563c2eef8820510</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  median-tVCN10   Médiane inter-annuelle des dates du minimum annuel des  │
   │                                              débits moyens sur 10 jours  │
@@ -88,7 +88,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/low-flows/scalar/median-tVCN10.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0cdf7ad135147e50c7f5e416e8c105b9b4168987</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:7cffe9ed3babe99f82744cfaf563c2eef8820510</pre>
 
 **Variables produced**
 

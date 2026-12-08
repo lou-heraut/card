@@ -119,36 +119,36 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/scalar/median-allLF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:7c1e50a825acb51ef1395c77e9de0ed3f036c2f9</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:5d57de636c09b168fd4fc050056335c048b4bdcf</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  median-allLF                                                 5 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ median-startLF (mediane-debutBE)
+     ◇ median-startLF
        Médiane inter-annuelle du début des basses eaux
        Médiane des dates de la première valeur de débits moyens sur 10 jours
        sous le seuil fixé au maximum des VCN10
           unité ─ jour de l'année
 
-     ◇ median-centerLF (mediane-centreBE)
+     ◇ median-centerLF
        Médiane inter-annuelle du centre des basses eaux
        Médiane des dates de la valeur minimale des débits moyens sur 10 jours
        sous le seuil fixé au maximum des VCN10
           unité ─ jour de l'année
 
-     ◇ median-endLF (mediane-finBE)
+     ◇ median-endLF
        Médiane inter-annuelle de la fin des basses eaux
        Médiane des dates de la dernière valeur de débits moyens sur 10 jours
        sous le seuil fixé au maximum des VCN10
           unité ─ jour de l'année
 
-     ◇ median-dtLF (mediane-dtBE)
+     ◇ median-dtLF
        Médiane inter-annuelle de la durée des basses eaux
        Médiane des durées de la plus longue séquence continue avec des débits
        moyens sur 10 jours sous le seuil fixé au maximum des VCN10
           unité ─ jour
 
-     ◇ median-vLF (mediane-vBE)
+     ◇ median-vLF
        Médiane inter-annuelle des volumes de déficit des basses eaux
        Médiane des sommes des écarts entre la moyenne sur 10 jours et le
        maximum des VCN10, sur la séquence la plus longue sous ce seuil
@@ -228,7 +228,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/scalar/median-allLF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:7c1e50a825acb51ef1395c77e9de0ed3f036c2f9</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:5d57de636c09b168fd4fc050056335c048b4bdcf</pre>
 
 **Variables produced**
 

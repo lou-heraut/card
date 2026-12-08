@@ -33,7 +33,7 @@ def test_the_family_gathers_the_variants_of_one_concept():
     `VCN10` et `VCN30`. Une recherche par sous-chaîne ne le trouverait
     jamais, et c'est la raison d'être de cette colonne.
     """
-    famille = set(card.list_cards(family_of="VCN10")["variable_en"])
+    famille = set(card.list_cards(family_of="VCN10")["variable"])
     assert famille == {"QNA", "VCN3", "VCN10", "VCN30"}
 
 
@@ -43,8 +43,8 @@ def test_the_family_is_not_a_substring_search():
     `variable="VCN"` est une recherche de texte : elle rend `delta-VCN10`
     et `alpha-VCN10`, qui sont d'AUTRES concepts, et manque `QNA`.
     """
-    par_nom = set(card.list_cards(variable="VCN")["variable_en"])
-    par_famille = set(card.list_cards(family_of="VCN10")["variable_en"])
+    par_nom = set(card.list_cards(variable="VCN")["variable"])
+    par_famille = set(card.list_cards(family_of="VCN10")["variable"])
     assert "delta-VCN10" in par_nom and "delta-VCN10" not in par_famille
     assert "QNA" in par_famille and "QNA" not in par_nom
 
@@ -58,7 +58,7 @@ def test_the_period_parameters_do_not_split_a_family():
     sur `type: date` du registre `inputs.yaml`.
     """
     d = card.list_cards()
-    famille = d.loc[d["variable_en"] == "delta-VCN10", "family"].iloc[0]
+    famille = d.loc[d["variable"] == "delta-VCN10", "family"].iloc[0]
     assert "horizon" not in famille and "ref_" not in famille
 
 
@@ -69,7 +69,7 @@ def test_the_family_is_built_from_slugs_not_labels():
     sert plutôt que des étiquettes affichées.
     """
     d = card.list_cards()
-    famille = d.loc[d["variable_en"] == "VCN10", "family"].iloc[0]
+    famille = d.loc[d["variable"] == "VCN10", "family"].iloc[0]
     assert famille == "flow.low-flows.magnitude.minimum.annual.series.q"
 
 
@@ -77,7 +77,7 @@ def test_every_variable_has_a_family():
     """Une variable sans famille serait invisible à `skos:broader`."""
     d = card.list_cards()
     vides = d[d["family"].astype(str).str.strip() == ""]
-    assert vides.empty, f"variables sans famille : {list(vides['variable_en'])}"
+    assert vides.empty, f"variables sans famille : {list(vides['variable'])}"
 
 
 def test_family_of_refuses_an_unknown_name():

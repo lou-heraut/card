@@ -4,8 +4,16 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-07-18"
 
 meta:
-  en:
+  global:
     variable: median-dtLF
+    input_vars: Q
+    preferred_sampling_period: "01-01"
+    is_date: false
+    relative: false
+    palette: ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5",
+              "#F6E8C3", "#DFC27D", "#BF812D", "#8C510A", "#543005"]
+
+  en:
     unit: day
     name: Inter-annual median of the duration of low flows
     description: Median of the durations of the longest continuous sequence with 10-day mean flows below the threshold set at the maximum of VCN10
@@ -30,7 +38,6 @@ meta:
       output: scalar
 
   fr:
-    variable: mediane-dtBE
     unit: jour
     name: Médiane inter-annuelle de la durée des basses eaux
     description: Médiane des durées de la plus longue séquence continue avec des débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10
@@ -53,14 +60,6 @@ meta:
       statistic: médiane
       season: annuelle
       output: scalaire
-
-  global:
-    input_vars: Q
-    preferred_sampling_period: "01-01"
-    is_date: false
-    relative: false
-    palette: ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5",
-              "#F6E8C3", "#DFC27D", "#BF812D", "#8C510A", "#543005"]
 
 process:
   P1:

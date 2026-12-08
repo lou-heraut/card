@@ -69,7 +69,7 @@ def test_fiche_horizon_se_decline_par_suffixe():
         period_start_H3="2041-01-01", period_end_H3="2060-12-31")
     res = extract(d, cards=["QM"], suffix=["H1", "H3"])
     assert set(res["data"]["QM"].columns) >= {"QM_H1", "QM_H3"}
-    assert set(res["meta"]["variable_en"]) == {"QM_H1", "QM_H3"}
+    assert set(res["meta"]["variable"]) == {"QM_H1", "QM_H3"}
 
 
 def test_les_bornes_sont_facultatives():
@@ -121,9 +121,9 @@ def test_fdc_horizon_couvre_ses_deux_coordonnees():
 
     colonnes = {c for c in res["data"]["FDC"].columns if c != "id"}
     assert colonnes == {"FDC_p", "FDC_Q_H1", "FDC_Q_H3"}
-    assert set(res["meta"]["variable_en"]) == colonnes
+    assert set(res["meta"]["variable"]) == colonnes
 
-    unites = dict(zip(res["meta"]["variable_en"], res["meta"]["unit_en"]))
+    unites = dict(zip(res["meta"]["variable"], res["meta"]["unit_en"]))
     assert unites["FDC_p"] == "without unit"
     assert unites["FDC_Q_H1"] == "m^{3}.s^{-1}"
 

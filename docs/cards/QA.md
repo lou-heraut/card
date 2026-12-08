@@ -35,7 +35,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/mean-flows/series/QA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f87e5d44869458c5bf47af3bbc98665de2b1deee</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:ce627ec6e697c727ee433da3eb64db90967a7d8b</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  QA                                Moyenne annuelle du débit journalier  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -60,7 +60,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/mean-flows/series/QA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f87e5d44869458c5bf47af3bbc98665de2b1deee</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:ce627ec6e697c727ee433da3eb64db90967a7d8b</pre>
 
 **Variables produced**
 

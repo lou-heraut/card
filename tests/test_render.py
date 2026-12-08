@@ -5,6 +5,7 @@ fiche du corpus, sans exception, sinon il ne sert à rien.
 """
 
 import re
+from pathlib import Path
 
 import pytest
 
@@ -58,11 +59,23 @@ def test_la_prose_suit_la_langue():
     assert "année" not in f and "phénomène" not in f
 
 
-def test_l_identifiant_prime_sur_le_nom_traduit():
-    """Le lecteur retrouvera FDC_p dans ses données, jamais CDC_p."""
-    f = figure("FDC")
+def _avec_notation(tmp_path, nom, notation_fr):
+    """Une copie de la fiche `nom` qui déclare une notation d'affichage
+    française, en tête de son bloc `fr`."""
+    source = next(Path(_DEFAULT_CARD_DIR).rglob(f"{nom}.yaml"))
+    texte = source.read_text(encoding="utf-8").replace(
+        "\n  fr:\n", f"\n  fr:\n    alt_variable: {notation_fr}\n", 1)
+    (tmp_path / f"{nom}.yaml").write_text(texte, encoding="utf-8")
+    return tmp_path
+
+
+def test_l_identifiant_prime_sur_la_notation(tmp_path):
+    """Le lecteur retrouvera FDC_p dans ses données, jamais CDC_p : le
+    nom vient en premier, la notation d'affichage entre parenthèses."""
+    f = figure("FDC", path=_avec_notation(tmp_path, "FDC", "[CDC_p, CDC_Q]"))
     assert "◇ FDC_p (CDC_p)" in f
-    assert "◇ CDC_p" not in f, "l'identifiant vient en premier, pas le libellé"
+    assert "◇ CDC_p" not in f, "le nom vient en premier, pas la notation"
+    assert "(CDC_p)" not in figure("FDC"), "sans notation, rien entre parenthèses"
 
 
 def test_un_nom_unique_pour_plusieurs_sorties_est_le_titre():
@@ -195,7 +208,7 @@ def test_les_colonnes_demultipliees_sont_dites():
     """La fiche déclare un calcul `QMA`, l'extraction rend douze
     colonnes : la figure doit montrer les douze, une seule fois."""
     f = figure("QMA_month")
-    assert "◇ QMA_jan (QMA_janv)" in f and "◇ QMA_dec" in f
+    assert "◇ QMA_jan" in f and "◇ QMA_dec" in f
     assert "12 sorties" in f
 
 
@@ -212,7 +225,7 @@ def test_les_metadonnees_brutes_sont_accessibles_par_nom():
     telle qu'elle est écrite, sans passer par un chemin de fichier."""
     from card import load_card
     c = load_card("QA")
-    assert c["id"] == "QA" and c["meta"]["fr"]["variable"] == "QA"
+    assert c["id"] == "QA" and c["meta"]["global"]["variable"] == "QA"
     assert str(c["path"]).endswith("flow/mean-flows/series/QA.yaml")
     assert load_card(c["path"])["swhid"] == c["swhid"]
 

@@ -62,7 +62,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/scalar/rp-QMNA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:3b0b2f4e2124541c21d1ace3b99ee5cf7b81b6b7</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:02fa0198644c337cf788c78e21a41049fd010b7f</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  rp-QMNA   Période de retour du débit seuil réglementaire de la station  │
   │                    dans la distribution des minimums annuels des débits  │
@@ -113,7 +113,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/low-flows/scalar/rp-QMNA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:3b0b2f4e2124541c21d1ace3b99ee5cf7b81b6b7</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:02fa0198644c337cf788c78e21a41049fd010b7f</pre>
 
 **Variables produced**
 

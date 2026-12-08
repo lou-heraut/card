@@ -42,7 +42,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/low-flows/series/QMNA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:ee62aca7db238d8cfe5814c1889d50622b454be9</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:fc2191e956e18b9684d23f1b13d3e9b6697e3599</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  QMNA                                Minimum annuel des débits mensuels  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -74,7 +74,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   flow/low-flows/series/QMNA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:ee62aca7db238d8cfe5814c1889d50622b454be9</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:fc2191e956e18b9684d23f1b13d3e9b6697e3599</pre>
 
 **Variables produced**
 

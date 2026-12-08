@@ -48,7 +48,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0.1   precipitation/mean-precipitation/series/RSA_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:c389b9401ad980c768cff5ab8017e8b6bcd858b7</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:40c71db58d3b9f3a775a2bc0161a5ff915927b3e</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  RSA_season                                                   4 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -86,7 +86,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0.1   precipitation/mean-precipitation/series/RSA_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:c389b9401ad980c768cff5ab8017e8b6bcd858b7</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:40c71db58d3b9f3a775a2bc0161a5ff915927b3e</pre>
 
 **Variables produced**
 

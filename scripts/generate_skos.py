@@ -573,7 +573,7 @@ def tableaux(g, meta):
     membres = {}
     for _, ligne in meta.iterrows():
         membres.setdefault(str(ligne["family"]), {})[
-            str(ligne["variable_en"])] = ligne
+            str(ligne["variable"])] = ligne
 
     for cle, lignes in membres.items():
         if len(lignes) < 2:
@@ -945,7 +945,7 @@ def variables(g, meta):
     par_fiche = {}
     chargees = {}
     for _, ligne in meta.iterrows():
-        nom = str(ligne["variable_en"])
+        nom = str(ligne["variable"])
         fiche_source = chargees.setdefault(
             str(ligne["card"]), load_card(cartes[str(ligne["card"])]))
         concept = CARD[f"variable/{nom}"]
@@ -969,6 +969,12 @@ def variables(g, meta):
                 propriete = SKOS.altLabel if deja else SKOS.prefLabel
                 if etiquette not in deja:
                     g.add((concept, propriete, etiquette))
+            # La notation d'affichage de la fiche, quand elle dit autre
+            # chose que le nom (dev/nomenclature.md, "Le nom dans la
+            # fiche") : un libellé alternatif dans sa langue.
+            alt = str(ligne.get(f"alt_variable_{lang}", "") or "")
+            if alt and alt != nom:
+                g.add((concept, SKOS.altLabel, Literal(alt, lang=lang)))
             # Vide sur 202 variables, et c'est la règle du corpus : on
             # n'invente pas de texte pour combler.
             if str(ligne.get(f"description_{lang}", "")):

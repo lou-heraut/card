@@ -59,8 +59,8 @@ def test_qmna_golden(result):
 
 def test_metaex_structure(result):
     meta = result["meta"]
-    assert set(meta.variable_en) >= {"QA", "tQJXA", "dtLF", "QMNA"}
-    assert (meta[meta.variable_en == "QA"].unit_en == "m^{3}.s^{-1}").all()
+    assert set(meta.variable) >= {"QA", "tQJXA", "dtLF", "QMNA"}
+    assert (meta[meta.variable == "QA"].unit_en == "m^{3}.s^{-1}").all()
 
 
 def test_extract_only_metadata(data):

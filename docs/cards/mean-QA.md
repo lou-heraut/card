@@ -41,7 +41,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/mean-flows/scalar/mean-QA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:142bfd1ba6b180c08acd3179220060a4b8bf0ca9</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:10d8ec1bd340e2e5f4698cb02e7b5d4a7ae2c03d</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  mean-QA                   Moyenne inter-annuelle du débit moyen annuel  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -72,7 +72,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/mean-flows/scalar/mean-QA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:142bfd1ba6b180c08acd3179220060a4b8bf0ca9</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:10d8ec1bd340e2e5f4698cb02e7b5d4a7ae2c03d</pre>
 
 **Variables produced**
 

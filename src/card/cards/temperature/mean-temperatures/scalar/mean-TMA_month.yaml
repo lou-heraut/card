@@ -4,7 +4,7 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-07-18"
 
 meta:
-  en:
+  global:
     variable:
       - mean-TMA_jan
       - mean-TMA_feb
@@ -18,6 +18,13 @@ meta:
       - mean-TMA_oct
       - mean-TMA_nov
       - mean-TMA_dec
+    input_vars: T
+    is_date: false
+    relative: false
+    palette: ["#053061", "#2166AC", "#4393C3", "#92C5DE", "#D1E5F0",
+              "#FDDBC7", "#F4A582", "#D6604D", "#B2182B", "#67001F"]
+
+  en:
     unit: "°C"
     name:
       - Inter-annual mean of January mean temperatures
@@ -94,19 +101,6 @@ meta:
       output: scalar
 
   fr:
-    variable:
-      - moyenne-TMA_janv
-      - moyenne-TMA_fevr
-      - moyenne-TMA_mars
-      - moyenne-TMA_avril
-      - moyenne-TMA_mai
-      - moyenne-TMA_juin
-      - moyenne-TMA_juil
-      - moyenne-TMA_aout
-      - moyenne-TMA_sept
-      - moyenne-TMA_oct
-      - moyenne-TMA_nov
-      - moyenne-TMA_dec
     unit: "°C"
     name:
       - Moyenne inter-annuelle des températures moyennes de janvier
@@ -181,13 +175,6 @@ meta:
         - moyenne
       season: par mois
       output: scalaire
-
-  global:
-    input_vars: T
-    is_date: false
-    relative: false
-    palette: ["#053061", "#2166AC", "#4393C3", "#92C5DE", "#D1E5F0",
-              "#FDDBC7", "#F4A582", "#D6604D", "#B2182B", "#67001F"]
 
 process:
   P1:

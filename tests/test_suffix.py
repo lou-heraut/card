@@ -31,7 +31,7 @@ def _data(thresholds):
 
 
 def _meta_of(res, variable):
-    rows = res["meta"][res["meta"]["variable_en"] == variable]
+    rows = res["meta"][res["meta"]["variable"] == variable]
     assert len(rows) == 1, f"{variable} : {len(rows)} ligne(s) de méta"
     return rows.iloc[0]
 
@@ -63,7 +63,7 @@ def test_unsuffixed_card_in_the_same_call_stays_single():
     res = extract(_data({"Q_lim_DOE": 22.0, "Q_lim_DCR": 19.5}),
                   cards=["rp-VCN10", "QA"], suffix=["DOE", "DCR"])
     assert list(res["data"]["QA"].columns).count("QA") == 1
-    assert (res["meta"]["variable_en"] == "QA").sum() == 1
+    assert (res["meta"]["variable"] == "QA").sum() == 1
 
 
 # --- Une ligne de méta par variable ------------------------------------
@@ -72,9 +72,9 @@ def test_one_meta_row_per_suffixed_variable():
     res = extract(_data({"Q_lim_DOE": 22.0, "Q_lim_DCR": 19.5}),
                   cards=["rp-VCN10"], suffix=["DOE", "DCR"])
     meta = res["meta"]
-    assert set(meta["variable_en"]) == {"rp-VCN10_DOE", "rp-VCN10_DCR"}
+    assert set(meta["variable"]) == {"rp-VCN10_DOE", "rp-VCN10_DCR"}
     assert set(meta["suffix"]) == {"DOE", "DCR"}
-    assert meta["variable_fr"].tolist() == ["rp-VCN10_DOE", "rp-VCN10_DCR"]
+    assert meta["alt_variable_fr"].tolist() == ["rp-VCN10_DOE", "rp-VCN10_DCR"]
     # Deux lignes ne peuvent pas porter le même nom : c'est l'ambiguïté
     # que le mécanisme existe pour lever.
     assert meta["name_en"].nunique() == 2
@@ -237,15 +237,15 @@ def test_a_placeholder_living_only_in_method_keeps_its_default_alive(tmp_path):
     p.write_text(
         'id: vivant\nversion: "1.0"\nauthors: ["t"]\ndate: "2026-08-03"\n'
         "meta:\n"
-        "  en:\n    variable: vivant\n    unit: m\n    name: Plain name\n"
+        "  en:\n    unit: m\n    name: Plain name\n"
         "    method:\n      P1: no temporal aggregation - mean over {suffix.name}\n"
         "    classification: {domain: flow, season: annual, output: scalar}\n"
         "    suffix_default: {name: the whole record}\n"
-        "  fr:\n    variable: vivant\n    unit: m\n    name: Nom simple\n"
+        "  fr:\n    unit: m\n    name: Nom simple\n"
         "    method:\n      P1: aucune agrégation temporelle - moyenne sur {suffix.name}\n"
         "    classification: {domain: débit, season: annuelle, output: scalaire}\n"
         "    suffix_default: {name: la chronique entière}\n"
-        "  global:\n    input_vars: Q\n"
+        "  global:\n    variable: vivant\n    input_vars: Q\n"
         "process:\n  P1:\n    func:\n      vivant: [nanmean, \"Q\"]\n",
         encoding="utf-8")
     issues = validate_card(p)
@@ -280,15 +280,15 @@ def test_missing_field_raises_a_pointed_error(tmp_path):
     (card / "demo.yaml").write_text(
         'id: demo\nversion: "1.0"\nauthors: ["t"]\ndate: "2026-07-20"\n'
         "meta:\n"
-        "  en:\n    variable: demo\n    unit: m\n"
+        "  en:\n    unit: m\n"
         "    name: Demo for the {suffix.period} window\n"
         "    classification: {domain: flow, season: annual, output: scalar}\n"
         "    suffix_default: {period: all periods}\n"
-        "  fr:\n    variable: demo\n    unit: m\n"
+        "  fr:\n    unit: m\n"
         "    name: Démo sur la fenêtre {suffix.period}\n"
         "    classification: {domain: débit, season: annuelle, output: scalaire}\n"
         "    suffix_default: {period: toutes périodes}\n"
-        "  global:\n    input_vars: Q\n"
+        "  global:\n    variable: demo\n    input_vars: Q\n"
         "process:\n  P1:\n    func:\n      demo: [nanmean, \"Q\"]\n",
         encoding="utf-8")
 
@@ -304,13 +304,13 @@ def test_lint_rejects_a_placeholder_without_default(tmp_path):
     p.write_text(
         'id: orphan\nversion: "1.0"\nauthors: ["t"]\ndate: "2026-07-20"\n'
         "meta:\n"
-        "  en:\n    variable: orphan\n    unit: m\n"
+        "  en:\n    unit: m\n"
         "    name: Return period of the {suffix.name}\n"
         "    classification: {domain: flow, season: annual, output: scalar}\n"
-        "  fr:\n    variable: orphan\n    unit: m\n"
+        "  fr:\n    unit: m\n"
         "    name: Période de retour du {suffix.name}\n"
         "    classification: {domain: débit, season: annuelle, output: scalaire}\n"
-        "  global:\n    input_vars: Q\n"
+        "  global:\n    variable: orphan\n    input_vars: Q\n"
         "process:\n  P1:\n    func:\n      orphan: [nanmean, \"Q\"]\n",
         encoding="utf-8")
     issues = validate_card(p)
@@ -323,12 +323,12 @@ def test_lint_rejects_a_dead_suffix_vocabulary(tmp_path):
     p.write_text(
         'id: dead\nversion: "1.0"\nauthors: ["t"]\ndate: "2026-07-20"\n'
         "meta:\n"
-        "  en:\n    variable: dead\n    unit: m\n    name: Plain name\n"
+        "  en:\n    unit: m\n    name: Plain name\n"
         "    classification: {domain: flow, season: annual, output: scalar}\n"
         "    suffix_default: {name: unused}\n"
-        "  fr:\n    variable: dead\n    unit: m\n    name: Nom simple\n"
+        "  fr:\n    unit: m\n    name: Nom simple\n"
         "    classification: {domain: débit, season: annuelle, output: scalaire}\n"
-        "  global:\n    input_vars: Q\n"
+        "  global:\n    variable: dead\n    input_vars: Q\n"
         "process:\n  P1:\n    func:\n      dead: [nanmean, \"Q\"]\n",
         encoding="utf-8")
     issues = validate_card(p)

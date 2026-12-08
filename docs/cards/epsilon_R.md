@@ -49,7 +49,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/climate-sensitivity/scalar/epsilon_R.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:70778227882c250facc76c14a2eb25b3db0ee7fe</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:809a93a78bb4bb571d09eafd33b5ebf93fc35845</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  epsilon_R              Élasticité annuelle du débit aux précipitations  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -88,7 +88,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/climate-sensitivity/scalar/epsilon_R.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:70778227882c250facc76c14a2eb25b3db0ee7fe</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:809a93a78bb4bb571d09eafd33b5ebf93fc35845</pre>
 
 **Variables produced**
 

@@ -35,7 +35,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/mean-flows/series/QSA_JJASO.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:55328e9c7a43399ccb3705073725282e557484ca</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:5fac27f04a50b6299092dddbc941702350fd6ca5</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  QSA_JJASO       Moyenne annuelle du débit journalier de juin à octobre  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -60,7 +60,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   flow/mean-flows/series/QSA_JJASO.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:55328e9c7a43399ccb3705073725282e557484ca</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:5fac27f04a50b6299092dddbc941702350fd6ca5</pre>
 
 **Variables produced**
 

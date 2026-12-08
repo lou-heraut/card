@@ -39,7 +39,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/model-performance/scalar/KGE.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:d38a1598e7ede402e36a0f500c36c59a741cca9b</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:5b9b519f9ebaf0dee984cf50a5b2b6b10408e6c2</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  KGE                          Coefficient de performance de Kling-Gupta  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -68,7 +68,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.1   flow/model-performance/scalar/KGE.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:d38a1598e7ede402e36a0f500c36c59a741cca9b</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:5b9b519f9ebaf0dee984cf50a5b2b6b10408e6c2</pre>
 
 **Variables produced**
 

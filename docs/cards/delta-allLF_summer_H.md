@@ -142,33 +142,33 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v4.0   flow/low-flows/scalar/delta-allLF_summer_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:4c54d33de7349c3fc4e3a529372a1d120d97bb4b</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:620efbff5ec6d18314fb6c3b3ad04f192d5464c6</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-allLF_summer_H                                         5 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ delta-startLF_summer (delta-debutBE_été)
+     ◇ delta-startLF_summer
        Changement moyen du début des basses eaux estivales entre l'horizon
        cible et la période historique
        En été, date de la première valeur de débits moyens sur 10 jours sous
        le seuil fixé au maximum des VCN10 (mois de mai à novembre)
           unité ─ jour
 
-     ◇ delta-centerLF_summer (delta-centreBE_été)
+     ◇ delta-centerLF_summer
        Changement moyen du centre des basses eaux estivales entre l'horizon
        cible et la période historique
        En été, date de la valeur minimale des débits moyens sur 10 jours sous
        le seuil fixé au maximum des VCN10 (mois de mai à novembre)
           unité ─ jour
 
-     ◇ delta-endLF_summer (delta-finBE_été)
+     ◇ delta-endLF_summer
        Changement moyen de la fin des basses eaux estivales entre l'horizon
        cible et la période historique
        En été, date de la dernière valeur de débits moyens sur 10 jours sous
        le seuil fixé au maximum des VCN10 (mois de mai à novembre)
           unité ─ jour
 
-     ◇ delta-dtLF_summer (delta-dtBE_été)
+     ◇ delta-dtLF_summer
        Changement moyen de la durée des basses eaux estivales entre l'horizon
        cible et la période historique
        En été, durée de la plus longue séquence continue avec des débits
@@ -176,7 +176,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
        mai à novembre)
           unité ─ jour
 
-     ◇ delta-vLF_summer (delta-vBE_été)
+     ◇ delta-vLF_summer
        Changement moyen du volume de déficit des basses eaux estivales entre
        l'horizon cible et la période historique
        En été, somme des écarts entre la moyenne sur 10 jours et le maximum
@@ -275,7 +275,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v4.0   flow/low-flows/scalar/delta-allLF_summer_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:4c54d33de7349c3fc4e3a529372a1d120d97bb4b</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:620efbff5ec6d18314fb6c3b3ad04f192d5464c6</pre>
 
 **Variables produced**
 

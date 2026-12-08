@@ -93,52 +93,52 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   precipitation/dry-spells/series/dtCDDMA_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:c2ce56ba41a5b3ffb58142d93c81eed3f13bc984</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:359957e5ec3a1dbd53f70863a9d7aa811f017c1b</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtCDDMA_month                                               12 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-     ◇ dtCDDMA_jan (dtCDDMA_janv)
+     ◇ dtCDDMA_jan
        Nombre maximal de jours secs consécutifs de chaque janvier
        Nombre maximal de jours consécutifs avec moins de 1 mm de précipitation
        de chaque janvier
 
-     ◇ dtCDDMA_feb (dtCDDMA_fevr)
+     ◇ dtCDDMA_feb
        Nombre maximal de jours secs consécutifs de chaque février
        Nombre maximal de jours consécutifs avec moins de 1 mm de précipitation
        de chaque février
 
-     ◇ dtCDDMA_mar (dtCDDMA_mars)
+     ◇ dtCDDMA_mar
        Nombre maximal de jours secs consécutifs de chaque mars
        Nombre maximal de jours consécutifs avec moins de 1 mm de précipitation
        de chaque mars
 
-     ◇ dtCDDMA_apr (dtCDDMA_avril)
+     ◇ dtCDDMA_apr
        Nombre maximal de jours secs consécutifs de chaque avril
        Nombre maximal de jours consécutifs avec moins de 1 mm de précipitation
        de chaque avril
 
-     ◇ dtCDDMA_may (dtCDDMA_mai)
+     ◇ dtCDDMA_may
        Nombre maximal de jours secs consécutifs de chaque mai
        Nombre maximal de jours consécutifs avec moins de 1 mm de précipitation
        de chaque mai
 
-     ◇ dtCDDMA_jun (dtCDDMA_juin)
+     ◇ dtCDDMA_jun
        Nombre maximal de jours secs consécutifs de chaque juin
        Nombre maximal de jours consécutifs avec moins de 1 mm de précipitation
        de chaque juin
 
-     ◇ dtCDDMA_jul (dtCDDMA_juil)
+     ◇ dtCDDMA_jul
        Nombre maximal de jours secs consécutifs de chaque juillet
        Nombre maximal de jours consécutifs avec moins de 1 mm de précipitation
        de chaque juillet
 
-     ◇ dtCDDMA_aug (dtCDDMA_aout)
+     ◇ dtCDDMA_aug
        Nombre maximal de jours secs consécutifs de chaque août
        Nombre maximal de jours consécutifs avec moins de 1 mm de précipitation
        de chaque août
 
-     ◇ dtCDDMA_sep (dtCDDMA_sept)
+     ◇ dtCDDMA_sep
        Nombre maximal de jours secs consécutifs de chaque septembre
        Nombre maximal de jours consécutifs avec moins de 1 mm de précipitation
        de chaque septembre
@@ -177,7 +177,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   precipitation/dry-spells/series/dtCDDMA_month.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:c2ce56ba41a5b3ffb58142d93c81eed3f13bc984</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:359957e5ec3a1dbd53f70863a9d7aa811f017c1b</pre>
 
 **Variables produced**
 

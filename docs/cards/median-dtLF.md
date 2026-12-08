@@ -67,7 +67,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.6   flow/low-flows/scalar/median-dtLF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:1d8d281ca21d31a8eb3fa6559816e8be0ebcf54b</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:a4be53fba08acd345d9673e8acc7d7aec05c5d66</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  median-dtLF         Médiane inter-annuelle de la durée des basses eaux  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -124,7 +124,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.6   flow/low-flows/scalar/median-dtLF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:1d8d281ca21d31a8eb3fa6559816e8be0ebcf54b</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:a4be53fba08acd345d9673e8acc7d7aec05c5d66</pre>
 
 **Variables produced**
 

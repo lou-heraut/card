@@ -35,7 +35,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   precipitation/snow/series/RAs.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:c473a316c168b020055501984f2c9720b0e621bd</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:bb9d63020ab300aec34a0de41a4ed0ee4ac986c7</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  RAs                            Cumul annuel des précipitations solides  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -60,7 +60,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.2   precipitation/snow/series/RAs.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:c473a316c168b020055501984f2c9720b0e621bd</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:bb9d63020ab300aec34a0de41a4ed0ee4ac986c7</pre>
 
 **Variables produced**
 

@@ -4,8 +4,15 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-07-18"
 
 meta:
-  en:
+  global:
     variable: [mean-QSA_DJF, mean-QSA_MAM, mean-QSA_JJA, mean-QSA_SON]
+    input_vars: Q
+    is_date: false
+    relative: true
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
     unit: "m^{3}.s^{-1}"
     name:
       - "Inter-annual mean of winter mean daily flows (months of December, January and February)"
@@ -42,7 +49,6 @@ meta:
       output: scalar
 
   fr:
-    variable: [moyenne-QSA_DJF, moyenne-QSA_MAM, moyenne-QSA_JJA, moyenne-QSA_SON]
     unit: "m^{3}.s^{-1}"
     name:
       - Moyenne inter-annuelle des débits moyens journaliers d'hiver
@@ -77,13 +83,6 @@ meta:
       statistic: [moyenne, moyenne, moyenne, moyenne]
       season: par saison
       output: scalaire
-
-  global:
-    input_vars: Q
-    is_date: false
-    relative: true
-    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
-              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
 
 process:
   P1:

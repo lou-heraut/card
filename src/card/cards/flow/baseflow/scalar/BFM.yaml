@@ -4,8 +4,17 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-04-26"
 
 meta:
-  en:
+  global:
     variable: BFM
+    input_vars: Q
+    source: >-
+      TALLAKSEN, L. et H. VAN LANEN, éd. (2004). Hydrological drought. Processes
+      and estimation methods for streamflow and groundwater. Developments in water
+      science 48. Netherlands : Elsevier. ISBN : 9780444516886.
+    is_date: false
+    relative: false
+
+  en:
     unit: without unit
     name: Baseflow magnitude
     description: >-
@@ -27,7 +36,6 @@ meta:
       output: scalar
 
   fr:
-    variable: BFM
     unit: sans unité
     name: Magnitude du débit de base
     description: >-
@@ -47,15 +55,6 @@ meta:
       statistic: rapport
       season: chronique
       output: scalaire
-
-  global:
-    input_vars: Q
-    source: >-
-      TALLAKSEN, L. et H. VAN LANEN, éd. (2004). Hydrological drought. Processes
-      and estimation methods for streamflow and groundwater. Developments in water
-      science 48. Netherlands : Elsevier. ISBN : 9780444516886.
-    is_date: false
-    relative: false
 
 process:
   P1:

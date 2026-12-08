@@ -4,9 +4,16 @@ authors: ["Louis Héraut (INRAE, UR RiverLy)"]
 date: "2026-04-30"
 
 meta:
-  en:
+  global:
     variable: [QMA_jan, QMA_feb, QMA_mar, QMA_apr, QMA_may, QMA_jun,
                QMA_jul, QMA_aug, QMA_sep, QMA_oct, QMA_nov, QMA_dec]
+    input_vars: Q
+    is_date: false
+    relative: true
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
     unit: "m^{3}.s^{-1}"
     name:
       - Average daily discharge for each January
@@ -70,8 +77,6 @@ meta:
       output: series
 
   fr:
-    variable: [QMA_janv, QMA_fevr, QMA_mars, QMA_avril, QMA_mai, QMA_juin,
-               QMA_juil, QMA_aout, QMA_sept, QMA_oct, QMA_nov, QMA_dec]
     unit: "m^{3}.s^{-1}"
     name:
       - Moyenne des débits journaliers de chaque janvier
@@ -133,13 +138,6 @@ meta:
         - moyenne
       season: par mois
       output: série
-
-  global:
-    input_vars: Q
-    is_date: false
-    relative: true
-    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
-              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
 
 process:
   P1:

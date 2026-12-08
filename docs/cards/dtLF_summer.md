@@ -61,7 +61,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/low-flows/series/dtLF_summer.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:be41180927e789b08a7b566bc0aa5c6fabe6beef</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:412a5632e92c42b16bceec4962bff05c9db27e16</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtLF_summer                            Durée des basses eaux estivales  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -113,7 +113,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.4   flow/low-flows/series/dtLF_summer.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:be41180927e789b08a7b566bc0aa5c6fabe6beef</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:412a5632e92c42b16bceec4962bff05c9db27e16</pre>
 
 **Variables produced**
 

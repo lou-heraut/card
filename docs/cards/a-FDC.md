@@ -37,7 +37,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/mean-flows/scalar/a-FDC.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:c74884c1b877d1df158501505f21a26342fd5384</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:fc7e02a22d15033436de78ee134a3a3f96fd1c4d</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  a-FDC    Pente du segment entre les quantiles des débits journaliers à  │
   │                            33 % et 66 % de la courbe des débits classés  │
@@ -64,7 +64,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v2.0   flow/mean-flows/scalar/a-FDC.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:c74884c1b877d1df158501505f21a26342fd5384</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:fc7e02a22d15033436de78ee134a3a3f96fd1c4d</pre>
 
 **Variables produced**
 

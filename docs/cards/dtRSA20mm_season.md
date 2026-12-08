@@ -53,7 +53,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   precipitation/heavy-rain/series/dtRSA20mm_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0b9f5977cc5b981d2fe620c056ec8b17390ef5d6</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:f8550f2bb838d69657ab62ed56f2570383b2dcca</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtRSA20mm_season                                             4 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -96,7 +96,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v1.0   precipitation/heavy-rain/series/dtRSA20mm_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:0b9f5977cc5b981d2fe620c056ec8b17390ef5d6</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:f8550f2bb838d69657ab62ed56f2570383b2dcca</pre>
 
 **Variables produced**
 
