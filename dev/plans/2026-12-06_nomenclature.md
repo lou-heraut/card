@@ -234,7 +234,7 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   `tQJXA`, du minimum dans `tVCN10`, du minimum de l'épisode dans
   `tLF-VCN10`, qui remplace `centerLF`. Ce dernier donnait la date du
   minimum de `VC10` dans le plus long épisode sous le seuil, pas un
-  milieu. `start`, `end`, `dt` et `v` restent les caractéristiques de
+  milieu. `start`, `end`, `dt` et `vd` restent les caractéristiques de
   l'épisode `LF`. Les dates du débit de base ne sont pas un épisode : ce
   sont les centiles du calendrier de son écoulement annuel, chaque jour
   pesant son débit. `startBF`, `centerBF` et `endBF` deviennent
@@ -261,6 +261,21 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   les deux (`dtxTxA_gt25C`). Des tirets entre les étapes ont été
   envisagés (`median-start-x-QA`) et écartés : le tiret marque déjà une
   réduction sur la chronique, une variante et une période de retour.
+- Le volume écoulé et le volume d'écart au seuil (Lou, 2026-12-08, point
+  5 de la prise de recul). Le calcul de `vBF` est juste, unité comprise :
+  c'est le `Vbase` de la procédure du BFI de l'OMM, "the sum of the daily
+  base-flow values multiplied by the timespan in seconds per day"
+  (WMO-No. 1029, 2008, section 5.2, étape g), sur l'année hydrologique,
+  en hm³. L'OMM renvoie pour le détail à Hisdal et al. (2004), chapitre
+  de Tallaksen et van Lanen (2004), la source que cite la fiche. Seul le
+  nom change. `v` est le volume écoulé d'un débit, `vd` le volume d'écart
+  à un seuil (le déficit dessous, le dépassement dessus), qui demande une
+  condition ou un épisode : ce sont les notions 7 et 8 de la carte de la
+  prise de recul, et `rp` montre qu'une mesure peut tenir en deux
+  lettres. `vBF` devient `vBFA-Wal` (`median-vBFA-Wal`,
+  `delta-vBFA-Wal_H`), et le déficit des basses eaux s'écrit
+  `vdLF-VCN10`. `vQA` serait le `Vtotal` de l'OMM. Un débit de base moyen
+  annuel, en m³/s, serait une autre fiche, `BFA-Wal`.
 
 ## Ce que les règles doivent prévoir
 
@@ -705,10 +720,11 @@ dtRA20mm, dtRMA20mm_month           dtRA_ge20mm, dtRM_ge20mm_month           poi
 dtCDDA, dtCDDMA_month               dtxRA_lt1mm, dtxRM_lt1mm_month           point 2, grain
 Rl_ratio, Rs_ratio                  fRl, fRs                                 point 4
 RAl_ratio, RAs_ratio                fRlA, fRsA                               point 4
-startLF, dtLF, vLF …                startLF-VCN10, dtLF-VCN10, vLF-VCN10 …   groupes
+startLF, dtLF, vLF …                startLF-VCN10, dtLF-VCN10, vdLF-VCN10 …  groupes, vd
 centerLF                            tLF-VCN10                                dates
 startBF, centerBF, endBF            tBFA-Wal_10p, tBFA-Wal_50p, tBFA-Wal_90p dates
 dtBF                                dtBFA-Wal_10p90p                         dates
+vBF, median-vBF, delta-vBF_H        vBFA-Wal, median-vBFA-Wal …              v
 BF-Wal, BF-LH                       BFJ-Wal, BFJ-LH                          point 7
 BFI-Wal, delta-BFI-Wal              inchangés                                point 7
 RAT_ET0                             RAT_ETP                                  point 9
@@ -733,7 +749,7 @@ Ne changent pas : `QA`, `QMNA`, `QJXA`, les `VCN` et `VCX`, `VC10`,
 les débits classés (`Q90`, `Q10A`, `fQ01A`…), `tQJXA`,
 `tVCN10`, les niveaux de retour, l'épisode `Flood`, `mean-QA`, les tendances, les scores, les
 élasticités, `CR`, `QR_ratio`, `FDC`, `a-FDC`, `BFM`, `BFI-Wal`, `BFI-LH`.
-`vBF` attend la prise de recul (son point 5).
+Le calcul de `vBF` ne change pas, seul son nom (voir "Ce qui est décidé").
 
 ## Ce que la famille unique permettra ensuite
 

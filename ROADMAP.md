@@ -76,6 +76,20 @@ Indépendants de la nomenclature.
   eaux". Corriger l'anglais, et voir si le linter doit refuser deux
   variables qui partagent un libellé.
 
+## La séparation du débit de base, par année ou sur la chronique (2026-12-08)
+
+Relevé en vérifiant `vBF` contre sa source. L'OMM recommande de séparer
+le débit de base sur toute la chronique, puis de sommer par année, "to
+avoid the loss of some days at the start and end of each year"
+(WMO-No. 1029, 2008, section 5.2). `BFI-Wal` le fait. `vBF` et les dates
+du débit de base (`startBF` …) séparent année par année, en prolongeant
+le débit de base en ligne droite aux deux bords de chaque année
+(`approx_extrap`, `src/card/functions/baseflow.py`). L'effet ne touche
+que les premiers et derniers jours de l'année, et n'est pas mesuré : les
+données de test sont synthétiques. À mesurer sur des chroniques réelles,
+puis à décider. Le calcul et la source de `vBF` sont justes par
+ailleurs (`dev/plans/2026-12-06_nomenclature.md`, "Ce qui est décidé").
+
 ## Relier les données aux fiches par grandeur (après les adresses)
 
 Demandé par le lab le 2026-12-06. card accepterait des observations en

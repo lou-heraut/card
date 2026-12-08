@@ -589,8 +589,11 @@ Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
 4. [ ] **Le cumul sur les jours retenus** (`R95p`, `PRCPTOT`) : un
    agrégat restreint par une condition (`RA_gt95p`), proposé, pas
    discuté jusqu'au bout.
-5. [ ] **Le nom de `vBF`**, le volume annuel du débit de base : `BFA-Wal`
-   (une moyenne, en m³/s) est proposé, pas tranché.
+5. [x] **Le nom de `vBF`**, le volume annuel du débit de base : `BFA-Wal`
+   (une moyenne, en m³/s) est proposé, pas tranché. Réglé le 2026-12-08
+   autrement : le calcul est juste et reste, vérifié contre l'OMM, et le
+   nom devient `vBFA-Wal`, `v` étant le volume écoulé et `vd` le volume
+   d'écart au seuil ("Ce qui est décidé" du plan de nomenclature).
 6. [ ] **Les six points de la revue de l'échantillon** (section du même
    nom) : le `J` de `Tn` et `Tx`, le sens de l'absence de `A` après `f`,
    `Flood`, les séparateurs dans les noms d'indices, les capitales
