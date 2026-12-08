@@ -705,6 +705,19 @@ dit en tête, en gras, et renvoie à celle qui la remplace.
   card-api et card4r sont prêts. Suivi :
   `dev/plans/2026-12-08_nomenclature-application.md`.
 
+- Trois règles proposées par Claude en relisant la norme révisée,
+  acceptées par Lou le 2026-12-08 au soir
+  (`dev/plans/2026-12-08_nomenclature-application.md`, "Doutes") : une
+  période de retour vaut au moins 2 ans, la valeur de période 1 étant
+  atteinte chaque année ; la durée minimale d'un épisode ne s'écrit
+  qu'avec `_ge`, une durée "minimale", `_gt3J` étant une seconde écriture
+  de `_ge4J` ; le zéro d'un seuil s'écrit avec l'unité de seuil de la
+  grandeur quand elle en a une (`_gt0mm`, `_lt0C`), nu pour le débit
+  (`fQ_le0`), pour qu'il n'ait qu'une écriture. Restent en attente de
+  Lou : la variante de `LF` limitée aux minimums journaliers ou glissants
+  (`QMNA` refusé), et le nom de l'indice `BFM`, qui se lit aussi comme le
+  débit de base mensuel.
+
 ## Proposé en autonomie le 2026-12-08, relu par Lou (points 1 à 13)
 
 Lou a laissé Claude avancer seul le 2026-12-08, en gardant les doutes

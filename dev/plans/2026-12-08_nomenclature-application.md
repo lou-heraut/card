@@ -1,10 +1,16 @@
 > **Statut : en cours, ouvert le 2026-12-08.** Les étapes qui appliquent
 > la nomenclature décidée dans `dev/plans/2026-12-06_nomenclature.md`
 > ("Ce qui est décidé"), dans l'ordre, avec ce qui garde chaque étape.
-> **Reprendre par la première case non cochée** de "Les étapes",
-> en lisant d'abord ce que B3 a relevé : B5 se fait avant B3. Les
-> décisions vivent dans le plan de nomenclature, puis dans
-> `dev/nomenclature.md` une fois révisé (étape A5). Ce fichier porte
+> **État au soir du 2026-12-08** : phase A faite et poussée sur `main`
+> (CI vert), B1 et B2 faites sur la branche `nomenclature`, poussée.
+> **Reprendre par B5, puis B3** (ce que B3 a relevé dit pourquoi cet
+> ordre), après avoir présenté à Lou ce que "Doutes" attend encore de
+> lui : sa réponse sur le compte qui rend une lacune et sur la variante
+> de `LF`, réexpliqués le soir même, le nom de `BFM` sur les propositions
+> écrites, et les trois lignes de la table au cas par cas. Le compte et
+> `BFM` changent B1 et la table : les régler avant B3. Les décisions
+> vivent dans le plan de nomenclature et dans `dev/nomenclature.md`,
+> révisé à l'étape A5. Ce fichier porte
 > l'ordre du travail, ce qu'il a mesuré et les doutes à remonter à Lou.
 > Il reste en place une fois terminé, avec son état ici.
 
@@ -365,7 +371,13 @@ chacune notée sous son point.
   seules leurs années à lacune changent. Les empreintes ne bougent que
   pour ces fiches. Relevé en chemin, sans rapport avec B1 :
   `allLF_summer` s'écartait déjà du R sur `vLF_summer` (6,69 hm³) sans
-  figurer au manifeste ; la fiche disparaît en B5.
+  figurer au manifeste ; la fiche disparaît en B5. Et
+  `tests/data/corpus_report.csv`, versionné, ne correspond pas à un
+  passage du jour de `tests/run_py_corpus.py` en mode normal : les dates
+  d'`allLF` y sont égales au R, un passage du 2026-12-08 les trouve à un
+  jour (mode `CARD_ROLL_COMPAT=rcpp` ou état plus ancien, non vérifié).
+  Pour comparer avant et après une correction, lancer le script deux
+  fois, dans le même mode, plutôt que de lire ce fichier.
 - 2026-12-08, B2. `scripts/nomenclature/migrate_format.py` a déplacé le
   nom des 226 fiches, en vérifiant chacune (même contenu au déplacement
   près). Le paquet, le linter, le catalogue, le thésaurus
