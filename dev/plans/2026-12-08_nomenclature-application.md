@@ -1,7 +1,8 @@
 > **Statut : en cours, ouvert le 2026-12-08.** Les étapes qui appliquent
 > la nomenclature décidée dans `dev/plans/2026-12-06_nomenclature.md`
 > ("Ce qui est décidé"), dans l'ordre, avec ce qui garde chaque étape.
-> **Reprendre par la première case non cochée** de "Les étapes". Les
+> **Reprendre par la première case non cochée** de "Les étapes",
+> en lisant d'abord ce que B3 a relevé : B5 se fait avant B3. Les
 > décisions vivent dans le plan de nomenclature, puis dans
 > `dev/nomenclature.md` une fois révisé (étape A5). Ce fichier porte
 > l'ordre du travail, ce qu'il a mesuré et les doutes à remonter à Lou.
@@ -117,6 +118,40 @@ Rien ici ne change ce que calcule le paquet.
   la table : entrées, intermédiaires, sorties, identifiants et chemins
   des fiches, `method`, versions des fiches (majeure si une sortie change
   de nom, mineure sinon).
+  Relevé le 2026-12-08 en préparant l'étape, à régler dans cet ordre :
+  - **faire B5 avant B3** (recommandé) : retirer les neuf regroupements et
+    créer les douze fiches sous les anciens noms, pour que le script de
+    renommage n'ait pas à traiter des fiches qui disparaissent. Les
+    empreintes des douze fiches nouvelles se prennent sur les colonnes
+    qu'elles reprennent d'un regroupement, et doivent leur être égales
+  - **le script**, `scripts/nomenclature/apply_renaming.py`, part de
+    `conversion.py`, fiche par fiche : `id` et nom du fichier,
+    `meta.global.variable`, `input_vars`, les clés de `func` et leurs
+    arguments qui nomment une colonne (positionnels, et kwargs comme
+    `lim`, `select`, `threshold`, les `Q` et `X` d'`elasticity`, le `func`
+    d'une fenêtre adaptative), les clés de `method` et les noms de
+    colonne que ses phrases citent (`(VC10)`, `upLim`). Les descriptions
+    gardent `VCN10`, devenu une notation. Versions : majeure si le nom
+    d'une sortie change, mineure sinon, avec la date
+  - **les entrées s'appellent `QJ`, `RJ` …** : tout appelant passe des
+    colonnes renommées, ou `rename=`. `inputs.yaml` change ses clés ici,
+    et se fond dans `nomenclature.yaml` en B6. Les données de test gardent
+    leurs noms d'aujourd'hui, que lit aussi la comparaison au R : les
+    tests Python les renomment au chargement, par un seul assistant
+  - **la preuve** : les empreintes renommées par la table
+    (`tests/data/corpus_fingerprints.json`, clés de fiche et colonnes)
+    doivent rester égales ; de même les résultats de référence Python
+    (`tests/data/py_golden/`, noms de fichier et colonnes) et les clés
+    de `tests/data/known_divergences.yaml`. `tests/run_py_corpus.py` a
+    besoin de la table inverse pour trouver les sorties R, rangées sous
+    les anciens noms
+  - **ce qui cite les noms** : `src/card/alignments.yaml` (les notations
+    SCHAPI et Sandre se rangent sous les nouveaux noms), les tests qui
+    nomment une fiche ou une variable, le README, `docs/`, la légende du
+    catalogue (`scripts/generate_catalog.py`), puis catalogue et
+    thésaurus régénérés
+  - `BFM-Wal` garde le nom de la table tant que Lou n'a pas tranché
+    ("Doutes")
 - [ ] **B4. Les calculs que les nouveaux noms imposent** :
   `mean-Q10J_yearday`, `median-Q10J_yearday`, `mean-QM_month` en douze
   membres.
