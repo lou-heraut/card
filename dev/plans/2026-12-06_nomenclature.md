@@ -10,8 +10,11 @@
 > la place de l'indice. Une prise de recul sur la zone de `f`, `dt`, `v`
 > et `_ratio` a suivi le même jour (`dev/plans/2026-12-07_grammar-review.md`),
 > et Lou y a tranché les points 2, 4 et 7, les groupes et leurs
-> variantes, et l'écriture des conditions. **Reprendre par la liste
-> "Ce qui reste à faire" de la prise de recul**, puis les points 5 et
+> variantes, et l'écriture des conditions. Le 2026-12-08 : le nom ne
+> classe pas, la lettre de pas de temps dit le grain, `t` est la date de
+> l'extrême, `x` le plus long épisode, `v` et `vd` les deux volumes, et le
+> nom est exact sous une notation d'affichage simple. **Reprendre par la
+> liste "Ce qui reste à faire" de la prise de recul**, puis les points 5 et
 > 10. Les sections "La proposition" et "Brouillon de la table" datent
 > pour partie d'avant ces décisions : en cas d'écart, "Ce qui est
 > décidé" fait foi. La norme en vigueur reste `dev/nomenclature.md`

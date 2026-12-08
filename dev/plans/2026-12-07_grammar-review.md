@@ -683,10 +683,14 @@ Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
    suit encore la grammaire du 2026-12-06. Une copie modifiée a servi
    aux mesures de ce fichier, sans être gardée : ce qu'il faut y porter
    est décrit dans "La proposition" et dans les décisions du plan
-   (`X` après une mesure, `f` pour les parts et refus de `_ratio` hors
-   des indices, `v` comme déficit, unité du seuil vérifiée, `m` et `0`,
-   période de retour après la condition, `CDD` et `CWD` hors du registre,
-   variantes sans défaut pour `LF` et `BF`).
+   (`f` pour les parts et refus de `_ratio` hors des indices, unité du
+   seuil vérifiée, `m` et `0`, période de retour après la condition,
+   `CDD` et `CWD` hors du registre, variantes sans défaut pour `LF` et
+   `BF`). S'y ajoutent les décisions du 2026-12-08 : la lettre de pas de
+   temps qui dit le grain (`dtRA_ge20mm`), `x` minuscule pour le plus
+   long épisode, `t` date de l'extrême et `center` retiré, les centiles
+   en suffixe (`tBFA-Wal_50p`, `dtBFA-Wal_10p90p`), `v` volume écoulé et
+   `vd` volume d'écart au seuil, `BF` seulement grandeur.
 8. [ ] **Les points 5 et 10 du plan de nomenclature**, jamais abordés,
    puis la table de renommage (étape 3 du plan).
 
