@@ -641,11 +641,14 @@ une (sources). Ce qui répond aux questions de "Où reprendre" :
   l'ETCCDI. Les jours anormaux (`TXND`, `TNND`, `TNHT`) et les vagues
   (`TXHWD`, `TNCWD`) ont pour seuil la "normale quot" de 1976-2005, plus
   ou moins 5 °C, une moyenne du jour calendaire et non un centile.
-- **`PFL90`** se calcule exactement comme le `R95pTOT` de ClimPACT, à son
-  centile près : `F90 = 100 × (Σ RR_i si RR_i ≥ RR90) / Σ RR_i`, en %.
-  DRIAS le nomme "Fraction des précipitations quotidiennes intenses",
-  ClimPACT "Contribution from very wet days", xclim
-  `fraction_over_precip_thresh`.
+- **`PFL90`** est la part de la pluie de l'année tombée les jours
+  au-dessus de son centile 90 : `F90 = 100 × (Σ RR_i si RR_i ≥ RR90) /
+  Σ RR_i`, en %, le dénominateur prenant tous les jours. DRIAS le nomme
+  "Fraction des précipitations quotidiennes intenses". La même notion
+  s'appelle "Contribution from very wet days" (`R95pTOT`) dans le
+  tableau de ClimPACT et `fraction_over_precip_thresh` chez xclim, qui
+  la décrit sur les jours humides. Leurs formules n'ont pas été lues :
+  le dénominateur y est probablement la pluie des seuls jours humides.
 - **Les opérateurs changent dans DRIAS même**, entre le tableau et la
   page de définitions : jours de gel `Tn quot < 0°C` et `TN_i ≤ 0°C`,
   jours sans dégel `Tx quot < 0°C` et `TX_i ≤ 0°C`, forte chaleur
@@ -734,7 +737,9 @@ et dans les propositions du jour :
   `TxA`), et les trois degrés-jours (`HDDheatn` `vdTA_lt{n}C`,
   `CDDcoldn` et `GDDgrown` `vdTA_gt{n}C`, le même calcul sous deux noms
   selon l'usage). Dix d'entre eux reposent sur un centile dont la
-  population diffère (`TX90p`, `R95pTOT` …) : des notations proches.
+  population diffère (`TX90p`, `R95pTOT` …) : ils ne sont pas des
+  notations des variables de card qui prendraient leur centile sur tous
+  les jours (plan de nomenclature, "Proposé en autonomie", point 3).
 - **6 demandent une proposition du jour** : `WSDI`, `CSDI` et leurs
   variantes à durée libre (condition en jours), `DTR` (la grandeur
   `Tr`), `GSL` (l'épisode `GS`).

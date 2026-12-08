@@ -95,8 +95,8 @@ douze fiches, parité avec R rompue et consignée.
   maximum (`apply_threshold`, `where: ">="`, `select` égal au maximum).
   Ni l'épisode continu ni le maximum qu'il contient ne sont dits, et
   "dépasse" se lit strict.
-- **Les 27 fiches de l'épisode `LF`** disent "la plus longue période sous
-  upLim", pour une condition `<=`. L'écart compte. L'année dont le
+- **Les 32 fiches de l'épisode `LF`**, celles de `vLF` comprises, disent
+  "la plus longue période sous upLim", pour une condition `<=`. L'écart compte. L'année dont le
   `VCN10` est le maximum, `VC10` atteint le seuil exactement le jour de
   son minimum : l'épisode y dure 1 jour avec `<=`, et n'existe pas avec
   `<` (mesuré sur une chronique synthétique de cinq ans).
@@ -120,9 +120,13 @@ Neuf fiches portent un identifiant qui n'est le nom d'aucune variable :
 `allLF`, `allLF_summer`, `allLF_winter`, `median-allLF`, les trois
 `delta-allLF…_H`, `RA_all`, `RA_ratio`. `all` est devant dans une
 famille, derrière dans l'autre. La nomenclature ne dit rien des
-identifiants de fiche, sauf `_H`. Les variables de ces fiches existent
-aussi chacune dans sa fiche, sauf celles de `RA_ratio` (`Rl_ratio`,
-`Rs_ratio`).
+identifiants de fiche, sauf `_H`. Les variables de `RA_all`, `allLF`,
+`allLF_summer`, `allLF_winter`, `median-allLF` et `delta-allLF_H` ont
+aussi chacune leur fiche. Celles de
+`RA_ratio` (`Rl_ratio`, `Rs_ratio`) et les dix de `delta-allLF_summer_H`
+et `delta-allLF_winter_H` n'existent nulle part ailleurs. `FDC` produit
+deux colonnes d'un même objet, la courbe, et la norme lui garde un nom
+unique (`dev/nomenclature.md`, §9, point 7).
 
 ## Des écarts de procédure à écrire à côté des notations
 

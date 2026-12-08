@@ -295,8 +295,10 @@ vient et ce qui le fonde, avec une confiance, pour être relu et défait un
    `src/card/functions/fdc.py`), de même `fQA_gtQ05`, `fQA_gtQ10`.
    `dtQ10A`, proposé le 2026-12-06, devient `dtQA_gtQ10`. La forme courte
    cachait l'opérateur, et deux écritures d'un même calcul sont
-   refusées. `fQ01A` peut rester la notation d'affichage. Confiance
-   élevée.
+   refusées. `fQ01A` peut rester la notation d'affichage. Si Lou le
+   confirme, cela remplace "inchangé" pour `fQ01A` dans les décisions du
+   2026-12-06 et 07, et l'écriture `fTx90pA` du faux ami des centiles,
+   qui devient `fTxA_gtTx90p`. Confiance élevée.
 2. **Le seuil d'une condition, quand ce n'est pas une valeur, est le nom
    d'une variable de la même grandeur** : `_ltQ90`, `_gtTx90p`,
    `_gtR95p`. Le 2026-12-07, le débit écrivait sa grandeur (`_ltQ90`) et
@@ -305,7 +307,8 @@ vient et ce qui le fonde, avec une confiance, pour être relu et défait un
    lettre, sur la chronique ou sur la période de référence donnée à
    l'exécution (`dtRA_gtR99p`, le `RRR99` de DRIAS), avec `A`, sur
    l'année même (`cRA_gtR90pA`, le `PFL90`). Le nom s'allonge
-   (`fTxA_gtTx90p`, 12 caractères). Confiance moyenne.
+   (`fTxA_gtTx90p`, 12 caractères). Cela remplace le seuil sans grandeur
+   (`_gt90p`) des 27 indices de la prise de recul. Confiance moyenne.
 3. **La population d'un centile ne se tait pas** (Lou, 2026-12-08, "aucune
    règle tacite"). Sans autre mention, un centile se prend sur tous les
    jours de la série, comme chez DRIAS. Une condition qui suit le centile
@@ -313,18 +316,31 @@ vient et ce qui le fonde, avec une confiance, pour être relu et défait un
    est le centile 95 des seuls jours d'au moins 1 mm, celui de l'ETCCDI.
    `Tx90p_yearday` est le centile de chaque jour calendaire. Ces deux-là
    n'ont pas d'écriture comme seuil d'une condition, faute d'une fiche
-   qui en ait besoin. Une notation dit le même calcul : un indice de
-   l'ETCCDI dont le centile diffère n'est pas une notation d'une variable
-   de card, une note de portée peut dire l'écart. Confiance élevée sur la
-   règle, la forme est réservée.
+   qui en ait besoin. Ce qui sépare une définition d'une procédure se
+   lit chez les sources mêmes. Ce qu'elles traitent comme une option d'un
+   même indice, ou ce qui ne change que les bords de la période, reste
+   de la procédure, écrit à côté de la notation : une suite sèche qui
+   passe d'une année à l'autre est une option de climdex.pcic
+   (`spells.can.span.years`), et le cumul sur cinq jours, finissant à
+   l'ETCCDI et centré chez card, ne diffère qu'aux bords. Ce qu'elles
+   nomment autrement est une définition : xclim a dû nommer
+   `days_over_precip_doy_thresh` le centile du jour calendaire, et DRIAS
+   et l'ETCCDI ne prennent pas leurs centiles sur les mêmes jours. Un
+   indice de l'ETCCDI à centile n'est donc pas une notation d'une
+   variable de card qui prend le sien autrement, une note de portée peut
+   dire l'écart. Confiance élevée sur la règle, la forme est réservée.
 4. **La mesure `c`, contribution au cumul** : la part du cumul de la
    période tombée les jours retenus. `cRA_gtR95p`, et le `PFL90` de
    DRIAS, `cRA_gtR90pA`. `f` ne convient pas, une condition après lui
    donnant la part du temps. La condition de Lou ("si Météo-France
    calcule ou nomme à peu près ainsi") est remplie par le calcul : DRIAS
-   calcule `PFL90` exactement ainsi et le nomme "Fraction", ClimPACT nomme
-   la même notion "Contribution". Confiance élevée sur le besoin d'un
-   jeton, moyenne sur la lettre.
+   calcule `PFL90` ainsi (la pluie des jours au-dessus du centile 90 de
+   l'année, sur la pluie de tous les jours) et le nomme "Fraction". Le
+   tableau de ClimPACT appelle "Contribution from very wet days" son
+   `R95pTOT`, dont la formule n'a pas été lue : il est probable qu'il
+   divise par la pluie des seuls jours humides, à vérifier avant d'en
+   faire une notation. Confiance élevée sur le besoin d'un jeton, moyenne
+   sur la lettre.
 5. **La mesure `i`, intensité** : la moyenne par jour d'une grandeur qui
    se cumule, cumul divisé par le nombre de jours retenus. `iRA` est le
    `PAV` de DRIAS (en mm/jour), `iRA_ge1mm` son `PINT` et le `SDII` de
@@ -349,7 +365,10 @@ vient et ce qui le fonde, avec une confiance, pour être relu et défait un
    `_ge6J`, le `J` des fenêtres glissantes (`R5J`). `dtTxA_gtTx90p_ge6J`
    est le `WSDI` au centile près (point 3). Une condition dont l'unité
    est le jour porte sur l'épisode, les autres sur les valeurs
-   journalières. Réservé, aucune fiche. Confiance faible.
+   journalières : c'est une exception à la règle du grain du 2026-12-08
+   ("une condition porte toujours sur les valeurs journalières"), à
+   écrire comme telle si elle est retenue. Réservé, aucune fiche.
+   Confiance faible.
 9. **L'amplitude thermique du jour**, `Tx − Tn`, est une grandeur à
    déclarer, `Tr` (le `TR` de `TRAV` chez DRIAS) : `TrA`, `TrM` (le `DTR`
    de l'ETCCDI). La saison de croissance (`GSL`) est un épisode du
@@ -382,7 +401,21 @@ vient et ce qui le fonde, avec une confiance, pour être relu et défait un
     `RlA`, `RsA`, qui ont chacun leur fiche) et `RA_ratio` (`fRl`, `fRs`),
     deux voies : les garder sous une règle à écrire, ou retirer `RA_all`
     et faire de `RA_ratio` deux fiches. Le retrait touche ceux qui
-    appellent ces fiches par leur nom, card-api compris.
+    appellent ces fiches par leur nom, card-api compris. Les dix variables
+    de `delta-allLF_summer_H` et `delta-allLF_winter_H` n'existent dans
+    aucune autre fiche : retirer ces deux-là demanderait les dix fiches
+    saisonnières que `ROADMAP.md` liste sous "Complétion de symétrie".
+    `FDC` produit deux colonnes, mais d'un même objet, et garde son nom
+    (`dev/nomenclature.md`, §9, point 7).
+13. **La notation d'affichage** (forme à concevoir, décision du
+    2026-12-08) : un champ `display` de `meta.global`, une valeur par
+    variable comme `variable`, facultatif, le nom tenant lieu de notation
+    en son absence. Court et assumé moins précis, il peut être partagé
+    (`startLF` pour `startLF-VCN10` et `startLF-VCN3`) et n'est jamais un
+    identifiant. Le linter refuse une notation d'affichage qui est le nom
+    d'une autre variable du corpus : `QJ` pour le régime moyen
+    reconstruirait le faux ami que la nomenclature défait. Confiance
+    moyenne.
 
 ## Ce que les règles doivent prévoir
 
@@ -842,6 +875,7 @@ BF-Wal, BF-LH                   BFJ-Wal, BFJ-LH                 décidé       h
 RAT_ET0                         RAT_ETP                         décidé       haute      inchangées
 fQ01A, fQ05A, fQ10A             fQA_gtQ01, _gtQ05, _gtQ10       proposé 1    haute      inchangées
 BFM                             BFM-Wal                         conséquence  haute      inchangées
+dtFlood                         dtFlood-Wal                     conséquence  moyenne    inchangées
 ```
 
 Les formes préfixées suivent leur base (`delta-QNA` devient
@@ -861,35 +895,41 @@ Les intermédiaires :
 ```
 aujourd'hui                proposé                          source            confiance
 RC5                        R5J                              décidé            haute
-QMA, QSA, RSA, TSA         QM, QS, RS, TS                   décidé            haute
+QMA                        QM                               décidé            haute
+QSA_DJF, RSA_DJF, TSA_DJF  QS_DJF, RS_DJF, TS_DJF …         décidé            haute
 upLim                      max-VCN10 (_summer, _winter)     décidé            haute
 lowLim (fQ01A …)           Q01, Q05, Q10                    décidé            haute
 lowLim (dtFlood)           reste local                      décidé            haute
 Qlim, QlimM                restent locaux                   décidé            haute
 BFA (dans BFM)             mean-BFJ-Wal_yearday             décidé            haute
 dQ, dQXA                   QrJ-Wal, QrJXA-Wal               conséquence       haute
-RA-mean, RSA-mean, ET0A    iRA, iRS, iETPA                  proposé 5 et 6    moyenne
+RA-mean, RSA-mean_DJF …    iRA, iRS_DJF …                   proposé 5 et 6    moyenne
+ET0A                       iETPA                            proposé 5 et 6    moyenne
 ```
 
 `dQ` est le débit rapide, débit moins débit de base de Wallingford
-(`quickflow`) : même conséquence que pour `BFM`. L'épisode `Flood`, qui
-le lit, garde son nom, sa définition au registre disant la méthode. Une
-autre séparation lui donnerait une variante.
+(`quickflow`) : même conséquence que pour `BFM`, et de même pour
+l'épisode `Flood`, qui le lit. Garder `dtFlood` nu en ferait le membre
+par défaut, ce que la décision du 2026-12-07 refuse. Une saison
+s'écrit toujours avec sa saison (`QS_DJF`) : `QS` seul est refusé.
 
 Ne changent pas : `QA`, `QMNA`, `QJXA`, les `VCN` et `VCX`, `VC10`, les
 débits classés (`Q90`, `Q10A` …), `tQJXA`, `tVCN10`, les niveaux de
-retour, `dtFlood`, `mean-QA`, les tendances, les scores, les
+retour, `mean-QA`, les tendances, les scores, les
 élasticités, `CR`, `QR_ratio`, `FDC`, `a-FDC`, `BFI-Wal`, `BFI-LH`.
 
 Les identifiants des fiches à plusieurs variables (`allLF`, `RA_all`,
 `RA_ratio`) attendent la question 12 des propositions.
 
 Mesuré le 2026-12-08 par `scripts/nomenclature/trial.py`, mis aux
-décisions et aux propositions du jour : les 505 noms du corpus se
-lisent tous une fois convertis, 110 fiches changent de sortie et 20
-seulement d'intermédiaires. 144 noms hors du corpus, dont ceux tirés de
-l'ETCCDI, de DRIAS et de ClimPACT, se lisent. 52 noms fautifs sont
-refusés, chacun avec sa raison.
+décisions et aux propositions du jour, puis repris après une relecture
+indépendante (deux écritures d'un même calcul acceptées, `Flood` sans
+sa méthode, une condition double lue sans règle) : les 505 noms du
+corpus se lisent tous une fois convertis, 113 fiches changent de sortie
+et 17 seulement d'intermédiaires. 147 noms hors du corpus, dont ceux
+tirés de l'ETCCDI, de DRIAS et de ClimPACT, se lisent. 57 noms fautifs
+sont refusés, chacun avec sa raison, dont 7 au seul titre des
+propositions du jour (`fQ01A`, `fTx90pA` …).
 
 ## Ce que la famille unique permettra ensuite
 

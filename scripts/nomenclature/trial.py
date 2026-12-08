@@ -64,6 +64,8 @@ FIXED = {
     "startLF": "startLF-VCN10", "endLF": "endLF-VCN10",
     "dtLF": "dtLF-VCN10", "centerLF": "tLF-VCN10", "vLF": "vdLF-VCN10",
     "QNA": "QJNA", "RAT_ET0": "RAT_ETP",
+    # Flood lit le débit rapide de Wallingford : aucune méthode par défaut
+    "dtFlood": "dtFlood-Wal",
 }
 # Noms locaux : la grammaire ne les lit pas, et c'est voulu.
 LOCAL = {"lowLim", "Qlim", "QlimM", "Q_lim", "S", "ref_start", "ref_end",
@@ -134,9 +136,10 @@ mean-RA_sim KGE_season NSE_DJF
 dtTnA_lt0C dtTxA_lt0C dtTxA_gt25C dtTnA_gt20C dtTxA_ge30C dtTnA_ltm2C
 dtRA_ge1mm dtRA_ge10mm dtRM_ge20mm_month dtxRA_lt1mm dtxRA_ge1mm
 dtxRS_lt1mm_season fRA_ge1mm fTxA_gtTx90p fTnA_ltTn10p fTxA_gtTx50p
-dtRA_gtR99p RA_gtR95p RA_ge1mm cRA_gtR95p cRA_geR90pA iRA iRA_ge1mm
+dtRA_gtR99p RA_gtR95p RA_ge1mm cRA_gtR95p cRA_gtR90pA iRA iRA_ge1mm
 iRS_season iETPA vdTA_lt17C vdTA_gt18C R95p_ge1mm Tx90p_yearday TrA TrM
-dtTxA_gtTx90p_ge6J dtTnA_ltTn10p_ge6J startTnA_lt0C endTnA_lt0C
+dtTxA_gtTx90p_ge6J dtTnA_ltTn10p_ge6J startTnA_lt0C endTnA_lt0C dtGS
+dtFlood-LH RJXA_month
 """.split()
 INVALID = """
 QJD QNA QA_jan Q10J Q10JNA VCX1 Q10p T90A Q00 Q50_yearday median-QJ dtQJ
@@ -144,7 +147,8 @@ QJX QS mean-alpha-QA mean-QMNA-5 QAXA SM QJ_ref fBFA-Wal BF_ratio Rl_ratio
 fQ01A dtQ10A fTx90pA dtCDD tCDD startLF BFJ BFI dtRJ_ge20mm dtRA20mm
 fRJ_ge1mm tRA_ge1mm txRA_lt1mm fxRA_lt1mm vTA_gt25C dtRA_ge20C dtTA_ge5mm
 fTxA_gt90p cTA_gt25C iQA RA_gtQ90 dtxRA tBFA-Wal_10p90p dtBFA-Wal_50p
-GS dtGS startGS QrJ dtFlood-Wal tQJ
+GS QrJ dtFlood tQJ RA_DJF dtxRA_lt1mm_DJF fQA_gtQ01_DJF
+dtxRA_lt1mm_month QJXJ cRA_gtR95p_ge1mm dtBFA-Wal_90p10p
 """.split()
 
 

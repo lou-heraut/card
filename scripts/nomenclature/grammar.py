@@ -67,8 +67,8 @@ MEASURE = {"start": "premier jour", "end": "dernier jour",
            "v": "volume écoulé", "t": "date", "f": "part",
            "c": "contribution au cumul", "i": "intensité moyenne par jour"}
 EPISODE = {"LF": ("l'épisode de basses eaux", ("VCN", "QJNA", "QMNA")),
-           "Flood": ("la crue du maximum annuel", None),
-           "GS": ("la saison de croissance", None)}   # GS réservé
+           "Flood": ("la crue du maximum annuel", ("Wal", "LH")),
+           "GS": ("la saison de croissance (réservé)", None)}
 # Indices : ce que la grammaire ne décompose pas. Ceux du débit de base
 # exigent leur méthode, aucune n'étant privilégiée.
 INDEX = {"KGE", "KGEsqrt", "NSE", "NSElog", "NSEsqrt", "NSEinv", "Bias",
@@ -200,8 +200,6 @@ def parse(name):
 def _check_episode(f, body):
     f.update(kind="episode", episode=body)
     meas = f["measure"]
-    if body == "GS":
-        raise Refused("épisode GS réservé, aucune fiche ne le demande")
     if not meas:
         raise Refused("un épisode se mesure : start, end, dt, t, vd")
     if meas in ("f", "c", "i") or f["longest"]:
@@ -210,7 +208,7 @@ def _check_episode(f, body):
         raise Refused("un épisode porte déjà sa condition")
     need = EPISODE[body][1]
     if need and not (f["variant"] or "").startswith(need):  # tuple de préfixes
-        raise Refused(f"{body} sans sa définition : {body}-VCN10, {body}-VCN3 …")
+        raise Refused(f"{body} sans sa définition : {body}-{need[0]} …")
     if not need and f["variant"]:
         raise Refused(f"{body} n'a qu'une définition, au registre")
     return f
@@ -244,8 +242,7 @@ def _check(f):
     if (step == "J" and not stat and "median" in f["prefixes"]
             and not f["split"] and not f["window"]):
         raise Refused("médiane des valeurs journalières : c'est le quantile 50")
-    if step and step != "J" and step not in ("I", "H") and stat and \
-            f["season"] == "J":
+    if f["season"] == "J" and not (step in ("I", "H") or step.endswith("H")):
         raise Refused("saison J sur un pas de temps qui n'est pas infra-journalier")
     if step == "A" and stat:
         raise Refused("statistique sur un pas de temps annuel")
@@ -259,6 +256,12 @@ def _check(f):
         raise Refused("statistique sur un seul bloc : c'est la série elle-même")
     if step == "A" and f["window"] in MONTHS:
         raise Refused("pas de temps annuel restreint à un mois : écrire QM_jan")
+    if step == "A" and f["window"] in ("DJF", "MAM", "JJA", "SON", "JJASO"):
+        raise Refused("pas de temps annuel restreint à une saison : écrire "
+                      "QS_DJF, dtxRS_lt1mm_DJF")
+    if step == "A" and f["split"] in ("month", "season"):
+        raise Refused("pas de temps annuel éclaté : écrire M ou S "
+                      "(dtxRM_lt1mm_month)")
     if not f["vc"] and q == "Q" and step and step[0].isdigit() \
             and step.endswith("J"):
         raise Refused("moyenne glissante du débit en jours : VC, VCN ou VCX")
@@ -280,6 +283,8 @@ def _check(f):
         raise Refused("condition sur une série ou une statistique : la "
                       "condition porte sur les jours, le cœur dit le grain "
                       "(dtRA_ge20mm)")
+    if len(values) > 1:
+        raise Refused("deux conditions sur les valeurs : aucune règle ne les lit")
     if lengths and (not values or meas not in ("dt", "start", "end", "v", "vd")):
         raise Refused("une durée minimale d'épisode demande une condition "
                       "et une mesure d'épisode")
@@ -292,6 +297,8 @@ def _check(f):
             raise Refused("une part du volume écoulé se date : tBFA-Wal_50p")
         if (meas == "t") != (len(f["share"]) == 1):
             raise Refused("t prend une part, dt en prend deux")
+        if len(f["share"]) == 2 and f["share"][0] >= f["share"][1]:
+            raise Refused("les deux parts dans l'ordre croissant")
     if meas == "t":
         if conds:
             raise Refused("t avec une condition : écrire start ou end")
@@ -363,11 +370,11 @@ def gloss(f):
             text = (f"{label} journalière non dépassée {n} % du temps"
                     if centile else f"{label} journalier dépassé {n} % du temps")
             text += ", chaque année" if step else ", sur la chronique"
-        elif f["vc"]:
-            text = f"{label} moyen sur {step[:-1]} jours glissants"
         elif step and step[0].isdigit():
             how = "moyen" if kind == "mean" else "cumulé"
-            text = f"{label} {how} sur {step[:-1]} jours glissants"
+            unit = ("jours glissants" if step.endswith("J")
+                    else "heures glissantes")
+            text = f"{label} {how} sur {step[:-1]} {unit}"
         elif step in ("I", "H", "J"):
             text = f"{label} {STEP[step]}"
         elif step:
