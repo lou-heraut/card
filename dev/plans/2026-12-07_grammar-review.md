@@ -1,4 +1,6 @@
-> **Statut : en cours, ouvert le 2026-12-07.** Une prise de recul sur la
+> **Statut : en cours, ouvert le 2026-12-07. Le 2026-12-08, DRIAS et
+> ClimPACT sont lus, et les points ouverts ont une proposition à relire
+> par Lou (plan de nomenclature, "Proposé en autonomie").** Une prise de recul sur la
 > grammaire proposée dans `dev/plans/2026-12-06_nomenclature.md` : ce que
 > font les normes et la recherche, françaises comprises, sur ce qui
 > compte, fractionne ou mesure une durée, et sur la longueur des noms. La
@@ -618,6 +620,135 @@ Ce que la lecture fait apparaître :
   (déficit divisé par la durée, Fleig et al., 2006), ou un indice du
   registre.
 
+## DRIAS, lu en entier (2026-12-08)
+
+Le tableau des indicateurs atmosphériques du 2023-12-01 (42 lignes), puis
+la page de définitions, dont les formules sont des images, lues une à
+une (sources). Ce qui répond aux questions de "Où reprendre" :
+
+- **Les centiles de pluie** se prennent sur les précipitations
+  quotidiennes de l'année, sans restriction aux jours de pluie écrite :
+  "90e centile des précipitations quotidiennes annuelles" (`PQ90`), de
+  même le 99e (`PQ99`). Le seuil de `PFL90` est le "90e centile des
+  précipitations annuelles", "pour l'année considérée" selon le tableau.
+  Seul `RRR99` prend son centile sur la période de référence ("dépassent
+  le 99e centile des précipitations quotidiennes de la période
+  référence"). L'ETCCDI prend les siens sur les seuls jours humides de
+  1961-1990 (point c plus haut) : les deux pratiques ne calculent pas la
+  même chose sous un même mot.
+- **Les centiles de température** sont un centile unique de la période,
+  "90ème centile des TX_i", et non le centile du jour calendaire de
+  l'ETCCDI. Les jours anormaux (`TXND`, `TNND`, `TNHT`) et les vagues
+  (`TXHWD`, `TNCWD`) ont pour seuil la "normale quot" de 1976-2005, plus
+  ou moins 5 °C, une moyenne du jour calendaire et non un centile.
+- **`PFL90`** se calcule exactement comme le `R95pTOT` de ClimPACT, à son
+  centile près : `F90 = 100 × (Σ RR_i si RR_i ≥ RR90) / Σ RR_i`, en %.
+  DRIAS le nomme "Fraction des précipitations quotidiennes intenses",
+  ClimPACT "Contribution from very wet days", xclim
+  `fraction_over_precip_thresh`.
+- **Les opérateurs changent dans DRIAS même**, entre le tableau et la
+  page de définitions : jours de gel `Tn quot < 0°C` et `TN_i ≤ 0°C`,
+  jours sans dégel `Tx quot < 0°C` et `TX_i ≤ 0°C`, forte chaleur
+  `Tx quot >= 35°C` et `TXi > 35°C`, `PFL90` `>` et `≥`. L'ETCCDI écrit
+  `<` pour le gel. Un nom qui tait l'opérateur ne dit pas lequel de ces
+  calculs il fait, ce qui confirme l'écriture des conditions décidée le
+  2026-12-07.
+- **Deux notions de la carte y sont calculées.** Les degrés-jours de
+  chauffage, `DG17 = Σ (17 − TM_i) si TM_i < 17°C`, sont l'écart cumulé
+  au seuil (notion 8), que `vd` écrit sur la température. La pluie
+  moyenne des jours pluvieux (`PINT`, `RRP = (1/Nw) Σ RR_i si RR_i ≥ 1
+  mm/j`) et la pluie quotidienne moyenne (`PAV`, en mm/jour) sont la
+  moyenne d'une grandeur qui se cumule, le point i de l'ETCCDI (`SDII`).
+- **xclim a dû séparer deux définitions dans ses noms** : depuis sa
+  version 0.32, `days_over_precip_doy_thresh` et
+  `fraction_over_precip_doy_thresh` prennent le centile du jour
+  calendaire, "to distinguish between the WMO and ECAD definitions of
+  the Rxxp and RxxpTot indices". C'est le constat de Lou, aucune règle
+  tacite, fait par une bibliothèque de référence.
+
+Les 42 indicateurs, lus dans la grammaire du 2026-12-08 et dans les
+propositions de ce jour (plan de nomenclature, "Proposé en autonomie") :
+
+```
+DRIAS      définition (tableau)                      nom card         état
+TAV        moyenne des Tm quot                       TA               écrit
+TNAV       moyenne des Tn quot                       TnA              écrit
+TXAV       moyenne des Tx quot                       TxA              écrit
+TRAV       moyenne des (Tx − Tn) quot                TrA              grandeur à déclarer (h)
+TXQ90      q90 des Tx quot                           Tx90pA           écrit
+TXQ10      q10 des Tx quot                           Tx10pA           écrit
+TNQ10      q10 des Tn quot                           Tn10pA           écrit
+TNQ90      q90 des Tn quot                           Tn90pA           écrit
+TXND       j où Tx ≥ normale quot + 5 °C             aucun            seuil sur la normale
+TNND       j où Tn ≤ normale quot − 5 °C             aucun            idem
+TNHT       j où Tn ≥ normale quot + 5 °C             aucun            idem
+TXHWD      les mêmes, plus de 5 j consécutifs        aucun            idem, et notion 6
+TNCWD      le même en froid                          aucun            idem
+TNFD       j où Tn < 0 °C                            dtTnA_lt0C       écrit (≤ sur la page)
+TXFD       j où Tx < 0 °C                            dtTxA_lt0C       écrit (≤ sur la page)
+SD         j où Tx > 25 °C                           dtTxA_gt25C      écrit
+TX30D      j où Tx ≥ 30 °C                           dtTxA_ge30C      écrit
+TX35       j où Tx ≥ 35 °C                           dtTxA_ge35C      écrit (> sur la page)
+TR         j où Tn > 20 °C                           dtTnA_gt20C      écrit
+HDD        Σ (17 − Tm) les j où Tm < 17 °C           vdTA_lt17C       écrit
+CDD        Σ (Tm − 18) les j où Tm > 18 °C           vdTA_gt18C       écrit
+RR         cumul des PR quot                         RA               écrit
+PAV        moyenne des PR quot                       iRA              mesure i, proposée
+RR1MM      j où PR ≥ 1 mm                            dtRA_ge1mm       écrit
+PINT       moyenne des PR des jours de pluie         iRA_ge1mm        mesure i, proposée
+PN20MM     j où PR ≥ 20 mm                           dtRA_ge20mm      écrit
+PFL90      part du cumul des j où PR > q90 annuel    cRA_gtR90pA      mesure c, proposée
+PXCDD      max des j consécutifs où PR < 1 mm        dtxRA_lt1mm      écrit
+PXCWD      max des j consécutifs où PR ≥ 1 mm        dtxRA_ge1mm      écrit
+PQ90       q90 des PR quot                           R90pA            écrit
+PQ99       q99 des PR quot                           R99pA            écrit
+RRR99      j où RR > q99 de la référence             dtRA_gtR99p      écrit, référence en paramètre
+SPI        indice standardisé de précipitation       SPI              registre d'indices
+TPSPI      fréquence d'une sécheresse de retour      aucun            définition ambiguë
+           supérieur à 10 ans
+Rx1D       max annuel des PR quot                    RJXA             écrit
+RRq99refD  non défini                                aucun            non défini
+HUSAV      humidité spécifique moyenne               hors grandeurs   pas de fiche
+FFQ98      4 lignes de vent                          hors grandeurs   pas de fiche
+ETPC       cumul de l'ETP (Hargreaves)               ETPA             écrit, formule en procédure
+```
+
+Sur 36 indicateurs dont la grandeur est dans card et la définition
+écrite, 29 se nomment, dont 3 par une mesure proposée ce jour (`i`,
+`c`). TRAV demande une grandeur, les cinq seuils pris sur la normale
+n'ont pas de forme, et TPSPI n'est pas assez défini pour être lu. Les seuils sur la normale ne sont pas des centiles :
+un écart à la moyenne du jour calendaire, `mean-TxJ_yearday`, que la
+condition devrait pouvoir nommer. Réservé, aucune fiche ne le demande.
+
+## ClimPACT, sur ses titres (2026-12-08)
+
+Le tableau des 63 indices de ClimPACT publié par l'OMM (version du
+2023-08-18, sources) ne donne que des titres. Les définitions détaillées
+sont sur le site de ClimPACT, qui n'a pas été relu. Lu dans la grammaire
+et dans les propositions du jour :
+
+- **43 s'écrivent**, avec les mesures `i` et `c` proposées, dont 23 des
+  27 de l'ETCCDI. Les seuils
+  libres (`TNlt2` `dtTnA_lt2C`, `TNltm20` `dtTnA_ltm20C`, `TMge10`
+  `dtTA_ge10C`, `Rnnmm`, `RXdday` `R{d}JXA`), les moyennes (`TXm`
+  `TxA`), et les trois degrés-jours (`HDDheatn` `vdTA_lt{n}C`,
+  `CDDcoldn` et `GDDgrown` `vdTA_gt{n}C`, le même calcul sous deux noms
+  selon l'usage). Dix d'entre eux reposent sur un centile dont la
+  population diffère (`TX90p`, `R95pTOT` …) : des notations proches.
+- **6 demandent une proposition du jour** : `WSDI`, `CSDI` et leurs
+  variantes à durée libre (condition en jours), `DTR` (la grandeur
+  `Tr`), `GSL` (l'épisode `GS`).
+- **2 portent sur deux grandeurs à la fois** (`TXdTNd`, `TXbdTNbd`, des
+  jours où `Tx` et `Tn` dépassent tous deux leur seuil) : la grammaire ne
+  sait pas écrire une condition double.
+- **12 vont au registre** : `SPI`, `SPEI`, et les dix indices de vagues
+  de chaleur et de froid (`HWN` … `CWA`), définis par un facteur
+  d'excès de chaleur qui serait un épisode du registre.
+
+Le tableau emploie le code `CWD` pour deux indices, la plus longue suite
+de jours humides (n° 46) et la durée des vagues de froid (n° 61). Un code
+n'a de sens que dans sa source, même au sein d'une seule.
+
 ## Ce qui reste à faire, dans l'ordre
 
 Fait le 2026-12-07 : la pratique française (DRIAS, Météo-France, le
@@ -652,6 +783,8 @@ Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
    n'ayant plus à dire l'appartenance.
 2. [ ] **Les définitions d'étiage à seuil fixe** : des variantes du
    groupe (`startLF-Q70`) ou la forme grammaticale (`startXQJ_ltQ70`) ?
+   Proposé le 2026-12-08 : la forme grammaticale, `startxQA_ltQ70`
+   (plan de nomenclature, "Proposé en autonomie", point 7).
 3. [x] **Les dates du volume du débit de base.** `startBF`, `centerBF`,
    `endBF`, `dtBF` ne mesurent pas une saison : ce sont les dates où 10,
    50 et 90 % du volume annuel du débit de base sont écoulés, l'idée du
@@ -664,8 +797,9 @@ Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
    `dtRA_ge20mm`).
 4. [ ] **Le cumul sur les jours retenus** (`R95p`, `PRCPTOT`) : un
    agrégat restreint par une condition (`RA_gt95p`), proposé, pas
-   discuté jusqu'au bout. Repris le 2026-12-08, en cours : voir "Où
-   reprendre" plus bas.
+   discuté jusqu'au bout. Repris le 2026-12-08 : DRIAS et ClimPACT lus
+   (sections du même nom), et ce qui en sort est proposé dans le plan de
+   nomenclature, "Proposé en autonomie", points 1 à 6 et 8 à 9.
 5. [x] **Le nom de `vBF`**, le volume annuel du débit de base : `BFA-Wal`
    (une moyenne, en m³/s) est proposé, pas tranché. Réglé le 2026-12-08
    autrement : le calcul est juste et reste, vérifié contre l'OMM, et le
@@ -678,7 +812,9 @@ Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
    2026-12-08 par la règle du grain, qui fait aussi tomber le `J` des
    mesures sur `Tn` et `Tx` (`dtTnA_lt0C`). Reste le `J` de la série
    elle-même (`TnJ`). Les capitales serrées sont réglées le même jour :
-   le plus long épisode s'écrit `x` (`dtxRA_lt1mm`).
+   le plus long épisode s'écrit `x` (`dtxRA_lt1mm`). Le reste est proposé
+   le 2026-12-08 (plan de nomenclature, "Proposé en autonomie", point
+   10).
 7. [ ] **Le report dans le prototype** (`scripts/nomenclature/`), qui
    suit encore la grammaire du 2026-12-06. Une copie modifiée a servi
    aux mesures de ce fichier, sans être gardée : ce qu'il faut y porter
@@ -692,13 +828,17 @@ Ouvert, chacun à prendre seul, sans en ouvrir d'autre en route :
    en suffixe (`tBFA-Wal_50p`, `dtBFA-Wal_10p90p`), `v` volume écoulé et
    `vd` volume d'écart au seuil, `BF` seulement grandeur.
 8. [ ] **Les points 5 et 10 du plan de nomenclature**, jamais abordés,
-   puis la table de renommage (étape 3 du plan).
+   puis la table de renommage (étape 3 du plan). Les deux points sont
+   proposés le 2026-12-08 ("Proposé en autonomie", points 6 et 11).
 
 ### Où reprendre (fin de session du 2026-12-08)
 
 Le point 4 est ouvert, et la passe sur l'ETCCDI (section "Les 27
 indices") en a fait sortir d'autres. Ce que Lou a dit, et ce qui
-reste :
+reste. Repris le même jour par Claude seul : les six points ont une
+réponse, dans les sections "DRIAS, lu en entier" et "ClimPACT, sur ses
+titres", et dans "Proposé en autonomie" du plan de nomenclature, à
+relire par Lou.
 
 1. **Se comparer d'abord à DRIAS** (Météo-France), qui compte plus pour
    Lou que l'ETCCDI : son "Tableau des indicateurs atmosphériques" du
@@ -750,7 +890,12 @@ entier.
   https://www.drias-climat.fr/accompagnement/section/181, et le "Tableau
   des indicateurs atmosphériques" du 2023-12-01,
   https://www.drias-climat.fr/document/DRIAS_IndicateursDispo_atmos_2023-12-01_Pub.pdf,
-  lu en entier (42 indicateurs).
+  lu en entier (42 indicateurs). La page de définitions est relue le
+  2026-12-08 avec ses formules, des images servies sous
+  `/document/formules/` (`fraction_precipitations_quotidiennes_intenses.png`,
+  `tn_i_sup_egal_0_degre.png`, dont l'image dit `TN_i ≤ 0°C`,
+  `precipitations_moyennes_jours_pluvieux.png`,
+  `degre_jours_chauffage.png`).
 - **SCHAPI**, "Données et noms des variables",
   https://hydro.eaufrance.fr/aide/donnees-et-noms-des-variables, et
   "Listing non exhaustif des analyses statistiques en hydrologie
@@ -798,6 +943,19 @@ entier.
   https://etccdi.pacificclimate.org/list_27_indices.shtml, relue en
   entier le 2026-12-08 (page mise à jour le 2009-09-15). Les formules de
   DTR, SDII, R95pTOT, R99pTOT et PRCPTOT sont des images, non lues.
+- **ClimPACT, tableau des indices** publié par l'OMM, version du
+  2023-08-18,
+  https://etrp.wmo.int/pluginfile.php/47030/mod_resource/content/6/climpact_indices_table_updated18Aug2023.pdf,
+  lu en entier le 2026-12-08 (titres seulement).
+- **climdex.pcic** (PCIC), `climdex.cdd(ci, spells.can.span.years =
+  TRUE)` : par défaut, une suite de jours secs continue d'une année sur
+  l'autre, comme fclimdex,
+  https://rdrr.io/cran/climdex.pcic/man/climdex.cdd.html, par un résumé.
+- **xclim**, journal de la version 0.32.0, par la documentation de la
+  version 0.36.0, https://xclim.readthedocs.io/en/v0.36.0/indicators.html,
+  par un résumé : `days_over_precip_doy_thresh` et
+  `fraction_over_precip_doy_thresh` séparent les définitions de l'OMM et
+  de l'ECAD.
 - **ClimPACT (ET-SCI)**, https://climpact-sci.org/indices/. Opérateurs
   `ge`, `gt`, `lt` dans les codes (`TXge30`, `TNlt2`), `m` pour un seuil
   négatif (`TNltm2`, lu dans son titre "TN below -2 °C"), `p` pour un centile pris comme seuil, `t` pour la

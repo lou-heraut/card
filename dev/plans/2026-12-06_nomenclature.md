@@ -13,9 +13,10 @@
 > variantes, et l'écriture des conditions. Le 2026-12-08 : le nom ne
 > classe pas, la lettre de pas de temps dit le grain, `t` est la date de
 > l'extrême, `x` le plus long épisode, `v` et `vd` les deux volumes, et le
-> nom est exact sous une notation d'affichage simple. **Reprendre par la
-> liste "Ce qui reste à faire" de la prise de recul**, puis les points 5 et
-> 10. Les sections "La proposition" et "Brouillon de la table" datent
+> nom est exact sous une notation d'affichage simple. Le même jour, Claude
+> seul a lu DRIAS et ClimPACT, et proposé une réponse aux points restants
+> ("Proposé en autonomie", à relire par Lou). **Reprendre par cette
+> relecture.** Les sections "La proposition" et "Brouillon de la table" datent
 > pour partie d'avant ces décisions : en cas d'écart, "Ce qui est
 > décidé" fait foi. La norme en vigueur reste `dev/nomenclature.md`
 > jusqu'à sa révision. Ce fichier reste en place une fois terminé, avec
@@ -279,6 +280,99 @@ diffèrent que par le poids des mois incomplets, et un seul est gardé,
   `delta-vBFA-Wal_H`), et le déficit des basses eaux s'écrit
   `vdLF-VCN10`. `vQA` serait le `Vtotal` de l'OMM. Un débit de base moyen
   annuel, en m³/s, serait une autre fiche, `BFA-Wal`.
+
+## Proposé en autonomie le 2026-12-08, à relire par Lou
+
+Lou a laissé Claude avancer seul le 2026-12-08, en gardant les doutes
+pour la fin. Ce qui suit n'est pas décidé : chaque point dit d'où il
+vient et ce qui le fonde, avec une confiance, pour être relu et défait un
+à un si besoin. La recherche est dans
+`dev/plans/2026-12-07_grammar-review.md`, sections "Les 27 indices" et
+"DRIAS, lu en entier".
+
+1. **La forme longue partout** (dit par Lou le 2026-12-08, à confirmer).
+   Une part ou un nombre de jours écrit toujours sa condition, opérateur
+   compris : `fQ01A` devient `fQA_gtQ01` (la fonction compte `q > lim`,
+   `src/card/functions/fdc.py`), de même `fQA_gtQ05`, `fQA_gtQ10`.
+   `dtQ10A`, proposé le 2026-12-06, devient `dtQA_gtQ10`. La forme courte
+   cachait l'opérateur, et deux écritures d'un même calcul sont
+   refusées. `fQ01A` peut rester la notation d'affichage. Confiance
+   élevée.
+2. **Le seuil d'une condition, quand ce n'est pas une valeur, est le nom
+   d'une variable de la même grandeur** : `_ltQ90`, `_gtTx90p`,
+   `_gtR95p`. Le 2026-12-07, le débit écrivait sa grandeur (`_ltQ90`) et
+   les centiles non (`_gt90p`) : une même notion, deux écritures. Le
+   seuil suit alors la grammaire des quantiles, son grain compris : sans
+   lettre, sur la chronique ou sur la période de référence donnée à
+   l'exécution (`dtRA_gtR99p`, le `RRR99` de DRIAS), avec `A`, sur
+   l'année même (`cRA_gtR90pA`, le `PFL90`). Le nom s'allonge
+   (`fTxA_gtTx90p`, 12 caractères). Confiance moyenne.
+3. **La population d'un centile ne se tait pas** (Lou, 2026-12-08, "aucune
+   règle tacite"). Sans autre mention, un centile se prend sur tous les
+   jours de la série, comme chez DRIAS. Une condition qui suit le centile
+   restreint les jours qui y entrent, comme pour un cumul : `R95p_ge1mm`
+   est le centile 95 des seuls jours d'au moins 1 mm, celui de l'ETCCDI.
+   `Tx90p_yearday` est le centile de chaque jour calendaire. Ces deux-là
+   n'ont pas d'écriture comme seuil d'une condition, faute d'une fiche
+   qui en ait besoin. Leurs indices de l'ETCCDI s'alignent donc comme
+   notations proches, la différence écrite, et non comme équivalentes.
+   Confiance élevée sur la règle, la forme est réservée.
+4. **La mesure `c`, contribution au cumul** : la part du cumul de la
+   période tombée les jours retenus. `cRA_gtR95p`, et le `PFL90` de
+   DRIAS, `cRA_gtR90pA`. `f` ne convient pas, une condition après lui
+   donnant la part du temps. La condition de Lou ("si Météo-France
+   calcule ou nomme à peu près ainsi") est remplie par le calcul : DRIAS
+   calcule `PFL90` exactement ainsi et le nomme "Fraction", ClimPACT nomme
+   la même notion "Contribution". Confiance élevée sur le besoin d'un
+   jeton, moyenne sur la lettre.
+5. **La mesure `i`, intensité** : la moyenne par jour d'une grandeur qui
+   se cumule, cumul divisé par le nombre de jours retenus. `iRA` est le
+   `PAV` de DRIAS (en mm/jour), `iRA_ge1mm` son `PINT` et le `SDII` de
+   l'ETCCDI ("simple daily intensity index"). Refusée sur une grandeur
+   qui s'intègre par moyenne, `iQA` étant `QA`. Confiance moyenne.
+6. **Le point 5 en découle autrement que recommandé.** `RA-mean`,
+   `RSA-mean` et `ET0A` sont des moyennes annuelles ou saisonnières
+   d'une grandeur qui se cumule : `iRA`, `iRS`, `iETPA`, sans changer de
+   valeur. Les fusionner dans `RA` et `ETPA` aurait changé le calcul dans
+   le mauvais sens : `nansum_strict` compte un jour manquant comme un
+   zéro, et une année à 3 % de lacunes perdrait jusqu'à 3 % de son cumul,
+   un écart que l'élasticité et le test de robustesse lisent comme une
+   variation. La moyenne n'a pas ce biais. Confiance moyenne.
+7. **Le point 2 de la prise de recul, les étiages à seuil fixe** : la
+   forme grammaticale, `startxQA_ltQ70`. Le nom ne classe pas (point 1),
+   et un registre ne nomme que ce que la grammaire ne sait pas écrire :
+   `startLF-Q70` est donc refusé. `LF` garde le seul seuil que la
+   grammaire n'écrit pas, le maximum des `VCN10`. Confiance élevée, la
+   conséquence de deux règles décidées.
+8. **Les jours pris dans des épisodes d'une longueur minimale** (notion 6,
+   `WSDI`, `CSDI`) : une condition en jours sur la longueur de l'épisode,
+   `_ge6J`, le `J` des fenêtres glissantes (`R5J`). `dtTxA_gtTx90p_ge6J`
+   est le `WSDI` au centile près (point 3). Une condition dont l'unité
+   est le jour porte sur l'épisode, les autres sur les valeurs
+   journalières. Réservé, aucune fiche. Confiance faible.
+9. **L'amplitude thermique du jour**, `Tx − Tn`, est une grandeur à
+   déclarer, `Tr` (le `TR` de `TRAV` chez DRIAS) : `TrA`, `TrM` (le `DTR`
+   de l'ETCCDI). La saison de croissance (`GSL`) est un épisode du
+   registre, `GS`, et sa durée `dtGS`. Réservés. Confiance faible sur les
+   lettres.
+10. **Le reste du point 6 de la prise de recul.** Le `J` de `TnJ` et
+    `TxJ` reste, chaque série de base portant son pas de temps (`QJ`,
+    `TJ`) et `TnJXA` se lisant comme `QJXA`. `Flood` est réglé depuis le
+    2026-12-07 ("Ce qui est décidé"). Les séparateurs dans les noms
+    d'indices (`a-FDC`, `epsilon_R`, `STD_ratio`) restent : un nom du
+    registre se lit entier avant la grammaire, et la règle 5 de "Ce
+    qu'une machine vérifie" interdit qu'il s'y lise. Les empilements
+    suivent l'ordre des suffixes (`median-tLF-VCN10_winter`). Confiance
+    moyenne.
+11. **Le point 10, le registre** : un fichier à côté de `topics.yaml`,
+    `src/card/registry.yaml`, lu par l'analyseur et par le linter. Ses
+    sections : les grandeurs (libellés, unité, intégration par somme ou
+    moyenne, sens des quantiles, mesures permises), les pas de temps, les
+    statistiques, les mesures, les préfixes, les épisodes (`LF`,
+    `Flood`), les fenêtres nommées (dates et but), les éclatements, les
+    rôles, et les indices avec leurs exceptions écrites (`BFI`).
+    `inputs.yaml` s'y fond : une entrée devient une grandeur et une place.
+    Confiance élevée sur le principe, le nom du fichier est à choisir.
 
 ## Ce que les règles doivent prévoir
 
