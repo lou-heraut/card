@@ -6,20 +6,20 @@
 > (`dev/audits/2026-12-06_nomenclature.md`). Les décisions sont dans "Ce
 > qui est décidé", dans l'ordre où elles ont été prises, la recherche qui
 > les fonde dans `dev/plans/2026-12-07_grammar-review.md`. Le 2026-12-08,
-> Lou a relu les propositions de Claude et tranché les points 1 à 12, en
+> Lou a relu les propositions de Claude et tranché les points 1 à 13, en
 > les élargissant : le nom suit la grammaire partout (`VCN10`, `BFI` et
 > `fQ01A` deviennent des notations d'affichage), `p` pour tous les
 > quantiles, les seuils composés entre parenthèses, les abréviations
 > (`LF`, classe d'épisodes que `x` sélectionne), les mesures `n`, `c` et
-> `i`, puis le registre, où `inputs.yaml` se fond, et le retrait des
-> fiches qui regroupent des variables.
-> **Reprendre par le point 13 de "Proposé en autonomie"**,
-> puis reporter les décisions dans le prototype (`scripts/nomenclature/`),
-> qui ne les suit pas encore : la table de renommage est tenue à la main
-> d'ici là. La section "La proposition" date d'avant ces décisions, et en
-> cas d'écart "Ce qui est décidé" fait foi. La norme en vigueur reste
-> `dev/nomenclature.md` jusqu'à sa révision. Ce fichier reste en place une
-> fois terminé, avec son état ici.
+> `i`, puis le registre, où `inputs.yaml` se fond, le retrait des
+> fiches qui regroupent des variables, et `alt_variable`, la notation
+> d'affichage. **Reprendre par le report des décisions dans le
+> prototype** (`scripts/nomenclature/`, "Ce que le prototype doit
+> reprendre"), qui ne les suit pas encore : la table de renommage est
+> tenue à la main d'ici là. La section "La proposition" date d'avant ces
+> décisions, et en cas d'écart "Ce qui est décidé" fait foi. La norme en
+> vigueur reste `dev/nomenclature.md` jusqu'à sa révision. Ce fichier
+> reste en place une fois terminé, avec son état ici.
 
 # Une nomenclature qui tienne
 
@@ -278,7 +278,8 @@ dit en tête, en gras, et renvoie à celle qui la remplace.
   (`dtBFA-Wal_10p90p`). Chaque fiche pourra déclarer en plus une
   notation d'affichage, plus courte et assumée moins précise, pour les
   graphiques et le suivi, à côté des notations des autres référentiels
-  (`src/card/alignments.yaml`). Sa forme reste à concevoir.
+  (`src/card/alignments.yaml`). Sa forme est fixée le même jour, sous le
+  nom `alt_variable` (point 13 des propositions, plus bas).
 - Le plus long épisode s'écrit `x`, en minuscule, collé à la mesure
   (Lou, 2026-12-08) : `dtxRA_lt1mm`, `startxQA_ltQ70`. Ce n'est pas la
   statistique `X` de `QJXA` mais le choix d'un épisode : pour `dt` il
@@ -626,8 +627,61 @@ dit en tête, en gras, et renvoie à celle qui la remplace.
   `hyp-alpha-QA`). Réunir des variables revient à la classification. Le
   retrait se fait avec le renommage, qui change déjà tous les noms, et
   rien n'est encore publié.
+- Le nom d'une variable et sa notation d'affichage (Lou, 2026-12-08,
+  point 13 des propositions).
+  - Le nom s'écrit une fois, dans `meta.global.variable`, à côté de
+    `input_vars` : la signature de la procédure, ce qu'elle prend et ce
+    qu'elle donne, neutre et non traduite. Il quitte `meta.en` et
+    `meta.fr`. Il reste déclaré et ne se déduit pas du `process`, pour
+    trois raisons qui appliquent la doctrine du `method`
+    (`dev/plans/2026-08-03_method-field.md`, "Deux fan-out" et
+    "Décisions prises, à ne pas rouvrir"). Il énumère les sorties d'un
+    éclatement, que le `process` n'écrit pas (`QMA` et `compress`
+    donnent `QMA_jan` … `QMA_dec`). Il fixe l'ordre des listes par
+    variable (`name`, `unit`, `description`, `is_date`, `relative`,
+    `palette`), qui suivraient sinon l'ordre de stase. Et le confronter
+    aux colonnes produites est un contrôle (`tests/test_method.py`). Le
+    supprimer, proposé par Claude puis retiré le même jour, aurait défait
+    ces trois rôles. L'`id` nomme la fiche et non ses sorties : mesuré le
+    2026-12-08, il est le nom de l'unique sortie dans 126 fiches, ce nom
+    suivi de `_H` dans 54, et 46 fiches ont plusieurs sorties.
+  - Le nom français disparaît comme nom. Mesuré le 2026-12-08, 265
+    variables sur 472, dans 106 fiches, en avaient un différent : une
+    seconde nomenclature traduite (`moyenne-QA`, `debutBE`, `dtCrue`,
+    `CDC_p`, `QMNA_été`, `QMA_janv`), qui avait déjà divergé
+    (`nVCN10-5` pour `n-VCN10-5`). Il ne nommait aucune colonne et ne
+    servait qu'à l'affichage et à la recherche.
+  - La notation d'affichage s'appelle `alt_variable`, qui se lit à côté
+    de `variable` et que le thésaurus publie en `skos:altLabel`, le
+    libellé alternatif de SKOS. Elle s'écrit dans `meta.en` et `meta.fr`,
+    comme `name` et `unit`, et un code qui vaut dans les deux langues s'y
+    écrit deux fois (`VCN10`, `BFI`, `Q90`) : chaque bloc dit seul ce
+    qu'il affiche, sans ordre de lecture à connaître. Une place de plus
+    dans `meta.global`, proposée d'abord, n'épargnait qu'une ligne pour
+    une règle de plus (Lou, 2026-12-08). Un usage propre à une langue y
+    trouve sa place (`CDC` et `FDC`, `dtCrue` et `dtFlood`, `VCN10 été`
+    et `VCN10 summer`). Rien n'est obligatoire, et le nom s'affiche en
+    l'absence de notation. Une valeur pour une sortie, une liste alignée
+    sur `variable` pour plusieurs, comme `name`. Ce n'est jamais un
+    identifiant, et espaces et accents y sont permis. Le linter refuse
+    une valeur égale au nom d'une autre variable, qui referait le faux
+    ami `QJ`, ou au nom de sa propre variable, qui ne dirait rien de
+    plus.
+  - La table de métadonnées en sortie porte une colonne `variable` au
+    lieu de `variable_en` et `variable_fr`, comme les autres champs
+    neutres (`is_date`, `relative`), et `alt_variable_en`,
+    `alt_variable_fr` déjà résolues. `card.list_cards` cherche dans
+    `alt_variable`, le catalogue et la figure l'affichent. Hors de card,
+    cela touche une lecture de `variable_en` dans card-api et un test de
+    card4r, dans la version du renommage.
+  - Les noms français d'aujourd'hui ne sont pas recopiés. Une famille
+    reçoit une forme française là où elle sert, d'après le besoin
+    d'Explore2 (Lou) : les saisons (`été`, `hiver`), la crue (`Crue`), la
+    courbe des débits classés (`CDC`), sans doute les caractéristiques
+    d'étiage, et pas `QB`. La liste est présentée à Lou en une passe à
+    l'application.
 
-## Proposé en autonomie le 2026-12-08, relu par Lou (points 1 à 12)
+## Proposé en autonomie le 2026-12-08, relu par Lou (points 1 à 13)
 
 Lou a laissé Claude avancer seul le 2026-12-08, en gardant les doutes
 pour la fin. Ce qui suit n'est pas décidé : chaque point dit d'où il
@@ -808,6 +862,9 @@ vient et ce qui le fonde, avec une confiance, pour être relu et défait un
       l'inventaire de la nomenclature n'a pas lue (il ne lit que
       `variable_en`). Décider ce qu'il devient : une notation d'affichage
       par langue, ou le même nom dans les deux langues.
+    **Tranché par Lou le 2026-12-08** ("Ce qui est décidé"), sous le nom
+    `alt_variable`, et `variable` passe dans `meta.global`. Mesuré le
+    même jour, ce sont 106 fiches et non 89.
 
 ## Ce que les règles doivent prévoir
 

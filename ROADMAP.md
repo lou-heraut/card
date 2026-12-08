@@ -18,10 +18,10 @@ de base nommées par la grammaire, des règles écrites pour durer :
 recherche qui fondent les règles, pratiques françaises comprises, sont
 terminées (`dev/plans/2026-12-07_grammar-review.md`). Le 2026-12-08,
 Claude seul a lu DRIAS et ClimPACT, proposé une réponse à chaque point
-ouvert et écrit la table de renommage. Lou a tranché les points 1 à 12
-le même jour ("Ce qui est décidé" du plan). Reprendre par le point 13 de
-"Proposé en autonomie", puis le report dans le prototype, la révision de
-`dev/nomenclature.md` et l'application. Dans l'application, le retrait
+ouvert et écrit la table de renommage. Lou a tranché les treize points
+le même jour ("Ce qui est décidé" du plan). Reprendre par le report des
+décisions dans le prototype, puis la révision de `dev/nomenclature.md`
+et l'application. Dans l'application, le retrait
 des fiches qui regroupent des variables (`allLF`, `RA_all`…) attend que
 l'extraction ne calcule plus deux fois une même étape (plus bas).
 
@@ -117,7 +117,20 @@ Un second fait, relevé le 2026-12-08 : un cumul (`RA`, `ETPA`, par
 `nansum_strict`, `src/card/functions/aggregation.py`) additionne les
 jours présents, si bien qu'une année admise à 3 % de lacunes perd jusqu'à
 3 % de son cumul sans que rien ne le signale. Une moyenne par jour n'a
-pas ce biais. Rien n'est décidé, et ce n'est pas urgent.
+pas ce biais. Un troisième fait, du même jour : `max_na_years` n'est pas
+placé partout au même endroit. Sur les étapes qui le portent, 66 sont
+sans agrégation (le lissage, la séparation du débit de base) et 160
+agrègent. stase coupe la partie la plus courte d'une chronique autour
+d'une lacune d'au moins ce nombre d'années, à l'étape qui porte le
+réglage (`_apply_nayear_lim`, `src/stase/extraction.py`) : avant le
+lissage dans `median-tVCN10` et `VCN10_summer`, après dans `tVCN10`.
+Même résultat sur les données de test, qui n'ont pas de lacune de dix
+ans. L'effet sur une vraie lacune n'est pas mesuré.
+
+C'est une passe à part, d'uniformisation et de consolidation du procédé
+scientifique, où d'autres incohérences restent sans doute à trouver,
+rien de cela n'étant encore testé (Lou, 2026-12-08). Rien n'est décidé,
+et ce n'est pas urgent.
 
 ## Le début d'année appliqué manque aux métadonnées (2026-12-08)
 
@@ -189,14 +202,11 @@ sans que rien ne le signale. Un test comparera chaque fiche à préfixe
 base, étape par étape, avec ses exceptions écrites et leur raison : les
 `rp-` font passer la colonne de seuil, les niveaux de retour et `BFI` se
 recalculent par période dans les `delta-`. La comparaison faite le
-2026-12-08 trouve deux écarts sans raison :
-
-- `median-tVCN10` met son `max_na_years` sur l'étape de lissage,
-  `tVCN10` sur l'étape annuelle. Même résultat sur les données de test,
-  qui n'ont pas de lacune de dix ans. L'effet sur une vraie lacune n'est
-  pas mesuré.
-- `tVCN10_summer` porte un `is_date` d'étape, que le moteur ignore et que
-  le linter laisse passer.
+2026-12-08 trouve un écart sans raison : `tVCN10_summer` porte un
+`is_date` d'étape, que le moteur ignore et que le linter laisse passer.
+Elle trouve aussi `median-tVCN10`, qui place son `max_na_years` ailleurs
+que `tVCN10`. Cela relève du seuil de lacunes (plus haut), où les deux
+habitudes du corpus se trancheront.
 
 À faire avant d'appliquer le renommage, qui réécrira les fiches et leurs
 copies.
