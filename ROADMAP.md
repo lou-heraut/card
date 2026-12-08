@@ -63,17 +63,13 @@ Indépendants de la nomenclature.
 - `vLF` et ses déclinaisons s'appellent "volume de déficit", et leur
   description parle d'une somme d'écarts au seuil. La fonction
   `deficit_volume` additionne le débit écoulé pendant l'épisode, comme
-  le paquet R, et le `method` le dit. Décidé par Lou le 2026-12-07 de
-  changer le calcul, puis **revu le 2026-12-08 : on garde les deux**. Le
-  calcul actuel reste, sous le nom `vLF-VCN10` (`v`, le volume écoulé),
-  avec un libellé et une description qui disent ce qu'il calcule. Le
-  déficit, somme de ce qui manque sous le seuil, devient une nouvelle
-  famille de fiches, `vdLF-VCN10` (`vd`, le volume d'écart au seuil).
-  C'est lui, et non le volume écoulé, que la littérature emploie : la
-  caractéristique d'un étiage selon l'OMM (WMO-No. 1029, tableau 1.1 et
-  section 8) et Fleig et al. (2006). Aucun indice publié du volume écoulé
-  pendant les basses eaux n'a été trouvé (recherche du 2026-12-08, en
-  anglais et en français). Les fiches de `vLF` gardent leurs valeurs.
+  le paquet R, et le `method` le dit. **Décidé par Lou le 2026-12-07 :
+  le calcul change**, le nom et la description sont justes. Le déficit
+  est la somme de ce qui manque sous le seuil, la caractéristique d'un
+  étiage selon l'OMM (WMO-No. 1029, section 8). Douze fiches emploient la
+  fonction : version majeure, résultats de référence re-figés, rupture de
+  parité avec R consignée dans `dev/r-origin.md`, version publiée le jour
+  même.
 - `startBF`, `centerBF`, `dtBF`, `delta-startBF` et `delta-centerBF`
   portent le libellé anglais de leurs voisines de `LF` ("Start of low
   flows"…). Le français les distingue, "écoulements lents" et "basses
