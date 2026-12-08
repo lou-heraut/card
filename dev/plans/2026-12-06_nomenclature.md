@@ -6,13 +6,14 @@
 > (`dev/audits/2026-12-06_nomenclature.md`). Les décisions sont dans "Ce
 > qui est décidé", dans l'ordre où elles ont été prises, la recherche qui
 > les fonde dans `dev/plans/2026-12-07_grammar-review.md`. Le 2026-12-08,
-> Lou a relu les propositions de Claude et tranché les points 1 à 11, en
+> Lou a relu les propositions de Claude et tranché les points 1 à 12, en
 > les élargissant : le nom suit la grammaire partout (`VCN10`, `BFI` et
 > `fQ01A` deviennent des notations d'affichage), `p` pour tous les
 > quantiles, les seuils composés entre parenthèses, les abréviations
 > (`LF`, classe d'épisodes que `x` sélectionne), les mesures `n`, `c` et
-> `i`, puis le registre, où `inputs.yaml` se fond.
-> **Reprendre par les points 12 et 13 de "Proposé en autonomie"**,
+> `i`, puis le registre, où `inputs.yaml` se fond, et le retrait des
+> fiches qui regroupent des variables.
+> **Reprendre par le point 13 de "Proposé en autonomie"**,
 > puis reporter les décisions dans le prototype (`scripts/nomenclature/`),
 > qui ne les suit pas encore : la table de renommage est tenue à la main
 > d'ici là. La section "La proposition" date d'avant ces décisions, et en
@@ -601,8 +602,32 @@ dit en tête, en gras, et renvoie à celle qui la remplace.
     (I-ADOPT, CF, la phase de `Rl` et `Rs`), par série de base pour ce
     qui ne vaut que pour la série (le "1 day mean river discharge" de
     Theia, les codes du SCHAPI).
+- Les fiches qui regroupent des variables distinctes disparaissent (Lou,
+  2026-12-08, point 12 des propositions) : `allLF`, `allLF_summer`,
+  `allLF_winter`, `median-allLF`, `delta-allLF_H`,
+  `delta-allLF_summer_H`, `delta-allLF_winter_H`, `RA_all` et
+  `RA_ratio`. Elles existaient pour calculer une seule fois les étapes
+  communes de leurs variables, et elles faisaient sortir 28 variables de
+  deux fiches, ce qui a déjà donné deux libellés à une variable, deux
+  classements à `RAs` et deux variables publiées comme des dates
+  (`_check_libelles_partages`, `src/card/schema.py`). Mesuré le
+  2026-12-08 sur les données de test : `allLF` prend 1,4 s, ses cinq
+  fiches 4,1 s, aux valeurs identiques, et 1,7 s quand l'extraction
+  calcule une fois les étapes identiques des fiches demandées ensemble
+  (prototype jetable). Ce partage vient d'abord, comme une étape à part
+  entière (`ROADMAP.md`, "Ne rien calculer deux fois"). Douze fiches sont
+  créées, pour les variables qui n'existaient que dans un regroupement :
+  les dix `delta-` saisonniers des caractéristiques d'étiage, `fRl` et
+  `fRs`. Le linter refusera qu'une variable sorte de deux fiches, ce qui
+  remplace la vérification croisée des libellés. L'identifiant d'une
+  fiche est le nom de ce qu'elle produit, suivi de `_H` pour une fiche à
+  horizon : sa variable, son éclatement (`QM_month`), son objet (`FDC`),
+  ou sa variable principale quand son test l'accompagne (`alpha-QA` et
+  `hyp-alpha-QA`). Réunir des variables revient à la classification. Le
+  retrait se fait avec le renommage, qui change déjà tous les noms, et
+  rien n'est encore publié.
 
-## Proposé en autonomie le 2026-12-08, relu par Lou (points 1 à 11)
+## Proposé en autonomie le 2026-12-08, relu par Lou (points 1 à 12)
 
 Lou a laissé Claude avancer seul le 2026-12-08, en gardant les doutes
 pour la fin. Ce qui suit n'est pas décidé : chaque point dit d'où il
@@ -757,6 +782,9 @@ vient et ce qui le fonde, avec une confiance, pour être relu et défait un
     (`dev/nomenclature.md`, §9, point 7). Les exemples sont à relire avec
     les noms du 2026-12-08 : les mesures de `LF` prennent `x` et la
     variante `-Q10JNA` (`startxLF-Q10JNA`).
+    **Tranché par Lou le 2026-12-08** ("Ce qui est décidé") : les
+    regroupements disparaissent, une fois que l'extraction calcule une
+    seule fois les étapes communes.
 13. **La notation d'affichage** (forme à concevoir, décision du
     2026-12-08) : un champ `display` de `meta.global`, une valeur par
     variable comme `variable`, facultatif, le nom tenant lieu de notation
@@ -1296,8 +1324,9 @@ Ne changent pas : `QA`, `QMNA`, `QJXA`, `tQJXA`, `QMNA-5`, `QJXA-10`,
 `mean-QA`, les tendances, `NSE` et ses voisins, `Bias`, `STD_ratio`,
 `CR`, `QR_ratio`, `FDC`, `a-FDC`.
 
-Les identifiants des fiches à plusieurs variables (`allLF`, `RA_all`,
-`RA_ratio`) attendent la question 12 des propositions.
+Les fiches qui regroupent des variables (`allLF` et ses six
+déclinaisons, `RA_all`, `RA_ratio`) disparaissent, et douze fiches sont
+créées ("Ce qui est décidé", point 12).
 
 Mesuré le 2026-12-08, avant la relecture de Lou, par
 `scripts/nomenclature/trial.py`, mis aux décisions et aux propositions

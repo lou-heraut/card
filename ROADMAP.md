@@ -18,43 +18,68 @@ de base nommées par la grammaire, des règles écrites pour durer :
 recherche qui fondent les règles, pratiques françaises comprises, sont
 terminées (`dev/plans/2026-12-07_grammar-review.md`). Le 2026-12-08,
 Claude seul a lu DRIAS et ClimPACT, proposé une réponse à chaque point
-ouvert et écrit la table de renommage. Lou a tranché les points 1 à 11
-le même jour ("Ce qui est décidé" du plan). Reprendre par les points 12
-et 13 de "Proposé en autonomie", puis le report dans le prototype, la
-révision de `dev/nomenclature.md` et l'application.
+ouvert et écrit la table de renommage. Lou a tranché les points 1 à 12
+le même jour ("Ce qui est décidé" du plan). Reprendre par le point 13 de
+"Proposé en autonomie", puis le report dans le prototype, la révision de
+`dev/nomenclature.md` et l'application. Dans l'application, le retrait
+des fiches qui regroupent des variables (`allLF`, `RA_all`…) attend que
+l'extraction ne calcule plus deux fois une même étape (plus bas).
 
 ## Des adresses stables pour le thésaurus (attend la nomenclature)
 
 C'est ce qui bloque les modules `get-data-*` du lab. Ils publieront des
 observations dont la grandeur est nommée par un concept de card, et ne
-peuvent pas citer une adresse qui changera
-(`dev/messages/2026-12-06_card-api-lab.md`). Les décisions sont prises,
-et la mise en œuvre est suivie dans
-`dev/plans/2026-12-06_stable-identifiers.md`.
+peuvent pas citer une adresse qui cha## Ne rien calculer deux fois (avant de retirer les regroupements)
 
-## Repartir d'une variable intermédiaire (après la nomenclature)
+Une étape importante pour Lou (2026-12-08). Le mécanisme touche card,
+stase et le thésaurus, et changera beaucoup de choses : relecture, tests
+et implémentation à sa mesure, dans un plan daté de `dev/plans/` ouvert
+le jour où il commence. Deux parts, un même principe, ne pas recalculer
+ce qui est déjà connu.
 
-Demandé par Lou le 2026-12-06 : calculer `QMNA-5` depuis une table de
-`QMNA` déjà calculés, sans repasser par le débit journalier. card connaît
-déjà la chaîne de colonnes qu'une fiche déclare (`src/card/method.py`).
-Une piste : commencer au premier process dont toutes les entrées sont
-présentes dans les données. Elle suppose que les colonnes intermédiaires
-portent le nom de la variable qu'elles sont, ce que la nomenclature doit
-établir. La forme exacte de l'appel reste à concevoir, et la sortie doit
-dire de quelle variable fournie le calcul est parti. Ni urgent ni
-bloquant, et indépendant du thésaurus : c'est l'objectif qui justifie de
-ranger toutes les variables de card, entrées comprises, dans une seule
-famille (Lou, 2026-12-07).
+**Les étapes communes d'un même appel.** Une fiche décrit toute sa
+procédure (`dev/decisions.md`), si bien que 91 fiches sur 226 recopient
+à l'identique la chaîne d'une autre avant leur dernière étape (55
+`delta-`, 15 `median-`, 8 `mean-`…, mesuré le 2026-12-08). Les fiches qui
+regroupent des variables, comme `allLF`, n'existaient que pour calculer
+une fois des étapes communes, et elles disparaissent
+(`dev/plans/2026-12-06_nomenclature.md`, point 12) : l'extraction doit
+donc calculer une seule fois les étapes identiques des fiches demandées
+ensemble. Mesuré le 2026-12-08 sur les données de test, avec un
+prototype jetable : `allLF` prend 1,4 s, ses cinq fiches 4,1 s, et 1,7 s
+avec le partage, aux valeurs identiques. card-api demande toutes les
+fiches d'une requête en un seul appel (`src/card_api/pipeline.py`), il en
+profitera. À faire avant le retrait des regroupements, pour que rien ne
+ralentisse.
 
-Le même moteur peut éviter de recalculer. Mesuré le 2026-12-08, 91
-fiches sur 226 recopient à l'identique la chaîne d'une autre avant leur
-dernière étape (55 `delta-`, 15 `median-`, 8 `mean-`…), et `allLF`
-existe pour ne calculer qu'une fois les étapes communes de cinq
-variables. Deux voies, qui ne touchent pas aux fiches :
+**Repartir d'une variable intermédiaire.** Demandé par Lou le
+2026-12-06 : calculer `QMNA-5` depuis une table de `QMNA` déjà calculés,
+sans repasser par le débit journalier. card connaît déjà la chaîne de
+colonnes qu'une fiche déclare (`src/card/method.py`). Une piste :
+commencer au premier process dont toutes les entrées sont présentes dans
+les données. Elle suppose que les colonnes intermédiaires portent le nom
+de la variable qu'elles sont, ce que la nomenclature établit. La sortie
+doit dire de quelle variable fournie le calcul est parti. C'est
+l'objectif qui justifie de ranger toutes les variables de card, entrées
+comprises, dans une seule famille (Lou, 2026-12-07).
 
-- reprendre en cours de route, quand les données contiennent déjà une
-  variable intermédiaire (ci-dessus)
-- calculer une seule fois les étapes identiques des fiches demandées dans
+Ce que le plan devra trancher, relevé le 2026-12-08 :
+
+- ce qui reconnaît une étape déjà calculée : les étapes elles-mêmes,
+  comparées à l'identique, ou le nom de la variable, qui ne dit pas la
+  procédure (début de l'année, seuils de lacunes)
+- où vit le mécanisme : card, qui connaît les fiches, ou stase, qui
+  exécute les étapes
+- l'accord avec ce que l'appel règle déjà : suffixes, colonnes de
+  paramètre, `rename=`, `sampling_period=`
+- la mémoire : ne garder que les étapes qu'une autre fiche de l'appel
+  reprendra
+- la preuve : les mêmes valeurs avec et sans partage, sur tout le corpus
+
+Composer les fiches, où `delta-QMNA_H` prendrait `QMNA` en entrée, est
+écarté (`dev/decisions.md`).
+
+ois les étapes identiques des fiches demandées dans
   un même appel
 
 Composer les fiches est écarté : une fiche décrit toute sa procédure
@@ -618,13 +643,12 @@ Trous relevés lors de l'inventaire familles x déclinaisons, non créés
 pour l'instant (décision : se limiter au lot climatologique
 mean-QSA_season, mean-TMA_month, mean-RMA_month, ETPSA_season,
 ETPMA_month et aux cases isolées median-centerLF, median-tVCX3,
-median-tVCX10, faits le 2026-07-18). À reprendre si le besoin se
-confirme :
+median-tVCX10, faits le 2026-07-18). Les dix `delta-` saisonniers des
+caractéristiques d'étiage en sortent le 2026-12-08 : ils seront créés au
+retrait de `delta-allLF_summer_H` et `delta-allLF_winter_H`
+(`dev/plans/2026-12-06_nomenclature.md`, point 12). À reprendre si le
+besoin se confirme :
 
-- **delta saisonniers des caractéristiques d'étiage** (10 fiches) :
-  delta-{dtLF, vLF, centerLF, startLF, endLF}\_{summer, winter}\_H,
-  modèle direct delta-allLF_summer_H / delta-allLF_winter_H (les
-  séries saisonnières correspondantes existent déjà) ;
 - **compagnons de niveaux de retour** (4 fiches) : delta-VCN30-2_H et
   delta-QMNA-5_H (modèle delta-VCN10-5_H), n-VCN30-2_H et n-QMNA-5_H
   (modèle n-VCN10-5_H) ;

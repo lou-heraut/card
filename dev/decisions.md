@@ -233,8 +233,8 @@ recopient à l'identique la chaîne d'une autre avant leur dernière étape
 une fiche ne dirait plus seule ce qu'elle calcule, sa version ne
 suivrait plus un changement de la fiche dont elle part, et la figure
 comme le `method` devraient en lire deux. Éviter de recalculer est
-l'affaire du moteur, pas des fiches (`ROADMAP.md`, "Repartir d'une
-variable intermédiaire"). Le linter le garde : une entrée doit figurer
+l'affaire du moteur, pas des fiches (`ROADMAP.md`, "Ne rien calculer
+deux fois"). Le linter le garde : une entrée doit figurer
 au registre (`inputs.yaml`, puis `nomenclature.yaml`,
 `dev/plans/2026-12-06_nomenclature.md`).
 
