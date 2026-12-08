@@ -150,6 +150,14 @@ Rien ici ne change ce que calcule le paquet.
     de `tests/data/known_divergences.yaml`. `tests/run_py_corpus.py` a
     besoin de la table inverse pour trouver les sorties R, rangées sous
     les anciens noms
+  - **la liste "à investiguer" de `tests/run_py_corpus.py` ne montre
+    plus que ce qui l'est** (accord de Lou le 2026-12-09) : en mode
+    `CARD_ROLL_COMPAT=rcpp`, une fiche du manifeste n'est plus marquée
+    "RÉGRESSION" contre son résultat Python figé en mode normal ; une
+    ligne où un seul côté a une valeur se signale, au lieu d'être
+    ignorée (c'est ce qui a caché l'année 1990 de S002, journal du
+    2026-12-09) ; les renommages se suivent par la table inverse, ce qui
+    compare enfin `mean-RSA_season`
   - **ce qui cite les noms** : `src/card/alignments.yaml` (les notations
     SCHAPI et Sandre se rangent sous les nouveaux noms), les tests qui
     nomment une fiche ou une variable, le README, `docs/`, la légende du
