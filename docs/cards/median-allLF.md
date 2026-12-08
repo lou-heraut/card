@@ -89,8 +89,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
             │   └─ Number of days in the longest period below upLim
             ├── vLF = deficit_volume(VC10)
             │   │  below upLim
-            │   └─ Sum of volumes discharged each day in the longest period
-            │      below upLim
+            │   └─ Sum of the gaps between upLim and VC10 over the longest
+            │      period below upLim
             │    ◦ One value per year
             │    ◦ At most 3 % missing
             │    ◦ J  F  M  A  M  J  J  A  S  O  N  D  
@@ -118,8 +118,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            median-vLF
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.6   flow/low-flows/scalar/median-allLF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:bfe14e4a3517ae1eaac388b1af2e330538deb1b6</pre>
+  v2.0   flow/low-flows/scalar/median-allLF.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:7c1e50a825acb51ef1395c77e9de0ed3f036c2f9</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  median-allLF                                                 5 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -198,7 +198,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
             │   └─ Nombre de jours de la plus longue période sous upLim
             ├── vLF = deficit_volume(VC10)
             │   │  sous upLim
-            │   └─ Somme des volumes écoulés chaque jour de la plus longue
+            │   └─ Somme des écarts entre upLim et VC10 sur la plus longue
             │      période sous upLim
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -227,8 +227,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            median-vLF
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.6   flow/low-flows/scalar/median-allLF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:bfe14e4a3517ae1eaac388b1af2e330538deb1b6</pre>
+  v2.0   flow/low-flows/scalar/median-allLF.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:7c1e50a825acb51ef1395c77e9de0ed3f036c2f9</pre>
 
 **Variables produced**
 

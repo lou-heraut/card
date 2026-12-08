@@ -197,6 +197,29 @@ et il tourne en mode normal.
   hydrologique, elle devient **une fiche**, avec son nom, sa description
   et son SWHID.
 
+- **`deficit_volume` rend un déficit** (2026-12-08, décidé par Lou le
+  2026-12-07). Le R (`compute_VolDef`) et le portage additionnaient le
+  débit écoulé pendant le plus long épisode sous le seuil, quand le nom
+  de la variable (`vLF`, "volume de déficit") et sa description disaient
+  la somme des écarts au seuil. Le déficit, seuil moins débit sur
+  l'épisode, est la caractéristique d'un étiage sous un seuil (WMO-No.
+  1029, 2008, section 8 ; Tallaksen et van Lanen, 2004), et le volume
+  écoulé pendant l'épisode n'est un indice publié nulle part (recherche
+  du 2026-12-08, plan de nomenclature). Douze fiches, en version
+  majeure ; celles que le R calcule ont leur résultat de référence Python
+  (`tests/data/known_divergences.yaml`).
+- **Les dates du débit de base cumulent les jours connus** (2026-12-08,
+  `dev/audits/2026-12-08_names-and-computations.md`). Le R
+  (`compute_tVolSnowmelt`, `cumsum(BF)`) et le portage arrêtaient le
+  cumul à la première lacune de l'année : un jour manquant déplaçait les
+  dates de plusieurs mois, et un premier jour manquant rendait l'année
+  vide. `snowmelt_timing` et `snowmelt_duration` cumulent désormais par
+  `np.nancumsum`, comme `snowmelt_volume` somme par `np.nansum`. Douze
+  fiches en version majeure. Sur les données de test, seules les années
+  à lacune changent : `startBF`, `centerBF`, `endBF` et `dtBF` restent à
+  plus de 95 % égales au R, leurs `delta-` ont leur résultat de
+  référence Python.
+
 ## Noms hérités du R
 
 L'API canonique est `card.extract`, `card.list_cards`, `card.info`,

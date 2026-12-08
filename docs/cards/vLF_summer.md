@@ -51,8 +51,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
             ╷
             ├── deficit_volume(VC10)
             │   │  below upLim
-            │   └─ Sum of volumes discharged each day in the longest period
-            │      below upLim
+            │   └─ Sum of the gaps between upLim and VC10 over the longest
+            │      period below upLim
             │    ◦ One value per year
             │    ◦ At most 3 % missing
             │    ◦ J  F  M  A  M  J  J  A  S  O  N  D  
@@ -62,8 +62,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            vLF_summer
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.6   flow/low-flows/series/vLF_summer.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:b2d3154d4730f749cd3b9e12285745e77d091a74</pre>
+  v2.0   flow/low-flows/series/vLF_summer.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:a2859b5ca5f1431c8dcffb97a47ea696d0d7be79</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  vLF_summer                 Volume de déficit des basses eaux estivales  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -104,7 +104,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
             ╷
             ├── deficit_volume(VC10)
             │   │  sous upLim
-            │   └─ Somme des volumes écoulés chaque jour de la plus longue
+            │   └─ Somme des écarts entre upLim et VC10 sur la plus longue
             │      période sous upLim
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -115,8 +115,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            vLF_summer
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.6   flow/low-flows/series/vLF_summer.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:b2d3154d4730f749cd3b9e12285745e77d091a74</pre>
+  v2.0   flow/low-flows/series/vLF_summer.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:a2859b5ca5f1431c8dcffb97a47ea696d0d7be79</pre>
 
 **Variables produced**
 

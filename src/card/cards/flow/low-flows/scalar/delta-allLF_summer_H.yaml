@@ -1,7 +1,7 @@
 id: delta-allLF_summer_H
-version: "3.0"
+version: "4.0"
 authors: ["Louis Héraut (INRAE, UR RiverLy)"]
-date: "2026-07-21"
+date: "2026-12-08"
 
 meta:
   en:
@@ -41,7 +41,7 @@ meta:
         centerLF_summer: annual aggregation [05-01, 11-30] - date of the minimum of VC10 over the longest period below upLim
         endLF_summer: annual aggregation [05-01, 11-30] - date of the last day of the longest period below upLim
         dtLF_summer: annual aggregation [05-01, 11-30] - number of days in the longest period below upLim
-        vLF_summer: annual aggregation [05-01, 11-30] - sum of volumes discharged each day in the longest period below upLim
+        vLF_summer: annual aggregation [05-01, 11-30] - sum of the gaps between upLim and VC10 over the longest period below upLim
       P5:
         delta-startLF_summer: no temporal aggregation - calculation of the average change between the historical period and the {suffix.name} horizon
         delta-centerLF_summer: no temporal aggregation - calculation of the average change between the historical period and the {suffix.name} horizon
@@ -103,7 +103,7 @@ meta:
         centerLF_summer: agrégation annuelle [01-05, 30-11] - date du minimum de VC10 sur la plus longue période sous upLim
         endLF_summer: agrégation annuelle [01-05, 30-11] - date du dernier jour de la plus longue période sous upLim
         dtLF_summer: agrégation annuelle [01-05, 30-11] - nombre de jours de la plus longue période sous upLim
-        vLF_summer: agrégation annuelle [01-05, 30-11] - somme des volumes écoulés chaque jour de la plus longue période sous upLim
+        vLF_summer: agrégation annuelle [01-05, 30-11] - somme des écarts entre upLim et VC10 sur la plus longue période sous upLim
       P5:
         delta-startLF_summer: aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon {suffix.name}
         delta-centerLF_summer: aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon {suffix.name}

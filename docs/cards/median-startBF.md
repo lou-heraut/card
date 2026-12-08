@@ -46,8 +46,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            median-startBF
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   flow/baseflow/scalar/median-startBF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:bedf30207b4230270594a9222356db4d3689853f</pre>
+  v2.0   flow/baseflow/scalar/median-startBF.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:29b1f9f4abf671f3b0ac95a599b2cbf977f6c9f4</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  median-startBF   Médiane inter-annuelle du début des écoulements lents  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -83,8 +83,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            median-startBF
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   flow/baseflow/scalar/median-startBF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:bedf30207b4230270594a9222356db4d3689853f</pre>
+  v2.0   flow/baseflow/scalar/median-startBF.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:29b1f9f4abf671f3b0ac95a599b2cbf977f6c9f4</pre>
 
 **Variables produced**
 

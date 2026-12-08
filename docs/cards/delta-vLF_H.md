@@ -51,8 +51,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
             ╷
             ├── deficit_volume(VC10)
             │   │  below upLim
-            │   └─ Sum of volumes discharged each day in the longest period
-            │      below upLim
+            │   └─ Sum of the gaps between upLim and VC10 over the longest
+            │      period below upLim
             │    ◦ One value per year
             │    ◦ At most 3 % missing
             │    ◦ J  F  M  A  M  J  J  A  S  O  N  D  
@@ -75,8 +75,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
                            ├─ horizon_start ─── horizon_end ─┤
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.8   flow/low-flows/scalar/delta-vLF_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:50e98386037712b041af045cbb2c5909bed09d55</pre>
+  v2.0   flow/low-flows/scalar/delta-vLF_H.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:a46ed1810751f69ccc708fe23aae8738013dd16b</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-vLF_H      Changement moyen du volume de déficit des basses eaux  │
   │                          entre l'horizon cible et la période historique  │
@@ -117,7 +117,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
             ╷
             ├── deficit_volume(VC10)
             │   │  sous upLim
-            │   └─ Somme des volumes écoulés chaque jour de la plus longue
+            │   └─ Somme des écarts entre upLim et VC10 sur la plus longue
             │      période sous upLim
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -141,8 +141,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
                            ├─ horizon_start ─── horizon_end ─┤
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.8   flow/low-flows/scalar/delta-vLF_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:50e98386037712b041af045cbb2c5909bed09d55</pre>
+  v2.0   flow/low-flows/scalar/delta-vLF_H.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:a46ed1810751f69ccc708fe23aae8738013dd16b</pre>
 
 **Variables produced**
 

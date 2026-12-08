@@ -143,41 +143,17 @@ donc la sortie doit le porter. Aujourd'hui, les métadonnées recopient la
 (`"preferred"`, protocole MAKAHO) se décrit donc comme adaptative. La
 même question vaudra pour toute procédure hors du nom.
 
-## Deux libellés qui ne disent pas le calcul (2026-12-07)
+## Un libellé qui ne dit pas le calcul (2026-12-07)
 
-Relevés pendant la prise de recul sur la grammaire
-(`dev/plans/2026-12-07_grammar-review.md`, "Constats en chemin").
-Indépendants de la nomenclature.
+Relevé pendant la prise de recul sur la grammaire
+(`dev/plans/2026-12-07_grammar-review.md`, "Constats en chemin"). Son
+voisin, le calcul de `vLF`, est corrigé (`CHANGELOG.md`).
 
-- `vLF` et ses déclinaisons s'appellent "volume de déficit", et leur
-  description parle d'une somme d'écarts au seuil. La fonction
-  `deficit_volume` additionne le débit écoulé pendant l'épisode, comme
-  le paquet R, et le `method` le dit. **Décidé par Lou le 2026-12-07 :
-  le calcul change**, le nom et la description sont justes. Le déficit
-  est la somme de ce qui manque sous le seuil, la caractéristique d'un
-  étiage selon l'OMM (WMO-No. 1029, section 8). Douze fiches emploient la
-  fonction : version majeure, résultats de référence re-figés, rupture de
-  parité avec R consignée dans `dev/r-origin.md`, version publiée le jour
-  même. Confirmé le 2026-12-08 après vérification : le volume écoulé
-  pendant l'épisode n'est un indice publié nulle part (recherche en
-  anglais et en français), il ne devient donc pas une fiche à part. Le
-  nom suit la nomenclature, `vdxLF-Q10JNA`.
 - `startBF`, `centerBF`, `dtBF`, `delta-startBF` et `delta-centerBF`
   portent le libellé anglais de leurs voisines de `LF` ("Start of low
   flows"…). Le français les distingue, "écoulements lents" et "basses
   eaux". Corriger l'anglais, et voir si le linter doit refuser deux
   variables qui partagent un libellé.
-
-## Les dates du débit de base devant une lacune (2026-12-08)
-
-Un défaut de calcul, mesuré : un seul jour manquant dans l'année déplace
-les dates de `startBF`, `centerBF`, `endBF` et `dtBF` de plusieurs mois,
-le cumul du débit de base s'arrêtant à la première lacune. Douze fiches,
-le paquet R fait de même. La mesure, la cause et la correction (une
-ligne) sont dans `dev/audits/2026-12-08_names-and-computations.md`.
-Version majeure des douze fiches, parité R rompue et consignée, version
-publiée le jour même. À faire avec le renommage de ces fiches
-(`tBFA-Wal_10p` …), ou avant si Lou le préfère.
 
 ## Un compte vaut zéro, pas une lacune (2026-12-08)
 

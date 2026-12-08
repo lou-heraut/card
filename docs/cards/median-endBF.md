@@ -46,8 +46,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            median-endBF
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   flow/baseflow/scalar/median-endBF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:73e4fb5e85f2c2d641b69675e23c5bc319df60a2</pre>
+  v2.0   flow/baseflow/scalar/median-endBF.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:a77414f72dfb4a329a1a23eef7d5f074003c95bc</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  median-endBF    Médiane inter-annuelle de la fin des écoulements lents  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -83,8 +83,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            median-endBF
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   flow/baseflow/scalar/median-endBF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:73e4fb5e85f2c2d641b69675e23c5bc319df60a2</pre>
+  v2.0   flow/baseflow/scalar/median-endBF.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:a77414f72dfb4a329a1a23eef7d5f074003c95bc</pre>
 
 **Variables produced**
 

@@ -86,6 +86,23 @@ des deux endroits.
 
 ### Corrigé
 
+- **`vLF` et sa famille rendent un déficit (2026-12-08). Rupture de
+  sorties.** `deficit_volume` additionnait le débit écoulé pendant le plus
+  long épisode sous le seuil, comme le paquet R, alors que le nom et la
+  description disaient le volume de déficit. Elle rend désormais la somme
+  de ce qui manque au débit pour atteindre le seuil, la caractéristique
+  d'un étiage selon l'OMM. Douze fiches en version majeure (`vLF`,
+  `vLF_summer`, `vLF_winter`, `median-vLF`, `delta-vLF_H`, `allLF` et ses
+  six déclinaisons) ; parité R rompue et consignée (`dev/r-origin.md`).
+- **Les dates du débit de base ne s'arrêtent plus à la première lacune
+  (2026-12-08). Rupture de sorties.** `snowmelt_timing` et
+  `snowmelt_duration` cumulaient le débit de base jusqu'au premier jour
+  manquant : un seul jour manquant déplaçait les dates de plusieurs mois,
+  un premier jour manquant vidait l'année. Le cumul ignore désormais les
+  jours inconnus. Douze fiches en version majeure (`startBF`, `centerBF`,
+  `endBF`, `dtBF`, leurs `median-` et leurs `delta-`) ; seules les années
+  à lacune changent ; parité R rompue et consignée
+  (`dev/audits/2026-12-08_names-and-computations.md`, `dev/r-origin.md`).
 - **Le linter refuse une clé d'étape inconnue (2026-12-08).** Le moteur
   l'ignorait en silence : `tVCN10_summer` (1.0.1) portait un `is_date`
   d'étape sans effet, retiré, ses valeurs ne changent pas. Un message

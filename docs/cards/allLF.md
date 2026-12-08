@@ -89,8 +89,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
             │   └─ Number of days in the longest period below upLim
             ├── vLF = deficit_volume(VC10)
             │   │  below upLim
-            │   └─ Sum of volumes discharged each day in the longest period
-            │      below upLim
+            │   └─ Sum of the gaps between upLim and VC10 over the longest
+            │      period below upLim
             │    ◦ One value per year
             │    ◦ At most 3 % missing
             │    ◦ J  F  M  A  M  J  J  A  S  O  N  D  
@@ -100,8 +100,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            startLF, centerLF, endLF, dtLF, vLF
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.5   flow/low-flows/series/allLF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f8c7d0212a16242f202dfdd0e206ac6c36bf762e</pre>
+  v2.0   flow/low-flows/series/allLF.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:0ccb7d123e2c98eed133850b1a4829095808b7de</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  allLF                                                        5 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -180,7 +180,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
             │   └─ Nombre de jours de la plus longue période sous upLim
             ├── vLF = deficit_volume(VC10)
             │   │  sous upLim
-            │   └─ Somme des volumes écoulés chaque jour de la plus longue
+            │   └─ Somme des écarts entre upLim et VC10 sur la plus longue
             │      période sous upLim
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -191,8 +191,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            startLF, centerLF, endLF, dtLF, vLF
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.5   flow/low-flows/series/allLF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:f8c7d0212a16242f202dfdd0e206ac6c36bf762e</pre>
+  v2.0   flow/low-flows/series/allLF.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:0ccb7d123e2c98eed133850b1a4829095808b7de</pre>
 
 **Variables produced**
 

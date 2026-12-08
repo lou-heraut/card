@@ -39,8 +39,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            dtBF
 
   ──────────────────────────────────────────────────────────────────────────
-  v2.0   flow/baseflow/series/dtBF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:c26e8e91b2819c26d96e52f6ee0253145e6853b2</pre>
+  v3.0   flow/baseflow/series/dtBF.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:f7e080ee4b2b60847d5c8ca4996973fa122b6130</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  dtBF                                       Durée des écoulements lents  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -69,8 +69,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            dtBF
 
   ──────────────────────────────────────────────────────────────────────────
-  v2.0   flow/baseflow/series/dtBF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:c26e8e91b2819c26d96e52f6ee0253145e6853b2</pre>
+  v3.0   flow/baseflow/series/dtBF.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:f7e080ee4b2b60847d5c8ca4996973fa122b6130</pre>
 
 **Variables produced**
 

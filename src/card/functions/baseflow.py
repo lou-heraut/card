@@ -256,11 +256,17 @@ def snowmelt_timing(Q, fraction, d=5, w=0.9, a=0.925, passes=3, method="Wal"):
     int
         A 0-based index into the series, which the pipeline converts to a
         date under the `is_date` convention.
+
+    Notes
+    -----
+    The base flow is accumulated over the days it is known: a missing
+    day adds nothing, and the share of the year is the share of the known
+    total. A plain cumulative sum would stop at the first missing day.
     """
     BF = baseflow(Q, d=d, w=w, a=a, passes=passes, method=method)
-    vol = np.cumsum(BF)
-    if np.all(np.isnan(vol)):
+    if np.all(np.isnan(BF)):
         return np.nan
+    vol = np.nancumsum(BF)
     pvol = vol / np.nanmax(vol)
     diff = np.abs(pvol - fraction)
     if np.all(np.isnan(diff)):
@@ -284,11 +290,16 @@ def snowmelt_duration(Q, fraction1, fraction2, d=5, w=0.9, a=0.925, passes=3, me
     -------
     int
         The number of time steps between the two moments, bounds included.
+
+    Notes
+    -----
+    The base flow is accumulated over the days it is known, as in
+    `snowmelt_timing`.
     """
     BF = baseflow(Q, d=d, w=w, a=a, passes=passes, method=method)
-    vol = np.cumsum(BF)
-    if np.all(np.isnan(vol)):
+    if np.all(np.isnan(BF)):
         return np.nan
+    vol = np.nancumsum(BF)
     pvol = vol / np.nanmax(vol)
     d1 = np.abs(pvol - fraction1)
     d2 = np.abs(pvol - fraction2)

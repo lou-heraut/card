@@ -50,8 +50,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
             ╷
             ├── deficit_volume(VC10)
             │   │  below upLim
-            │   └─ Sum of volumes discharged each day in the longest period
-            │      below upLim
+            │   └─ Sum of the gaps between upLim and VC10 over the longest
+            │      period below upLim
             │    ◦ One value per year
             │    ◦ At most 3 % missing
             │    ◦ J  F  M  A  M  J  J  A  S  O  N  D  
@@ -67,8 +67,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            median-vLF
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.6   flow/low-flows/scalar/median-vLF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:c1366503e9f3afec47e97009f0b6ffcad8efe7ee</pre>
+  v2.0   flow/low-flows/scalar/median-vLF.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:1c8269c30481361c13b509b20dda198fb8e5a556</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  median-vLF    Médiane inter-annuelle des volumes de déficit des basses  │
   │                                                                    eaux  │
@@ -109,7 +109,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
             ╷
             ├── deficit_volume(VC10)
             │   │  sous upLim
-            │   └─ Somme des volumes écoulés chaque jour de la plus longue
+            │   └─ Somme des écarts entre upLim et VC10 sur la plus longue
             │      période sous upLim
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -126,8 +126,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            median-vLF
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.6   flow/low-flows/scalar/median-vLF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:c1366503e9f3afec47e97009f0b6ffcad8efe7ee</pre>
+  v2.0   flow/low-flows/scalar/median-vLF.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:1c8269c30481361c13b509b20dda198fb8e5a556</pre>
 
 **Variables produced**
 

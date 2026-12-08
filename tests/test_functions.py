@@ -78,6 +78,19 @@ def test_apply_threshold_no_event_is_nan():
                                     select="longest"))
 
 
+def test_deficit_volume_counts_what_lacks_below_the_threshold():
+    """Le déficit est la somme de seuil moins débit sur le plus long
+    épisode, et non le débit écoulé pendant l'épisode (décidé par Lou le
+    2026-12-07, WMO-No. 1029, section 8)."""
+    from card.functions import deficit_volume
+    q = np.array([5.0, 2.0, 1.0, 3.0, 6.0, 2.0, 5.0])
+    # plus long épisode sous 4 : jours 1 à 3, manques 2 + 3 + 1 = 6 m³/s
+    assert deficit_volume(q, 4.0) == pytest.approx(6 * 86400 / 1e6)
+    assert deficit_volume(q, np.full(7, 4.0)) == pytest.approx(6 * 86400 / 1e6)
+    assert np.isnan(deficit_volume(q, 0.5))
+    assert deficit_volume(q, 4.0) > 0
+
+
 def test_delta_absolute_and_relative():
     x = np.array([10.0] * 5 + [15.0] * 5)
     d = np.array(["2000-06-01"] * 5 + ["2050-06-01"] * 5, dtype="datetime64[D]")
@@ -196,8 +209,12 @@ def test_snowmelt_golden(series):
 
 
 def test_deficit_volume_golden():
+    # plus long épisode sous 4 : 4, 3, 2, 3, d'où un déficit de
+    # 0 + 1 + 2 + 1 = 4 m³/s. Le paquet R rendait le volume écoulé,
+    # 4 + 3 + 2 + 3 = 12, soit 1.0368 hm³ : parité rompue le 2026-12-08
+    # (dev/r-origin.md).
     q = np.array([5.0, 4, 3, 2, 3, 6, 7, 3, 2, 4])
-    assert deficit_volume(q, 4.0) == pytest.approx(1.0368)
+    assert deficit_volume(q, 4.0) == pytest.approx(4 * 0.0864)
 
 
 def test_mannkendall_slope_golden():

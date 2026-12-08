@@ -93,3 +93,23 @@ def test_exceedance_frequency_compte_comme_exceedance_quantile():
     seuil = exceedance_quantile(troue, 0.10)
     obtenu = exceedance_frequency(troue, seuil)
     assert abs(obtenu - 0.10) < 0.005, obtenu
+
+
+def test_un_jour_manquant_ne_deplace_pas_les_dates_du_debit_de_base():
+    """Un cumul qui s'arrêtait à la première lacune déplaçait les dates
+    de plusieurs mois : un jour manquant le 100e faisait passer la date
+    des 90 % du 260e jour au 93e (dev/audits/2026-12-08_names-and-
+    computations.md). Le cumul ignore désormais les jours inconnus."""
+    from card.functions import snowmelt_duration, snowmelt_timing
+    rng = np.random.default_rng(3)
+    day = np.arange(365)
+    q = 10 + 8 * np.sin(2 * np.pi * (day - 60) / 365) + rng.gamma(2.0, 1.0, 365)
+    for gap in (0, 99, 299):
+        holed = q.copy()
+        holed[gap] = np.nan
+        for share in (0.1, 0.5, 0.9):
+            assert abs(snowmelt_timing(holed, share)
+                       - snowmelt_timing(q, share)) <= 2, (gap, share)
+        assert abs(snowmelt_duration(holed, 0.1, 0.9)
+                   - snowmelt_duration(q, 0.1, 0.9)) <= 3, gap
+    assert np.isnan(snowmelt_timing(np.full(365, np.nan), 0.5))

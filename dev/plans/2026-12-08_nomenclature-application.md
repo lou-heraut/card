@@ -86,7 +86,7 @@ Rien ici ne change ce que calcule le paquet.
 
 ### B. Sur la branche `nomenclature` : l'application
 
-- [ ] **B1. Les corrections de calcul, sous les anciens noms**, une par
+- [x] **B1. Les corrections de calcul, sous les anciens noms**, une par
   commit, chacune avec ses références re-figées, sa trace dans
   `dev/r-origin.md` et la version majeure de ses fiches : les dates du
   débit de base devant une lacune
@@ -256,3 +256,17 @@ le journal, avec ce qui l'a levé.
   `tVCN10_summer`, est retiré (version 1.0.1), et le linter refuse
   désormais une clé d'étape inconnue. La phase A est terminée : la suite
   compte 2434 tests, contre 1034 le matin.
+- 2026-12-08, B1, sur la branche `nomenclature`. Les dates du débit de
+  base cumulent les jours connus (`np.nancumsum`), et `deficit_volume`
+  rend seuil moins débit sur le plus long épisode. Un test chacune, qui
+  échoue sur l'ancien code (pour les dates, l'ancien calcul vidait même
+  l'année quand son premier jour manquait). 24 fiches en version
+  majeure, datées du jour ; les `method` des douze fiches de `vLF` disent
+  le nouveau calcul. Comparé au R, dans le même mode avant et après : la
+  famille de `vLF` et les `delta-` des dates s'en écartent désormais, et
+  reçoivent leur résultat de référence Python au manifeste ; `startBF`,
+  `centerBF`, `endBF` et `dtBF` restent égales au R à plus de 95 %,
+  seules leurs années à lacune changent. Les empreintes ne bougent que
+  pour ces fiches. Relevé en chemin, sans rapport avec B1 :
+  `allLF_summer` s'écartait déjà du R sur `vLF_summer` (6,69 hm³) sans
+  figurer au manifeste ; la fiche disparaît en B5.

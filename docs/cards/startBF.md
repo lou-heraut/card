@@ -38,8 +38,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            startBF
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   flow/baseflow/series/startBF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:80c8d8b8d80fe1c74d546a7fcbfa22c313f19218</pre>
+  v2.0   flow/baseflow/series/startBF.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:dc5039fbe826cfe8f38552adf1248717475c4bb6</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  startBF                                    Début des écoulements lents  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -67,8 +67,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            startBF
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   flow/baseflow/series/startBF.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:80c8d8b8d80fe1c74d546a7fcbfa22c313f19218</pre>
+  v2.0   flow/baseflow/series/startBF.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:dc5039fbe826cfe8f38552adf1248717475c4bb6</pre>
 
 **Variables produced**
 

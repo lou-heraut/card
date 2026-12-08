@@ -95,8 +95,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
             │   └─ Number of days in the longest period below upLim
             ├── vLF_summer = deficit_volume(VC10)
             │   │  below upLim
-            │   └─ Sum of volumes discharged each day in the longest period
-            │      below upLim
+            │   └─ Sum of the gaps between upLim and VC10 over the longest
+            │      period below upLim
             │    ◦ One value per year
             │    ◦ At most 3 % missing
             │    ◦ J  F  M  A  M  J  J  A  S  O  N  D  
@@ -141,8 +141,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
                            ├─ horizon_start ─── horizon_end ─┤
 
   ──────────────────────────────────────────────────────────────────────────
-  v3.0   flow/low-flows/scalar/delta-allLF_summer_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:75bc82053f0b9b492005bddbcce24541d5305074</pre>
+  v4.0   flow/low-flows/scalar/delta-allLF_summer_H.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:4c54d33de7349c3fc4e3a529372a1d120d97bb4b</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-allLF_summer_H                                         5 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -228,7 +228,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
             │   └─ Nombre de jours de la plus longue période sous upLim
             ├── vLF_summer = deficit_volume(VC10)
             │   │  sous upLim
-            │   └─ Somme des volumes écoulés chaque jour de la plus longue
+            │   └─ Somme des écarts entre upLim et VC10 sur la plus longue
             │      période sous upLim
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -274,8 +274,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
                            ├─ horizon_start ─── horizon_end ─┤
 
   ──────────────────────────────────────────────────────────────────────────
-  v3.0   flow/low-flows/scalar/delta-allLF_summer_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:75bc82053f0b9b492005bddbcce24541d5305074</pre>
+  v4.0   flow/low-flows/scalar/delta-allLF_summer_H.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:4c54d33de7349c3fc4e3a529372a1d120d97bb4b</pre>
 
 **Variables produced**
 

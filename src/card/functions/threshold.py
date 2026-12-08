@@ -196,16 +196,33 @@ def deficit_volume(Q, threshold):
     Q : array-like
         Discharge series, in m³/s.
     threshold : float or array-like
-        The threshold below which the deficit is counted.
+        The threshold below which the deficit is counted. A column is
+        reduced to its most frequent value, as in `apply_threshold`.
 
     Returns
     -------
     float
-        The volume in hm³, the sum of the discharges below the threshold
-        multiplied by 86400 and divided by 10⁶.
+        The volume in hm³: over the longest episode where the discharge
+        stays at or below the threshold, the sum of what it lacks to reach
+        it, threshold minus discharge, multiplied by 86400 and divided by
+        10⁶. NaN when there is no such episode.
+
+    Notes
+    -----
+    The deficit volume is the characteristic of a drought event below a
+    threshold (WMO, Manual on Low-flow Estimation and Prediction,
+    WMO-No. 1029, 2008, section 8; Tallaksen and van Lanen, 2004). Until
+    2026-12, as in the R package, the function summed the discharge that
+    flowed during the episode instead (`dev/r-origin.md`).
     """
-    Qdef = apply_threshold(Q, lim=threshold, where="<=", what="X",
+    lim_arr = _to_float_array(threshold) if np.ndim(threshold) > 0 \
+        or isinstance(threshold, pd.Series) \
+        else np.asarray([threshold], dtype=np.float64)
+    if np.all(np.isnan(lim_arr)):
+        return np.nan
+    lim = _rle_most_frequent(lim_arr)
+    Qdef = apply_threshold(Q, lim=lim, where="<=", what="X",
                            select="longest")
     if np.ndim(Qdef) == 0 and np.isnan(Qdef):
         return np.nan
-    return float(np.nansum(Qdef) * 24 * 3600 / 1e6)
+    return float(np.nansum(lim - Qdef) * 24 * 3600 / 1e6)
