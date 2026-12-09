@@ -20,7 +20,7 @@ def _daily_seasonal():
     rng = np.random.default_rng(2)
     q = 10 + 8 * np.cos(2 * np.pi * (doy - 350) / 365.25) \
         + rng.normal(0, 0.5, len(dates))
-    return pd.DataFrame({"date": dates, "Q": np.maximum(q, 0.1), "id": "S1"})
+    return pd.DataFrame({"date": dates, "QJ": np.maximum(q, 0.1), "id": "S1"})
 
 
 def _window_month(res, name):
@@ -43,16 +43,17 @@ def test_partial_windows_untouched():
     data = _daily_seasonal()
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        ref = extract(data, cards=["dtLF_winter"])
-        ovr = extract(data, cards=["dtLF_winter"], sampling_period="preferred")
-    pd.testing.assert_frame_equal(ref["data"]["dtLF_winter"],
-                                  ovr["data"]["dtLF_winter"])
+        ref = extract(data, cards=["dtxLF-Q10JNA_winter"])
+        ovr = extract(data, cards=["dtxLF-Q10JNA_winter"],
+                      sampling_period="preferred")
+    pd.testing.assert_frame_equal(ref["data"]["dtxLF-Q10JNA_winter"],
+                                  ovr["data"]["dtxLF-Q10JNA_winter"])
 
 
 def test_preferred_keeps_fixed_window_without_preferred():
     """Fiche à fenêtre fixe sans preferred déclaré (RA) : 'preferred'
     conserve sa fenêtre, l'extraction du catalogue entier reste possible."""
-    data = _daily_seasonal().rename(columns={"Q": "R"})
+    data = _daily_seasonal().rename(columns={"QJ": "RJ"})
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         ref = extract(data, cards=["RA"])

@@ -1,0 +1,90 @@
+id: n-Q10JNA-5_H
+version: "3.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: n-Q10JNA-5
+    input_vars: "QJ, ref_start, ref_end, horizon_start, horizon_end"
+    preferred_sampling_period: "01-01"
+    is_date: false
+    relative: false
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
+    unit: without unit
+    name: "Number of years in the {suffix.name} horizon where VCN10 is below or equal to VCN10-5 from the historical period"
+    description: ""
+    method:
+      P1:
+        Q10J: no temporal aggregation - 10-day centered moving average
+      P2:
+        Q10JNA: annual aggregation [month of maximum monthly flows] - minimum (Q10JNA)
+      P3:
+        Q10JNA-5: no temporal aggregation - calculation of the 5-year return period flow with the log-normal distribution from the historical period (Q10JNA-5)
+      P4:
+        n-Q10JNA-5: no temporal aggregation - counting the number of Q10JNA in the {suffix.name} horizon below or equal to Q10JNA-5
+    sampling_period: Month of maximum monthly flows
+    classification:
+      domain: flow
+      phenomenon: low flows
+      aspect: frequency
+      statistic: threshold exceedance
+      season: annual
+      output: scalar
+    suffix_default:
+      name: target
+
+  fr:
+    unit: sans unité
+    name: "Nombre d'années de l'horizon {suffix.name} où le VCN10 est inférieur ou égal au VCN10-5 de la période historique"
+    description: ""
+    method:
+      P1:
+        Q10J: aucune agrégation temporelle - moyenne mobile centrée sur 10 jours
+      P2:
+        Q10JNA: agrégation annuelle [mois du maximum des débits mensuels] - minimum (Q10JNA)
+      P3:
+        Q10JNA-5: aucune agrégation temporelle - calcul du débit de période de retour 5 ans avec la loi log-normal sur la période historique (Q10JNA-5)
+      P4:
+        n-Q10JNA-5: aucune agrégation temporelle - décompte du nombre de Q10JNA de l'horizon {suffix.name} inférieurs ou égaux au Q10JNA-5
+    sampling_period: Mois du maximum des débits mensuels
+    classification:
+      domain: débit
+      phenomenon: basses eaux
+      aspect: fréquence
+      statistic: dépassement de seuil
+      season: annuelle
+      output: scalaire
+    suffix_default:
+      name: cible
+
+process:
+  P1:
+    func:
+      Q10J: [rollmean_center, "QJ", {k: 10}]
+    time_step: none
+    keep: all
+    max_na_years: 10
+
+  P2:
+    func:
+      Q10JNA: [nanmin, "Q10J"]
+    time_step: year
+    sampling_period:
+      type: adaptive
+      func: [nanmax, "QJ"]
+    max_na_pct: 3
+
+  P3:
+    func:
+      Q10JNA-5: [return_level, "Q10JNA", {return_period: 5, water_type: "low", dates: "date", period_start: "ref_start", period_end: "ref_end"}]
+    time_step: none
+    keep: all
+
+  P4:
+    func:
+      n-Q10JNA-5: [apply_threshold, "Q10JNA", {lim: Q10JNA-5, where: "<=", what: length, select: all, dates: "date", period_start: "horizon_start", period_end: "horizon_end"}]
+    time_step: none

@@ -19,18 +19,18 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          season ─ summer
            form ─ series
            unit ─ m³·s⁻¹
-          input ─ Q [m³·s⁻¹]
+          input ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanmean(Q)
+            ├── nanmean(QJ)
             │   └─ Mean
             │    ◦ One value per month of each year
             │    ◦ At most 3 % missing
             │    ◦ Cut beyond 10 missing years
             ▼
-           QMA
+           QM
             ╷
-            ├── nanmin(QMA)
+            ├── nanmin(QM)
             │   └─ Minimum
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -41,8 +41,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            QMNA_summer
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   flow/low-flows/series/QMNA_summer.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:6b516d8421316bd8205f6e87f98aca6b50cee191</pre>
+  v1.2   flow/low-flows/series/QMNA_summer.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:9bb71c53b92b53241ceb3aa05b8f3e9f8fcdd3a7</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  QMNA_summer                        Minimum estival des débits mensuels  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -51,18 +51,18 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          saison ─ estivale
           forme ─ série
           unité ─ m³·s⁻¹
-         entrée ─ Q [m³·s⁻¹]
+         entrée ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanmean(Q)
+            ├── nanmean(QJ)
             │   └─ Moyenne
             │    ◦ Une valeur par mois de chaque année
             │    ◦ Au plus 3 % de lacunes
             │    ◦ Coupée au-delà de 10 années manquantes
             ▼
-           QMA
+           QM
             ╷
-            ├── nanmin(QMA)
+            ├── nanmin(QM)
             │   └─ Minimum
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -73,8 +73,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            QMNA_summer
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   flow/low-flows/series/QMNA_summer.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:6b516d8421316bd8205f6e87f98aca6b50cee191</pre>
+  v1.2   flow/low-flows/series/QMNA_summer.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:9bb71c53b92b53241ceb3aa05b8f3e9f8fcdd3a7</pre>
 
 **Variables produced**
 

@@ -1,9 +1,9 @@
 > **Statut : en cours, ouvert le 2026-12-08.** Les étapes qui appliquent
 > la nomenclature décidée dans `dev/plans/2026-12-06_nomenclature.md`
 > ("Ce qui est décidé"), dans l'ordre, avec ce qui garde chaque étape.
-> **État au soir du 2026-12-08** : phase A faite et poussée sur `main`
-> (CI vert). Sur la branche `nomenclature`, B1, B2 et B5 sont faites, et
-> aucun doute n'attend plus Lou. **Reprendre par B3**, le renommage.
+> **État au 2026-12-09** : phase A faite et poussée sur `main`. Sur la
+> branche `nomenclature`, B1, B2, B3 et B5 sont faites (B3 non poussée).
+> **Reprendre par** les doutes ci-dessous, puis B4.
 > Les décisions
 > vivent dans le plan de nomenclature et dans `dev/nomenclature.md`,
 > révisé à l'étape A5. Ce fichier porte
@@ -119,7 +119,7 @@ Rien ici ne change ce que calcule le paquet.
     les tests qui lisent `variable_en`
   - preuve : les empreintes ne bougent pas (les valeurs ne dépendent pas
     des métadonnées), `make check` vert
-- [ ] **B3. Le renommage, par un script**, à valeurs identiques à travers
+- [x] **B3. Le renommage, par un script**, à valeurs identiques à travers
   la table : entrées, intermédiaires, sorties, identifiants et chemins
   des fiches, `method`, versions des fiches (majeure si une sortie change
   de nom, mineure sinon).
@@ -188,8 +188,27 @@ Le partage des étapes communes, les adresses stables
 ## Doutes à remonter à Lou
 
 Rempli au fil du travail. Un doute levé en chemin sort d'ici et va dans
-le journal, avec ce qui l'a levé. Aucun n'est ouvert au soir du
-2026-12-08.
+le journal, avec ce qui l'a levé.
+
+- **Versions au renommage** : comptées depuis `main`, où rien de la
+  branche n'est publié. Une fiche déjà montée d'un majeur en B1 ne monte
+  pas une seconde fois, une fiche née en B5 garde sa 1.0. La `date` de
+  toutes les fiches est celle du 2026-12-09, comme en B1. Or
+  `generate_skos.py` publie ce champ en `dcterms:created` : date de
+  version ou de création, à trancher.
+- **`ETPJ_obs`** : son libellé dans `src/card/inputs.yaml` disait
+  "reference evapotranspiration", contredit par le nom. Il dit désormais
+  "observed daily potential evapotranspiration", brouillon pour B8.
+- **`BFJ-LH` rend toutes les colonnes des données** : seule fiche dont la
+  dernière étape garde toutes les lignes sans agréger, sa sortie reprend
+  chaque colonne passée à `extract`. Antérieur au renommage, constaté en
+  renommant les empreintes. Voulu ou non ?
+- **`tests/validate_py.py` est cassé** depuis que les horizons sont des
+  colonnes d'entrée (il appelle `delta-endLF_H` sans elles), et
+  `run_py_corpus.py` fait mieux ce qu'il faisait. Le retirer ?
+- **Textes publiés à relire en B8** : la légende du catalogue
+  (`scripts/generate_catalog.py`), la section des noms du README,
+  `docs/symbols.md` réécrit pour la grammaire, `docs/index.md`.
 
 ## Journal
 
@@ -447,3 +466,22 @@ le journal, avec ce qui l'a levé. Aucun n'est ouvert au soir du
   rapport est identique à celui d'avant, statut par statut. Il ne reste
   à examiner, en mode `rcpp`, que `mean-RSA_season`, que le renommage
   règle.
+- 2026-12-09, B3, le renommage. `scripts/nomenclature/apply_renaming.py`
+  réécrit les 229 fiches ligne à ligne et relit chacune : son contenu
+  doit être l'ancienne fiche renommée en mémoire, champ par champ. 191
+  changent de nom. Il renomme aussi les empreintes, les résultats de
+  référence Python et leur manifeste, et écrit
+  `tests/data/former_names.json`, les anciens noms de chaque sortie, que
+  lit `tests/run_py_corpus.py` (avec `R_COLUMNS` pour `mean-RSA_season`,
+  dont le R garde les colonnes `mean-RA_*`). Les entrées s'appellent
+  `QJ`, `RJ` … : `src/card/inputs.yaml` et `src/card/alignments.yaml`
+  changent leurs clés, et les tests lisent les données par
+  `make_test_data.read()`, qui renomme au chargement. Les empreintes des
+  229 fiches sont restées égales, `make check` vert (2487 tests). Les
+  tests de la nomenclature lisent désormais les noms du corpus tels
+  qu'écrits, `trial.py` est retiré (la table entière se régénère au
+  commit 34bf875). Les cinq régimes sortent du test des copies de chaîne
+  jusqu'à B4. README, site, catalogue, thésaurus et `CLAUDE.md` suivent.
+  La comparaison au R, dans les deux modes, rend le rapport d'avant le
+  renommage ligne par ligne à travers la table, et compare pour la
+  première fois `mean-RSA_season`, égal au R sur ses quatre saisons.

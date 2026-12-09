@@ -1,12 +1,12 @@
 id: median-tQJXA
-version: "1.2"
+version: "1.3"
 authors: ["Louis Héraut (INRAE, UR RiverLy)"]
-date: "2026-07-18"
+date: "2026-12-09"
 
 meta:
   global:
     variable: median-tQJXA
-    input_vars: Q
+    input_vars: QJ
     preferred_sampling_period: "09-01"
     is_date: true
     relative: false
@@ -52,11 +52,11 @@ meta:
 process:
   P1:
     func:
-      tQJXA: [nanargmax, "Q", true]
+      tQJXA: [nanargmax, "QJ", true]
     time_step: year
     sampling_period:
       type: adaptive
-      func: [nanmin, "Q"]
+      func: [nanmin, "QJ"]
     max_na_pct: 3
     max_na_years: 10
 

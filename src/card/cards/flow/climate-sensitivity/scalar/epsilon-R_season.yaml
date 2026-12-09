@@ -1,0 +1,109 @@
+id: epsilon-R_season
+version: "3.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: [epsilon-R_DJF, epsilon-R_MAM, epsilon-R_JJA, epsilon-R_SON]
+    input_vars: "QJ, RJ"
+    source: |
+      SANKARASUBRAMANIAN, A., R. M. VOGEL et J. F. LIMBRUNNER (1991). « Climate elasticity of streamflow in the United States ». In : Water Resour. Res. 37, p. 1771-1781.
+    is_date: false
+    relative: false
+
+  en:
+    unit: without unit
+    name:
+      - Winter flow elasticity to precipitation
+      - Spring flow elasticity to precipitation
+      - Summer flow elasticity to precipitation
+      - Autumn flow elasticity to precipitation
+    description:
+      - "Months of December, January, and February"
+      - "Months of March, April, and May"
+      - "Months of June, July, and August"
+      - "Months of September, October, and November"
+    method:
+      P1:
+        QS_DJF: seasonal annual aggregation [12-01, 02-28(29)] - mean flow
+        QS_MAM: seasonal annual aggregation [03-01, 05-31] - mean flow
+        QS_JJA: seasonal annual aggregation [06-01, 08-31] - mean flow
+        QS_SON: seasonal annual aggregation [09-01, 11-30] - mean flow
+        iRS_DJF: seasonal annual aggregation [12-01, 02-28(29)] - mean total precipitation
+        iRS_MAM: seasonal annual aggregation [03-01, 05-31] - mean total precipitation
+        iRS_JJA: seasonal annual aggregation [06-01, 08-31] - mean total precipitation
+        iRS_SON: seasonal annual aggregation [09-01, 11-30] - mean total precipitation
+      P2:
+        epsilon-R_DJF: no temporal aggregation - calculation of elasticity ε
+        epsilon-R_MAM: no temporal aggregation - calculation of elasticity ε
+        epsilon-R_JJA: no temporal aggregation - calculation of elasticity ε
+        epsilon-R_SON: no temporal aggregation - calculation of elasticity ε
+    sampling_period:
+      - ["12-01", "02-28(29)"]
+      - ["03-01", "05-31"]
+      - ["06-01", "08-31"]
+      - ["09-01", "11-30"]
+    classification:
+      domain: [flow, precipitation]
+      statistic: [elasticity, elasticity, elasticity, elasticity]
+      season: by season
+      output: scalar
+      purpose: climate sensitivity
+
+  fr:
+    unit: sans unité
+    name:
+      - Élasticité hivernale du débit aux précipitations
+      - Élasticité printanière du débit aux précipitations
+      - Élasticité estivale du débit aux précipitations
+      - Élasticité automnale du débit aux précipitations
+    description:
+      - "Mois de décembre, janvier et février"
+      - "Mois de mars, avril et mai"
+      - "Mois de juin, juillet et août"
+      - "Mois de septembre, octobre et novembre"
+    method:
+      P1:
+        QS_DJF: agrégation annuelle saisonnalisée [01-12, 28(29)-02] - débit moyen
+        QS_MAM: agrégation annuelle saisonnalisée [01-03, 31-05] - débit moyen
+        QS_JJA: agrégation annuelle saisonnalisée [01-06, 31-08] - débit moyen
+        QS_SON: agrégation annuelle saisonnalisée [01-09, 30-11] - débit moyen
+        iRS_DJF: agrégation annuelle saisonnalisée [01-12, 28(29)-02] - précipitations totales moyennes
+        iRS_MAM: agrégation annuelle saisonnalisée [01-03, 31-05] - précipitations totales moyennes
+        iRS_JJA: agrégation annuelle saisonnalisée [01-06, 31-08] - précipitations totales moyennes
+        iRS_SON: agrégation annuelle saisonnalisée [01-09, 30-11] - précipitations totales moyennes
+      P2:
+        epsilon-R_DJF: aucune agrégation temporelle - calcul de l'élasticité ε
+        epsilon-R_MAM: aucune agrégation temporelle - calcul de l'élasticité ε
+        epsilon-R_JJA: aucune agrégation temporelle - calcul de l'élasticité ε
+        epsilon-R_SON: aucune agrégation temporelle - calcul de l'élasticité ε
+    sampling_period:
+      - ["01-12", "28(29)-02"]
+      - ["01-03", "31-05"]
+      - ["01-06", "31-08"]
+      - ["01-09", "30-11"]
+    classification:
+      domain: [débit, précipitations]
+      statistic: [élasticité, élasticité, élasticité, élasticité]
+      season: par saison
+      output: scalaire
+      purpose: sensibilité climatique
+
+process:
+  P1:
+    func:
+      QS: [nanmean, "QJ"]
+      iRS: [nanmean, "RJ"]
+    time_step: year-season
+    seasons: [DJF, MAM, JJA, SON]
+    max_na_pct: 3
+    max_na_years: 10
+    compress: true
+  P2:
+    func:
+      epsilon-R_DJF: [elasticity, {Q: "QS_DJF", X: "iRS_DJF"}]
+      epsilon-R_MAM: [elasticity, {Q: "QS_MAM", X: "iRS_MAM"}]
+      epsilon-R_JJA: [elasticity, {Q: "QS_JJA", X: "iRS_JJA"}]
+      epsilon-R_SON: [elasticity, {Q: "QS_SON", X: "iRS_SON"}]
+    time_step: none

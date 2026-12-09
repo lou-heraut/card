@@ -1,0 +1,93 @@
+id: dtxRS_lt1mm_season
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: [dtxRS_lt1mm_DJF, dtxRS_lt1mm_MAM, dtxRS_lt1mm_JJA, dtxRS_lt1mm_SON]
+    input_vars: RJ
+    is_date: false
+    relative: false
+    palette: ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5",
+              "#F6E8C3", "#DFC27D", "#BF812D", "#8C510A", "#543005"]
+
+  en:
+    unit: day
+    name:
+      - Maximum number of consecutive dry days in winter
+      - Maximum number of consecutive dry days in spring
+      - Maximum number of consecutive dry days in summer
+      - Maximum number of consecutive dry days in autumn
+    description:
+      - "Maximum number of consecutive days in winter with less than 1 mm of precipitation (months of December, January, and February)"
+      - "Maximum number of consecutive days in spring with less than 1 mm of precipitation (months of March, April, and May)"
+      - "Maximum number of consecutive days in summer with less than 1 mm of precipitation (months of June, July, and August)"
+      - "Maximum number of consecutive days in autumn with less than 1 mm of precipitation (months of September, October, and November)"
+    method:
+      P1:
+        dtxRS_lt1mm_DJF: seasonal annual aggregation [12-01, 02-28(29)] - length of the longest period with precipitation below 1 mm
+        dtxRS_lt1mm_MAM: seasonal annual aggregation [03-01, 05-31] - length of the longest period with precipitation below 1 mm
+        dtxRS_lt1mm_JJA: seasonal annual aggregation [06-01, 08-31] - length of the longest period with precipitation below 1 mm
+        dtxRS_lt1mm_SON: seasonal annual aggregation [09-01, 11-30] - length of the longest period with precipitation below 1 mm
+    sampling_period:
+      - ["12-01", "02-28(29)"]
+      - ["03-01", "05-31"]
+      - ["06-01", "08-31"]
+      - ["09-01", "11-30"]
+    classification:
+      domain: precipitation
+      phenomenon: dry spells
+      aspect: duration
+      statistic:
+        - threshold exceedance
+        - threshold exceedance
+        - threshold exceedance
+        - threshold exceedance
+      season: by season
+      output: series
+
+  fr:
+    unit: jour
+    name:
+      - Nombre maximal de jours secs consécutifs dans l'hiver
+      - Nombre maximal de jours secs consécutifs au printemps
+      - Nombre maximal de jours secs consécutifs en été
+      - Nombre maximal de jours secs consécutifs en automne
+    description:
+      - "Nombre maximal de jours consécutifs dans l'hiver avec moins de 1 mm de précipitation (mois de décembre, janvier et février)"
+      - "Nombre maximal de jours consécutifs au printemps avec moins de 1 mm de précipitation (mois de mars, avril et mai)"
+      - "Nombre maximal de jours consécutifs en été avec moins de 1 mm de précipitation (mois de juin, juillet et août)"
+      - "Nombre maximal de jours consécutifs en automne avec moins de 1 mm de précipitation (mois de septembre, octobre et novembre)"
+    method:
+      P1:
+        dtxRS_lt1mm_DJF: agrégation annuelle saisonnalisée [01-12, 28(29)-02] - durée de la plus longue période avec des précipitations inférieures à 1 mm
+        dtxRS_lt1mm_MAM: agrégation annuelle saisonnalisée [01-03, 31-05] - durée de la plus longue période avec des précipitations inférieures à 1 mm
+        dtxRS_lt1mm_JJA: agrégation annuelle saisonnalisée [01-06, 31-08] - durée de la plus longue période avec des précipitations inférieures à 1 mm
+        dtxRS_lt1mm_SON: agrégation annuelle saisonnalisée [01-09, 30-11] - durée de la plus longue période avec des précipitations inférieures à 1 mm
+    sampling_period:
+      - ["01-12", "28(29)-02"]
+      - ["01-03", "31-05"]
+      - ["01-06", "31-08"]
+      - ["01-09", "30-11"]
+    classification:
+      domain: précipitations
+      phenomenon: périodes sèches
+      aspect: durée
+      statistic:
+        - dépassement de seuil
+        - dépassement de seuil
+        - dépassement de seuil
+        - dépassement de seuil
+      season: par saison
+      output: série
+
+process:
+  P1:
+    func:
+      dtxRS_lt1mm: [apply_threshold, "RJ", {lim: 1, where: "<", what: length, select: longest}]
+    time_step: year-season
+    seasons: [DJF, MAM, JJA, SON]
+    max_na_pct: 3
+    max_na_years: 10
+    compress: true

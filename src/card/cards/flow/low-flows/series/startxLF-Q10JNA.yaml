@@ -1,0 +1,91 @@
+id: startxLF-Q10JNA
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: startxLF-Q10JNA
+    input_vars: QJ
+    preferred_sampling_period: "01-01"
+    is_date: true
+    relative: false
+    palette: ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec",
+              "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
+
+  en:
+    unit: yearday
+    name: Start of low flows
+    description: Date of the first 10-day mean flow value below the threshold set at the maximum of VCN10
+    method:
+      P1:
+        Q10J: no temporal aggregation - 10-day centered moving average (Q10J)
+      P2:
+        Q10JNA: annual aggregation [month of maximum monthly flows] - minimum of Q10J (Q10JNA)
+      P3:
+        max-Q10JNA: no temporal aggregation - maximum of Q10JNA, taken as the threshold (max-Q10JNA)
+      P4:
+        startxLF-Q10JNA: annual aggregation [month of maximum monthly flows] - date of the first day of the longest period below max-Q10JNA
+    sampling_period: Month of maximum monthly flows
+    classification:
+      domain: flow
+      phenomenon: low flows
+      aspect: timing
+      statistic: threshold exceedance
+      season: annual
+      output: series
+
+  fr:
+    unit: "jour de l'année"
+    name: Début des basses eaux
+    description: Date de la première valeur de débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10
+    method:
+      P1:
+        Q10J: aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (Q10J)
+      P2:
+        Q10JNA: agrégation annuelle [mois du maximum des débits mensuels] - minimum de Q10J (Q10JNA)
+      P3:
+        max-Q10JNA: aucune agrégation temporelle - maximum de Q10JNA, pris comme seuil (max-Q10JNA)
+      P4:
+        startxLF-Q10JNA: agrégation annuelle [mois du maximum des débits mensuels] - date du premier jour de la plus longue période sous max-Q10JNA
+    sampling_period: Mois du maximum des débits mensuels
+    classification:
+      domain: débit
+      phenomenon: basses eaux
+      aspect: saisonnalité
+      statistic: dépassement de seuil
+      season: annuelle
+      output: série
+
+process:
+  P1:
+    func:
+      Q10J: [rollmean_center, "QJ", {k: 10}]
+    time_step: none
+    keep: all
+
+  P2:
+    func:
+      Q10JNA: [nanmin, "Q10J"]
+    time_step: year
+    sampling_period:
+      type: adaptive
+      func: [nanmax, "QJ"]
+    max_na_pct: 3
+    max_na_years: 10
+    keep: all
+
+  P3:
+    func:
+      max-Q10JNA: [nanmax, "Q10JNA"]
+    time_step: none
+    keep: all
+
+  P4:
+    func:
+      startxLF-Q10JNA: [apply_threshold, "Q10J", {lim: max-Q10JNA, where: "<=", what: first, select: longest}, true]
+    time_step: year
+    sampling_period:
+      type: adaptive
+      func: [nanmax, "QJ"]
+    max_na_pct: 3

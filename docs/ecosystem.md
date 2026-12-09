@@ -47,7 +47,7 @@ A result carries its own provenance, and none of it is typed by hand:
   identifiers, all three repositories being archived there.
 
 ```python
-res = card.extract(data, cards=["VCN10"])
+res = card.extract(data, cards=["Q10JNA"])
 res["meta"][["variable", "version", "swhid", "card_commit"]]
 ```
 
@@ -70,8 +70,8 @@ in the Sandre national nomenclature. The datatype of each literal says
 which register it comes from.
 
 Variables hang under the quantity and the phenomenon they describe. The
-groups that gather the variants of one idea (`QNA`, `VCN3`, `VCN10`,
-`VCN30`) are thesaurus arrays, not concepts: nobody indexes data with
+groups that gather the variants of one idea (`QJNA`, `Q3JNA`, `Q10JNA`,
+`Q30JNA`) are thesaurus arrays, not concepts: nobody indexes data with
 "annual minimum, one per year", so they order the tree without claiming
 to be a kind of thing.
 

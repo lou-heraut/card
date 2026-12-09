@@ -39,56 +39,55 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            form ─ scalar
         purpose ─ model performance
            unit ─ without unit
-         inputs ─ R_obs [mm], R_sim [mm]
+         inputs ─ RJ_obs [mm], RJ_sim [mm]
 
             ╷
-            ├── RSA_obs = nansum_strict(R_obs)
+            ├── RS_obs = nansum_strict(RJ_obs)
             │   └─ Sum of observed precipitation
-            ├── RSA_sim = nansum_strict(R_sim)
+            ├── RS_sim = nansum_strict(RJ_sim)
             │   └─ Sum of simulated precipitation
             │    ◦ One value per season of each year
             │    ◦ At most 3 % missing
             │    ◦ Cut beyond 10 missing years
             ▼
-           RSA_obs, RSA_sim
+           RS_obs, RS_sim
             ╷
-            ├── mean-RSA_obs_DJF = nanmean(RSA_obs_DJF)
+            ├── mean-RS_obs_DJF = nanmean(RS_obs_DJF)
             │   └─ Inter-annual mean
-            ├── mean-RSA_obs_MAM = nanmean(RSA_obs_MAM)
+            ├── mean-RS_obs_MAM = nanmean(RS_obs_MAM)
             │   └─ Inter-annual mean
-            ├── mean-RSA_obs_JJA = nanmean(RSA_obs_JJA)
+            ├── mean-RS_obs_JJA = nanmean(RS_obs_JJA)
             │   └─ Inter-annual mean
-            ├── mean-RSA_obs_SON = nanmean(RSA_obs_SON)
+            ├── mean-RS_obs_SON = nanmean(RS_obs_SON)
             │   └─ Inter-annual mean
-            ├── mean-RSA_sim_DJF = nanmean(RSA_sim_DJF)
+            ├── mean-RS_sim_DJF = nanmean(RS_sim_DJF)
             │   └─ Inter-annual mean
-            ├── mean-RSA_sim_MAM = nanmean(RSA_sim_MAM)
+            ├── mean-RS_sim_MAM = nanmean(RS_sim_MAM)
             │   └─ Inter-annual mean
-            ├── mean-RSA_sim_JJA = nanmean(RSA_sim_JJA)
+            ├── mean-RS_sim_JJA = nanmean(RS_sim_JJA)
             │   └─ Inter-annual mean
-            ├── mean-RSA_sim_SON = nanmean(RSA_sim_SON)
+            ├── mean-RS_sim_SON = nanmean(RS_sim_SON)
             │   └─ Inter-annual mean
             │    ◦ No temporal aggregation
             ▼
-           mean-RSA_obs_DJF, mean-RSA_obs_MAM, mean-RSA_obs_JJA,
-           mean-RSA_obs_SON, mean-RSA_sim_DJF, mean-RSA_sim_MAM,
-           mean-RSA_sim_JJA, mean-RSA_sim_SON
+           mean-RS_obs_DJF, mean-RS_obs_MAM, mean-RS_obs_JJA, mean-RS_obs_SON,
+           mean-RS_sim_DJF, mean-RS_sim_MAM, mean-RS_sim_JJA, mean-RS_sim_SON
             ╷
-            ├── CRS_DJF = ratio(mean-RSA_sim_DJF, mean-RSA_obs_DJF)
+            ├── CRS_DJF = ratio(mean-RS_sim_DJF, mean-RS_obs_DJF)
             │   └─ Simulated/observed ratio for each season
-            ├── CRS_MAM = ratio(mean-RSA_sim_MAM, mean-RSA_obs_MAM)
+            ├── CRS_MAM = ratio(mean-RS_sim_MAM, mean-RS_obs_MAM)
             │   └─ Simulated/observed ratio for each season
-            ├── CRS_JJA = ratio(mean-RSA_sim_JJA, mean-RSA_obs_JJA)
+            ├── CRS_JJA = ratio(mean-RS_sim_JJA, mean-RS_obs_JJA)
             │   └─ Simulated/observed ratio for each season
-            ├── CRS_SON = ratio(mean-RSA_sim_SON, mean-RSA_obs_SON)
+            ├── CRS_SON = ratio(mean-RS_sim_SON, mean-RS_obs_SON)
             │   └─ Simulated/observed ratio for each season
             │    ◦ No temporal aggregation
             ▼
            CRS_DJF, CRS_MAM, CRS_JJA, CRS_SON
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.2   precipitation/model-performance/scalar/CRS_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:6c7b45628bc50f75a7f148834838d5e6570800d4</pre>
+  v1.3   precipitation/model-performance/scalar/CRS_season.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:c341fd30f97b35ccd80914f166492cdd63f2d19e</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  CRS_season                                                   4 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -119,56 +118,55 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
           forme ─ scalaire
        finalité ─ performance de modèle
           unité ─ sans unité
-        entrées ─ R_obs [mm], R_sim [mm]
+        entrées ─ RJ_obs [mm], RJ_sim [mm]
 
             ╷
-            ├── RSA_obs = nansum_strict(R_obs)
+            ├── RS_obs = nansum_strict(RJ_obs)
             │   └─ Somme des précipitations observées
-            ├── RSA_sim = nansum_strict(R_sim)
+            ├── RS_sim = nansum_strict(RJ_sim)
             │   └─ Somme des précipitations simulées
             │    ◦ Une valeur par saison de chaque année
             │    ◦ Au plus 3 % de lacunes
             │    ◦ Coupée au-delà de 10 années manquantes
             ▼
-           RSA_obs, RSA_sim
+           RS_obs, RS_sim
             ╷
-            ├── mean-RSA_obs_DJF = nanmean(RSA_obs_DJF)
+            ├── mean-RS_obs_DJF = nanmean(RS_obs_DJF)
             │   └─ Moyenne inter-annuelle
-            ├── mean-RSA_obs_MAM = nanmean(RSA_obs_MAM)
+            ├── mean-RS_obs_MAM = nanmean(RS_obs_MAM)
             │   └─ Moyenne inter-annuelle
-            ├── mean-RSA_obs_JJA = nanmean(RSA_obs_JJA)
+            ├── mean-RS_obs_JJA = nanmean(RS_obs_JJA)
             │   └─ Moyenne inter-annuelle
-            ├── mean-RSA_obs_SON = nanmean(RSA_obs_SON)
+            ├── mean-RS_obs_SON = nanmean(RS_obs_SON)
             │   └─ Moyenne inter-annuelle
-            ├── mean-RSA_sim_DJF = nanmean(RSA_sim_DJF)
+            ├── mean-RS_sim_DJF = nanmean(RS_sim_DJF)
             │   └─ Moyenne inter-annuelle
-            ├── mean-RSA_sim_MAM = nanmean(RSA_sim_MAM)
+            ├── mean-RS_sim_MAM = nanmean(RS_sim_MAM)
             │   └─ Moyenne inter-annuelle
-            ├── mean-RSA_sim_JJA = nanmean(RSA_sim_JJA)
+            ├── mean-RS_sim_JJA = nanmean(RS_sim_JJA)
             │   └─ Moyenne inter-annuelle
-            ├── mean-RSA_sim_SON = nanmean(RSA_sim_SON)
+            ├── mean-RS_sim_SON = nanmean(RS_sim_SON)
             │   └─ Moyenne inter-annuelle
             │    ◦ Aucune agrégation temporelle
             ▼
-           mean-RSA_obs_DJF, mean-RSA_obs_MAM, mean-RSA_obs_JJA,
-           mean-RSA_obs_SON, mean-RSA_sim_DJF, mean-RSA_sim_MAM,
-           mean-RSA_sim_JJA, mean-RSA_sim_SON
+           mean-RS_obs_DJF, mean-RS_obs_MAM, mean-RS_obs_JJA, mean-RS_obs_SON,
+           mean-RS_sim_DJF, mean-RS_sim_MAM, mean-RS_sim_JJA, mean-RS_sim_SON
             ╷
-            ├── CRS_DJF = ratio(mean-RSA_sim_DJF, mean-RSA_obs_DJF)
+            ├── CRS_DJF = ratio(mean-RS_sim_DJF, mean-RS_obs_DJF)
             │   └─ Rapport simulé/observé pour chaque saison
-            ├── CRS_MAM = ratio(mean-RSA_sim_MAM, mean-RSA_obs_MAM)
+            ├── CRS_MAM = ratio(mean-RS_sim_MAM, mean-RS_obs_MAM)
             │   └─ Rapport simulé/observé pour chaque saison
-            ├── CRS_JJA = ratio(mean-RSA_sim_JJA, mean-RSA_obs_JJA)
+            ├── CRS_JJA = ratio(mean-RS_sim_JJA, mean-RS_obs_JJA)
             │   └─ Rapport simulé/observé pour chaque saison
-            ├── CRS_SON = ratio(mean-RSA_sim_SON, mean-RSA_obs_SON)
+            ├── CRS_SON = ratio(mean-RS_sim_SON, mean-RS_obs_SON)
             │   └─ Rapport simulé/observé pour chaque saison
             │    ◦ Aucune agrégation temporelle
             ▼
            CRS_DJF, CRS_MAM, CRS_JJA, CRS_SON
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.2   precipitation/model-performance/scalar/CRS_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:6c7b45628bc50f75a7f148834838d5e6570800d4</pre>
+  v1.3   precipitation/model-performance/scalar/CRS_season.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:c341fd30f97b35ccd80914f166492cdd63f2d19e</pre>
 
 **Variables produced**
 

@@ -1,0 +1,76 @@
+id: median-tQ10JXA
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: median-tQ10JXA
+    input_vars: QJ
+    preferred_sampling_period: "09-01"
+    is_date: true
+    relative: false
+    palette: ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec",
+              "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
+
+  en:
+    unit: yearday
+    name: Inter-annual median of the dates of the annual maximum of 10-day mean flows
+    description: ""
+    method:
+      P1:
+        Q10J: no temporal aggregation - 10-day centered moving average
+      P2:
+        tQ10JXA: annual aggregation [month of minimum monthly flows] - date of the maximum
+      P3:
+        median-tQ10JXA: no temporal aggregation - inter-annual median
+    sampling_period: Month of minimum monthly flows
+    classification:
+      domain: flow
+      phenomenon: high flows
+      aspect: timing
+      statistic: median
+      season: annual
+      output: scalar
+
+  fr:
+    unit: "jour de l'année"
+    name: Médiane inter-annuelle des dates du maximum annuel des débits moyens sur 10 jours
+    description: ""
+    method:
+      P1:
+        Q10J: aucune agrégation temporelle - moyenne mobile centrée sur 10 jours
+      P2:
+        tQ10JXA: agrégation annuelle [mois du minimum des débits mensuels] - date du maximum
+      P3:
+        median-tQ10JXA: aucune agrégation temporelle - médiane inter-annuelle
+    sampling_period: Mois du minimum des débits mensuels
+    classification:
+      domain: débit
+      phenomenon: hautes eaux
+      aspect: saisonnalité
+      statistic: médiane
+      season: annuelle
+      output: scalaire
+
+process:
+  P1:
+    func:
+      Q10J: [rollmean_center, "QJ", {k: 10}]
+    time_step: none
+    keep: all
+    max_na_years: 10
+
+  P2:
+    func:
+      tQ10JXA: [nanargmax, "Q10J", true]
+    time_step: year
+    sampling_period:
+      type: adaptive
+      func: [nanmin, "QJ"]
+    max_na_pct: 3
+
+  P3:
+    func:
+      median-tQ10JXA: [circular_median, "tQ10JXA", {periodicity: 365.25}]
+    time_step: none

@@ -1,12 +1,12 @@
 id: Bias
-version: "1.0"
+version: "1.1"
 authors: ["Louis Héraut (INRAE, UR RiverLy)"]
-date: "2026-04-26"
+date: "2026-12-09"
 
 meta:
   global:
     variable: Bias
-    input_vars: "Q_obs, Q_sim"
+    input_vars: "QJ_obs, QJ_sim"
     is_date: false
     relative: false
 
@@ -45,6 +45,6 @@ meta:
 process:
   P1:
     func:
-      Bias: [bias, "Q_obs", "Q_sim"]
+      Bias: [bias, "QJ_obs", "QJ_sim"]
     time_step: none
     max_na_years: 10

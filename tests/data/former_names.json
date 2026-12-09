@@ -1,0 +1,1510 @@
+{
+ "BFJ-LH": {
+  "card": "BF-LH",
+  "columns": {
+   "BFJ-LH": "BF-LH",
+   "ETPJ": "ETP",
+   "ETPJ_obs": "ET0_obs",
+   "QJ": "Q",
+   "QJ_obs": "Q_obs",
+   "QJ_sim": "Q_sim",
+   "RJ": "R",
+   "RJ_obs": "R_obs",
+   "RJ_sim": "R_sim",
+   "RlJ": "Rl",
+   "RsJ": "Rs",
+   "TJ": "T",
+   "TJ_obs": "T_obs"
+  }
+ },
+ "BFmag-Wal": {
+  "card": "BFM",
+  "columns": {
+   "BFmag-Wal": "BFM"
+  }
+ },
+ "ETPM_month": {
+  "card": "ETPMA_month",
+  "columns": {
+   "ETPM_apr": "ETPMA_apr",
+   "ETPM_aug": "ETPMA_aug",
+   "ETPM_dec": "ETPMA_dec",
+   "ETPM_feb": "ETPMA_feb",
+   "ETPM_jan": "ETPMA_jan",
+   "ETPM_jul": "ETPMA_jul",
+   "ETPM_jun": "ETPMA_jun",
+   "ETPM_mar": "ETPMA_mar",
+   "ETPM_may": "ETPMA_may",
+   "ETPM_nov": "ETPMA_nov",
+   "ETPM_oct": "ETPMA_oct",
+   "ETPM_sep": "ETPMA_sep"
+  }
+ },
+ "ETPS_season": {
+  "card": "ETPSA_season",
+  "columns": {
+   "ETPS_DJF": "ETPSA_DJF",
+   "ETPS_JJA": "ETPSA_JJA",
+   "ETPS_MAM": "ETPSA_MAM",
+   "ETPS_SON": "ETPSA_SON"
+  }
+ },
+ "KGE-Gupta": {
+  "card": "KGE",
+  "columns": {
+   "KGE-Gupta": "KGE"
+  }
+ },
+ "KGEsqrt-Gupta": {
+  "card": "KGEsqrt",
+  "columns": {
+   "KGEsqrt-Gupta": "KGEsqrt"
+  }
+ },
+ "Q01pA": {
+  "card": "Q99A",
+  "columns": {
+   "Q01pA": "Q99A"
+  }
+ },
+ "Q05pA": {
+  "card": "Q95A",
+  "columns": {
+   "Q05pA": "Q95A"
+  }
+ },
+ "Q10JNA": {
+  "card": "VCN10",
+  "columns": {
+   "Q10JNA": "VCN10"
+  }
+ },
+ "Q10JNA-5": {
+  "card": "VCN10-5",
+  "columns": {
+   "Q10JNA-5": "VCN10-5"
+  }
+ },
+ "Q10JNA_summer": {
+  "card": "VCN10_summer",
+  "columns": {
+   "Q10JNA_summer": "VCN10_summer"
+  }
+ },
+ "Q10JNA_winter": {
+  "card": "VCN10_winter",
+  "columns": {
+   "Q10JNA_winter": "VCN10_winter"
+  }
+ },
+ "Q10JXA": {
+  "card": "VCX10",
+  "columns": {
+   "Q10JXA": "VCX10"
+  }
+ },
+ "Q10p": {
+  "card": "Q90",
+  "columns": {
+   "Q10p": "Q90"
+  }
+ },
+ "Q10pA": {
+  "card": "Q90A",
+  "columns": {
+   "Q10pA": "Q90A"
+  }
+ },
+ "Q25pA": {
+  "card": "Q75A",
+  "columns": {
+   "Q25pA": "Q75A"
+  }
+ },
+ "Q30JNA": {
+  "card": "VCN30",
+  "columns": {
+   "Q30JNA": "VCN30"
+  }
+ },
+ "Q30JNA-2": {
+  "card": "VCN30-2",
+  "columns": {
+   "Q30JNA-2": "VCN30-2"
+  }
+ },
+ "Q30JNA_summer": {
+  "card": "VCN30_summer",
+  "columns": {
+   "Q30JNA_summer": "VCN30_summer"
+  }
+ },
+ "Q30JNA_winter": {
+  "card": "VCN30_winter",
+  "columns": {
+   "Q30JNA_winter": "VCN30_winter"
+  }
+ },
+ "Q3JNA": {
+  "card": "VCN3",
+  "columns": {
+   "Q3JNA": "VCN3"
+  }
+ },
+ "Q3JNA_summer": {
+  "card": "VCN3_summer",
+  "columns": {
+   "Q3JNA_summer": "VCN3_summer"
+  }
+ },
+ "Q3JNA_winter": {
+  "card": "VCN3_winter",
+  "columns": {
+   "Q3JNA_winter": "VCN3_winter"
+  }
+ },
+ "Q3JXA": {
+  "card": "VCX3",
+  "columns": {
+   "Q3JXA": "VCX3"
+  }
+ },
+ "Q50p": {
+  "card": "Q50",
+  "columns": {
+   "Q50p": "Q50"
+  }
+ },
+ "Q50pA": {
+  "card": "Q50A",
+  "columns": {
+   "Q50pA": "Q50A"
+  }
+ },
+ "Q75pA": {
+  "card": "Q25A",
+  "columns": {
+   "Q75pA": "Q25A"
+  }
+ },
+ "Q90p": {
+  "card": "Q10",
+  "columns": {
+   "Q90p": "Q10"
+  }
+ },
+ "Q90pA": {
+  "card": "Q10A",
+  "columns": {
+   "Q90pA": "Q10A"
+  }
+ },
+ "Q95pA": {
+  "card": "Q05A",
+  "columns": {
+   "Q95pA": "Q05A"
+  }
+ },
+ "Q99pA": {
+  "card": "Q01A",
+  "columns": {
+   "Q99pA": "Q01A"
+  }
+ },
+ "QJNA": {
+  "card": "QNA",
+  "columns": {
+   "QJNA": "QNA"
+  }
+ },
+ "QJNA_summer": {
+  "card": "QNA_summer",
+  "columns": {
+   "QJNA_summer": "QNA_summer"
+  }
+ },
+ "QJNA_winter": {
+  "card": "QNA_winter",
+  "columns": {
+   "QJNA_winter": "QNA_winter"
+  }
+ },
+ "QM_month": {
+  "card": "QMA_month",
+  "columns": {
+   "QM_apr": "QMA_apr",
+   "QM_aug": "QMA_aug",
+   "QM_dec": "QMA_dec",
+   "QM_feb": "QMA_feb",
+   "QM_jan": "QMA_jan",
+   "QM_jul": "QMA_jul",
+   "QM_jun": "QMA_jun",
+   "QM_mar": "QMA_mar",
+   "QM_may": "QMA_may",
+   "QM_nov": "QMA_nov",
+   "QM_oct": "QMA_oct",
+   "QM_sep": "QMA_sep"
+  }
+ },
+ "QS_JJASO": {
+  "card": "QSA_JJASO",
+  "columns": {
+   "QS_JJASO": "QSA_JJASO"
+  }
+ },
+ "QS_season": {
+  "card": "QSA_season",
+  "columns": {
+   "QS_DJF": "QSA_DJF",
+   "QS_JJA": "QSA_JJA",
+   "QS_MAM": "QSA_MAM",
+   "QS_SON": "QSA_SON"
+  }
+ },
+ "R5JXA": {
+  "card": "RCXA5",
+  "columns": {
+   "R5JXA": "RCXA5"
+  }
+ },
+ "RAT-ETP": {
+  "card": "RAT_ET0",
+  "columns": {
+   "RAT-ETP": "RAT_ET0"
+  }
+ },
+ "RAT-R": {
+  "card": "RAT_R",
+  "columns": {
+   "RAT-R": "RAT_R"
+  }
+ },
+ "RAT-T": {
+  "card": "RAT_T",
+  "columns": {
+   "RAT-T": "RAT_T"
+  }
+ },
+ "RJXA": {
+  "card": "RCXA1",
+  "columns": {
+   "RJXA": "RCXA1"
+  }
+ },
+ "RM_month": {
+  "card": "RMA_month",
+  "columns": {
+   "RM_apr": "RMA_apr",
+   "RM_aug": "RMA_aug",
+   "RM_dec": "RMA_dec",
+   "RM_feb": "RMA_feb",
+   "RM_jan": "RMA_jan",
+   "RM_jul": "RMA_jul",
+   "RM_jun": "RMA_jun",
+   "RM_mar": "RMA_mar",
+   "RM_may": "RMA_may",
+   "RM_nov": "RMA_nov",
+   "RM_oct": "RMA_oct",
+   "RM_sep": "RMA_sep"
+  }
+ },
+ "RS_season": {
+  "card": "RSA_season",
+  "columns": {
+   "RS_DJF": "RSA_DJF",
+   "RS_JJA": "RSA_JJA",
+   "RS_MAM": "RSA_MAM",
+   "RS_SON": "RSA_SON"
+  }
+ },
+ "RlA": {
+  "card": "RAl",
+  "columns": {
+   "RlA": "RAl"
+  }
+ },
+ "RlM_month": {
+  "card": "RMAl_month",
+  "columns": {
+   "RlM_apr": "RMAl_apr",
+   "RlM_aug": "RMAl_aug",
+   "RlM_dec": "RMAl_dec",
+   "RlM_feb": "RMAl_feb",
+   "RlM_jan": "RMAl_jan",
+   "RlM_jul": "RMAl_jul",
+   "RlM_jun": "RMAl_jun",
+   "RlM_mar": "RMAl_mar",
+   "RlM_may": "RMAl_may",
+   "RlM_nov": "RMAl_nov",
+   "RlM_oct": "RMAl_oct",
+   "RlM_sep": "RMAl_sep"
+  }
+ },
+ "RlS_season": {
+  "card": "RSAl_season",
+  "columns": {
+   "RlS_DJF": "RSAl_DJF",
+   "RlS_JJA": "RSAl_JJA",
+   "RlS_MAM": "RSAl_MAM",
+   "RlS_SON": "RSAl_SON"
+  }
+ },
+ "RsA": {
+  "card": "RAs",
+  "columns": {
+   "RsA": "RAs"
+  }
+ },
+ "RsM_month": {
+  "card": "RMAs_month",
+  "columns": {
+   "RsM_apr": "RMAs_apr",
+   "RsM_aug": "RMAs_aug",
+   "RsM_dec": "RMAs_dec",
+   "RsM_feb": "RMAs_feb",
+   "RsM_jan": "RMAs_jan",
+   "RsM_jul": "RMAs_jul",
+   "RsM_jun": "RMAs_jun",
+   "RsM_mar": "RMAs_mar",
+   "RsM_may": "RMAs_may",
+   "RsM_nov": "RMAs_nov",
+   "RsM_oct": "RMAs_oct",
+   "RsM_sep": "RMAs_sep"
+  }
+ },
+ "RsS_season": {
+  "card": "RSAs_season",
+  "columns": {
+   "RsS_DJF": "RSAs_DJF",
+   "RsS_JJA": "RSAs_JJA",
+   "RsS_MAM": "RSAs_MAM",
+   "RsS_SON": "RSAs_SON"
+  }
+ },
+ "TM_month": {
+  "card": "TMA_month",
+  "columns": {
+   "TM_apr": "TMA_apr",
+   "TM_aug": "TMA_aug",
+   "TM_dec": "TMA_dec",
+   "TM_feb": "TMA_feb",
+   "TM_jan": "TMA_jan",
+   "TM_jul": "TMA_jul",
+   "TM_jun": "TMA_jun",
+   "TM_mar": "TMA_mar",
+   "TM_may": "TMA_may",
+   "TM_nov": "TMA_nov",
+   "TM_oct": "TMA_oct",
+   "TM_sep": "TMA_sep"
+  }
+ },
+ "TS_season": {
+  "card": "TSA_season",
+  "columns": {
+   "TS_DJF": "TSA_DJF",
+   "TS_JJA": "TSA_JJA",
+   "TS_MAM": "TSA_MAM",
+   "TS_SON": "TSA_SON"
+  }
+ },
+ "alpha-Q10JNA": {
+  "card": "alpha-VCN10",
+  "columns": {
+   "alpha-Q10JNA": "alpha-VCN10",
+   "hyp-alpha-Q10JNA": "hyp-alpha-VCN10"
+  }
+ },
+ "delta-Q01pA_H": {
+  "card": "delta-Q99A_H",
+  "columns": {
+   "delta-Q01pA_H1": "delta-Q99A_H1",
+   "delta-Q01pA_H2": "delta-Q99A_H2",
+   "delta-Q01pA_H3": "delta-Q99A_H3"
+  }
+ },
+ "delta-Q05pA_H": {
+  "card": "delta-Q95A_H",
+  "columns": {
+   "delta-Q05pA_H1": "delta-Q95A_H1",
+   "delta-Q05pA_H2": "delta-Q95A_H2",
+   "delta-Q05pA_H3": "delta-Q95A_H3"
+  }
+ },
+ "delta-Q10JNA-5_H": {
+  "card": "delta-VCN10-5_H",
+  "columns": {
+   "delta-Q10JNA-5_H1": "delta-VCN10-5_H1",
+   "delta-Q10JNA-5_H2": "delta-VCN10-5_H2",
+   "delta-Q10JNA-5_H3": "delta-VCN10-5_H3"
+  }
+ },
+ "delta-Q10JNA_H": {
+  "card": "delta-VCN10_H",
+  "columns": {
+   "delta-Q10JNA_H1": "delta-VCN10_H1",
+   "delta-Q10JNA_H2": "delta-VCN10_H2",
+   "delta-Q10JNA_H3": "delta-VCN10_H3"
+  }
+ },
+ "delta-Q10JNA_summer_H": {
+  "card": "delta-VCN10_summer_H",
+  "columns": {
+   "delta-Q10JNA_summer_H1": "delta-VCN10_summer_H1",
+   "delta-Q10JNA_summer_H2": "delta-VCN10_summer_H2",
+   "delta-Q10JNA_summer_H3": "delta-VCN10_summer_H3"
+  }
+ },
+ "delta-Q10JNA_winter_H": {
+  "card": "delta-VCN10_winter_H",
+  "columns": {
+   "delta-Q10JNA_winter_H1": "delta-VCN10_winter_H1",
+   "delta-Q10JNA_winter_H2": "delta-VCN10_winter_H2",
+   "delta-Q10JNA_winter_H3": "delta-VCN10_winter_H3"
+  }
+ },
+ "delta-Q10JXA_H": {
+  "card": "delta-VCX10_H",
+  "columns": {
+   "delta-Q10JXA_H1": "delta-VCX10_H1",
+   "delta-Q10JXA_H2": "delta-VCX10_H2",
+   "delta-Q10JXA_H3": "delta-VCX10_H3"
+  }
+ },
+ "delta-Q10pA_H": {
+  "card": "delta-Q90A_H",
+  "columns": {
+   "delta-Q10pA_H1": "delta-Q90A_H1",
+   "delta-Q10pA_H2": "delta-Q90A_H2",
+   "delta-Q10pA_H3": "delta-Q90A_H3"
+  }
+ },
+ "delta-Q25pA_H": {
+  "card": "delta-Q75A_H",
+  "columns": {
+   "delta-Q25pA_H1": "delta-Q75A_H1",
+   "delta-Q25pA_H2": "delta-Q75A_H2",
+   "delta-Q25pA_H3": "delta-Q75A_H3"
+  }
+ },
+ "delta-Q30JNA_H": {
+  "card": "delta-VCN30_H",
+  "columns": {
+   "delta-Q30JNA_H1": "delta-VCN30_H1",
+   "delta-Q30JNA_H2": "delta-VCN30_H2",
+   "delta-Q30JNA_H3": "delta-VCN30_H3"
+  }
+ },
+ "delta-Q30JNA_summer_H": {
+  "card": "delta-VCN30_summer_H",
+  "columns": {
+   "delta-Q30JNA_summer_H1": "delta-VCN30_summer_H1",
+   "delta-Q30JNA_summer_H2": "delta-VCN30_summer_H2",
+   "delta-Q30JNA_summer_H3": "delta-VCN30_summer_H3"
+  }
+ },
+ "delta-Q30JNA_winter_H": {
+  "card": "delta-VCN30_winter_H",
+  "columns": {
+   "delta-Q30JNA_winter_H1": "delta-VCN30_winter_H1",
+   "delta-Q30JNA_winter_H2": "delta-VCN30_winter_H2",
+   "delta-Q30JNA_winter_H3": "delta-VCN30_winter_H3"
+  }
+ },
+ "delta-Q3JNA_H": {
+  "card": "delta-VCN3_H",
+  "columns": {
+   "delta-Q3JNA_H1": "delta-VCN3_H1",
+   "delta-Q3JNA_H2": "delta-VCN3_H2",
+   "delta-Q3JNA_H3": "delta-VCN3_H3"
+  }
+ },
+ "delta-Q3JNA_summer_H": {
+  "card": "delta-VCN3_summer_H",
+  "columns": {
+   "delta-Q3JNA_summer_H1": "delta-VCN3_summer_H1",
+   "delta-Q3JNA_summer_H2": "delta-VCN3_summer_H2",
+   "delta-Q3JNA_summer_H3": "delta-VCN3_summer_H3"
+  }
+ },
+ "delta-Q3JNA_winter_H": {
+  "card": "delta-VCN3_winter_H",
+  "columns": {
+   "delta-Q3JNA_winter_H1": "delta-VCN3_winter_H1",
+   "delta-Q3JNA_winter_H2": "delta-VCN3_winter_H2",
+   "delta-Q3JNA_winter_H3": "delta-VCN3_winter_H3"
+  }
+ },
+ "delta-Q3JXA_H": {
+  "card": "delta-VCX3_H",
+  "columns": {
+   "delta-Q3JXA_H1": "delta-VCX3_H1",
+   "delta-Q3JXA_H2": "delta-VCX3_H2",
+   "delta-Q3JXA_H3": "delta-VCX3_H3"
+  }
+ },
+ "delta-Q50pA_H": {
+  "card": "delta-Q50A_H",
+  "columns": {
+   "delta-Q50pA_H1": "delta-Q50A_H1",
+   "delta-Q50pA_H2": "delta-Q50A_H2",
+   "delta-Q50pA_H3": "delta-Q50A_H3"
+  }
+ },
+ "delta-Q75pA_H": {
+  "card": "delta-Q25A_H",
+  "columns": {
+   "delta-Q75pA_H1": "delta-Q25A_H1",
+   "delta-Q75pA_H2": "delta-Q25A_H2",
+   "delta-Q75pA_H3": "delta-Q25A_H3"
+  }
+ },
+ "delta-Q90pA_H": {
+  "card": "delta-Q10A_H",
+  "columns": {
+   "delta-Q90pA_H1": "delta-Q10A_H1",
+   "delta-Q90pA_H2": "delta-Q10A_H2",
+   "delta-Q90pA_H3": "delta-Q10A_H3"
+  }
+ },
+ "delta-Q95pA_H": {
+  "card": "delta-Q05A_H",
+  "columns": {
+   "delta-Q95pA_H1": "delta-Q05A_H1",
+   "delta-Q95pA_H2": "delta-Q05A_H2",
+   "delta-Q95pA_H3": "delta-Q05A_H3"
+  }
+ },
+ "delta-Q99pA_H": {
+  "card": "delta-Q01A_H",
+  "columns": {
+   "delta-Q99pA_H1": "delta-Q01A_H1",
+   "delta-Q99pA_H2": "delta-Q01A_H2",
+   "delta-Q99pA_H3": "delta-Q01A_H3"
+  }
+ },
+ "delta-QJNA_H": {
+  "card": "delta-QNA_H",
+  "columns": {
+   "delta-QJNA_H1": "delta-QNA_H1",
+   "delta-QJNA_H2": "delta-QNA_H2",
+   "delta-QJNA_H3": "delta-QNA_H3"
+  }
+ },
+ "delta-QJNA_summer_H": {
+  "card": "delta-QNA_summer_H",
+  "columns": {
+   "delta-QJNA_summer_H1": "delta-QNA_summer_H1",
+   "delta-QJNA_summer_H2": "delta-QNA_summer_H2",
+   "delta-QJNA_summer_H3": "delta-QNA_summer_H3"
+  }
+ },
+ "delta-QJNA_winter_H": {
+  "card": "delta-QNA_winter_H",
+  "columns": {
+   "delta-QJNA_winter_H1": "delta-QNA_winter_H1",
+   "delta-QJNA_winter_H2": "delta-QNA_winter_H2",
+   "delta-QJNA_winter_H3": "delta-QNA_winter_H3"
+  }
+ },
+ "delta-QM_month_H": {
+  "card": "delta-QMA_month_H",
+  "columns": {
+   "delta-QM_apr_H1": "delta-QMA_apr_H1",
+   "delta-QM_apr_H2": "delta-QMA_apr_H2",
+   "delta-QM_apr_H3": "delta-QMA_apr_H3",
+   "delta-QM_aug_H1": "delta-QMA_aug_H1",
+   "delta-QM_aug_H2": "delta-QMA_aug_H2",
+   "delta-QM_aug_H3": "delta-QMA_aug_H3",
+   "delta-QM_dec_H1": "delta-QMA_dec_H1",
+   "delta-QM_dec_H2": "delta-QMA_dec_H2",
+   "delta-QM_dec_H3": "delta-QMA_dec_H3",
+   "delta-QM_feb_H1": "delta-QMA_feb_H1",
+   "delta-QM_feb_H2": "delta-QMA_feb_H2",
+   "delta-QM_feb_H3": "delta-QMA_feb_H3",
+   "delta-QM_jan_H1": "delta-QMA_jan_H1",
+   "delta-QM_jan_H2": "delta-QMA_jan_H2",
+   "delta-QM_jan_H3": "delta-QMA_jan_H3",
+   "delta-QM_jul_H1": "delta-QMA_jul_H1",
+   "delta-QM_jul_H2": "delta-QMA_jul_H2",
+   "delta-QM_jul_H3": "delta-QMA_jul_H3",
+   "delta-QM_jun_H1": "delta-QMA_jun_H1",
+   "delta-QM_jun_H2": "delta-QMA_jun_H2",
+   "delta-QM_jun_H3": "delta-QMA_jun_H3",
+   "delta-QM_mar_H1": "delta-QMA_mar_H1",
+   "delta-QM_mar_H2": "delta-QMA_mar_H2",
+   "delta-QM_mar_H3": "delta-QMA_mar_H3",
+   "delta-QM_may_H1": "delta-QMA_may_H1",
+   "delta-QM_may_H2": "delta-QMA_may_H2",
+   "delta-QM_may_H3": "delta-QMA_may_H3",
+   "delta-QM_nov_H1": "delta-QMA_nov_H1",
+   "delta-QM_nov_H2": "delta-QMA_nov_H2",
+   "delta-QM_nov_H3": "delta-QMA_nov_H3",
+   "delta-QM_oct_H1": "delta-QMA_oct_H1",
+   "delta-QM_oct_H2": "delta-QMA_oct_H2",
+   "delta-QM_oct_H3": "delta-QMA_oct_H3",
+   "delta-QM_sep_H1": "delta-QMA_sep_H1",
+   "delta-QM_sep_H2": "delta-QMA_sep_H2",
+   "delta-QM_sep_H3": "delta-QMA_sep_H3"
+  }
+ },
+ "delta-QS_season_H": {
+  "card": "delta-QSA_season_H",
+  "columns": {
+   "delta-QS_DJF_H1": "delta-QSA_DJF_H1",
+   "delta-QS_DJF_H2": "delta-QSA_DJF_H2",
+   "delta-QS_DJF_H3": "delta-QSA_DJF_H3",
+   "delta-QS_JJA_H1": "delta-QSA_JJA_H1",
+   "delta-QS_JJA_H2": "delta-QSA_JJA_H2",
+   "delta-QS_JJA_H3": "delta-QSA_JJA_H3",
+   "delta-QS_MAM_H1": "delta-QSA_MAM_H1",
+   "delta-QS_MAM_H2": "delta-QSA_MAM_H2",
+   "delta-QS_MAM_H3": "delta-QSA_MAM_H3",
+   "delta-QS_SON_H1": "delta-QSA_SON_H1",
+   "delta-QS_SON_H2": "delta-QSA_SON_H2",
+   "delta-QS_SON_H3": "delta-QSA_SON_H3"
+  }
+ },
+ "delta-dtBFA-Wal_10p90p_H": {
+  "card": "delta-dtBF_H",
+  "columns": {
+   "delta-dtBFA-Wal_10p90p_H1": "delta-dtBF_H1",
+   "delta-dtBFA-Wal_10p90p_H2": "delta-dtBF_H2",
+   "delta-dtBFA-Wal_10p90p_H3": "delta-dtBF_H3"
+  }
+ },
+ "delta-dtFlood-Wal_H": {
+  "card": "delta-dtFlood_H",
+  "columns": {
+   "delta-dtFlood-Wal_H1": "delta-dtFlood_H1",
+   "delta-dtFlood-Wal_H2": "delta-dtFlood_H2",
+   "delta-dtFlood-Wal_H3": "delta-dtFlood_H3"
+  }
+ },
+ "delta-dtxLF-Q10JNA_H": {
+  "card": "delta-dtLF_H",
+  "columns": {
+   "delta-dtxLF-Q10JNA_H1": "delta-dtLF_H1",
+   "delta-dtxLF-Q10JNA_H2": "delta-dtLF_H2",
+   "delta-dtxLF-Q10JNA_H3": "delta-dtLF_H3"
+  }
+ },
+ "delta-dtxLF-Q10JNA_summer_H": {
+  "card": "delta-dtLF_summer_H",
+  "columns": {
+   "delta-dtxLF-Q10JNA_summer_H1": "delta-dtLF_summer_H1",
+   "delta-dtxLF-Q10JNA_summer_H2": "delta-dtLF_summer_H2",
+   "delta-dtxLF-Q10JNA_summer_H3": "delta-dtLF_summer_H3"
+  }
+ },
+ "delta-dtxLF-Q10JNA_winter_H": {
+  "card": "delta-dtLF_winter_H",
+  "columns": {
+   "delta-dtxLF-Q10JNA_winter_H1": "delta-dtLF_winter_H1",
+   "delta-dtxLF-Q10JNA_winter_H2": "delta-dtLF_winter_H2",
+   "delta-dtxLF-Q10JNA_winter_H3": "delta-dtLF_winter_H3"
+  }
+ },
+ "delta-endxLF-Q10JNA_H": {
+  "card": "delta-endLF_H",
+  "columns": {
+   "delta-endxLF-Q10JNA_H1": "delta-endLF_H1",
+   "delta-endxLF-Q10JNA_H2": "delta-endLF_H2",
+   "delta-endxLF-Q10JNA_H3": "delta-endLF_H3"
+  }
+ },
+ "delta-endxLF-Q10JNA_summer_H": {
+  "card": "delta-endLF_summer_H",
+  "columns": {
+   "delta-endxLF-Q10JNA_summer_H1": "delta-endLF_summer_H1",
+   "delta-endxLF-Q10JNA_summer_H2": "delta-endLF_summer_H2",
+   "delta-endxLF-Q10JNA_summer_H3": "delta-endLF_summer_H3"
+  }
+ },
+ "delta-endxLF-Q10JNA_winter_H": {
+  "card": "delta-endLF_winter_H",
+  "columns": {
+   "delta-endxLF-Q10JNA_winter_H1": "delta-endLF_winter_H1",
+   "delta-endxLF-Q10JNA_winter_H2": "delta-endLF_winter_H2",
+   "delta-endxLF-Q10JNA_winter_H3": "delta-endLF_winter_H3"
+  }
+ },
+ "delta-fBF-LH_H": {
+  "card": "delta-BFI-LH_H",
+  "columns": {
+   "delta-fBF-LH_H1": "delta-BFI-LH_H1",
+   "delta-fBF-LH_H2": "delta-BFI-LH_H2",
+   "delta-fBF-LH_H3": "delta-BFI-LH_H3"
+  }
+ },
+ "delta-fBF-Wal_H": {
+  "card": "delta-BFI-Wal_H",
+  "columns": {
+   "delta-fBF-Wal_H1": "delta-BFI-Wal_H1",
+   "delta-fBF-Wal_H2": "delta-BFI-Wal_H2",
+   "delta-fBF-Wal_H3": "delta-BFI-Wal_H3"
+  }
+ },
+ "delta-fQA_gtQ90p_H": {
+  "card": "delta-fQ10A_H",
+  "columns": {
+   "delta-fQA_gtQ90p_H1": "delta-fQ10A_H1",
+   "delta-fQA_gtQ90p_H2": "delta-fQ10A_H2",
+   "delta-fQA_gtQ90p_H3": "delta-fQ10A_H3"
+  }
+ },
+ "delta-fQA_gtQ95p_H": {
+  "card": "delta-fQ05A_H",
+  "columns": {
+   "delta-fQA_gtQ95p_H1": "delta-fQ05A_H1",
+   "delta-fQA_gtQ95p_H2": "delta-fQ05A_H2",
+   "delta-fQA_gtQ95p_H3": "delta-fQ05A_H3"
+  }
+ },
+ "delta-fQA_gtQ99p_H": {
+  "card": "delta-fQ01A_H",
+  "columns": {
+   "delta-fQA_gtQ99p_H1": "delta-fQ01A_H1",
+   "delta-fQA_gtQ99p_H2": "delta-fQ01A_H2",
+   "delta-fQA_gtQ99p_H3": "delta-fQ01A_H3"
+  }
+ },
+ "delta-startxLF-Q10JNA_H": {
+  "card": "delta-startLF_H",
+  "columns": {
+   "delta-startxLF-Q10JNA_H1": "delta-startLF_H1",
+   "delta-startxLF-Q10JNA_H2": "delta-startLF_H2",
+   "delta-startxLF-Q10JNA_H3": "delta-startLF_H3"
+  }
+ },
+ "delta-startxLF-Q10JNA_summer_H": {
+  "card": "delta-startLF_summer_H",
+  "columns": {
+   "delta-startxLF-Q10JNA_summer_H1": "delta-startLF_summer_H1",
+   "delta-startxLF-Q10JNA_summer_H2": "delta-startLF_summer_H2",
+   "delta-startxLF-Q10JNA_summer_H3": "delta-startLF_summer_H3"
+  }
+ },
+ "delta-startxLF-Q10JNA_winter_H": {
+  "card": "delta-startLF_winter_H",
+  "columns": {
+   "delta-startxLF-Q10JNA_winter_H1": "delta-startLF_winter_H1",
+   "delta-startxLF-Q10JNA_winter_H2": "delta-startLF_winter_H2",
+   "delta-startxLF-Q10JNA_winter_H3": "delta-startLF_winter_H3"
+  }
+ },
+ "delta-tBFA-Wal_10p_H": {
+  "card": "delta-startBF_H",
+  "columns": {
+   "delta-tBFA-Wal_10p_H1": "delta-startBF_H1",
+   "delta-tBFA-Wal_10p_H2": "delta-startBF_H2",
+   "delta-tBFA-Wal_10p_H3": "delta-startBF_H3"
+  }
+ },
+ "delta-tBFA-Wal_50p_H": {
+  "card": "delta-centerBF_H",
+  "columns": {
+   "delta-tBFA-Wal_50p_H1": "delta-centerBF_H1",
+   "delta-tBFA-Wal_50p_H2": "delta-centerBF_H2",
+   "delta-tBFA-Wal_50p_H3": "delta-centerBF_H3"
+  }
+ },
+ "delta-tBFA-Wal_90p_H": {
+  "card": "delta-endBF_H",
+  "columns": {
+   "delta-tBFA-Wal_90p_H1": "delta-endBF_H1",
+   "delta-tBFA-Wal_90p_H2": "delta-endBF_H2",
+   "delta-tBFA-Wal_90p_H3": "delta-endBF_H3"
+  }
+ },
+ "delta-tQ10JNA_H": {
+  "card": "delta-tVCN10_H",
+  "columns": {
+   "delta-tQ10JNA_H1": "delta-tVCN10_H1",
+   "delta-tQ10JNA_H2": "delta-tVCN10_H2",
+   "delta-tQ10JNA_H3": "delta-tVCN10_H3"
+  }
+ },
+ "delta-tQ10JNA_summer_H": {
+  "card": "delta-tVCN10_summer_H",
+  "columns": {
+   "delta-tQ10JNA_summer_H1": "delta-tVCN10_summer_H1",
+   "delta-tQ10JNA_summer_H2": "delta-tVCN10_summer_H2",
+   "delta-tQ10JNA_summer_H3": "delta-tVCN10_summer_H3"
+  }
+ },
+ "delta-tQ10JNA_winter_H": {
+  "card": "delta-tVCN10_winter_H",
+  "columns": {
+   "delta-tQ10JNA_winter_H1": "delta-tVCN10_winter_H1",
+   "delta-tQ10JNA_winter_H2": "delta-tVCN10_winter_H2",
+   "delta-tQ10JNA_winter_H3": "delta-tVCN10_winter_H3"
+  }
+ },
+ "delta-tQ10JXA_H": {
+  "card": "delta-tVCX10_H",
+  "columns": {
+   "delta-tQ10JXA_H1": "delta-tVCX10_H1",
+   "delta-tQ10JXA_H2": "delta-tVCX10_H2",
+   "delta-tQ10JXA_H3": "delta-tVCX10_H3"
+  }
+ },
+ "delta-tQ3JXA_H": {
+  "card": "delta-tVCX3_H",
+  "columns": {
+   "delta-tQ3JXA_H1": "delta-tVCX3_H1",
+   "delta-tQ3JXA_H2": "delta-tVCX3_H2",
+   "delta-tQ3JXA_H3": "delta-tVCX3_H3"
+  }
+ },
+ "delta-txLF-Q10JNA_H": {
+  "card": "delta-centerLF_H",
+  "columns": {
+   "delta-txLF-Q10JNA_H1": "delta-centerLF_H1",
+   "delta-txLF-Q10JNA_H2": "delta-centerLF_H2",
+   "delta-txLF-Q10JNA_H3": "delta-centerLF_H3"
+  }
+ },
+ "delta-txLF-Q10JNA_summer_H": {
+  "card": "delta-centerLF_summer_H",
+  "columns": {
+   "delta-txLF-Q10JNA_summer_H1": "delta-centerLF_summer_H1",
+   "delta-txLF-Q10JNA_summer_H2": "delta-centerLF_summer_H2",
+   "delta-txLF-Q10JNA_summer_H3": "delta-centerLF_summer_H3"
+  }
+ },
+ "delta-txLF-Q10JNA_winter_H": {
+  "card": "delta-centerLF_winter_H",
+  "columns": {
+   "delta-txLF-Q10JNA_winter_H1": "delta-centerLF_winter_H1",
+   "delta-txLF-Q10JNA_winter_H2": "delta-centerLF_winter_H2",
+   "delta-txLF-Q10JNA_winter_H3": "delta-centerLF_winter_H3"
+  }
+ },
+ "delta-vBFA-Wal_H": {
+  "card": "delta-vBF_H",
+  "columns": {
+   "delta-vBFA-Wal_H1": "delta-vBF_H1",
+   "delta-vBFA-Wal_H2": "delta-vBF_H2",
+   "delta-vBFA-Wal_H3": "delta-vBF_H3"
+  }
+ },
+ "delta-vdxLF-Q10JNA_H": {
+  "card": "delta-vLF_H",
+  "columns": {
+   "delta-vdxLF-Q10JNA_H1": "delta-vLF_H1",
+   "delta-vdxLF-Q10JNA_H2": "delta-vLF_H2",
+   "delta-vdxLF-Q10JNA_H3": "delta-vLF_H3"
+  }
+ },
+ "delta-vdxLF-Q10JNA_summer_H": {
+  "card": "delta-vLF_summer_H",
+  "columns": {
+   "delta-vdxLF-Q10JNA_summer_H1": "delta-vLF_summer_H1",
+   "delta-vdxLF-Q10JNA_summer_H2": "delta-vLF_summer_H2",
+   "delta-vdxLF-Q10JNA_summer_H3": "delta-vLF_summer_H3"
+  }
+ },
+ "delta-vdxLF-Q10JNA_winter_H": {
+  "card": "delta-vLF_winter_H",
+  "columns": {
+   "delta-vdxLF-Q10JNA_winter_H1": "delta-vLF_winter_H1",
+   "delta-vdxLF-Q10JNA_winter_H2": "delta-vLF_winter_H2",
+   "delta-vdxLF-Q10JNA_winter_H3": "delta-vLF_winter_H3"
+  }
+ },
+ "dtBFA-Wal_10p90p": {
+  "card": "dtBF",
+  "columns": {
+   "dtBFA-Wal_10p90p": "dtBF"
+  }
+ },
+ "dtFlood-Wal": {
+  "card": "dtFlood",
+  "columns": {
+   "dtFlood-Wal": "dtFlood"
+  }
+ },
+ "dtRA_ge1mm": {
+  "card": "dtRA01mm",
+  "columns": {
+   "dtRA_ge1mm": "dtRA01mm"
+  }
+ },
+ "dtRA_ge20mm": {
+  "card": "dtRA20mm",
+  "columns": {
+   "dtRA_ge20mm": "dtRA20mm"
+  }
+ },
+ "dtRA_ge50mm": {
+  "card": "dtRA50mm",
+  "columns": {
+   "dtRA_ge50mm": "dtRA50mm"
+  }
+ },
+ "dtRM_ge1mm_month": {
+  "card": "dtRMA01mm_month",
+  "columns": {
+   "dtRM_ge1mm_apr": "dtRMA01mm_apr",
+   "dtRM_ge1mm_aug": "dtRMA01mm_aug",
+   "dtRM_ge1mm_dec": "dtRMA01mm_dec",
+   "dtRM_ge1mm_feb": "dtRMA01mm_feb",
+   "dtRM_ge1mm_jan": "dtRMA01mm_jan",
+   "dtRM_ge1mm_jul": "dtRMA01mm_jul",
+   "dtRM_ge1mm_jun": "dtRMA01mm_jun",
+   "dtRM_ge1mm_mar": "dtRMA01mm_mar",
+   "dtRM_ge1mm_may": "dtRMA01mm_may",
+   "dtRM_ge1mm_nov": "dtRMA01mm_nov",
+   "dtRM_ge1mm_oct": "dtRMA01mm_oct",
+   "dtRM_ge1mm_sep": "dtRMA01mm_sep"
+  }
+ },
+ "dtRM_ge20mm_month": {
+  "card": "dtRMA20mm_month",
+  "columns": {
+   "dtRM_ge20mm_apr": "dtRMA20mm_apr",
+   "dtRM_ge20mm_aug": "dtRMA20mm_aug",
+   "dtRM_ge20mm_dec": "dtRMA20mm_dec",
+   "dtRM_ge20mm_feb": "dtRMA20mm_feb",
+   "dtRM_ge20mm_jan": "dtRMA20mm_jan",
+   "dtRM_ge20mm_jul": "dtRMA20mm_jul",
+   "dtRM_ge20mm_jun": "dtRMA20mm_jun",
+   "dtRM_ge20mm_mar": "dtRMA20mm_mar",
+   "dtRM_ge20mm_may": "dtRMA20mm_may",
+   "dtRM_ge20mm_nov": "dtRMA20mm_nov",
+   "dtRM_ge20mm_oct": "dtRMA20mm_oct",
+   "dtRM_ge20mm_sep": "dtRMA20mm_sep"
+  }
+ },
+ "dtRM_ge50mm_month": {
+  "card": "dtRMA50mm_month",
+  "columns": {
+   "dtRM_ge50mm_apr": "dtRMA50mm_apr",
+   "dtRM_ge50mm_aug": "dtRMA50mm_aug",
+   "dtRM_ge50mm_dec": "dtRMA50mm_dec",
+   "dtRM_ge50mm_feb": "dtRMA50mm_feb",
+   "dtRM_ge50mm_jan": "dtRMA50mm_jan",
+   "dtRM_ge50mm_jul": "dtRMA50mm_jul",
+   "dtRM_ge50mm_jun": "dtRMA50mm_jun",
+   "dtRM_ge50mm_mar": "dtRMA50mm_mar",
+   "dtRM_ge50mm_may": "dtRMA50mm_may",
+   "dtRM_ge50mm_nov": "dtRMA50mm_nov",
+   "dtRM_ge50mm_oct": "dtRMA50mm_oct",
+   "dtRM_ge50mm_sep": "dtRMA50mm_sep"
+  }
+ },
+ "dtRS_ge1mm_season": {
+  "card": "dtRSA01mm_season",
+  "columns": {
+   "dtRS_ge1mm_DJF": "dtRSA01mm_DJF",
+   "dtRS_ge1mm_JJA": "dtRSA01mm_JJA",
+   "dtRS_ge1mm_MAM": "dtRSA01mm_MAM",
+   "dtRS_ge1mm_SON": "dtRSA01mm_SON"
+  }
+ },
+ "dtRS_ge20mm_season": {
+  "card": "dtRSA20mm_season",
+  "columns": {
+   "dtRS_ge20mm_DJF": "dtRSA20mm_DJF",
+   "dtRS_ge20mm_JJA": "dtRSA20mm_JJA",
+   "dtRS_ge20mm_MAM": "dtRSA20mm_MAM",
+   "dtRS_ge20mm_SON": "dtRSA20mm_SON"
+  }
+ },
+ "dtRS_ge50mm_season": {
+  "card": "dtRSA50mm_season",
+  "columns": {
+   "dtRS_ge50mm_DJF": "dtRSA50mm_DJF",
+   "dtRS_ge50mm_JJA": "dtRSA50mm_JJA",
+   "dtRS_ge50mm_MAM": "dtRSA50mm_MAM",
+   "dtRS_ge50mm_SON": "dtRSA50mm_SON"
+  }
+ },
+ "dtxLF-Q10JNA": {
+  "card": "dtLF",
+  "columns": {
+   "dtxLF-Q10JNA": "dtLF"
+  }
+ },
+ "dtxLF-Q10JNA_summer": {
+  "card": "dtLF_summer",
+  "columns": {
+   "dtxLF-Q10JNA_summer": "dtLF_summer"
+  }
+ },
+ "dtxLF-Q10JNA_winter": {
+  "card": "dtLF_winter",
+  "columns": {
+   "dtxLF-Q10JNA_winter": "dtLF_winter"
+  }
+ },
+ "dtxRA_ge1mm": {
+  "card": "dtCWDA",
+  "columns": {
+   "dtxRA_ge1mm": "dtCWDA"
+  }
+ },
+ "dtxRA_lt1mm": {
+  "card": "dtCDDA",
+  "columns": {
+   "dtxRA_lt1mm": "dtCDDA"
+  }
+ },
+ "dtxRM_ge1mm_month": {
+  "card": "dtCWDMA_month",
+  "columns": {
+   "dtxRM_ge1mm_apr": "dtCWDMA_apr",
+   "dtxRM_ge1mm_aug": "dtCWDMA_aug",
+   "dtxRM_ge1mm_dec": "dtCWDMA_dec",
+   "dtxRM_ge1mm_feb": "dtCWDMA_feb",
+   "dtxRM_ge1mm_jan": "dtCWDMA_jan",
+   "dtxRM_ge1mm_jul": "dtCWDMA_jul",
+   "dtxRM_ge1mm_jun": "dtCWDMA_jun",
+   "dtxRM_ge1mm_mar": "dtCWDMA_mar",
+   "dtxRM_ge1mm_may": "dtCWDMA_may",
+   "dtxRM_ge1mm_nov": "dtCWDMA_nov",
+   "dtxRM_ge1mm_oct": "dtCWDMA_oct",
+   "dtxRM_ge1mm_sep": "dtCWDMA_sep"
+  }
+ },
+ "dtxRM_lt1mm_month": {
+  "card": "dtCDDMA_month",
+  "columns": {
+   "dtxRM_lt1mm_apr": "dtCDDMA_apr",
+   "dtxRM_lt1mm_aug": "dtCDDMA_aug",
+   "dtxRM_lt1mm_dec": "dtCDDMA_dec",
+   "dtxRM_lt1mm_feb": "dtCDDMA_feb",
+   "dtxRM_lt1mm_jan": "dtCDDMA_jan",
+   "dtxRM_lt1mm_jul": "dtCDDMA_jul",
+   "dtxRM_lt1mm_jun": "dtCDDMA_jun",
+   "dtxRM_lt1mm_mar": "dtCDDMA_mar",
+   "dtxRM_lt1mm_may": "dtCDDMA_may",
+   "dtxRM_lt1mm_nov": "dtCDDMA_nov",
+   "dtxRM_lt1mm_oct": "dtCDDMA_oct",
+   "dtxRM_lt1mm_sep": "dtCDDMA_sep"
+  }
+ },
+ "dtxRS_ge1mm_season": {
+  "card": "dtCWDSA_season",
+  "columns": {
+   "dtxRS_ge1mm_DJF": "dtCWDSA_DJF",
+   "dtxRS_ge1mm_JJA": "dtCWDSA_JJA",
+   "dtxRS_ge1mm_MAM": "dtCWDSA_MAM",
+   "dtxRS_ge1mm_SON": "dtCWDSA_SON"
+  }
+ },
+ "dtxRS_lt1mm_season": {
+  "card": "dtCDDSA_season",
+  "columns": {
+   "dtxRS_lt1mm_DJF": "dtCDDSA_DJF",
+   "dtxRS_lt1mm_JJA": "dtCDDSA_JJA",
+   "dtxRS_lt1mm_MAM": "dtCDDSA_MAM",
+   "dtxRS_lt1mm_SON": "dtCDDSA_SON"
+  }
+ },
+ "endxLF-Q10JNA": {
+  "card": "endLF",
+  "columns": {
+   "endxLF-Q10JNA": "endLF"
+  }
+ },
+ "endxLF-Q10JNA_summer": {
+  "card": "endLF_summer",
+  "columns": {
+   "endxLF-Q10JNA_summer": "endLF_summer"
+  }
+ },
+ "endxLF-Q10JNA_winter": {
+  "card": "endLF_winter",
+  "columns": {
+   "endxLF-Q10JNA_winter": "endLF_winter"
+  }
+ },
+ "epsilon-R": {
+  "card": "epsilon_R",
+  "columns": {
+   "epsilon-R": "epsilon_R"
+  }
+ },
+ "epsilon-R_season": {
+  "card": "epsilon_R_season",
+  "columns": {
+   "epsilon-R_DJF": "epsilon_R_DJF",
+   "epsilon-R_JJA": "epsilon_R_JJA",
+   "epsilon-R_MAM": "epsilon_R_MAM",
+   "epsilon-R_SON": "epsilon_R_SON"
+  }
+ },
+ "epsilon-T": {
+  "card": "epsilon_T",
+  "columns": {
+   "epsilon-T": "epsilon_T"
+  }
+ },
+ "epsilon-T_season": {
+  "card": "epsilon_T_season",
+  "columns": {
+   "epsilon-T_DJF": "epsilon_T_DJF",
+   "epsilon-T_JJA": "epsilon_T_JJA",
+   "epsilon-T_MAM": "epsilon_T_MAM",
+   "epsilon-T_SON": "epsilon_T_SON"
+  }
+ },
+ "fBF-LH": {
+  "card": "BFI-LH",
+  "columns": {
+   "fBF-LH": "BFI-LH"
+  }
+ },
+ "fBF-Wal": {
+  "card": "BFI-Wal",
+  "columns": {
+   "fBF-Wal": "BFI-Wal"
+  }
+ },
+ "fQA_gtQ90p": {
+  "card": "fQ10A",
+  "columns": {
+   "fQA_gtQ90p": "fQ10A"
+  }
+ },
+ "fQA_gtQ95p": {
+  "card": "fQ05A",
+  "columns": {
+   "fQA_gtQ95p": "fQ05A"
+  }
+ },
+ "fQA_gtQ99p": {
+  "card": "fQ01A",
+  "columns": {
+   "fQA_gtQ99p": "fQ01A"
+  }
+ },
+ "fRl": {
+  "card": "Rl_ratio",
+  "columns": {
+   "fRl": "Rl_ratio"
+  }
+ },
+ "fRlA": {
+  "card": "RAl_ratio",
+  "columns": {
+   "fRlA": "RAl_ratio"
+  }
+ },
+ "fRs": {
+  "card": "Rs_ratio",
+  "columns": {
+   "fRs": "Rs_ratio"
+  }
+ },
+ "fRsA": {
+  "card": "RAs_ratio",
+  "columns": {
+   "fRsA": "RAs_ratio"
+  }
+ },
+ "mean-Q10J_yearday": {
+  "card": "QJC10",
+  "columns": {
+   "mean-Q10J_yearday": "QJC10"
+  }
+ },
+ "mean-QJ_yearday": {
+  "card": "QJ",
+  "columns": {
+   "mean-QJ_yearday": "QJ"
+  }
+ },
+ "mean-QM_month": {
+  "card": "QM",
+  "columns": {
+   "mean-QM_month": "QM"
+  }
+ },
+ "mean-QS_season": {
+  "card": "mean-QSA_season",
+  "columns": {
+   "mean-QS_DJF": "mean-QSA_DJF",
+   "mean-QS_JJA": "mean-QSA_JJA",
+   "mean-QS_MAM": "mean-QSA_MAM",
+   "mean-QS_SON": "mean-QSA_SON"
+  }
+ },
+ "mean-RM_month": {
+  "card": "mean-RMA_month",
+  "columns": {
+   "mean-RM_apr": "mean-RMA_apr",
+   "mean-RM_aug": "mean-RMA_aug",
+   "mean-RM_dec": "mean-RMA_dec",
+   "mean-RM_feb": "mean-RMA_feb",
+   "mean-RM_jan": "mean-RMA_jan",
+   "mean-RM_jul": "mean-RMA_jul",
+   "mean-RM_jun": "mean-RMA_jun",
+   "mean-RM_mar": "mean-RMA_mar",
+   "mean-RM_may": "mean-RMA_may",
+   "mean-RM_nov": "mean-RMA_nov",
+   "mean-RM_oct": "mean-RMA_oct",
+   "mean-RM_sep": "mean-RMA_sep"
+  }
+ },
+ "mean-RS_season": {
+  "card": "mean-RSA_season",
+  "columns": {
+   "mean-RS_DJF": "mean-RSA_DJF",
+   "mean-RS_JJA": "mean-RSA_JJA",
+   "mean-RS_MAM": "mean-RSA_MAM",
+   "mean-RS_SON": "mean-RSA_SON"
+  }
+ },
+ "mean-TM_month": {
+  "card": "mean-TMA_month",
+  "columns": {
+   "mean-TM_apr": "mean-TMA_apr",
+   "mean-TM_aug": "mean-TMA_aug",
+   "mean-TM_dec": "mean-TMA_dec",
+   "mean-TM_feb": "mean-TMA_feb",
+   "mean-TM_jan": "mean-TMA_jan",
+   "mean-TM_jul": "mean-TMA_jul",
+   "mean-TM_jun": "mean-TMA_jun",
+   "mean-TM_mar": "mean-TMA_mar",
+   "mean-TM_may": "mean-TMA_may",
+   "mean-TM_nov": "mean-TMA_nov",
+   "mean-TM_oct": "mean-TMA_oct",
+   "mean-TM_sep": "mean-TMA_sep"
+  }
+ },
+ "mean-TS_season": {
+  "card": "mean-TSA_season",
+  "columns": {
+   "mean-TS_DJF": "mean-TSA_DJF",
+   "mean-TS_JJA": "mean-TSA_JJA",
+   "mean-TS_MAM": "mean-TSA_MAM",
+   "mean-TS_SON": "mean-TSA_SON"
+  }
+ },
+ "median-Q10J_yearday": {
+  "card": "QJDC10",
+  "columns": {
+   "median-Q10J_yearday": "QJDC10"
+  }
+ },
+ "median-QJ_yearday": {
+  "card": "QJD",
+  "columns": {
+   "median-QJ_yearday": "QJD"
+  }
+ },
+ "median-dtBFA-Wal_10p90p": {
+  "card": "median-dtBF",
+  "columns": {
+   "median-dtBFA-Wal_10p90p": "median-dtBF"
+  }
+ },
+ "median-dtFlood-Wal": {
+  "card": "median-dtFlood",
+  "columns": {
+   "median-dtFlood-Wal": "median-dtFlood"
+  }
+ },
+ "median-dtxLF-Q10JNA": {
+  "card": "median-dtLF",
+  "columns": {
+   "median-dtxLF-Q10JNA": "median-dtLF"
+  }
+ },
+ "median-endxLF-Q10JNA": {
+  "card": "median-endLF",
+  "columns": {
+   "median-endxLF-Q10JNA": "median-endLF"
+  }
+ },
+ "median-startxLF-Q10JNA": {
+  "card": "median-startLF",
+  "columns": {
+   "median-startxLF-Q10JNA": "median-startLF"
+  }
+ },
+ "median-tBFA-Wal_10p": {
+  "card": "median-startBF",
+  "columns": {
+   "median-tBFA-Wal_10p": "median-startBF"
+  }
+ },
+ "median-tBFA-Wal_50p": {
+  "card": "median-centerBF",
+  "columns": {
+   "median-tBFA-Wal_50p": "median-centerBF"
+  }
+ },
+ "median-tBFA-Wal_90p": {
+  "card": "median-endBF",
+  "columns": {
+   "median-tBFA-Wal_90p": "median-endBF"
+  }
+ },
+ "median-tQ10JNA": {
+  "card": "median-tVCN10",
+  "columns": {
+   "median-tQ10JNA": "median-tVCN10"
+  }
+ },
+ "median-tQ10JXA": {
+  "card": "median-tVCX10",
+  "columns": {
+   "median-tQ10JXA": "median-tVCX10"
+  }
+ },
+ "median-tQ3JXA": {
+  "card": "median-tVCX3",
+  "columns": {
+   "median-tQ3JXA": "median-tVCX3"
+  }
+ },
+ "median-txLF-Q10JNA": {
+  "card": "median-centerLF",
+  "columns": {
+   "median-txLF-Q10JNA": "median-centerLF"
+  }
+ },
+ "median-vBFA-Wal": {
+  "card": "median-vBF",
+  "columns": {
+   "median-vBFA-Wal": "median-vBF"
+  }
+ },
+ "median-vdxLF-Q10JNA": {
+  "card": "median-vLF",
+  "columns": {
+   "median-vdxLF-Q10JNA": "median-vLF"
+  }
+ },
+ "n-Q10JNA-5_H": {
+  "card": "n-VCN10-5_H",
+  "columns": {
+   "n-Q10JNA-5_H1": "n-VCN10-5_H1",
+   "n-Q10JNA-5_H2": "n-VCN10-5_H2",
+   "n-Q10JNA-5_H3": "n-VCN10-5_H3"
+  }
+ },
+ "rp-Q10JNA": {
+  "card": "rp-VCN10",
+  "columns": {
+   "rp-Q10JNA": "rp-VCN10"
+  }
+ },
+ "rp-Q30JNA": {
+  "card": "rp-VCN30",
+  "columns": {
+   "rp-Q30JNA": "rp-VCN30"
+  }
+ },
+ "startxLF-Q10JNA": {
+  "card": "startLF",
+  "columns": {
+   "startxLF-Q10JNA": "startLF"
+  }
+ },
+ "startxLF-Q10JNA_summer": {
+  "card": "startLF_summer",
+  "columns": {
+   "startxLF-Q10JNA_summer": "startLF_summer"
+  }
+ },
+ "startxLF-Q10JNA_winter": {
+  "card": "startLF_winter",
+  "columns": {
+   "startxLF-Q10JNA_winter": "startLF_winter"
+  }
+ },
+ "tBFA-Wal_10p": {
+  "card": "startBF",
+  "columns": {
+   "tBFA-Wal_10p": "startBF"
+  }
+ },
+ "tBFA-Wal_50p": {
+  "card": "centerBF",
+  "columns": {
+   "tBFA-Wal_50p": "centerBF"
+  }
+ },
+ "tBFA-Wal_90p": {
+  "card": "endBF",
+  "columns": {
+   "tBFA-Wal_90p": "endBF"
+  }
+ },
+ "tQ10JNA": {
+  "card": "tVCN10",
+  "columns": {
+   "tQ10JNA": "tVCN10"
+  }
+ },
+ "tQ10JNA_summer": {
+  "card": "tVCN10_summer",
+  "columns": {
+   "tQ10JNA_summer": "tVCN10_summer"
+  }
+ },
+ "tQ10JNA_winter": {
+  "card": "tVCN10_winter",
+  "columns": {
+   "tQ10JNA_winter": "tVCN10_winter"
+  }
+ },
+ "tQ10JXA": {
+  "card": "tVCX10",
+  "columns": {
+   "tQ10JXA": "tVCX10"
+  }
+ },
+ "tQ3JXA": {
+  "card": "tVCX3",
+  "columns": {
+   "tQ3JXA": "tVCX3"
+  }
+ },
+ "txLF-Q10JNA": {
+  "card": "centerLF",
+  "columns": {
+   "txLF-Q10JNA": "centerLF"
+  }
+ },
+ "txLF-Q10JNA_summer": {
+  "card": "centerLF_summer",
+  "columns": {
+   "txLF-Q10JNA_summer": "centerLF_summer"
+  }
+ },
+ "txLF-Q10JNA_winter": {
+  "card": "centerLF_winter",
+  "columns": {
+   "txLF-Q10JNA_winter": "centerLF_winter"
+  }
+ },
+ "vBFA-Wal": {
+  "card": "vBF",
+  "columns": {
+   "vBFA-Wal": "vBF"
+  }
+ },
+ "vdxLF-Q10JNA": {
+  "card": "vLF",
+  "columns": {
+   "vdxLF-Q10JNA": "vLF"
+  }
+ },
+ "vdxLF-Q10JNA_summer": {
+  "card": "vLF_summer",
+  "columns": {
+   "vdxLF-Q10JNA_summer": "vLF_summer"
+  }
+ },
+ "vdxLF-Q10JNA_winter": {
+  "card": "vLF_winter",
+  "columns": {
+   "vdxLF-Q10JNA_winter": "vLF_winter"
+  }
+ }
+}

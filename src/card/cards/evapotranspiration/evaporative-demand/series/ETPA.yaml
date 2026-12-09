@@ -1,12 +1,12 @@
 id: ETPA
-version: "1.1.1"
+version: "1.2"
 authors: ["Louis Héraut (INRAE, UR RiverLy)"]
-date: "2026-07-18"
+date: "2026-12-09"
 
 meta:
   global:
     variable: ETPA
-    input_vars: ETP
+    input_vars: ETPJ
     is_date: false
     relative: false
     palette: ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5",
@@ -47,7 +47,7 @@ meta:
 process:
   P1:
     func:
-      ETPA: [nansum_strict, "ETP"]
+      ETPA: [nansum_strict, "ETPJ"]
     time_step: year
     sampling_period: "09-01"
     max_na_pct: 3

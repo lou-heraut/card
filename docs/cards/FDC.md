@@ -28,15 +28,15 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
      phenomenon ─ mean flows
          season ─ record
            form ─ curve
-         inputs ─ Q [m³·s⁻¹], period_start, period_end (optional)
+         inputs ─ QJ [m³·s⁻¹], period_start, period_end (optional)
 
             ╷
-            ├── FDC_p = fdc_probabilities(Q)
+            ├── FDC_p = fdc_probabilities(QJ)
             │   │  norm_spacing=True
             │   └─ Exceedance probabilities of the 1000 points of the flow
             │      duration curve, spaced according to a centered reduced
             │      normal distribution
-            ├── FDC_Q = fdc_quantiles(Q)
+            ├── FDC_Q = fdc_quantiles(QJ)
             │   │  norm_spacing=True
             │   │  restricted to the requested period
             │   │  from date, period_start, period_end
@@ -49,8 +49,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            FDC_p, FDC_Q
 
   ──────────────────────────────────────────────────────────────────────────
-  v2.0   flow/mean-flows/curve/FDC.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:8dcd5404031c28bbbc7b6d234ac17e323bd90787</pre>
+  v2.1   flow/mean-flows/curve/FDC.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:48cb3c9cc4212aba56ddf9f654616df5f62b7d75</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  FDC                 Courbe des débits classés sur la chronique entière  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -68,15 +68,15 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
       phénomène ─ moyennes eaux
          saison ─ chronique
           forme ─ courbe
-        entrées ─ Q [m³·s⁻¹], period_start, period_end (facultatifs)
+        entrées ─ QJ [m³·s⁻¹], period_start, period_end (facultatifs)
 
             ╷
-            ├── FDC_p = fdc_probabilities(Q)
+            ├── FDC_p = fdc_probabilities(QJ)
             │   │  norm_spacing=True
             │   └─ Probabilités de dépassement des 1000 points de la courbe
             │      des débits classés, espacés selon une loi normale centrée
             │      réduite
-            ├── FDC_Q = fdc_quantiles(Q)
+            ├── FDC_Q = fdc_quantiles(QJ)
             │   │  norm_spacing=True
             │   │  restreint à la période demandée
             │   │  d'après date, period_start, period_end
@@ -88,8 +88,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            FDC_p, FDC_Q
 
   ──────────────────────────────────────────────────────────────────────────
-  v2.0   flow/mean-flows/curve/FDC.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:8dcd5404031c28bbbc7b6d234ac17e323bd90787</pre>
+  v2.1   flow/mean-flows/curve/FDC.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:48cb3c9cc4212aba56ddf9f654616df5f62b7d75</pre>
 
 **Variables produced**
 

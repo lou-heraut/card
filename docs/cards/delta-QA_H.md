@@ -20,10 +20,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          season ─ annual
            form ─ scalar
            unit ─ %
-         inputs ─ Q [m³·s⁻¹], ref_start, ref_end, horizon_start, horizon_end
+         inputs ─ QJ [m³·s⁻¹], ref_start, ref_end, horizon_start, horizon_end
 
             ╷
-            ├── nanmean(Q)
+            ├── nanmean(QJ)
             │   └─ Mean
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -48,8 +48,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
                            ├─ horizon_start ─── horizon_end ─┤
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.2   flow/mean-flows/scalar/delta-QA_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:248cd8fec6cfae4befe96036ce4b62e6069d83d2</pre>
+  v1.3   flow/mean-flows/scalar/delta-QA_H.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:b4e3e6de8942e77b60df3b05be84ce49fcfcd523</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-QA_H            Changement moyen de la moyenne annuelle du débit  │
   │               journalier entre la période historique et l'horizon cible  │
@@ -59,10 +59,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          saison ─ annuelle
           forme ─ scalaire
           unité ─ %
-        entrées ─ Q [m³·s⁻¹], ref_start, ref_end, horizon_start, horizon_end
+        entrées ─ QJ [m³·s⁻¹], ref_start, ref_end, horizon_start, horizon_end
 
             ╷
-            ├── nanmean(Q)
+            ├── nanmean(QJ)
             │   └─ Moyenne
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -87,8 +87,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
                            ├─ horizon_start ─── horizon_end ─┤
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.2   flow/mean-flows/scalar/delta-QA_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:248cd8fec6cfae4befe96036ce4b62e6069d83d2</pre>
+  v1.3   flow/mean-flows/scalar/delta-QA_H.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:b4e3e6de8942e77b60df3b05be84ce49fcfcd523</pre>
 
 **Variables produced**
 

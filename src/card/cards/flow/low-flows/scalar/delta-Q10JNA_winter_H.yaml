@@ -1,0 +1,78 @@
+id: delta-Q10JNA_winter_H
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: delta-Q10JNA_winter
+    input_vars: "QJ, ref_start, ref_end, horizon_start, horizon_end"
+    preferred_sampling_period: "01-01"
+    is_date: false
+    relative: true
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
+    unit: "%"
+    name: "Average change of winter minimum of 10-day mean daily discharge between the {suffix.name} horizon and historical period"
+    description: ""
+    method:
+      P1:
+        Q10J: no temporal aggregation - 10-day centered moving average
+      P2:
+        Q10JNA_winter: annual aggregation [11-01, 04-30] - minimum
+      P3:
+        delta-Q10JNA_winter: no temporal aggregation - calculation of the average change between the historical period and the {suffix.name} horizon
+    sampling_period: ["11-01", "04-30"]
+    classification:
+      domain: flow
+      phenomenon: low flows
+      aspect: magnitude
+      statistic: change
+      season: winter
+      output: scalar
+    suffix_default:
+      name: target
+
+  fr:
+    unit: "%"
+    name: "Changement moyen du minimum hivernal de la moyenne sur 10 jours du débit journalier entre l'horizon {suffix.name} et la période historique"
+    description: ""
+    method:
+      P1:
+        Q10J: aucune agrégation temporelle - moyenne mobile centrée sur 10 jours
+      P2:
+        Q10JNA_winter: agrégation annuelle [01-11, 30-04] - minimum
+      P3:
+        delta-Q10JNA_winter: aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon {suffix.name}
+    sampling_period: ["01-11", "30-04"]
+    classification:
+      domain: débit
+      phenomenon: basses eaux
+      aspect: intensité
+      statistic: écart
+      season: hivernale
+      output: scalaire
+    suffix_default:
+      name: cible
+
+process:
+  P1:
+    func:
+      Q10J: [rollmean_center, "QJ", {k: 10}]
+    time_step: none
+    keep: all
+    max_na_years: 10
+
+  P2:
+    func:
+      Q10JNA_winter: [nanmin, "Q10J"]
+    time_step: year
+    sampling_period: ["11-01", "04-30"]
+    max_na_pct: 3
+
+  P3:
+    func:
+      delta-Q10JNA_winter: [delta, "Q10JNA_winter", "date", {ref_start: "ref_start", ref_end: "ref_end", horizon_start: "horizon_start", horizon_end: "horizon_end", relative: true}]
+    time_step: none

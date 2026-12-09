@@ -57,7 +57,8 @@ RTOL, ATOL = 1e-9, 1e-12
 def data():
     """La station des données de test, avec ses colonnes de paramètre."""
     import conftest  # noqa: F401  (chemins, et fabrique les données)
-    d = pd.read_csv(HERE / "data" / "test_data.csv", parse_dates=["date"])
+    import make_test_data
+    d = make_test_data.read()
     d = d[d["id"] == STATION].copy()
     d["Q_lim"] = Q_LIM
     return d

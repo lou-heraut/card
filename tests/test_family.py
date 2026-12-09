@@ -26,39 +26,40 @@ import card
 
 
 def test_the_family_gathers_the_variants_of_one_concept():
-    """`VCN10` a trois frères, dont un que le nom ne montre pas.
+    """`Q10JNA` a trois frères : `QJNA`, `Q3JNA` et `Q30JNA`.
 
-    `QNA` est le minimum annuel du débit journalier, donc le cas d'une
-    moyenne mobile d'UN jour : il appartient au même concept que `VCN3`,
-    `VCN10` et `VCN30`. Une recherche par sous-chaîne ne le trouverait
-    jamais, et c'est la raison d'être de cette colonne.
+    `QJNA` est le minimum annuel du débit journalier, donc le cas d'une
+    moyenne glissante d'UN jour : il appartient au même concept que
+    `Q3JNA`, `Q10JNA` et `Q30JNA`. Chercher `Q10JNA` dans les noms ne le
+    trouverait pas, et c'est la raison d'être de cette colonne.
     """
-    famille = set(card.list_cards(family_of="VCN10")["variable"])
-    assert famille == {"QNA", "VCN3", "VCN10", "VCN30"}
+    famille = set(card.list_cards(family_of="Q10JNA")["variable"])
+    assert famille == {"QJNA", "Q3JNA", "Q10JNA", "Q30JNA"}
 
 
 def test_the_family_is_not_a_substring_search():
     """Les deux répondent à des questions différentes, et on les confond.
 
-    `variable="VCN"` est une recherche de texte : elle rend `delta-VCN10`
-    et `alpha-VCN10`, qui sont d'AUTRES concepts, et manque `QNA`.
+    `variable="Q10JNA"` est une recherche de texte : elle rend
+    `delta-Q10JNA` et `alpha-Q10JNA`, qui sont d'AUTRES concepts, et manque
+    `QJNA`.
     """
-    par_nom = set(card.list_cards(variable="VCN")["variable"])
-    par_famille = set(card.list_cards(family_of="VCN10")["variable"])
-    assert "delta-VCN10" in par_nom and "delta-VCN10" not in par_famille
-    assert "QNA" in par_famille and "QNA" not in par_nom
+    par_nom = set(card.list_cards(variable="Q10JNA")["variable"])
+    par_famille = set(card.list_cards(family_of="Q10JNA")["variable"])
+    assert "delta-Q10JNA" in par_nom and "delta-Q10JNA" not in par_famille
+    assert "QJNA" in par_famille and "QJNA" not in par_nom
 
 
 def test_the_period_parameters_do_not_split_a_family():
     """Une borne fournie par l'appelant n'est pas une grandeur mesurée.
 
     Les fiches à horizon déclarent `ref_start`, `horizon_end`… dans leurs
-    `input_vars`. Les compter dans l'identité séparerait `delta-VCN10` de
+    `input_vars`. Les compter dans l'identité séparerait `delta-Q10JNA` de
     ses frères pour une raison qui n'a rien de sémantique, d'où le filtre
     sur `type: date` du registre `inputs.yaml`.
     """
     d = card.list_cards()
-    famille = d.loc[d["variable"] == "delta-VCN10", "family"].iloc[0]
+    famille = d.loc[d["variable"] == "delta-Q10JNA", "family"].iloc[0]
     assert "horizon" not in famille and "ref_" not in famille
 
 
@@ -69,8 +70,8 @@ def test_the_family_is_built_from_slugs_not_labels():
     sert plutôt que des étiquettes affichées.
     """
     d = card.list_cards()
-    famille = d.loc[d["variable"] == "VCN10", "family"].iloc[0]
-    assert famille == "flow.low-flows.magnitude.minimum.annual.series.q"
+    famille = d.loc[d["variable"] == "Q10JNA", "family"].iloc[0]
+    assert famille == "flow.low-flows.magnitude.minimum.annual.series.qj"
 
 
 def test_every_variable_has_a_family():

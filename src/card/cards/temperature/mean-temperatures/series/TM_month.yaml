@@ -1,0 +1,160 @@
+id: TM_month
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable:
+      - TM_jan
+      - TM_feb
+      - TM_mar
+      - TM_apr
+      - TM_may
+      - TM_jun
+      - TM_jul
+      - TM_aug
+      - TM_sep
+      - TM_oct
+      - TM_nov
+      - TM_dec
+    input_vars: TJ
+    is_date: false
+    relative: false
+    palette: ["#053061", "#2166AC", "#4393C3", "#92C5DE", "#D1E5F0",
+              "#FDDBC7", "#F4A582", "#D6604D", "#B2182B", "#67001F"]
+
+  en:
+    unit: "°C"
+    name:
+      - Average daily temperatures for each January
+      - Average daily temperatures for each February
+      - Average daily temperatures for each March
+      - Average daily temperatures for each April
+      - Average daily temperatures for each May
+      - Average daily temperatures for each June
+      - Average daily temperatures for each July
+      - Average daily temperatures for each August
+      - Average daily temperatures for each September
+      - Average daily temperatures for each October
+      - Average daily temperatures for each November
+      - Average daily temperatures for each December
+    description: ""
+    method:
+      P1:
+        TM_jan: monthly aggregation for each year - mean
+        TM_feb: monthly aggregation for each year - mean
+        TM_mar: monthly aggregation for each year - mean
+        TM_apr: monthly aggregation for each year - mean
+        TM_may: monthly aggregation for each year - mean
+        TM_jun: monthly aggregation for each year - mean
+        TM_jul: monthly aggregation for each year - mean
+        TM_aug: monthly aggregation for each year - mean
+        TM_sep: monthly aggregation for each year - mean
+        TM_oct: monthly aggregation for each year - mean
+        TM_nov: monthly aggregation for each year - mean
+        TM_dec: monthly aggregation for each year - mean
+    sampling_period:
+      - ["01-01", "01-31"]
+      - ["02-01", "02-28(29)"]
+      - ["03-01", "03-31"]
+      - ["04-01", "04-30"]
+      - ["05-01", "05-31"]
+      - ["06-01", "06-30"]
+      - ["07-01", "07-31"]
+      - ["08-01", "08-31"]
+      - ["09-01", "09-30"]
+      - ["10-01", "10-31"]
+      - ["11-01", "11-30"]
+      - ["12-01", "12-31"]
+    classification:
+      domain: temperature
+      phenomenon: mean temperatures
+      aspect: magnitude
+      statistic:
+        - mean
+        - mean
+        - mean
+        - mean
+        - mean
+        - mean
+        - mean
+        - mean
+        - mean
+        - mean
+        - mean
+        - mean
+      season: by month
+      output: series
+
+  fr:
+    unit: "°C"
+    name:
+      - Moyenne des températures journalières de chaque janvier
+      - Moyenne des températures journalières de chaque février
+      - Moyenne des températures journalières de chaque mars
+      - Moyenne des températures journalières de chaque avril
+      - Moyenne des températures journalières de chaque mai
+      - Moyenne des températures journalières de chaque juin
+      - Moyenne des températures journalières de chaque juillet
+      - Moyenne des températures journalières de chaque août
+      - Moyenne des températures journalières de chaque septembre
+      - Moyenne des températures journalières de chaque octobre
+      - Moyenne des températures journalières de chaque novembre
+      - Moyenne des températures journalières de chaque décembre
+    description: ""
+    method:
+      P1:
+        TM_jan: agrégation mensuelle par année - moyenne
+        TM_feb: agrégation mensuelle par année - moyenne
+        TM_mar: agrégation mensuelle par année - moyenne
+        TM_apr: agrégation mensuelle par année - moyenne
+        TM_may: agrégation mensuelle par année - moyenne
+        TM_jun: agrégation mensuelle par année - moyenne
+        TM_jul: agrégation mensuelle par année - moyenne
+        TM_aug: agrégation mensuelle par année - moyenne
+        TM_sep: agrégation mensuelle par année - moyenne
+        TM_oct: agrégation mensuelle par année - moyenne
+        TM_nov: agrégation mensuelle par année - moyenne
+        TM_dec: agrégation mensuelle par année - moyenne
+    sampling_period:
+      - ["01-01", "31-01"]
+      - ["01-02", "28(29)-02"]
+      - ["01-03", "31-03"]
+      - ["01-04", "30-04"]
+      - ["01-05", "31-05"]
+      - ["01-06", "30-06"]
+      - ["01-07", "31-07"]
+      - ["01-08", "31-08"]
+      - ["01-09", "30-09"]
+      - ["01-10", "31-10"]
+      - ["01-11", "30-11"]
+      - ["01-12", "31-12"]
+    classification:
+      domain: température
+      phenomenon: températures moyennes
+      aspect: intensité
+      statistic:
+        - moyenne
+        - moyenne
+        - moyenne
+        - moyenne
+        - moyenne
+        - moyenne
+        - moyenne
+        - moyenne
+        - moyenne
+        - moyenne
+        - moyenne
+        - moyenne
+      season: par mois
+      output: série
+
+process:
+  P1:
+    func:
+      TM: [nanmean, "TJ"]
+    time_step: year-month
+    max_na_pct: 3
+    max_na_years: 10
+    compress: true

@@ -1,0 +1,100 @@
+id: delta-vdxLF-Q10JNA_summer_H
+version: "1.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: delta-vdxLF-Q10JNA_summer
+    input_vars: "QJ, ref_start, ref_end, horizon_start, horizon_end"
+    preferred_sampling_period: "01-01"
+    is_date: false
+    relative: true
+    palette: ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5",
+              "#F6E8C3", "#DFC27D", "#BF812D", "#8C510A", "#543005"]
+
+  en:
+    unit: "%"
+    name: "Average change of the deficit volume of summer low flows between the {suffix.name} horizon and historical period"
+    description: "In summer, sum of the differences between the 10-day mean and the maximum of VCN10, over the longest sequence below this threshold (May to November)"
+    method:
+      P1:
+        Q10J: no temporal aggregation - 10-day centered moving average (Q10J)
+      P2:
+        Q10JNA_summer: annual aggregation [05-01, 11-30] - minimum of Q10J (Q10JNA_summer)
+      P3:
+        max-Q10JNA_summer: no temporal aggregation - maximum of Q10JNA_summer, taken as the threshold (max-Q10JNA_summer)
+      P4:
+        vdxLF-Q10JNA_summer: annual aggregation [05-01, 11-30] - sum of the gaps between max-Q10JNA_summer and Q10J over the longest period below max-Q10JNA_summer
+      P5:
+        delta-vdxLF-Q10JNA_summer: no temporal aggregation - calculation of the average change between the historical period and the {suffix.name} horizon
+    sampling_period: ["05-01", "11-30"]
+    classification:
+      domain: flow
+      phenomenon: low flows
+      aspect: magnitude
+      statistic: change
+      season: summer
+      output: scalar
+    suffix_default:
+      name: target
+
+  fr:
+    unit: "%"
+    name: "Changement moyen du volume de déficit des basses eaux estivales entre l'horizon {suffix.name} et la période historique"
+    description: "En été, somme des écarts entre la moyenne sur 10 jours et le maximum des VCN10, sur la séquence la plus longue sous ce seuil (mois de mai à novembre)"
+    method:
+      P1:
+        Q10J: aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (Q10J)
+      P2:
+        Q10JNA_summer: agrégation annuelle [01-05, 30-11] - minimum de Q10J (Q10JNA_summer)
+      P3:
+        max-Q10JNA_summer: aucune agrégation temporelle - maximum de Q10JNA_summer, pris comme seuil (max-Q10JNA_summer)
+      P4:
+        vdxLF-Q10JNA_summer: agrégation annuelle [01-05, 30-11] - somme des écarts entre max-Q10JNA_summer et Q10J sur la plus longue période sous max-Q10JNA_summer
+      P5:
+        delta-vdxLF-Q10JNA_summer: aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon {suffix.name}
+    sampling_period: ["01-05", "30-11"]
+    classification:
+      domain: débit
+      phenomenon: basses eaux
+      aspect: intensité
+      statistic: écart
+      season: estivale
+      output: scalaire
+    suffix_default:
+      name: cible
+
+process:
+  P1:
+    func:
+      Q10J: [rollmean_center, "QJ", {k: 10}]
+    time_step: none
+    keep: all
+
+  P2:
+    func:
+      Q10JNA_summer: [nanmin, "Q10J"]
+    time_step: year
+    sampling_period: ["05-01", "11-30"]
+    max_na_pct: 3
+    max_na_years: 10
+    keep: all
+
+  P3:
+    func:
+      max-Q10JNA_summer: [nanmax, "Q10JNA_summer"]
+    time_step: none
+    keep: all
+
+  P4:
+    func:
+      vdxLF-Q10JNA_summer: [deficit_volume, "Q10J", {threshold: max-Q10JNA_summer}]
+    time_step: year
+    sampling_period: ["05-01", "11-30"]
+    max_na_pct: 3
+
+  P5:
+    func:
+      delta-vdxLF-Q10JNA_summer: [delta, "vdxLF-Q10JNA_summer", "date", {ref_start: "ref_start", ref_end: "ref_end", horizon_start: "horizon_start", horizon_end: "horizon_end", relative: true}]
+    time_step: none

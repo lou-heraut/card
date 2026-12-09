@@ -16,14 +16,16 @@ renommage du même plan. La conversion lit la fiche quand le nom seul ne
 suffit pas : le minimum annuel dont le maximum sert de seuil à `LF`, le
 quantile que calcule un `lowLim`.
 
-C'est la table de l'étape 3, et ce que le script d'application suivra
-(`dev/plans/2026-12-08_nomenclature-application.md`, étape B3).
+C'est la table de l'étape 3, que `apply_renaming.py` a appliquée au
+corpus le 2026-12-09 (`dev/plans/2026-12-08_nomenclature-application.md`,
+étape B3). Elle ne vaut que pour les anciens noms : la table entière se
+régénère au commit 34bf875, qui précède le renommage, par
+`python scripts/nomenclature/trial.py --table`.
 """
 
 import re
 
-from card.method import columns_and_entries, output_columns
-from inventory import corpus, input_names
+from card.method import columns_and_entries
 
 # Ce qu'une règle simple ne déduit pas.
 FIXED = {
@@ -148,21 +150,3 @@ def card_id(card):
         return old
     new = convert(base, lf_variant(card))
     return new + ("_H" if horizon else "")
-
-
-def corpus_rows(cards=None):
-    """{(ancien, décidé): {fiches}} pour les entrées et chaque colonne,
-    et les fiches dont une sortie ou un intermédiaire change."""
-    rows = {}
-    changed_out, changed_inner = set(), set()
-    for c in cards if cards is not None else corpus():
-        outs = set(output_columns(c))
-        for v in input_names(c):
-            rows.setdefault((v, convert(v)), set()).add(c["id"])
-        for p in c["processes"]:
-            for col, e in columns_and_entries(p):
-                new = convert_in_card(col, e, c)
-                rows.setdefault((col, new), set()).add(c["id"])
-                if new != col:
-                    (changed_out if col in outs else changed_inner).add(c["id"])
-    return rows, changed_out, changed_inner

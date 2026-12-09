@@ -22,12 +22,12 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            form ─ scalar
         purpose ─ model performance
            unit ─ without unit
-         inputs ─ R_obs [mm], R_sim [mm]
+         inputs ─ RJ_obs [mm], RJ_sim [mm]
 
             ╷
-            ├── RA_obs = nansum_strict(R_obs)
+            ├── RA_obs = nansum_strict(RJ_obs)
             │   └─ Sum of observed precipitation
-            ├── RA_sim = nansum_strict(R_sim)
+            ├── RA_sim = nansum_strict(RJ_sim)
             │   └─ Sum of simulated precipitation
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -53,8 +53,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            CR
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.2   precipitation/model-performance/scalar/CR.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:8ff4ef3bc91d584548e9ebdb8a6c4b5b46a776bc</pre>
+  v1.3   precipitation/model-performance/scalar/CR.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:e6e2d76798d78ee3cf049a535b8f12ae81a781ed</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  CR                            Coefficient correctif des précipitations  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -66,12 +66,12 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
           forme ─ scalaire
        finalité ─ performance de modèle
           unité ─ sans unité
-        entrées ─ R_obs [mm], R_sim [mm]
+        entrées ─ RJ_obs [mm], RJ_sim [mm]
 
             ╷
-            ├── RA_obs = nansum_strict(R_obs)
+            ├── RA_obs = nansum_strict(RJ_obs)
             │   └─ Somme des précipitations observées
-            ├── RA_sim = nansum_strict(R_sim)
+            ├── RA_sim = nansum_strict(RJ_sim)
             │   └─ Somme des précipitations simulées
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -97,8 +97,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            CR
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.2   precipitation/model-performance/scalar/CR.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:8ff4ef3bc91d584548e9ebdb8a6c4b5b46a776bc</pre>
+  v1.3   precipitation/model-performance/scalar/CR.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:e6e2d76798d78ee3cf049a535b8f12ae81a781ed</pre>
 
 **Variables produced**
 

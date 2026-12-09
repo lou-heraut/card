@@ -27,10 +27,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
      phenomenon ─ high flows
          season ─ annual
            form ─ scalar
-          input ─ Q [m³·s⁻¹]
+          input ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanmax(Q)
+            ├── nanmax(QJ)
             │   └─ Maximum
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -52,8 +52,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            alpha-QJXA, hyp-alpha-QJXA
 
   ──────────────────────────────────────────────────────────────────────────
-  v2.0   flow/high-flows/scalar/alpha-QJXA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a6bd2e71ea4bcb1f927829f506474fbfb7ca3b35</pre>
+  v2.1   flow/high-flows/scalar/alpha-QJXA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:2621c10ebd5048bc80cf09601dd6c3849898f442</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  alpha-QJXA                                                   2 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -70,10 +70,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
       phénomène ─ hautes eaux
          saison ─ annuelle
           forme ─ scalaire
-         entrée ─ Q [m³·s⁻¹]
+         entrée ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanmax(Q)
+            ├── nanmax(QJ)
             │   └─ Maximum
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -95,8 +95,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            alpha-QJXA, hyp-alpha-QJXA
 
   ──────────────────────────────────────────────────────────────────────────
-  v2.0   flow/high-flows/scalar/alpha-QJXA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:a6bd2e71ea4bcb1f927829f506474fbfb7ca3b35</pre>
+  v2.1   flow/high-flows/scalar/alpha-QJXA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:2621c10ebd5048bc80cf09601dd6c3849898f442</pre>
 
 **Variables produced**
 

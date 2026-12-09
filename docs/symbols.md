@@ -1,67 +1,98 @@
-# Reading a variable symbol
+# Reading a variable name
 
-Every variable in the collection is designated by a short symbol:
-`QA`, `QJXA`, `VCN10`, `delta-QA_H`. These symbols are **systematic**, so
-one can be read rather than looked up. `QJXA` is not a code to memorise:
-it is four decisions written side by side.
+Every variable in the collection has a name: `QA`, `QJXA`, `Q10JNA`,
+`delta-QA_H`. Names follow a grammar, so one can be read rather than
+looked up. `QJXA` is not a code to memorise: it is a quantity, a time
+step and a statistic written side by side.
 
-## The four positions
+## The core
 
-Read left to right. Each position answers one question.
+At the core of a name, a quantity, its time step, and a statistic with
+the period it is taken over.
 
-| | question | values |
-|---|---|---|
-| 1 | which quantity? | `Q` discharge · `R` precipitation · `T` temperature · `ETP` evapotranspiration |
-| 2 | over what time step? | `J` day · `M` month · `S` season · `A` year |
-| 3 | which order statistic? | `N` minimum · `D` median · `X` maximum · *nothing* mean |
-| 4 | which season? | *nothing* whole year · `_summer` · `_winter` · `_DJF`… |
+| part      | question                           | values                                                                                                   |
+|-----------|------------------------------------|----------------------------------------------------------------------------------------------------------|
+| quantity  | which quantity?                    | `Q` discharge · `BF` base flow · `R` precipitation · `T` air temperature · `ETP` potential evapotranspiration |
+| time step | over what time step?               | `J` day · `M` month · `S` season · `A` year                                                              |
+| statistic | which statistic, over what period? | `N` minimum · `X` maximum, followed by the period, `A` for the year                                      |
+
+A time step without a statistic is the mean over that step for a
+quantity that is averaged, and the total for one that accumulates: `QA`
+is the annual mean discharge, `RA` the annual precipitation.
 
 So:
 
 ```
-QJXA   =  Q      J        X         A
-          flow · daily · maximum · annual     the annual maximum daily flow
+QJXA    =  Q       J         X           A
+           flow  · daily   · maximum   · over the year    the annual maximum daily flow
 
-TMA    =  T      M        (rien)    A
-          temp · monthly · mean   · annual    monthly mean air temperature
+TM_jan  =  T       M                       _jan
+           temp. · monthly               · January        the January mean air temperature
 
-VCN10  =  V         C            N         10
-          volume · consecutive · minimum · over 10 days
+Q10JNA  =  Q       10J       N           A
+           flow  · 10-day  · minimum   · over the year    the annual minimum of the 10-day mean flow
 ```
 
-`VCN10` is the odd one, and it is the historical French hydrological
-notation kept on purpose: *volume consécutif minimal sur 10 jours*, the
-annual minimum of the 10-day moving average. Its family (`QNA`, `VCN3`,
-`VCN10`, `VCN30`) is the same concept at four durations.
+A number before `J` is a moving window. `QJNA`, `Q3JNA`, `Q10JNA` and
+`Q30JNA` are the same concept at four durations, the first one over a
+single day. `Q10JNA` is known in French hydrology as VCN10: established
+codes such as VCN10, Q90 or Rx1day are notations, shorter and kept for
+display, while the name says the computation.
 
-## Prefixes transform, suffixes qualify
+## Percentiles
 
-A **prefix** changes what the number *is*:
+A number followed by `p` is a percentile, in the non-exceedance sense:
+`Q10p` is the daily flow not exceeded 10 % of the time, which hydrology
+usually describes as exceeded 90 % of the time and writes Q90. Without a
+time step a percentile is taken over the whole record (`Q10p`), with `A`
+over each year (`Q10pA`).
 
-| prefix | what it produces | example |
-|---|---|---|
-| `delta-` | the change between a reference period and a horizon | `delta-QA` |
-| `median-`, `mean-` | the inter-annual reduction of a series to one value | `median-VCN10` |
-| `rp-` | the return period of a value | `rp-VCN10` |
-| `alpha-` | the trend slope over the series | `alpha-QA` |
-| `n-` | a count of years | `n-QJXA-10` |
+## Measures
+
+A measure, in lower case in front of the core, measures something in
+each year: a date, a duration, a volume, a share.
+
+| measure        | what it gives                                | example           |
+|----------------|----------------------------------------------|-------------------|
+| `t`            | the date of the extreme                      | `tQJXA`           |
+| `start`, `end` | the first or the last day                    | `startxLF-Q10JNA` |
+| `dt`           | a number of days                             | `dtRA_ge20mm`     |
+| `v`            | the volume that flowed                       | `vBFA-Wal`        |
+| `f`            | a share of the time, or of a parent quantity | `fBF-Wal`         |
+
+An `x` after the measure takes the longest episode: `dtxRA_lt1mm` is the
+longest run of dry days in the year.
+
+## Prefixes and suffixes
+
+A **prefix** computes over the whole record, or over a period:
+
+| prefix             | what it produces                                    | example     |
+|--------------------|-----------------------------------------------------|-------------|
+| `mean-`, `median-` | the mean or the median over the record              | `mean-QA`   |
+| `delta-`           | the change between a reference period and a horizon | `delta-QA`  |
+| `alpha-`           | the trend slope over the series                     | `alpha-QA`  |
+| `rp-`              | the return period of a supplied threshold           | `rp-Q10JNA` |
+| `n-`               | a count of years beyond a return level              | `n-QJXA-10` |
 
 A **suffix** qualifies the same quantity:
 
-| suffix | meaning |
-|---|---|
-| `_summer`, `_winter` | restricted sampling window |
-| `_jan`…`_dec`, `_DJF`… | one value per month or per season |
-| `_H` | computed over a projection horizon |
-| `-10`, `-5` | return period in years, as in `VCN10-5` |
+| suffix                 | meaning                                       |
+|------------------------|-----------------------------------------------|
+| `-10`, `-5`            | return period in years, as in `Q10JNA-5`      |
+| `-Wal`, `-LH`          | a method, here of base-flow separation        |
+| `_ge20mm`, `_lt1mm`    | a condition on the days                       |
+| `_summer`, `_winter`   | restricted sampling window                    |
+| `_jan`…`_dec`, `_DJF`… | one value per month or per season             |
+| `_H`                   | a card computed over a projection horizon     |
 
-Put together, `delta-VCN10_summer` reads: *the change, between a
+Put together, `delta-Q10JNA_summer` reads: *the change, between a
 reference period and a horizon, of the annual minimum of the 10-day mean
 discharge, over the summer window.*
 
-## What a card says beyond its symbol
+## What a card says beyond its name
 
-A symbol carries the definition, not the whole method. Three fields of
+A name carries the definition, not the whole method. Three fields of
 each card are written for people, at three levels of detail:
 
 - **name**: short, sometimes vernacular, as in *Duration of low flows*.
@@ -70,16 +101,17 @@ each card are written for people, at three levels of detail:
 - **method**: the aggregation, step by step, one sentence per column
   produced, with the parameters.
 
-`card.info("VCN10")` prints all three, drawn as the chain of steps that
+`card.info("Q10JNA")` prints all three, drawn as the chain of steps that
 computes it. The [catalogue](catalogue.md) links to that same drawing for
 every card.
 
-!!! note "Symbol, notation, identifier"
-    The three words designate the same string here. `VCN10` is the `id`
-    of the card, the value of `variable` in its metadata, and what the
+!!! note "Name, notation, identifier"
+    The name of a variable is the value of `variable` in its card, the
+    `id` of the card when it produces that variable alone, and what the
     SKOS export publishes as `skos:notation`, the standard property for a
-    code in a notation system. Names are what change between languages;
-    the symbol does not.
+    code in a notation system. It is the same in both languages. A card may also declare a
+    display notation for each language (`alt_variable`), shorter and
+    accepted as less precise, such as VCN10.
 
 !!! note "The full grammar"
     This page is the reading guide. The complete rules, including the

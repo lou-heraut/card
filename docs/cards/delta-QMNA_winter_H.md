@@ -21,18 +21,18 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          season ─ winter
            form ─ scalar
            unit ─ %
-         inputs ─ Q [m³·s⁻¹], ref_start, ref_end, horizon_start, horizon_end
+         inputs ─ QJ [m³·s⁻¹], ref_start, ref_end, horizon_start, horizon_end
 
             ╷
-            ├── nanmean(Q)
+            ├── nanmean(QJ)
             │   └─ Mean
             │    ◦ One value per month of each year
             │    ◦ At most 3 % missing
             │    ◦ Cut beyond 10 missing years
             ▼
-           QMA
+           QM
             ╷
-            ├── nanmin(QMA)
+            ├── nanmin(QM)
             │   └─ Minimum
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -56,8 +56,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
                            ├─ horizon_start ─── horizon_end ─┤
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.2   flow/low-flows/scalar/delta-QMNA_winter_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:d9805160d1f3d427357729a2ae393f94d82f60b6</pre>
+  v1.3   flow/low-flows/scalar/delta-QMNA_winter_H.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:61cb2178db0d897a5d0b3e4d5db5bba52091ac03</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-QMNA_winter_H    Changement moyen du minimum hivernal des débits  │
   │                            mensuels entre l'horizon cible et la période  │
@@ -68,18 +68,18 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          saison ─ hivernale
           forme ─ scalaire
           unité ─ %
-        entrées ─ Q [m³·s⁻¹], ref_start, ref_end, horizon_start, horizon_end
+        entrées ─ QJ [m³·s⁻¹], ref_start, ref_end, horizon_start, horizon_end
 
             ╷
-            ├── nanmean(Q)
+            ├── nanmean(QJ)
             │   └─ Moyenne
             │    ◦ Une valeur par mois de chaque année
             │    ◦ Au plus 3 % de lacunes
             │    ◦ Coupée au-delà de 10 années manquantes
             ▼
-           QMA
+           QM
             ╷
-            ├── nanmin(QMA)
+            ├── nanmin(QM)
             │   └─ Minimum
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -103,8 +103,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
                            ├─ horizon_start ─── horizon_end ─┤
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.2   flow/low-flows/scalar/delta-QMNA_winter_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:d9805160d1f3d427357729a2ae393f94d82f60b6</pre>
+  v1.3   flow/low-flows/scalar/delta-QMNA_winter_H.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:61cb2178db0d897a5d0b3e4d5db5bba52091ac03</pre>
 
 **Variables produced**
 

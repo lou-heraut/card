@@ -1,12 +1,12 @@
 id: n-QJXA-10_H
 version: "3.0"
 authors: ["Louis Héraut (INRAE, UR RiverLy)"]
-date: "2026-12-08"
+date: "2026-12-09"
 
 meta:
   global:
     variable: n-QJXA-10
-    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
+    input_vars: "QJ, ref_start, ref_end, horizon_start, horizon_end"
     preferred_sampling_period: "09-01"
     is_date: false
     relative: false
@@ -19,7 +19,7 @@ meta:
     description: ""
     method:
       P1:
-        QJXA: annual aggregation [month of minimum monthly flows] - maximum of Q (QJXA)
+        QJXA: annual aggregation [month of minimum monthly flows] - maximum of QJ (QJXA)
       P2:
         QJXA-10: no temporal aggregation - calculation of the flow with a 10-year return period using the Gumbel distribution from the historical period (QJXA-10)
       P3:
@@ -41,7 +41,7 @@ meta:
     description: ""
     method:
       P1:
-        QJXA: agrégation annuelle [mois du minimum des débits mensuels] - maximum de Q (QJXA)
+        QJXA: agrégation annuelle [mois du minimum des débits mensuels] - maximum de QJ (QJXA)
       P2:
         QJXA-10: aucune agrégation temporelle - calcul du débit de période de retour 10 ans avec la loi de Gumbel sur la période historique (QJXA-10)
       P3:
@@ -60,11 +60,11 @@ meta:
 process:
   P1:
     func:
-      QJXA: [nanmax, "Q"]
+      QJXA: [nanmax, "QJ"]
     time_step: year
     sampling_period:
       type: adaptive
-      func: [nanmin, "Q"]
+      func: [nanmin, "QJ"]
     max_na_pct: 3
     max_na_years: 10
 

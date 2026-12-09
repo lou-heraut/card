@@ -90,12 +90,12 @@ Demandé par Lou. Les trois versions sont vérifiées sur leurs sources
 (`dev/plans/2026-12-06_nomenclature.md`, "Ce qui est décidé", le KGE) :
 Gupta et al. (2009), Kling et al. (2012), Tang et al. (2021). card
 calcule les deux premières (`KGE(method=…)`,
-`src/card/functions/performance.py`), et seule la première a une fiche.
+`src/card/functions/performance.py`), et seule la première a une fiche,
+`KGE-Gupta` depuis le renommage du 2026-12-09.
 
 - ajouter le calcul de 2021 à `KGE`, avec ses références et un test
 - quatre fiches : `KGE-Kling`, `KGE-Tang`, `KGEsqrt-Kling`,
-  `KGEsqrt-Tang`, `KGE` et `KGEsqrt` devenant `KGE-Gupta` et
-  `KGEsqrt-Gupta` avec le renommage
+  `KGEsqrt-Tang`, à côté de `KGE-Gupta` et `KGEsqrt-Gupta`
 - leurs descriptions guident le choix (`dev/decisions.md`, "La
   description guide le choix") : ce que Kling et al. reprochent au α de
   2009, les pièges relevés par Santos et al. (2018), la valeur que le KGE
@@ -122,7 +122,7 @@ sans agrégation (le lissage, la séparation du débit de base) et 160
 agrègent. stase coupe la partie la plus courte d'une chronique autour
 d'une lacune d'au moins ce nombre d'années, à l'étape qui porte le
 réglage (`_apply_nayear_lim`, `src/stase/extraction.py`) : avant le
-lissage dans `median-tVCN10` et `VCN10_summer`, après dans `tVCN10`.
+lissage dans `median-tQ10JNA` et `Q10JNA_summer`, après dans `tQ10JNA`.
 Même résultat sur les données de test, qui n'ont pas de lacune de dix
 ans. L'effet sur une vraie lacune n'est pas mesuré.
 
@@ -156,11 +156,11 @@ même question vaudra pour toute procédure hors du nom.
 
 Relevé pendant la prise de recul sur la grammaire
 (`dev/plans/2026-12-07_grammar-review.md`, "Constats en chemin"). Son
-voisin, le calcul de `vLF`, est corrigé (`CHANGELOG.md`).
+voisin, le calcul de `vLF` (`vdxLF-Q10JNA`), est corrigé (`CHANGELOG.md`).
 
-- `startBF`, `centerBF`, `dtBF`, `delta-startBF` et `delta-centerBF`
-  portent le libellé anglais de leurs voisines de `LF` ("Start of low
-  flows"…). Le français les distingue, "écoulements lents" et "basses
+- `tBFA-Wal_10p`, `tBFA-Wal_50p`, `dtBFA-Wal_10p90p`,
+  `delta-tBFA-Wal_10p_H` et `delta-tBFA-Wal_50p_H` portent le libellé
+  anglais de leurs voisines de `LF` ("Start of low flows"…). Le français les distingue, "écoulements lents" et "basses
   eaux". Corriger l'anglais, et voir si le linter doit refuser deux
   variables qui partagent un libellé.
 
@@ -174,22 +174,23 @@ toute façon :
 - trois fonctions dont le nom ne dit pas le calcul, `snowmelt_*` et
   `runoff_coefficient`, à renommer avec une trace dans
   `dev/renaming.md`
-- des `method` et des libellés qui taisent une part du calcul (`dtFlood`,
-  l'opérateur de l'épisode `LF`, le dénominateur de `fQ01A`) ou
+- des `method` et des libellés qui taisent une part du calcul
+  (`dtFlood-Wal`, l'opérateur de l'épisode `LF`, le dénominateur de
+  `fQA_gtQ99p`) ou
   s'écartent de leurs voisins.
 
 ## La séparation du débit de base, par année ou sur la chronique (2026-12-08)
 
-Relevé en vérifiant `vBF` contre sa source. L'OMM recommande de séparer
+Relevé en vérifiant `vBFA-Wal` contre sa source. L'OMM recommande de séparer
 le débit de base sur toute la chronique, puis de sommer par année, "to
 avoid the loss of some days at the start and end of each year"
-(WMO-No. 1029, 2008, section 5.2). `BFI-Wal` le fait. `vBF` et les dates
-du débit de base (`startBF` …) séparent année par année, en prolongeant
+(WMO-No. 1029, 2008, section 5.2). `fBF-Wal` le fait. `vBFA-Wal` et les
+dates du débit de base (`tBFA-Wal_10p` …) séparent année par année, en prolongeant
 le débit de base en ligne droite aux deux bords de chaque année
 (`approx_extrap`, `src/card/functions/baseflow.py`). L'effet ne touche
 que les premiers et derniers jours de l'année, et n'est pas mesuré : les
 données de test sont synthétiques. À mesurer sur des chroniques réelles,
-puis à décider. Le calcul et la source de `vBF` sont justes par
+puis à décider. Le calcul et la source de `vBFA-Wal` sont justes par
 ailleurs (`dev/plans/2026-12-06_nomenclature.md`, "Ce qui est décidé").
 
 ## Relier les données aux fiches par grandeur (après les adresses)
@@ -225,11 +226,11 @@ l'unité canonique de son nom standard (conventions CF 1.12, section 3.3).
 
 Changer l'alignement, ou écrire pourquoi le nom actuel est préféré.
 
-## `RAT_ET0` parle d'évapotranspiration de référence (2026-12-06)
+## `RAT-ETP` parle d'évapotranspiration de référence (2026-12-06)
 
 Sa description et sa méthode disent "reference evapotranspiration", et la
-série qu'on y a mise est l'ETP (Lou). Depuis le 2026-12-06, son entrée
-`ET0_obs` attend la grandeur ETP (`dev/decisions.md`). Reste une question
+série qu'on y a mise est l'ETP (Lou). Depuis le 2026-12-06, son entrée,
+`ETPJ_obs` depuis le renommage, attend la grandeur ETP (`dev/decisions.md`). Reste une question
 scientifique, qui ne bloque rien : ce que la fiche doit dire.
 
 ## Rendre le thésaurus autoportant (plan arrêté le 2026-08-14)
@@ -321,7 +322,7 @@ le 31 décembre, quand sa docstring dit écarter le 29 février. Lou
 préfère la date du calendrier, le 29 février écarté. Le message est
 dans `../../EXstat_project/stase/dev/messages/2026-12-08_card.md`, avec
 la mesure de l'effet sur un régime. C'est à stase de changer d'abord.
-Côté card, toutes les fiches `_yearday` et `BFM` changeront alors de
+Côté card, toutes les fiches `_yearday` et `BFmag-Wal` changeront alors de
 sorties, en version majeure, et la parité R sera rompue sur ce point.
 
 ## Références externes : la bibliographie, et les notations officielles
@@ -422,10 +423,10 @@ Mesuré le 2026-08-12 : **124 process sur 504, dans 91 fiches**. Deux
 exemples, dont les YAML sont identiques à cet endroit :
 
 ```
-VCN10 P1        time_step: none, keep: all, rollmean_center
-                → « Une valeur par jour »
-n-VCN10-5_H P3  time_step: none, keep: all, return_level
-                → « Une seule valeur, répétée sur toute la chronique »
+Q10JNA P1        time_step: none, keep: all, rollmean_center
+                 → « Une valeur par jour »
+n-Q10JNA-5_H P3  time_step: none, keep: all, return_level
+                 → « Une seule valeur, répétée sur toute la chronique »
 ```
 
 **Pourquoi il existe** : la version précédente devinait, en cherchant le
@@ -460,7 +461,7 @@ une valeur par variable produite. Elle répond au besoin de familles et à
 `hasStatisticalModifier` d'I-ADOPT, qui est facultatif et peut être
 unique.
 
-Elle ne dit rien de la **chaîne** : `VCN10` est un minimum d'une moyenne
+Elle ne dit rien de la **chaîne** : `Q10JNA` est un minimum d'une moyenne
 mobile de dix jours, et seule la première moitié est classée. Le besoin
 est réel mais **différent** : la chaîne ne permettrait pas la
 classification globale d'une variable, et la classification ne permet pas
@@ -538,7 +539,7 @@ dans cette table partout où une unité s'affiche, sans le recopier.
 ## Tendance des régimes mensuels et saisonniers (limite structurelle)
 
 `card.trend` ne s'applique qu'aux fiches `output: series` (une valeur par
-année). `QM` (régime mensuel, `curve`) et `QSA_season` (agrégat saisonnier)
+année). `mean-QM_month` (régime mensuel, `curve`) et `QS_season` (agrégat saisonnier)
 ne sont donc pas tendançables, alors qu'une tendance du régime mensuel
 aurait du sens. Ce n'est pas un bug : ces fiches collapsent ou indexent le
 temps autrement que par année, ce que le modèle série-annuelle de stase ne
@@ -567,7 +568,7 @@ verront. Ce qui a été relevé dans LEUR documentation est ailleurs :
 - **QCXn** (`QiNnJ-X`, Sandre `QCX`) : le symétrique en crue, le plus
   grand minimum de n débits consécutifs.
 - **QME**, débit moyen d'étiage (Sandre) : le débit du mois dont la
-  moyenne inter-annuelle est la plus faible. card a la courbe `QM`, donc
+  moyenne inter-annuelle est la plus faible. card a la courbe `mean-QM_month`, donc
   les douze valeurs, mais ne publie pas son minimum.
 - **DCE**, débit caractéristique d'étiage : le débit journalier non
   atteint 10 jours par an. Notion réglementaire, très citée.
@@ -582,18 +583,18 @@ verront. Ce qui a été relevé dans LEUR documentation est ailleurs :
 
 Les trois premières sont des variables au sens de card. Les trois
 suivantes sont la même idée à une paramétrisation près : `DCE` et `DCC`
-sont des quantiles sur chronique entière, comme `Q10`, `Q50` et `Q90`,
+sont des quantiles sur chronique entière, comme `Q90p`, `Q50p` et `Q10p`,
 mais exprimés en jours par an. Les créer serait moins un ajout qu'une
 extension de la famille `Q<p>` vers leurs valeurs usuelles.
 
 **Deux différences de déclinaison, pas des absences.**
 
 - Leur fiche de station porte `Q3J-N (VCN3)` pour **chacun des douze
-  mois**. card décline `VCN3` par saison (`_summer`, `_winter`), pas par
+  mois**. card décline `Q3JNA` par saison (`_summer`, `_winter`), pas par
   mois. Les deux se défendent ; le fan-out mensuel existe déjà côté
   valeurs.
 - `DCNn` et `DCXn` sont des débits journaliers de **rang** n dans
-  l'année. card a `Q90A`, `Q95A`, `Q99A`, la même idée par fréquence.
+  l'année. card a `Q10pA`, `Q05pA`, `Q01pA`, la même idée par fréquence.
 
 **Hors périmètre assumé, à ne pas compter comme un manque.** Toute la
 famille instantanée (`QIX`, `QIN`, `QIXJ`, `QINJ`, et le `Q-X (CRUCAL)`
@@ -636,7 +637,9 @@ mean-QSA_season, mean-TMA_month, mean-RMA_month, ETPSA_season,
 ETPMA_month et aux cases isolées median-centerLF, median-tVCX3,
 median-tVCX10, faits le 2026-07-18). Les dix `delta-` saisonniers des
 caractéristiques d'étiage sont créés depuis le 2026-12-08
-(`CHANGELOG.md`). À reprendre si le besoin se confirme :
+(`CHANGELOG.md`). Les noms de cette liste sont ceux d'avant la
+grammaire : une fiche créée prend le sien par `dev/nomenclature.md`. À
+reprendre si le besoin se confirme :
 
 - **compagnons de niveaux de retour** (4 fiches) : delta-VCN30-2_H et
   delta-QMNA-5_H (modèle delta-VCN10-5_H), n-VCN30-2_H et n-QMNA-5_H
@@ -661,14 +664,15 @@ d'eau), bleu vers rouge (température), violet vers orange (dates et
 durées de crue), vert vers marron (durées et volumes d'étiage, ETP :
 assèchement).
 
-- **Scores de performance et indices sans unité** (KGE, NSE et
-  variantes, Bias, STD_ratio, epsilon_R/T, RAT_*, QR_ratio, Rl_ratio, Rs_ratio,
-  BFI-LH/Wal et leurs deltas, BFM, a-FDC) : laissés sans palette
+- **Scores de performance et indices sans unité** (KGE-Gupta, NSE et
+  variantes, Bias, STD_ratio, epsilon-R/T, RAT-*, QR_ratio, fRl, fRs,
+  fBF-LH/Wal et leurs deltas, BFmag-Wal, a-FDC) : laissés sans palette
   volontairement. Si on les équipe un jour, il faudra une palette
   divergente centrée sur la valeur de référence (1 pour KGE/NSE, 0 pour
   les deltas de BFI), décision non prise.
-- **dtFlood** : partage la palette violet vers orange avec les dates, et
-  non la palette d'assèchement de dtLF/dtBF. Examiné le 2026-07-18 et
+- **dtFlood-Wal** : partage la palette violet vers orange avec les
+  dates, et non la palette d'assèchement de dtxLF-Q10JNA et
+  dtBFA-Wal_10p90p. Examiné le 2026-07-18 et
   conservé : une durée de crue représente un risque (dégâts), pas un
   assèchement, et une crue plus longue n'est pas « plus d'eau » ; la
   dynamique diffère de celle des étiages. Si on veut un jour distinguer

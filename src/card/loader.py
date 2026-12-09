@@ -81,7 +81,7 @@ def _parse_funct_tuple(name, raw):
         kwargs = rest.pop()
 
     # arguments positionnels : str = nom de colonne, numérique = littéral
-    # (ex. [divided, "dQXA", 2, {first: true}], cf. delta-dtFlood_H)
+    # (ex. [divided, "QrJXA-Wal", 2, {first: true}], cf. delta-dtFlood-Wal_H)
     pos_args = []
     for item in rest:
         if isinstance(item, str):
@@ -163,7 +163,7 @@ def load_card(path):
     Parameters
     ----------
     path : str or pathlib.Path
-        A file path, or more simply a card NAME (`"QA"`, `"VCN10"`),
+        A file path, or more simply a card NAME (`"QA"`, `"Q10JNA"`),
         which is looked up in the corpus shipped with the package.
 
     Returns

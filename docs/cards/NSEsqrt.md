@@ -22,10 +22,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            form ─ scalar
         purpose ─ model performance
            unit ─ without unit
-         inputs ─ Q_obs [m³·s⁻¹], Q_sim [m³·s⁻¹]
+         inputs ─ QJ_obs [m³·s⁻¹], QJ_sim [m³·s⁻¹]
 
             ╷
-            ├── NSE_sqrt(Q_obs, Q_sim)
+            ├── NSE_sqrt(QJ_obs, QJ_sim)
             │   └─ Square root of simulated and reference data, then NSE
             │    ◦ No temporal aggregation
             │    ◦ Cut beyond 10 missing years
@@ -33,8 +33,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            NSEsqrt
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   flow/model-performance/scalar/NSEsqrt.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:e4be5fe8cd868389b8303b59f503970882293c22</pre>
+  v1.1   flow/model-performance/scalar/NSEsqrt.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:f1466bfe1b072eaec58c006c23be26086e5ebe2d</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  NSEsqrt        Coefficient d'efficience de Nash-Sutcliffe de la racine  │
   │                                                      carrée des données  │
@@ -47,10 +47,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
           forme ─ scalaire
        finalité ─ performance de modèle
           unité ─ sans unité
-        entrées ─ Q_obs [m³·s⁻¹], Q_sim [m³·s⁻¹]
+        entrées ─ QJ_obs [m³·s⁻¹], QJ_sim [m³·s⁻¹]
 
             ╷
-            ├── NSE_sqrt(Q_obs, Q_sim)
+            ├── NSE_sqrt(QJ_obs, QJ_sim)
             │   └─ Racine carrée des données simulées et de référence puis NSE
             │    ◦ Aucune agrégation temporelle
             │    ◦ Coupée au-delà de 10 années manquantes
@@ -58,8 +58,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            NSEsqrt
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   flow/model-performance/scalar/NSEsqrt.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:e4be5fe8cd868389b8303b59f503970882293c22</pre>
+  v1.1   flow/model-performance/scalar/NSEsqrt.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:f1466bfe1b072eaec58c006c23be26086e5ebe2d</pre>
 
 **Variables produced**
 

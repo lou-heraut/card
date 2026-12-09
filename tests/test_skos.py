@@ -132,25 +132,25 @@ def test_nothing_announces_a_publishable_address(graphe):
 def test_the_expected_shape_of_one_variable(graphe):
     """Un cas complet, éprouvé de bout en bout.
 
-    `VCN10` porte tout ce que le plan annonce : sa notation, ses deux
+    `Q10JNA` porte tout ce que le plan annonce : sa notation, ses deux
     libellés, son parent de famille, ses composants I-ADOPT dont deux
     pointent chez Theia, sa contrainte de durée et sa fiche.
     """
-    v = CARD["variable/VCN10"]
+    v = CARD["variable/Q10JNA"]
     iop = Namespace("https://w3id.org/iadopt/ont/")
     assert (v, RDF.type, SKOS.Concept) in graphe
     nues = [str(n) for n in graphe.objects(v, SKOS.notation)
             if n.datatype is None]
-    assert nues == ["VCN10"]
+    assert nues == ["Q10JNA"]
     assert len(set(graphe.objects(v, SKOS.prefLabel))) == 2
     assert next(graphe.objects(v, SKOS.broader), None) is not None
     for propriete in (iop.hasProperty, iop.hasObjectOfInterest,
                       iop.hasStatisticalModifier, iop.hasConstraint):
         assert next(graphe.objects(v, propriete), None) is not None, (
-            f"VCN10 sans {propriete}")
+            f"Q10JNA sans {propriete}")
     externes = [o for o in graphe.objects(v, iop.hasProperty)
                 if "ozcar-theia" in str(o)]
-    assert externes, "VCN10 n'est aligné sur aucune propriété externe"
+    assert externes, "Q10JNA n'est aligné sur aucune propriété externe"
 
 
 def test_no_orphan_concept(graphe):
@@ -229,11 +229,11 @@ def test_a_card_can_be_cited_and_opened(graphe):
     donc son auteur, sa date, l'adresse de son fichier et celle où son
     identifiant se résout.
     """
-    fiche = CARD["card/VCN10"]
+    fiche = CARD["card/Q10JNA"]
     for propriete in (DCTERMS.creator, DCTERMS.created, DCTERMS.source,
                       DCTERMS.identifier, RDFS.seeAlso):
         assert next(graphe.objects(fiche, propriete), None) is not None, (
-            f"la fiche VCN10 ne dit pas {propriete}")
+            f"la fiche Q10JNA ne dit pas {propriete}")
     for propriete in (DCTERMS.source, RDFS.seeAlso):
         assert str(next(graphe.objects(fiche, propriete))).startswith("http"), (
             f"{propriete} doit être une adresse, pas une chaîne")
@@ -343,15 +343,15 @@ def test_no_array_has_fewer_than_two_members(graphe):
 def test_a_variable_hangs_under_its_phenomenon(graphe):
     """La hiérarchie est directe, et elle est vraie.
 
-    `VCN10` est une sorte de basses eaux ; il n'est pas une sorte de
+    `Q10JNA` est une sorte de basses eaux ; il n'est pas une sorte de
     « Minimum (annuelle, série) », qui est un casier de rangement.
     """
-    v = CARD["variable/VCN10"]
+    v = CARD["variable/Q10JNA"]
     parents = set(graphe.objects(v, SKOS.broader))
     assert parents == {CARD["phenomenon/low-flows"]}, (
-        f"VCN10 pend sous {parents}, pas sous son phénomène")
+        f"Q10JNA pend sous {parents}, pas sous son phénomène")
     tableau = next(graphe.subjects(SKOS.member, v), None)
-    assert tableau is not None, "VCN10 n'est membre d'aucun tableau"
+    assert tableau is not None, "Q10JNA n'est membre d'aucun tableau"
     iop = Namespace("https://w3id.org/iadopt/ont/")
     assert next(graphe.objects(tableau, iop.hasApplicableStatisticalModifier),
                 None) is not None
@@ -360,16 +360,16 @@ def test_a_variable_hangs_under_its_phenomenon(graphe):
 def test_a_foreign_notation_says_which_system_it_belongs_to(graphe):
     """Deux codes sur un concept, et rien ne les distinguerait sans type.
 
-    `VCN10` chez card s'écrit `Q10J-N` au SCHAPI, et sa forme pleine
+    `Q10JNA` chez card s'écrit `Q10J-N` au SCHAPI, et sa forme pleine
     `Qm10J-N` est attestée elle aussi. Le type du littéral nomme le
     système ; la notation de card reste un littéral nu, qui est la
     lecture par défaut du vocabulaire.
     """
-    v = CARD["variable/VCN10"]
+    v = CARD["variable/Q10JNA"]
     codes = collections.defaultdict(set)
     for n in graphe.objects(v, SKOS.notation):
         codes[n.datatype].add(str(n))
-    assert codes[None] == {"VCN10"}, "la notation de card n'est plus nue"
+    assert codes[None] == {"Q10JNA"}, "la notation de card n'est plus nue"
     officielle = CARD["notation/hydroportail"]
     assert codes[officielle] == {"Q10J-N", "Qm10J-N"}, (
         f"notations officielles absentes ou fausses : {dict(codes)}")
@@ -397,16 +397,16 @@ def test_the_two_french_registers_both_reach_the_graph(graphe):
 
 
 def test_the_input_quantities_are_concepts(graphe):
-    """`VCN10` n'est pas un débit, c'est une statistique d'un débit.
+    """`Q10JNA` n'est pas un débit, c'est une statistique d'un débit.
 
     L'alignement vers un `standard_name` CF n'a donc de sens que sur la
     grandeur d'entrée, et il fallait pour cela qu'elle existe comme
     concept. Le registre `inputs.yaml` la décrit depuis toujours.
     """
-    q = CARD["input/Q"]
+    q = CARD["input/QJ"]
     assert (q, RDF.type, SKOS.Concept) in graphe
-    assert str(next(graphe.objects(q, SKOS.notation))) == "Q"
+    assert str(next(graphe.objects(q, SKOS.notation))) == "QJ"
     assert len(set(graphe.objects(q, SKOS.prefLabel))) == 2
     cf = [o for o in graphe.objects(q, SKOS.closeMatch)
           if "standard_name" in str(o)]
-    assert cf, "Q n'est aligné sur aucun standard_name CF"
+    assert cf, "QJ n'est aligné sur aucun standard_name CF"

@@ -309,7 +309,7 @@ def _check_lacunes_ecrites(card, path, issues):
       process alors qu'il est écrit une fois pour la fiche entière.
     - **`max_na_pct` est un critère sur la CASE** : part de valeurs
       manquantes tolérée dans un pas de temps. Il ne se pose que pour un
-      process qui range du JOURNALIER dans des cases. Sur `RAl_ratio` P2,
+      process qui range du JOURNALIER dans des cases. Sur `fRlA` P2,
       qui divise deux séries déjà annuelles, un pourcentage de jours
       manquants ne veut rien dire, et l'écrire serait du bruit.
 
@@ -560,8 +560,8 @@ def _check_method_chain(card, issues):
 
     Les clés lèvent l'ambiguïté machine et accordent `method` à
     `process`, mais la valeur PUBLIÉE ne les montre pas : un lecteur
-    reçoit des phrases numérotées, et « sous upLim » à l'étape 4 ne se
-    lit que si une étape antérieure a écrit `upLim`. La prose du process
+    reçoit des phrases numérotées, et « sous max-Q10JNA » à l'étape 4 ne
+    se lit que si une étape antérieure a écrit `max-Q10JNA`. La prose du process
     qui produit une colonne la nomme donc, dès lors qu'une étape
     ultérieure la cite.
 
@@ -673,12 +673,12 @@ def _check_numbers(card, issues):
     pour un `k: 10`, sur une fiche dont le titre disait bien 10 jours.
 
     Le contrôle est dans ce sens et pas dans l'autre. Exiger qu'un
-    paramètre du process se retrouve dans la phrase serait faux : `Q50A`
+    paramètre du process se retrouve dans la phrase serait faux : `Q50pA`
     appelle « médiane » le quantile à 50 %, et a raison. Exiger qu'un
     nombre ÉCRIT soit vrai n'a, lui, aucune exception : mesuré sur le
     corpus entier, ce contrôle ne trouve que l'erreur.
 
-    Les identifiants sont retirés d'abord : le « 10 » de `VC10` n'est pas
+    Les identifiants sont retirés d'abord : le « 10 » de `Q10J` n'est pas
     une durée.
     """
     noms = sorted((n for n in _method.known_names(card) if any(

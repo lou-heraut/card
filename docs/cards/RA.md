@@ -19,10 +19,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          season ─ annual
            form ─ series
            unit ─ mm
-          input ─ R [mm]
+          input ─ RJ [mm]
 
             ╷
-            ├── nansum_strict(R)
+            ├── nansum_strict(RJ)
             │   └─ Sum
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -34,8 +34,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            RA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   precipitation/mean-precipitation/series/RA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:6556d30a4128146f11b00ab7c9032af0369efed2</pre>
+  v1.2   precipitation/mean-precipitation/series/RA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:16867a078c1fbd7f88f91fb04a6cb99d8fb325d6</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  RA                             Cumul annuel des précipitations totales  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -44,10 +44,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          saison ─ annuelle
           forme ─ série
           unité ─ mm
-         entrée ─ R [mm]
+         entrée ─ RJ [mm]
 
             ╷
-            ├── nansum_strict(R)
+            ├── nansum_strict(RJ)
             │   └─ Somme
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -59,8 +59,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            RA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   precipitation/mean-precipitation/series/RA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:6556d30a4128146f11b00ab7c9032af0369efed2</pre>
+  v1.2   precipitation/mean-precipitation/series/RA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:16867a078c1fbd7f88f91fb04a6cb99d8fb325d6</pre>
 
 **Variables produced**
 

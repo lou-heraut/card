@@ -1,12 +1,12 @@
 id: rp-QMNA
-version: "2.0"
+version: "2.1"
 authors: ["Louis Héraut (INRAE, UR RiverLy)"]
-date: "2026-07-20"
+date: "2026-12-09"
 
 meta:
   global:
     variable: rp-QMNA
-    input_vars: "Q, Q_lim"
+    input_vars: "QJ, Q_lim"
     preferred_sampling_period: "01-01"
     is_date: false
     relative: false
@@ -17,10 +17,10 @@ meta:
     description: Inverse of the return-level fiches (QMNA-5) - the log-normal law is fitted on the QMNA series and evaluated at the constant threshold discharge Q_lim given by regulatory texts (e.g. DOE, DCR); a threshold far below the fitted law gives an extrapolated return period, reported as is
     method:
       P1:
-        QMA: monthly aggregation for each year - mean of daily flows (QMA)
+        QM: monthly aggregation for each year - mean of daily flows (QM)
         QlimM: monthly aggregation for each year - mean of the {suffix.short} threshold
       P2:
-        QMNA: annual aggregation [month of maximum monthly flows] - minimum of QMA
+        QMNA: annual aggregation [month of maximum monthly flows] - minimum of QM
         Qlim: annual aggregation [month of maximum monthly flows] - mean of the {suffix.short} threshold
       P3:
         rp-QMNA: no temporal aggregation - return period of the {suffix.short} threshold with the log-normal distribution
@@ -42,10 +42,10 @@ meta:
     description: Inverse des fiches de niveau de retour (QMNA-5) - la loi log-normale est ajustée sur la série des QMNA puis évaluée au débit seuil constant Q_lim donné par les textes réglementaires (par exemple DOE, DCR) ; un seuil loin du corps de la loi donne une période de retour extrapolée, restituée telle quelle
     method:
       P1:
-        QMA: agrégation mensuelle par année - moyenne des débits journaliers (QMA)
+        QM: agrégation mensuelle par année - moyenne des débits journaliers (QM)
         QlimM: agrégation mensuelle par année - moyenne du seuil {suffix.short}
       P2:
-        QMNA: agrégation annuelle [mois du maximum des débits mensuels] - minimum de QMA
+        QMNA: agrégation annuelle [mois du maximum des débits mensuels] - minimum de QM
         Qlim: agrégation annuelle [mois du maximum des débits mensuels] - moyenne du seuil {suffix.short}
       P3:
         rp-QMNA: aucune agrégation temporelle - période de retour du seuil {suffix.short} avec la loi log-normale
@@ -64,7 +64,7 @@ meta:
 process:
   P1:
     func:
-      QMA: [nanmean, "Q"]
+      QM: [nanmean, "QJ"]
       QlimM: [nanmean, "Q_lim"]
     time_step: year-month
     max_na_pct: 3
@@ -73,12 +73,12 @@ process:
 
   P2:
     func:
-      QMNA: [nanmin, "QMA"]
+      QMNA: [nanmin, "QM"]
       Qlim: [nanmean, "QlimM"]
     time_step: year
     sampling_period:
       type: adaptive
-      func: [nanmax, "QMA"]
+      func: [nanmax, "QM"]
     max_na_pct: 3
 
   P3:

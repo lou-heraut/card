@@ -1,0 +1,59 @@
+id: dtBFA-Wal_10p90p
+version: "3.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: dtBFA-Wal_10p90p
+    input_vars: QJ
+    source: >-
+      TALLAKSEN, L. et H. VAN LANEN, éd. (2004). Hydrological drought. Processes
+      and estimation methods for streamflow and groundwater. Developments in water
+      science 48. Netherlands : Elsevier. ISBN : 9780444516886.
+    preferred_sampling_period: "09-01"
+    is_date: false
+    relative: false
+    palette: ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5",
+              "#F6E8C3", "#DFC27D", "#BF812D", "#8C510A", "#543005"]
+
+  en:
+    unit: day
+    name: Duration of low flows
+    description: Duration between the start and end of low flows
+    method:
+      P1:
+        dtBFA-Wal_10p90p: annual aggregation [09-01, 08-31] - number of days between the dates when the baseflow (Wallingford) sum corresponds to 10 % and 90 % of the total sum
+    sampling_period: ["09-01", "08-31"]
+    classification:
+      domain: flow
+      phenomenon: baseflow
+      aspect: duration
+      statistic: quantile
+      season: annual
+      output: series
+
+  fr:
+    unit: jour
+    name: Durée des écoulements lents
+    description: Durée entre le début et la fin des écoulements lents
+    method:
+      P1:
+        dtBFA-Wal_10p90p: agrégation annuelle [01-09, 31-08] - nombre de jours entre les dates auxquelles la somme du débit de base (Wallingford) correspond à 10 % et 90 % de la somme totale
+    sampling_period: ["01-09", "31-08"]
+    classification:
+      domain: débit
+      phenomenon: débit de base
+      aspect: durée
+      statistic: quantile
+      season: annuelle
+      output: série
+
+process:
+  P1:
+    func:
+      dtBFA-Wal_10p90p: [snowmelt_duration, "QJ", {fraction1: 0.1, fraction2: 0.9, method: Wal}]
+    time_step: year
+    sampling_period: "09-01"
+    max_na_pct: 3
+    max_na_years: 10

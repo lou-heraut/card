@@ -19,18 +19,18 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          season ─ by month
            form ─ series
            unit ─ m³·s⁻¹
-          input ─ Q [m³·s⁻¹]
+          input ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanmean(Q)
+            ├── nanmean(QJ)
             │   └─ Mean
             │    ◦ One value per month of each year
             │    ◦ At most 3 % missing
             │    ◦ Cut beyond 10 missing years
             ▼
-           QMA
+           QM
             ╷
-            ├── nanmin(QMA)
+            ├── nanmin(QM)
             │   └─ Minimum
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -41,8 +41,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            QMNA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.2   flow/low-flows/series/QMNA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:fc2191e956e18b9684d23f1b13d3e9b6697e3599</pre>
+  v1.3   flow/low-flows/series/QMNA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:c81069e415b0654b592614ec6d2dbf7bd7e64790</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  QMNA                                Minimum annuel des débits mensuels  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -51,18 +51,18 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          saison ─ par mois
           forme ─ série
           unité ─ m³·s⁻¹
-         entrée ─ Q [m³·s⁻¹]
+         entrée ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanmean(Q)
+            ├── nanmean(QJ)
             │   └─ Moyenne
             │    ◦ Une valeur par mois de chaque année
             │    ◦ Au plus 3 % de lacunes
             │    ◦ Coupée au-delà de 10 années manquantes
             ▼
-           QMA
+           QM
             ╷
-            ├── nanmin(QMA)
+            ├── nanmin(QM)
             │   └─ Minimum
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -73,8 +73,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            QMNA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.2   flow/low-flows/series/QMNA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:fc2191e956e18b9684d23f1b13d3e9b6697e3599</pre>
+  v1.3   flow/low-flows/series/QMNA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:c81069e415b0654b592614ec6d2dbf7bd7e64790</pre>
 
 **Variables produced**
 

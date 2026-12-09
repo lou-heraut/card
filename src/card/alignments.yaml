@@ -103,7 +103,7 @@ units:
 # ── Variables d'ENTRÉE ────────────────────────────────────────────────
 #
 # I-ADOPT exige exactement une propriété et un objet d'intérêt. Ils vont
-# donc par PAIRE, et non par deux tables séparées : `R` n'est pas « la
+# donc par PAIRE, et non par deux tables séparées : `RJ` n'est pas « la
 # propriété précipitation », c'est « un volume par unité de surface, de
 # la précipitation ».
 #
@@ -130,16 +130,16 @@ inputs:
   # `Surface water`, donc c'est un raffinement dans leur propre
   # hiérarchie, et c'est l'objet exact de leur `River discharge`, sous
   # lequel card se range.
-  Q:
+  QJ:
     property: theia:c_7742e5f0            # Discharge
     object:   theia:c_97bb7b91            # River
     cf: cfname:water_volume_transport_in_river_channel/
     same_as:  theia:c_dabd2d39            # 1 day mean river discharge
-  Q_obs:
+  QJ_obs:
     property: theia:c_7742e5f0
     object:   theia:c_97bb7b91
     provenance: observed
-  Q_sim:
+  QJ_sim:
     property: theia:c_7742e5f0
     object:   theia:c_97bb7b91
     provenance: simulated
@@ -147,45 +147,45 @@ inputs:
     property: theia:c_7742e5f0
     object:   theia:c_97bb7b91
     parameter: true                       # colonne de seuil fournie
-  R:
+  RJ:
     property: theia:c_fb752be1            # Volume per area
     object:   theia:c_2b48133e            # Precipitation
     cf: cfname:precipitation_amount/
     same_as:  theia:c_ee31e37f            # 1 day cumulative precipitation amount
-  R_obs:
+  RJ_obs:
     property: theia:c_fb752be1
     object:   theia:c_2b48133e
     provenance: observed
-  R_sim:
+  RJ_sim:
     property: theia:c_fb752be1
     object:   theia:c_2b48133e
     provenance: simulated
-  Rl:
+  RlJ:
     property: theia:c_fb752be1
     object:   theia:c_2b48133e
     constraint: liquid-phase              # défini plus bas
-  Rs:
+  RsJ:
     property: theia:c_fb752be1
     object:   theia:c_2b48133e
     constraint: solid-phase
-  T:
+  TJ:
     property: theia:c_650214c2            # Temperature
     object:   theia:c_d57d0742            # Air
     cf: cfname:air_temperature/
     # `Mean air temperature` et non `Air temperature` : le second est leur
     # concept générique, qui est la cible de `broad_match` plus bas ; le
-    # premier est la feuille, et `T` est bien une moyenne journalière.
+    # premier est la feuille, et `TJ` est bien une moyenne journalière.
     same_as:  theia:c_6496391a            # Mean air temperature
-  T_obs:
+  TJ_obs:
     property: theia:c_650214c2
     object:   theia:c_d57d0742
     provenance: observed
-  ETP:
+  ETPJ:
     property: theia:c_fb752be1            # Volume per area
     object:   theia:c_b45bee9c            # Evapotranspiration
     cf: cfname:water_potential_evaporation_amount/
     same_as:  theia:c_6db0faac            # Potential evapotranspiration
-  ET0_obs:
+  ETPJ_obs:
     property: theia:c_fb752be1
     object:   theia:c_b45bee9c
     provenance: observed
@@ -208,7 +208,7 @@ inputs:
 # sommet : leur concept générique est plus large que TOUT ce que card
 # calcule sur cette grandeur, donc la hiérarchie fait le reste. Mesuré
 # le 2026-08-14 : leur branche débit s'arrête à `1 day mean river
-# discharge`, qui est exactement le `Q` de card. Ils décrivent ce qu'on
+# discharge`, qui est exactement le `QJ` de card. Ils décrivent ce qu'on
 # mesure, card décrit ce qu'on calcule dessus.
 #
 # `scope` dit ce que le rayon contient, et c'est un `skos:scopeNote`,
@@ -256,11 +256,11 @@ statistic:
 #
 # Ce que le générateur doit lire dans les `func` des process, et ce
 # qu'il doit ignorer. Un paramètre sémantique distingue une variable de
-# ses frères (`VCN10` de `VCN3`) ; une option d'implémentation ne change
+# ses frères (`Q10JNA` de `Q3JNA`) ; une option d'implémentation ne change
 # pas la variable, elle change la façon de la calculer.
 #
 # Seuls les LITTÉRAUX comptent : `lim: 20` est une contrainte, `lim:
-# upLim` est une référence à une colonne amont, et le loader distingue
+# max-Q10JNA` est une référence à une colonne amont, et le loader distingue
 # déjà les deux.
 parameters:
   k:             {family: rolling-window, unit: {en: day, fr: jour}}
@@ -371,9 +371,10 @@ notations:
         - https://hydro.eaufrance.fr/uploads/Publications/NotationsStatistiquesV6_anonymisee.pdf
         - https://hydro.eaufrance.fr/uploads/Publications/ListeAnalysesStatistiques.pdf
     # Ce que card CONSOMME. Leur `QJ` est la chronique des débits moyens
-    # journaliers, c'est-à-dire exactement l'entrée `Q` de card.
+    # journaliers, c'est-à-dire exactement l'entrée `QJ` de card, qui porte
+    # le même nom.
     inputs:
-      Q: [QJ, QmJ, Qm1J]      # les trois écritures, données par leur aide
+      QJ: [QJ, QmJ, Qm1J]      # les trois écritures, données par leur aide
     # Ce que card PRODUIT. Les fenêtres saisonnières de card (`_summer`,
     # `_winter`) n'ont pas d'équivalent : leur extracteur est annuel, et
     # une fenêtre partielle n'est pas dans leur grammaire.
@@ -389,23 +390,23 @@ notations:
       # `QM-N` et `Q3J-N` existent, la case journalière est vide.
       # Ne pas confondre avec leur `QJ(Min)`, qui est le minimum sur la
       # chronique entière et non la série des minimums annuels.
-      QNA:     [QJ-N]
-      VCN3:    [Q3J-N, Qm3J-N]     # donné tel quel, sigle répandu VCN3
-      VCN10:   [Q10J-N, Qm10J-N]
-      VCN30:   [Q30J-N, Qm30J-N]
-      VCN10-5: [Q10J-N(5)]         # leur table donne Q3J-N(5) pour VCN3 (5)
-      VCN30-2: [Q30J-N(2)]
+      QJNA:    [QJ-N]
+      Q3JNA:   [Q3J-N, Qm3J-N]     # donné tel quel, sigle répandu VCN3
+      Q10JNA:  [Q10J-N, Qm10J-N]
+      Q30JNA:  [Q30J-N, Qm30J-N]
+      Q10JNA-5: [Q10J-N(5)]         # leur table donne Q3J-N(5) pour VCN3 (5)
+      Q30JNA-2: [Q30J-N(2)]
       QMNA:    [QM-N, QmM-N]       # donné tel quel, sigle QMNA
       QMNA-5:  [QM-N(5)]           # donné tel quel, sigle QMNA5
       QJXA:    [QJ-X]              # « débit journalier maximal (annuel) »
       QJXA-10: [QJ-X(10)]          # donné tel quel, sigle QJX10
-      VCX3:    [Q3J-X, Qm3J-X]     # donné tel quel, sigle VCX3
-      VCX10:   [Q10J-X, Qm10J-X]
+      Q3JXA:   [Q3J-X, Qm3J-X]     # donné tel quel, sigle VCX3
+      Q10JXA:  [Q10J-X, Qm10J-X]
       # Guillemets obligatoires : la virgule est le séparateur d'une
       # liste YAML, et `[QJ0,9]` se lit sinon comme deux codes.
-      Q10:     ["QJ0,9"]
-      Q50:     ["QJ0,5"]           # donné tel quel, « débit journalier médian »
-      Q90:     ["QJ0,1"]
+      Q90p:    ["QJ0,9"]
+      Q50p:    ["QJ0,5"]           # donné tel quel, « débit journalier médian »
+      Q10p:    ["QJ0,1"]
 
   # ── Le registre national du Sandre ───────────────────────────────────
   #
@@ -426,7 +427,7 @@ notations:
       fr: Sandre, nomenclature 513, type de grandeur de l'observation élaborée Hydro
       url: https://id.eaufrance.fr/nsa/513
     inputs:
-      Q: QmJ                  # « Débit moyen journalier »
+      QJ: QmJ                  # « Débit moyen journalier »
     variables:
       QA:      QmA            # « Débit moyen annuel »
       mean-QA: Module         # « Débit moyen inter-annuel », valeur non datée

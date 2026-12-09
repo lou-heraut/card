@@ -1,0 +1,100 @@
+id: median-dtxLF-Q10JNA
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: median-dtxLF-Q10JNA
+    input_vars: QJ
+    preferred_sampling_period: "01-01"
+    is_date: false
+    relative: false
+    palette: ["#003C30", "#01665E", "#35978F", "#80CDC1", "#C7EAE5",
+              "#F6E8C3", "#DFC27D", "#BF812D", "#8C510A", "#543005"]
+
+  en:
+    unit: day
+    name: Inter-annual median of the duration of low flows
+    description: Median of the durations of the longest continuous sequence with 10-day mean flows below the threshold set at the maximum of VCN10
+    method:
+      P1:
+        Q10J: no temporal aggregation - 10-day centered moving average (Q10J)
+      P2:
+        Q10JNA: annual aggregation [month of maximum monthly flows] - minimum of Q10J (Q10JNA)
+      P3:
+        max-Q10JNA: no temporal aggregation - maximum of Q10JNA, taken as the threshold (max-Q10JNA)
+      P4:
+        dtxLF-Q10JNA: annual aggregation [month of maximum monthly flows] - number of days in the longest period below max-Q10JNA
+      P5:
+        median-dtxLF-Q10JNA: no temporal aggregation - inter-annual median
+    sampling_period: Month of maximum monthly flows
+    classification:
+      domain: flow
+      phenomenon: low flows
+      aspect: duration
+      statistic: median
+      season: annual
+      output: scalar
+
+  fr:
+    unit: jour
+    name: Médiane inter-annuelle de la durée des basses eaux
+    description: Médiane des durées de la plus longue séquence continue avec des débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10
+    method:
+      P1:
+        Q10J: aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (Q10J)
+      P2:
+        Q10JNA: agrégation annuelle [mois du maximum des débits mensuels] - minimum de Q10J (Q10JNA)
+      P3:
+        max-Q10JNA: aucune agrégation temporelle - maximum de Q10JNA, pris comme seuil (max-Q10JNA)
+      P4:
+        dtxLF-Q10JNA: agrégation annuelle [mois du maximum des débits mensuels] - nombre de jours de la plus longue période sous max-Q10JNA
+      P5:
+        median-dtxLF-Q10JNA: aucune agrégation temporelle - médiane inter-annuelle
+    sampling_period: Mois du maximum des débits mensuels
+    classification:
+      domain: débit
+      phenomenon: basses eaux
+      aspect: durée
+      statistic: médiane
+      season: annuelle
+      output: scalaire
+
+process:
+  P1:
+    func:
+      Q10J: [rollmean_center, "QJ", {k: 10}]
+    time_step: none
+    keep: all
+
+  P2:
+    func:
+      Q10JNA: [nanmin, "Q10J"]
+    time_step: year
+    sampling_period:
+      type: adaptive
+      func: [nanmax, "QJ"]
+    max_na_pct: 3
+    max_na_years: 10
+    keep: all
+
+  P3:
+    func:
+      max-Q10JNA: [nanmax, "Q10JNA"]
+    time_step: none
+    keep: all
+
+  P4:
+    func:
+      dtxLF-Q10JNA: [apply_threshold, "Q10J", {lim: max-Q10JNA, where: "<=", what: length, select: longest}]
+    time_step: year
+    sampling_period:
+      type: adaptive
+      func: [nanmax, "QJ"]
+    max_na_pct: 3
+
+  P5:
+    func:
+      median-dtxLF-Q10JNA: [nanmedian, "dtxLF-Q10JNA"]
+    time_step: none

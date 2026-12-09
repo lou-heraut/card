@@ -2,7 +2,10 @@
 R vs Python (2 stations, 1970-2100 pour couvrir les horizons H0-H3).
 
 Colonnes : date, id, Q, Q_obs, Q_sim, R, Rl, Rs, R_obs, R_sim, T, T_obs,
-ETP, ET0_obs : l'ensemble des input_vars utilisés par les fiches CARD.
+ETP, ET0_obs : les noms sous lesquels la référence R gelée a été calculée
+(`R_corpus/_input.md5` en garde l'empreinte). Les fiches lisent ceux de
+la grammaire depuis le renommage du 2026-12-09 (`QJ`, `RJ` …) : `read()`
+rend les données sous ces noms, et c'est par lui que passent les tests.
 """
 
 from pathlib import Path
@@ -11,6 +14,16 @@ import numpy as np
 import pandas as pd
 
 OUT = Path(__file__).parent / "data" / "test_data.csv"
+# Le nom de chaque colonne dans le fichier, et celui que lisent les fiches.
+NAMES = {"Q": "QJ", "Q_obs": "QJ_obs", "Q_sim": "QJ_sim",
+         "R": "RJ", "Rl": "RlJ", "Rs": "RsJ", "R_obs": "RJ_obs",
+         "R_sim": "RJ_sim", "T": "TJ", "T_obs": "TJ_obs",
+         "ETP": "ETPJ", "ET0_obs": "ETPJ_obs"}
+
+
+def read():
+    """Les données de test, sous les noms que lisent les fiches."""
+    return pd.read_csv(OUT, parse_dates=["date"]).rename(columns=NAMES)
 
 
 def make_station(dates, rng, phase_shift=0.0, trend=0.0, scale=20.0):

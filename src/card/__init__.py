@@ -3,10 +3,10 @@ fiches YAML et calculées par le moteur stase.
 
 Usage :
     import card
-    res = card.extract(data, cards=["QA", "VCN10"])
+    res = card.extract(data, cards=["QA", "Q10JNA"])
     card.trend(res)
     card.list_cards(phenomenon="basses eaux")
-    card.info("VCN10")
+    card.info("Q10JNA")
 """
 
 from .extraction import extract  # noqa: F401

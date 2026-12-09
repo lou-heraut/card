@@ -12,9 +12,8 @@
 
     python scripts/nomenclature/agreement.py
 
-Pour chaque colonne du corpus, le nom décidé (`conversion.py`) est lu
-par la grammaire, et ce qu'il dit est confronté à l'étape qui calcule la
-colonne : la fonction, ses arguments, le pas de temps. C'est la règle 3
+Pour chaque colonne du corpus, son nom est lu par la grammaire, et ce
+qu'il dit est confronté à l'étape qui calcule la colonne : la fonction, ses arguments, le pas de temps. C'est la règle 3
 de "Ce qu'une machine vérifie" (`dev/plans/2026-12-06_nomenclature.md`),
 étendue au calcul, et ce que le linter reprendra
 (`dev/plans/2026-12-08_nomenclature-application.md`, étape B6).
@@ -28,9 +27,9 @@ moyennes glissantes, parts du volume, préfixes. Une fonction absente de
 import collections
 
 from card.method import columns_and_entries
-from conversion import LOCAL, convert, convert_in_card
+from conversion import LOCAL
 from grammar import Refused, default
-from inventory import corpus, input_names
+from inventory import corpus
 
 GRAIN = {"year": "A", "year-month": "M", "year-season": "S", "none": None}
 WHERE = {"<": "lt", "<=": "le", ">": "gt", ">=": "ge"}
@@ -55,8 +54,11 @@ def _arg_name(entry, i, names):
     return names.get(args[i], args[i]) if len(args) > i else None
 
 
-def check_column(new, entry, process, names):
-    """Les désaccords entre le nom `new` et l'étape qui le calcule."""
+def check_column(new, entry, process, names=None):
+    """Les désaccords entre le nom `new` et l'étape qui le calcule.
+    `names` renomme les colonnes que l'étape prend, quand le nom confronté
+    n'est pas encore celui de la fiche."""
+    names = names or {}
     g = default()
     try:
         f = g.parse(new)
@@ -196,17 +198,12 @@ _CHECKED = {"apply_threshold", "exceedance_quantile", "exceedance_frequency",
 
 
 def check_card(card):
-    """Les désaccords d'une fiche entière."""
-    names = {v: convert(v) for v in input_names(card)}
+    """Les désaccords d'une fiche entière, sous les noms qu'elle écrit."""
     out = []
     for p in card["processes"]:
         for col, e in columns_and_entries(p):
-            names[col] = convert_in_card(col, e, card)
-    for p in card["processes"]:
-        for col, e in columns_and_entries(p):
-            if col in LOCAL or names[col] in LOCAL:
-                continue
-            out += check_column(names[col], e, p, names)
+            if col not in LOCAL:
+                out += check_column(col, e, p)
     return out
 
 

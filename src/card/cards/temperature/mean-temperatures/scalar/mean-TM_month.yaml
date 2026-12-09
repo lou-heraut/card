@@ -1,0 +1,201 @@
+id: mean-TM_month
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable:
+      - mean-TM_jan
+      - mean-TM_feb
+      - mean-TM_mar
+      - mean-TM_apr
+      - mean-TM_may
+      - mean-TM_jun
+      - mean-TM_jul
+      - mean-TM_aug
+      - mean-TM_sep
+      - mean-TM_oct
+      - mean-TM_nov
+      - mean-TM_dec
+    input_vars: TJ
+    is_date: false
+    relative: false
+    palette: ["#053061", "#2166AC", "#4393C3", "#92C5DE", "#D1E5F0",
+              "#FDDBC7", "#F4A582", "#D6604D", "#B2182B", "#67001F"]
+
+  en:
+    unit: "°C"
+    name:
+      - Inter-annual mean of January mean temperatures
+      - Inter-annual mean of February mean temperatures
+      - Inter-annual mean of March mean temperatures
+      - Inter-annual mean of April mean temperatures
+      - Inter-annual mean of May mean temperatures
+      - Inter-annual mean of June mean temperatures
+      - Inter-annual mean of July mean temperatures
+      - Inter-annual mean of August mean temperatures
+      - Inter-annual mean of September mean temperatures
+      - Inter-annual mean of October mean temperatures
+      - Inter-annual mean of November mean temperatures
+      - Inter-annual mean of December mean temperatures
+    description: ""
+    method:
+      P1:
+        TM_jan: monthly aggregation for each year - mean
+        TM_feb: monthly aggregation for each year - mean
+        TM_mar: monthly aggregation for each year - mean
+        TM_apr: monthly aggregation for each year - mean
+        TM_may: monthly aggregation for each year - mean
+        TM_jun: monthly aggregation for each year - mean
+        TM_jul: monthly aggregation for each year - mean
+        TM_aug: monthly aggregation for each year - mean
+        TM_sep: monthly aggregation for each year - mean
+        TM_oct: monthly aggregation for each year - mean
+        TM_nov: monthly aggregation for each year - mean
+        TM_dec: monthly aggregation for each year - mean
+      P2:
+        mean-TM_jan: no temporal aggregation - inter-annual mean
+        mean-TM_feb: no temporal aggregation - inter-annual mean
+        mean-TM_mar: no temporal aggregation - inter-annual mean
+        mean-TM_apr: no temporal aggregation - inter-annual mean
+        mean-TM_may: no temporal aggregation - inter-annual mean
+        mean-TM_jun: no temporal aggregation - inter-annual mean
+        mean-TM_jul: no temporal aggregation - inter-annual mean
+        mean-TM_aug: no temporal aggregation - inter-annual mean
+        mean-TM_sep: no temporal aggregation - inter-annual mean
+        mean-TM_oct: no temporal aggregation - inter-annual mean
+        mean-TM_nov: no temporal aggregation - inter-annual mean
+        mean-TM_dec: no temporal aggregation - inter-annual mean
+    sampling_period:
+      - ["01-01", "01-31"]
+      - ["02-01", "02-28(29)"]
+      - ["03-01", "03-31"]
+      - ["04-01", "04-30"]
+      - ["05-01", "05-31"]
+      - ["06-01", "06-30"]
+      - ["07-01", "07-31"]
+      - ["08-01", "08-31"]
+      - ["09-01", "09-30"]
+      - ["10-01", "10-31"]
+      - ["11-01", "11-30"]
+      - ["12-01", "12-31"]
+    classification:
+      domain: temperature
+      phenomenon: mean temperatures
+      aspect: magnitude
+      statistic:
+        - mean
+        - mean
+        - mean
+        - mean
+        - mean
+        - mean
+        - mean
+        - mean
+        - mean
+        - mean
+        - mean
+        - mean
+      season: by month
+      output: scalar
+
+  fr:
+    unit: "°C"
+    name:
+      - Moyenne inter-annuelle des températures moyennes de janvier
+      - Moyenne inter-annuelle des températures moyennes de février
+      - Moyenne inter-annuelle des températures moyennes de mars
+      - Moyenne inter-annuelle des températures moyennes d'avril
+      - Moyenne inter-annuelle des températures moyennes de mai
+      - Moyenne inter-annuelle des températures moyennes de juin
+      - Moyenne inter-annuelle des températures moyennes de juillet
+      - Moyenne inter-annuelle des températures moyennes d'août
+      - Moyenne inter-annuelle des températures moyennes de septembre
+      - Moyenne inter-annuelle des températures moyennes d'octobre
+      - Moyenne inter-annuelle des températures moyennes de novembre
+      - Moyenne inter-annuelle des températures moyennes de décembre
+    description: ""
+    method:
+      P1:
+        TM_jan: agrégation mensuelle par année - moyenne
+        TM_feb: agrégation mensuelle par année - moyenne
+        TM_mar: agrégation mensuelle par année - moyenne
+        TM_apr: agrégation mensuelle par année - moyenne
+        TM_may: agrégation mensuelle par année - moyenne
+        TM_jun: agrégation mensuelle par année - moyenne
+        TM_jul: agrégation mensuelle par année - moyenne
+        TM_aug: agrégation mensuelle par année - moyenne
+        TM_sep: agrégation mensuelle par année - moyenne
+        TM_oct: agrégation mensuelle par année - moyenne
+        TM_nov: agrégation mensuelle par année - moyenne
+        TM_dec: agrégation mensuelle par année - moyenne
+      P2:
+        mean-TM_jan: aucune agrégation temporelle - moyenne inter-annuelle
+        mean-TM_feb: aucune agrégation temporelle - moyenne inter-annuelle
+        mean-TM_mar: aucune agrégation temporelle - moyenne inter-annuelle
+        mean-TM_apr: aucune agrégation temporelle - moyenne inter-annuelle
+        mean-TM_may: aucune agrégation temporelle - moyenne inter-annuelle
+        mean-TM_jun: aucune agrégation temporelle - moyenne inter-annuelle
+        mean-TM_jul: aucune agrégation temporelle - moyenne inter-annuelle
+        mean-TM_aug: aucune agrégation temporelle - moyenne inter-annuelle
+        mean-TM_sep: aucune agrégation temporelle - moyenne inter-annuelle
+        mean-TM_oct: aucune agrégation temporelle - moyenne inter-annuelle
+        mean-TM_nov: aucune agrégation temporelle - moyenne inter-annuelle
+        mean-TM_dec: aucune agrégation temporelle - moyenne inter-annuelle
+    sampling_period:
+      - ["01-01", "31-01"]
+      - ["01-02", "28(29)-02"]
+      - ["01-03", "31-03"]
+      - ["01-04", "30-04"]
+      - ["01-05", "31-05"]
+      - ["01-06", "30-06"]
+      - ["01-07", "31-07"]
+      - ["01-08", "31-08"]
+      - ["01-09", "30-09"]
+      - ["01-10", "31-10"]
+      - ["01-11", "30-11"]
+      - ["01-12", "31-12"]
+    classification:
+      domain: température
+      phenomenon: températures moyennes
+      aspect: intensité
+      statistic:
+        - moyenne
+        - moyenne
+        - moyenne
+        - moyenne
+        - moyenne
+        - moyenne
+        - moyenne
+        - moyenne
+        - moyenne
+        - moyenne
+        - moyenne
+        - moyenne
+      season: par mois
+      output: scalaire
+
+process:
+  P1:
+    func:
+      TM: [nanmean, "TJ"]
+    time_step: year-month
+    max_na_pct: 3
+    max_na_years: 10
+    compress: true
+  P2:
+    func:
+      mean-TM_jan: [nanmean, "TM_jan"]
+      mean-TM_feb: [nanmean, "TM_feb"]
+      mean-TM_mar: [nanmean, "TM_mar"]
+      mean-TM_apr: [nanmean, "TM_apr"]
+      mean-TM_may: [nanmean, "TM_may"]
+      mean-TM_jun: [nanmean, "TM_jun"]
+      mean-TM_jul: [nanmean, "TM_jul"]
+      mean-TM_aug: [nanmean, "TM_aug"]
+      mean-TM_sep: [nanmean, "TM_sep"]
+      mean-TM_oct: [nanmean, "TM_oct"]
+      mean-TM_nov: [nanmean, "TM_nov"]
+      mean-TM_dec: [nanmean, "TM_dec"]
+    time_step: none

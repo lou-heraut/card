@@ -22,10 +22,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            form ─ scalar
         purpose ─ model performance
            unit ─ without unit
-         inputs ─ Q_obs [m³·s⁻¹], Q_sim [m³·s⁻¹]
+         inputs ─ QJ_obs [m³·s⁻¹], QJ_sim [m³·s⁻¹]
 
             ╷
-            ├── NSE_inverse(Q_obs, Q_sim)
+            ├── NSE_inverse(QJ_obs, QJ_sim)
             │   └─ Inverse of daily data, then NSE
             │    ◦ No temporal aggregation
             │    ◦ Cut beyond 10 missing years
@@ -33,8 +33,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            NSEinv
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   flow/model-performance/scalar/NSEinv.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:3e2c5c22a2b9aea86e0cae92d1666c35fdfef5df</pre>
+  v1.1   flow/model-performance/scalar/NSEinv.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:ed4732b3ebef251c635ab48a4cac964440327f3a</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  NSEinv     Coefficient d'efficience de Nash-Sutcliffe de l'inverse des  │
   │                                                                 données  │
@@ -47,10 +47,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
           forme ─ scalaire
        finalité ─ performance de modèle
           unité ─ sans unité
-        entrées ─ Q_obs [m³·s⁻¹], Q_sim [m³·s⁻¹]
+        entrées ─ QJ_obs [m³·s⁻¹], QJ_sim [m³·s⁻¹]
 
             ╷
-            ├── NSE_inverse(Q_obs, Q_sim)
+            ├── NSE_inverse(QJ_obs, QJ_sim)
             │   └─ Inverse des données journalières puis NSE
             │    ◦ Aucune agrégation temporelle
             │    ◦ Coupée au-delà de 10 années manquantes
@@ -58,8 +58,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            NSEinv
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   flow/model-performance/scalar/NSEinv.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:3e2c5c22a2b9aea86e0cae92d1666c35fdfef5df</pre>
+  v1.1   flow/model-performance/scalar/NSEinv.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:ed4732b3ebef251c635ab48a4cac964440327f3a</pre>
 
 **Variables produced**
 

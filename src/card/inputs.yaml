@@ -3,20 +3,20 @@
 # les fiches. Le linter vérifie que tout input_vars est au registre ;
 # card.info() et le catalogue affichent unité et définition.
 
-Q:       {unit: "m^{3}.s^{-1}", en: mean daily discharge, fr: débit journalier moyen}
-Q_obs:   {unit: "m^{3}.s^{-1}", en: observed mean daily discharge, fr: débit journalier moyen observé}
-Q_sim:   {unit: "m^{3}.s^{-1}", en: simulated mean daily discharge, fr: débit journalier moyen simulé}
-Q_lim:   {unit: "m^{3}.s^{-1}", en: regulatory threshold discharge (constant column), fr: débit seuil réglementaire (colonne constante)}
-R:       {unit: mm, en: daily total precipitation, fr: cumul journalier de précipitations}
-Rl:      {unit: mm, en: daily liquid precipitation, fr: cumul journalier de précipitations liquides}
-Rs:      {unit: mm, en: daily solid precipitation, fr: cumul journalier de précipitations solides}
-R_obs:   {unit: mm, en: observed daily total precipitation, fr: cumul journalier de précipitations observé}
-R_sim:   {unit: mm, en: simulated daily total precipitation, fr: cumul journalier de précipitations simulé}
-T:       {unit: "°C", en: mean air temperature, fr: température moyenne de l'air}
-T_obs:   {unit: "°C", en: observed mean air temperature, fr: température moyenne de l'air observée}
-ETP:     {unit: mm, en: daily potential evapotranspiration, fr: évapotranspiration potentielle journalière}
-ET0_obs: {unit: mm, en: daily reference evapotranspiration, fr: évapotranspiration de référence journalière}
-S:       {unit: "km^{2}", en: catchment area (constant column), fr: surface du bassin (colonne constante)}
+QJ:       {unit: "m^{3}.s^{-1}", en: mean daily discharge, fr: débit journalier moyen}
+QJ_obs:   {unit: "m^{3}.s^{-1}", en: observed mean daily discharge, fr: débit journalier moyen observé}
+QJ_sim:   {unit: "m^{3}.s^{-1}", en: simulated mean daily discharge, fr: débit journalier moyen simulé}
+Q_lim:    {unit: "m^{3}.s^{-1}", en: regulatory threshold discharge (constant column), fr: débit seuil réglementaire (colonne constante)}
+RJ:       {unit: mm, en: daily total precipitation, fr: cumul journalier de précipitations}
+RlJ:      {unit: mm, en: daily liquid precipitation, fr: cumul journalier de précipitations liquides}
+RsJ:      {unit: mm, en: daily solid precipitation, fr: cumul journalier de précipitations solides}
+RJ_obs:   {unit: mm, en: observed daily total precipitation, fr: cumul journalier de précipitations observé}
+RJ_sim:   {unit: mm, en: simulated daily total precipitation, fr: cumul journalier de précipitations simulé}
+TJ:       {unit: "°C", en: mean air temperature, fr: température moyenne de l'air}
+TJ_obs:   {unit: "°C", en: observed mean air temperature, fr: température moyenne de l'air observée}
+ETPJ:     {unit: mm, en: daily potential evapotranspiration, fr: évapotranspiration potentielle journalière}
+ETPJ_obs: {unit: mm, en: observed daily potential evapotranspiration, fr: évapotranspiration potentielle journalière observée}
+S:        {unit: "km^{2}", en: catchment area (constant column), fr: surface du bassin (colonne constante)}
 
 # Paramètres de période fournis par l'utilisateurice (dates, colonnes
 # constantes par série). type: date => card les route comme paramètres,

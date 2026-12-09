@@ -1,0 +1,57 @@
+id: Q90pA
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: Q90pA
+    input_vars: QJ
+    preferred_sampling_period: "01-01"
+    is_date: false
+    relative: true
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
+    unit: "m^{3}.s^{-1}"
+    name: "Daily flow exceeded 10 % of the time within the year"
+    description: >-
+      Annual flow with an exceedance probability of 10 % (90th percentile)
+    method:
+      P1:
+        Q90pA: annual aggregation [01-01, 12-31] - quantile at the exceedance probability of 10 %
+    sampling_period: ["01-01", "12-31"]
+    classification:
+      domain: flow
+      phenomenon: high flows
+      aspect: magnitude
+      statistic: quantile
+      season: annual
+      output: series
+
+  fr:
+    unit: "m^{3}.s^{-1}"
+    name: "Débit journalier dépassé 10 % du temps de l'année"
+    description: >-
+      Débit annuel avec une probabilité de dépassement de 10 % (centile 90 %)
+    method:
+      P1:
+        Q90pA: agrégation annuelle [01-01, 31-12] - quantile à la probabilité de dépassement de 10 %
+    sampling_period: ["01-01", "31-12"]
+    classification:
+      domain: débit
+      phenomenon: hautes eaux
+      aspect: intensité
+      statistic: quantile
+      season: annuelle
+      output: série
+
+process:
+  P1:
+    func:
+      Q90pA: [exceedance_quantile, "QJ", {p: 0.1}]
+    time_step: year
+    sampling_period: "01-01"
+    max_na_pct: 3
+    max_na_years: 10

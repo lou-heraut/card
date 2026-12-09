@@ -28,8 +28,8 @@ facettes découpent-elles le corpus, et que reste-t-il d'indistinct ? Une
 classification n'a pas à identifier une variable, c'est le rôle du nom ;
 mais savoir CE QUI reste indistinct dit où sont les trous. Les causes
 connues sont séparées : le fan-out mensuel ou saisonnier, dont le membre
-n'est porté que par le nom, et le paramètre numérique (`VCN10` contre
-`VCN3`), qui n'est porté nulle part ailleurs.
+n'est porté que par le nom, et le paramètre numérique (`Q10JNA` contre
+`Q3JNA`), qui n'est porté nulle part ailleurs.
 
 **3. Colonnes dérivées.** `operator` est calculé depuis le PRÉFIXE de
 l'identifiant, pas déclaré. On vérifie s'il reste une information qu'il
@@ -96,7 +96,7 @@ def resolution(d):
             causes["fan-out mois ou saison (le membre n'est que dans le nom)"] \
                 += len(membres)
         elif all(_CHIFFRE.search(m) for m in membres):
-            causes["paramètre numérique (VCN10 contre VCN3)"] += len(membres)
+            causes["paramètre numérique (Q10JNA contre Q3JNA)"] += len(membres)
         else:
             causes["fiches distinctes de mêmes facettes"] += len(membres)
     for cause, n in causes.most_common():

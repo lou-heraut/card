@@ -22,10 +22,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            form ─ scalar
         purpose ─ model performance
            unit ─ without unit
-         inputs ─ Q_obs [m³·s⁻¹], Q_sim [m³·s⁻¹]
+         inputs ─ QJ_obs [m³·s⁻¹], QJ_sim [m³·s⁻¹]
 
             ╷
-            ├── NSE_log(Q_obs, Q_sim)
+            ├── NSE_log(QJ_obs, QJ_sim)
             │   └─ Logarithm of daily data, then NSE
             │    ◦ No temporal aggregation
             │    ◦ Cut beyond 10 missing years
@@ -33,8 +33,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            NSElog
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   flow/model-performance/scalar/NSElog.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:c05a5c150a132356db951a5c567d4238dc18a150</pre>
+  v1.1   flow/model-performance/scalar/NSElog.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:2c4f3c66c0f439dbb2ea2668e2e85eeecf09798e</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  NSElog    Coefficient d'efficience de Nash-Sutcliffe du logarithme des  │
   │                                                                 données  │
@@ -47,10 +47,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
           forme ─ scalaire
        finalité ─ performance de modèle
           unité ─ sans unité
-        entrées ─ Q_obs [m³·s⁻¹], Q_sim [m³·s⁻¹]
+        entrées ─ QJ_obs [m³·s⁻¹], QJ_sim [m³·s⁻¹]
 
             ╷
-            ├── NSE_log(Q_obs, Q_sim)
+            ├── NSE_log(QJ_obs, QJ_sim)
             │   └─ Logarithme des données journalières puis NSE
             │    ◦ Aucune agrégation temporelle
             │    ◦ Coupée au-delà de 10 années manquantes
@@ -58,8 +58,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            NSElog
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   flow/model-performance/scalar/NSElog.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:c05a5c150a132356db951a5c567d4238dc18a150</pre>
+  v1.1   flow/model-performance/scalar/NSElog.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:2c4f3c66c0f439dbb2ea2668e2e85eeecf09798e</pre>
 
 **Variables produced**
 

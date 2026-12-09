@@ -27,10 +27,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          season ─ by month
            form ─ scalar
            unit ─ year
-         inputs ─ Q [m³·s⁻¹], Q_lim [m³·s⁻¹]
+         inputs ─ QJ [m³·s⁻¹], Q_lim [m³·s⁻¹]
 
             ╷
-            ├── QMA = nanmean(Q)
+            ├── QM = nanmean(QJ)
             │   └─ Mean of daily flows
             ├── QlimM = nanmean(Q_lim)
             │   └─ Mean of the Q_lim threshold
@@ -38,10 +38,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
             │    ◦ At most 3 % missing
             │    ◦ Cut beyond 10 missing years
             ▼
-           QMA, QlimM
+           QM, QlimM
             ╷
-            ├── QMNA = nanmin(QMA)
-            │   └─ Minimum of QMA
+            ├── QMNA = nanmin(QM)
+            │   └─ Minimum of QM
             ├── Qlim = nanmean(QlimM)
             │   └─ Mean of the Q_lim threshold
             │    ◦ One value per year
@@ -61,8 +61,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            rp-QMNA
 
   ──────────────────────────────────────────────────────────────────────────
-  v2.0   flow/low-flows/scalar/rp-QMNA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:02fa0198644c337cf788c78e21a41049fd010b7f</pre>
+  v2.1   flow/low-flows/scalar/rp-QMNA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:fa215ba2486a6738f46613e3ad606808f68f98df</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  rp-QMNA   Période de retour du débit seuil réglementaire de la station  │
   │                    dans la distribution des minimums annuels des débits  │
@@ -79,10 +79,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          saison ─ par mois
           forme ─ scalaire
           unité ─ an
-        entrées ─ Q [m³·s⁻¹], Q_lim [m³·s⁻¹]
+        entrées ─ QJ [m³·s⁻¹], Q_lim [m³·s⁻¹]
 
             ╷
-            ├── QMA = nanmean(Q)
+            ├── QM = nanmean(QJ)
             │   └─ Moyenne des débits journaliers
             ├── QlimM = nanmean(Q_lim)
             │   └─ Moyenne du seuil Q_lim
@@ -90,10 +90,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
             │    ◦ Au plus 3 % de lacunes
             │    ◦ Coupée au-delà de 10 années manquantes
             ▼
-           QMA, QlimM
+           QM, QlimM
             ╷
-            ├── QMNA = nanmin(QMA)
-            │   └─ Minimum de QMA
+            ├── QMNA = nanmin(QM)
+            │   └─ Minimum de QM
             ├── Qlim = nanmean(QlimM)
             │   └─ Moyenne du seuil Q_lim
             │    ◦ Une valeur par année
@@ -112,8 +112,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            rp-QMNA
 
   ──────────────────────────────────────────────────────────────────────────
-  v2.0   flow/low-flows/scalar/rp-QMNA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:02fa0198644c337cf788c78e21a41049fd010b7f</pre>
+  v2.1   flow/low-flows/scalar/rp-QMNA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:fa215ba2486a6738f46613e3ad606808f68f98df</pre>
 
 **Variables produced**
 

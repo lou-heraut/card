@@ -1,0 +1,148 @@
+id: RsM_month
+version: "3.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable:
+      - RsM_jan
+      - RsM_feb
+      - RsM_mar
+      - RsM_apr
+      - RsM_may
+      - RsM_jun
+      - RsM_jul
+      - RsM_aug
+      - RsM_sep
+      - RsM_oct
+      - RsM_nov
+      - RsM_dec
+    input_vars: RsJ
+    is_date: false
+    relative: false
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
+    unit: mm
+    name:
+      - Cumulative daily solid precipitation for each January
+      - Cumulative daily solid precipitation for each February
+      - Cumulative daily solid precipitation for each March
+      - Cumulative daily solid precipitation for each April
+      - Cumulative daily solid precipitation for each May
+      - Cumulative daily solid precipitation for each June
+      - Cumulative daily solid precipitation for each July
+      - Cumulative daily solid precipitation for each August
+      - Cumulative daily solid precipitation for each September
+      - Cumulative daily solid precipitation for each October
+      - Cumulative daily solid precipitation for each November
+      - Cumulative daily solid precipitation for each December
+    description: ""
+    method:
+      P1:
+        RsM_jan: monthly aggregation for each year - sum
+        RsM_feb: monthly aggregation for each year - sum
+        RsM_mar: monthly aggregation for each year - sum
+        RsM_apr: monthly aggregation for each year - sum
+        RsM_may: monthly aggregation for each year - sum
+        RsM_jun: monthly aggregation for each year - sum
+        RsM_jul: monthly aggregation for each year - sum
+        RsM_aug: monthly aggregation for each year - sum
+        RsM_sep: monthly aggregation for each year - sum
+        RsM_oct: monthly aggregation for each year - sum
+        RsM_nov: monthly aggregation for each year - sum
+        RsM_dec: monthly aggregation for each year - sum
+    sampling_period:
+      - ["01-01", "01-31"]
+      - ["02-01", "02-28(29)"]
+      - ["03-01", "03-31"]
+      - ["04-01", "04-30"]
+      - ["05-01", "05-31"]
+      - ["06-01", "06-30"]
+      - ["07-01", "07-31"]
+      - ["08-01", "08-31"]
+      - ["09-01", "09-30"]
+      - ["10-01", "10-31"]
+      - ["11-01", "11-30"]
+      - ["12-01", "12-31"]
+    classification:
+      domain: precipitation
+      phenomenon: snow
+      aspect: magnitude
+      statistic: [sum, sum, sum, sum, sum, sum, sum, sum, sum, sum, sum, sum]
+      season: by month
+      output: series
+
+  fr:
+    unit: mm
+    name:
+      - Cumul des précipitations solides journalières de chaque janvier
+      - Cumul des précipitations solides journalières de chaque février
+      - Cumul des précipitations solides journalières de chaque mars
+      - Cumul des précipitations solides journalières de chaque avril
+      - Cumul des précipitations solides journalières de chaque mai
+      - Cumul des précipitations solides journalières de chaque juin
+      - Cumul des précipitations solides journalières de chaque juillet
+      - Cumul des précipitations solides journalières de chaque août
+      - Cumul des précipitations solides journalières de chaque septembre
+      - Cumul des précipitations solides journalières de chaque octobre
+      - Cumul des précipitations solides journalières de chaque novembre
+      - Cumul des précipitations solides journalières de chaque décembre
+    description: ""
+    method:
+      P1:
+        RsM_jan: agrégation mensuelle par année - somme
+        RsM_feb: agrégation mensuelle par année - somme
+        RsM_mar: agrégation mensuelle par année - somme
+        RsM_apr: agrégation mensuelle par année - somme
+        RsM_may: agrégation mensuelle par année - somme
+        RsM_jun: agrégation mensuelle par année - somme
+        RsM_jul: agrégation mensuelle par année - somme
+        RsM_aug: agrégation mensuelle par année - somme
+        RsM_sep: agrégation mensuelle par année - somme
+        RsM_oct: agrégation mensuelle par année - somme
+        RsM_nov: agrégation mensuelle par année - somme
+        RsM_dec: agrégation mensuelle par année - somme
+    sampling_period:
+      - ["01-01", "31-01"]
+      - ["01-02", "28(29)-02"]
+      - ["01-03", "31-03"]
+      - ["01-04", "30-04"]
+      - ["01-05", "31-05"]
+      - ["01-06", "30-06"]
+      - ["01-07", "31-07"]
+      - ["01-08", "31-08"]
+      - ["01-09", "30-09"]
+      - ["01-10", "31-10"]
+      - ["01-11", "30-11"]
+      - ["01-12", "31-12"]
+    classification:
+      domain: précipitations
+      phenomenon: neige
+      aspect: intensité
+      statistic:
+        - somme
+        - somme
+        - somme
+        - somme
+        - somme
+        - somme
+        - somme
+        - somme
+        - somme
+        - somme
+        - somme
+        - somme
+      season: par mois
+      output: série
+
+process:
+  P1:
+    func:
+      RsM: [nansum_strict, "RsJ"]
+    time_step: year-month
+    max_na_pct: 3
+    max_na_years: 10
+    compress: true

@@ -19,10 +19,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          season ─ annual
            form ─ scalar
            unit ─ mm
-          input ─ R [mm]
+          input ─ RJ [mm]
 
             ╷
-            ├── nansum_strict(R)
+            ├── nansum_strict(RJ)
             │   └─ Sum
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -40,8 +40,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            mean-RA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   precipitation/mean-precipitation/scalar/mean-RA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:d0b50562c6038d3eb6181dbb0d044fd7107af39f</pre>
+  v1.2   precipitation/mean-precipitation/scalar/mean-RA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:303b22433cb46738b6baf27c1afa714a8cf84504</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  mean-RA      Moyenne inter-annuelle du cumul annuel des précipitations  │
   │                                                                 totales  │
@@ -51,10 +51,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          saison ─ annuelle
           forme ─ scalaire
           unité ─ mm
-         entrée ─ R [mm]
+         entrée ─ RJ [mm]
 
             ╷
-            ├── nansum_strict(R)
+            ├── nansum_strict(RJ)
             │   └─ Somme
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -72,8 +72,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            mean-RA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   precipitation/mean-precipitation/scalar/mean-RA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:d0b50562c6038d3eb6181dbb0d044fd7107af39f</pre>
+  v1.2   precipitation/mean-precipitation/scalar/mean-RA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:303b22433cb46738b6baf27c1afa714a8cf84504</pre>
 
 **Variables produced**
 

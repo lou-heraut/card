@@ -1,0 +1,74 @@
+id: fRs
+version: "1.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: fRs
+    input_vars: "RJ, RsJ"
+    is_date: false
+    relative: false
+
+  en:
+    unit: without unit
+    name: "Ratio of solid to total precipitation"
+    description: ""
+    method:
+      P1:
+        RA: annual aggregation [09-01, 08-31] - sum of total precipitation
+        RsA: annual aggregation [09-01, 08-31] - sum of solid precipitation
+      P2:
+        mean-RA: no temporal aggregation - inter-annual mean
+        mean-RsA: no temporal aggregation - inter-annual mean
+      P3:
+        fRs: no temporal aggregation - solid/total ratio
+    sampling_period: ["09-01", "08-31"]
+    classification:
+      domain: precipitation
+      phenomenon: snow
+      aspect: magnitude
+      statistic: ratio
+      season: annual
+      output: scalar
+
+  fr:
+    unit: sans unité
+    name: "Rapport des précipitations solides aux précipitations totales"
+    description: ""
+    method:
+      P1:
+        RA: agrégation annuelle [01-09, 31-08] - somme des précipitations totales
+        RsA: agrégation annuelle [01-09, 31-08] - somme des précipitations solides
+      P2:
+        mean-RA: aucune agrégation temporelle - moyenne inter-annuelle
+        mean-RsA: aucune agrégation temporelle - moyenne inter-annuelle
+      P3:
+        fRs: aucune agrégation temporelle - rapport solide/total
+    sampling_period: ["01-09", "31-08"]
+    classification:
+      domain: précipitations
+      phenomenon: neige
+      aspect: intensité
+      statistic: rapport
+      season: annuelle
+      output: scalaire
+
+process:
+  P1:
+    func:
+      RA:  [nansum_strict, "RJ"]
+      RsA: [nansum_strict, "RsJ"]
+    time_step: year
+    sampling_period: "09-01"
+    max_na_pct: 3
+    max_na_years: 10
+  P2:
+    func:
+      mean-RA:  [nanmean, "RA"]
+      mean-RsA: [nanmean, "RsA"]
+    time_step: none
+  P3:
+    func:
+      fRs: [ratio, "mean-RsA", "mean-RA"]
+    time_step: none

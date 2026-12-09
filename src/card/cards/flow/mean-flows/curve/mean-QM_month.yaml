@@ -1,0 +1,57 @@
+id: mean-QM_month
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: mean-QM_month
+    input_vars: "QJ, period_start?, period_end?"
+    is_date: false
+    relative: true
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
+    unit: "m^{3}.s^{-1}"
+    name: Mean monthly discharge over {suffix.name}
+    description: Mean flow of each calendar month over all the years of the period
+    method:
+      P1:
+        mean-QM_month: monthly aggregation over {suffix.name} - mean
+    suffix_default:
+      name: the whole record
+    classification:
+      domain: flow
+      phenomenon: mean flows
+      aspect: magnitude
+      statistic: mean
+      season: by month
+      output: curve
+
+  fr:
+    unit: "m^{3}.s^{-1}"
+    name: "Débit moyen mensuel sur {suffix.name}"
+    description: >-
+      Débit moyen de chaque mois calendaire sur toutes les années de la
+      période
+    method:
+      P1:
+        mean-QM_month: agrégation mensuelle sur {suffix.name} - moyenne
+    suffix_default:
+      name: la chronique entière
+    classification:
+      domain: débit
+      phenomenon: moyennes eaux
+      aspect: intensité
+      statistic: moyenne
+      season: par mois
+      output: courbe
+
+process:
+  P1:
+    func:
+      mean-QM_month: [over_period, "QJ", {func: nanmean, dates: "date", period_start: "period_start", period_end: "period_end"}]
+    time_step: month
+    max_na_pct: 3
+    max_na_years: 10

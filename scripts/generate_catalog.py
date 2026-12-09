@@ -101,8 +101,8 @@ def _anchor(section):
     return re.sub(r"[^\w\s-]", "", section.lower()).replace(" ", "-")
 
 
-# En-tête : le décodage d'un nom, en quatre lignes. C'est le meilleur
-# levier de découvrabilité du catalogue : sans lui, 226 identifiants sont
+# En-tête : le décodage d'un nom, en un paragraphe. C'est le meilleur
+# levier de découvrabilité du catalogue : sans lui, les identifiants sont
 # opaques ; avec lui, ils se PRÉDISENT. La grammaire complète est dans
 # dev/nomenclature.md, on n'en met ici que de quoi lire un nom.
 _ENTETE = {
@@ -113,15 +113,22 @@ _ENTETE = {
         "The corpus count is in the README. "
         "[Version française](CARDS.fr.md).",
         "",
-        "**Reading a name.** Identifiers are systematic, and read left to "
-        "right: quantity (`Q` discharge, `R` precipitation, `T` "
-        "temperature, `ETP` evapotranspiration), time step (`A` year, `M` "
-        "month, `S` season, `J` day), order statistic (`N` minimum, `D` "
-        "median, `X` maximum, nothing = mean), season. A prefix transforms "
-        "the output (`delta-` change between two periods, `mean-`/`median-` "
-        "inter-annual, `rp-` return period), a suffix qualifies it (`-10` "
-        "ten-year return period, `_summer`, `_H` projection horizon). So "
-        "`QJXA` reads discharge, daily, maximum, annual. Full grammar: "
+        "**Reading a name.** Names follow a grammar. At the core, a "
+        "quantity (`Q` discharge, `BF` base flow, `R` precipitation, `T` "
+        "air temperature, `ETP` potential evapotranspiration), its time "
+        "step (`J` day, `M` month, `S` season, `A` year), and a statistic "
+        "with the period it is taken over (`N` minimum, `X` maximum): "
+        "`QJXA` is the annual maximum of daily discharge. A number before "
+        "`J` is a moving window (`Q10JNA`, the annual minimum of the 10-day "
+        "mean, known as VCN10), a number followed by `p` a percentile, in "
+        "the non-exceedance sense (`Q10p`, the flow exceeded 90 % of the "
+        "time, usually written Q90). A lower-case measure in front gives a "
+        "date (`t`), a duration (`dt`), a volume (`v`) or a share (`f`). A "
+        "prefix computes over the whole record (`mean-`, `median-`, "
+        "`delta-` change between two periods, `alpha-` trend, `rp-` return "
+        "period), a suffix adds a return period (`-10`), a method (`-Wal`), "
+        "a threshold (`_ge20mm`) or a window (`_summer`), and `_H` marks a "
+        "projection-horizon card. Full grammar: "
         "[dev/nomenclature.md](../dev/nomenclature.md).",
         "",
         "Filed by **domain / phenomenon**. Each card runs through "
@@ -137,16 +144,23 @@ _ENTETE = {
         "Le décompte du corpus est dans le README. "
         "[English version](CARDS.md).",
         "",
-        "**Lire un nom.** Les identifiants sont systématiques et se lisent "
-        "de gauche à droite : grandeur (`Q` débit, `R` précipitations, `T` "
-        "température, `ETP` évapotranspiration), pas de temps (`A` année, "
-        "`M` mois, `S` saison, `J` jour), statistique d'ordre (`N` minimum, "
-        "`D` médiane, `X` maximum, rien = moyenne), saison. Un préfixe "
-        "transforme la sortie (`delta-` changement entre deux périodes, "
-        "`mean-`/`median-` inter-annuel, `rp-` période de retour), un "
-        "suffixe la qualifie (`-10` période de retour 10 ans, `_summer`, "
-        "`_H` horizon de projection). Ainsi `QJXA` se lit débit, "
-        "journalier, maximum, annuel. Grammaire complète : "
+        "**Lire un nom.** Les noms suivent une grammaire. Au cœur, une "
+        "grandeur (`Q` débit, `BF` débit de base, `R` précipitations, `T` "
+        "température de l'air, `ETP` évapotranspiration potentielle), son "
+        "pas de temps (`J` jour, `M` mois, `S` saison, `A` année), et une "
+        "statistique avec la période où on la prend (`N` minimum, `X` "
+        "maximum) : `QJXA` est le maximum annuel du débit journalier. Un "
+        "nombre devant `J` est une fenêtre glissante (`Q10JNA`, le minimum "
+        "annuel de la moyenne sur 10 jours, le VCN10), un nombre suivi de "
+        "`p` un centile, au sens du non-dépassement (`Q10p`, le débit "
+        "dépassé 90 % du temps, qu'on écrit d'habitude Q90). Une mesure en "
+        "minuscules, devant, donne une date (`t`), une durée (`dt`), un "
+        "volume (`v`) ou une part (`f`). Un préfixe calcule sur toute la "
+        "chronique (`mean-`, `median-`, `delta-` changement entre deux "
+        "périodes, `alpha-` tendance, `rp-` période de retour), un suffixe "
+        "ajoute une période de retour (`-10`), une méthode (`-Wal`), un "
+        "seuil (`_ge20mm`) ou une fenêtre (`_summer`), et `_H` signale une "
+        "fiche à horizon de projection. Grammaire complète : "
         "[dev/nomenclature.md](../dev/nomenclature.md).",
         "",
         "Rangé par **domaine / phénomène**. Chaque fiche s'exécute via "
@@ -294,9 +308,8 @@ def _bilingue(en, fr, balise="span", classe=""):
 
     C'est ce que deux fichiers markdown ne savaient pas faire : la
     bascule masque une langue au lieu de recharger une autre page. Un
-    symbole identique dans les deux langues (`VCN10`) ne s'écrit qu'une
-    fois, un symbole qui diffère (`ETPMA_apr` / `ETPMA_avril`) s'écrit
-    deux fois. La page reste donc lisible sans JavaScript : elle affiche
+    texte identique dans les deux langues (`Q10JNA`) ne s'écrit qu'une
+    fois, un texte qui diffère (`day` / `jour`) s'écrit deux fois. La page reste donc lisible sans JavaScript : elle affiche
     alors l'anglais, jamais rien de vide.
     """
     en, fr = str(en or ""), str(fr or "")

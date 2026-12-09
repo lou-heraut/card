@@ -84,7 +84,7 @@ def list_cards(path=None, include_experimental=False,
     statistic : str, optional
         Statistical operation the variable comes from: `"mean"`,
         `"minimum"`, `"quantile"`, `"trend"`... Orthogonal to
-        `aspect`: `VCN10` and `tVCN10` are both a `"minimum"`,
+        `aspect`: `Q10JNA` and `tQ10JNA` are both a `"minimum"`,
         one being its value and the other its date.
     season : str, optional
         Sampling window: `"annual"`, `"summer"`, `"by month"`...
@@ -96,7 +96,7 @@ def list_cards(path=None, include_experimental=False,
         Substring of a function name used by the process, such as
         `"baseflow"`, `"rollmean"`, `"delta"`.
     variable : str, optional
-        Substring of a variable name, such as `"VCN"`.
+        Substring of a variable name, such as `"JNA"`.
     search : str, optional
         Substring looked up in names, descriptions and variable names.
     family : str, optional
@@ -104,10 +104,10 @@ def list_cards(path=None, include_experimental=False,
     family_of : str, optional
         Name of a variable: returns the variables sharing its family,
         that is the ones that differ from it only by a parameter.
-        `family_of="VCN10"` gives `QNA`, `VCN3`, `VCN10`,
-        `VCN30`, the same concept at four durations. Not to be confused
-        with `variable="VCN"`, a substring search that also returns
-        `delta-VCN10` and misses `QNA`.
+        `family_of="Q10JNA"` gives `QJNA`, `Q3JNA`, `Q10JNA`,
+        `Q30JNA`, the same concept at four durations. Not to be confused
+        with `variable="Q10JNA"`, a substring search that also returns
+        `delta-Q10JNA` and misses `QJNA`.
 
     Returns
     -------
@@ -208,7 +208,7 @@ def info(name, path=None, lang="fr", quiet=False) -> dict:
     Parameters
     ----------
     name : str
-        Name of the card, such as `"QA"`, `"VCN10"`, `"dtLF"`.
+        Name of the card, such as `"QA"`, `"Q10JNA"`, `"dtxLF-Q10JNA"`.
     path : str or pathlib.Path, optional
         Directory of YAML cards. Defaults to the cards shipped with the
         package.

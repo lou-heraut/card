@@ -20,10 +20,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          season ─ annual
            form ─ scalar
            unit ─ %
-         inputs ─ Q [m³·s⁻¹], ref_start, ref_end, horizon_start, horizon_end
+         inputs ─ QJ [m³·s⁻¹], ref_start, ref_end, horizon_start, horizon_end
 
             ╷
-            ├── nanmax(Q)
+            ├── nanmax(QJ)
             │   └─ Maximum
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -48,8 +48,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
                            ├─ horizon_start ─── horizon_end ─┤
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.2   flow/high-flows/scalar/delta-QJXA_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:55f923c0cd53667fb57bd441ad2dbfbe95d33b54</pre>
+  v1.3   flow/high-flows/scalar/delta-QJXA_H.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:8c85acf3c71027ab76ddb34004bb02705d1f2781</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  delta-QJXA_H       Changement moyen du débit journalier maximal annuel  │
   │                          entre l'horizon cible et la période historique  │
@@ -59,10 +59,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          saison ─ annuelle
           forme ─ scalaire
           unité ─ %
-        entrées ─ Q [m³·s⁻¹], ref_start, ref_end, horizon_start, horizon_end
+        entrées ─ QJ [m³·s⁻¹], ref_start, ref_end, horizon_start, horizon_end
 
             ╷
-            ├── nanmax(Q)
+            ├── nanmax(QJ)
             │   └─ Maximum
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -87,8 +87,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
                            ├─ horizon_start ─── horizon_end ─┤
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.2   flow/high-flows/scalar/delta-QJXA_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:55f923c0cd53667fb57bd441ad2dbfbe95d33b54</pre>
+  v1.3   flow/high-flows/scalar/delta-QJXA_H.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:8c85acf3c71027ab76ddb34004bb02705d1f2781</pre>
 
 **Variables produced**
 

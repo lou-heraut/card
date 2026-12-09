@@ -1,0 +1,51 @@
+id: Q90p
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: Q90p
+    input_vars: QJ
+    preferred_sampling_period: "01-01"
+    is_date: false
+    relative: true
+
+  en:
+    unit: "m^{3}.s^{-1}"
+    name: "Daily flow exceeded 10 % of the time (whole record)"
+    description: >-
+      Flow with an exceedance probability of 10 % (90th percentile)
+    method:
+      P1:
+        Q90p: no temporal aggregation - quantile at the exceedance probability of 10 %
+    classification:
+      domain: flow
+      phenomenon: high flows
+      aspect: magnitude
+      statistic: quantile
+      season: record
+      output: scalar
+
+  fr:
+    unit: "m^{3}.s^{-1}"
+    name: "Débit journalier dépassé 10 % du temps (chronique entière)"
+    description: >-
+      Débit avec une probabilité de dépassement de 10 % (centile 90 %)
+    method:
+      P1:
+        Q90p: aucune agrégation temporelle - quantile à la probabilité de dépassement de 10 %
+    classification:
+      domain: débit
+      phenomenon: hautes eaux
+      aspect: intensité
+      statistic: quantile
+      season: chronique
+      output: scalaire
+
+process:
+  P1:
+    func:
+      Q90p: [exceedance_quantile, "QJ", {p: 0.1}]
+    time_step: none
+    max_na_years: 10

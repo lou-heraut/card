@@ -43,10 +43,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            form ─ scalar
         purpose ─ model performance
            unit ─ without unit
-         inputs ─ Q_obs [m³·s⁻¹], Q_sim [m³·s⁻¹]
+         inputs ─ QJ_obs [m³·s⁻¹], QJ_sim [m³·s⁻¹]
 
             ╷
-            ├── bias(Q_obs, Q_sim)
+            ├── bias(QJ_obs, QJ_sim)
             │   └─ Bias calculation
             │    ◦ One value per season
             │    ◦ At most 3 % missing
@@ -55,8 +55,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            Bias
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   flow/model-performance/scalar/Bias_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:ce9c6bb841df64e7ac8e4aca329bd3d8cc983d5b</pre>
+  v1.2   flow/model-performance/scalar/Bias_season.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:3c87811f3f60a8137507d2e6ab5bbb16c6454682</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  Bias_season                                                  4 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -89,10 +89,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
           forme ─ scalaire
        finalité ─ performance de modèle
           unité ─ sans unité
-        entrées ─ Q_obs [m³·s⁻¹], Q_sim [m³·s⁻¹]
+        entrées ─ QJ_obs [m³·s⁻¹], QJ_sim [m³·s⁻¹]
 
             ╷
-            ├── bias(Q_obs, Q_sim)
+            ├── bias(QJ_obs, QJ_sim)
             │   └─ Calcul du Biais
             │    ◦ Une valeur par saison
             │    ◦ Au plus 3 % de lacunes
@@ -101,8 +101,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            Bias
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   flow/model-performance/scalar/Bias_season.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:ce9c6bb841df64e7ac8e4aca329bd3d8cc983d5b</pre>
+  v1.2   flow/model-performance/scalar/Bias_season.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:3c87811f3f60a8137507d2e6ab5bbb16c6454682</pre>
 
 **Variables produced**
 

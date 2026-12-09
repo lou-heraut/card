@@ -19,10 +19,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          season ─ annual
            form ─ series
            unit ─ m³·s⁻¹
-          input ─ Q [m³·s⁻¹]
+          input ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanmean(Q)
+            ├── nanmean(QJ)
             │   └─ Mean
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -34,8 +34,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            QA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   flow/mean-flows/series/QA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:ce627ec6e697c727ee433da3eb64db90967a7d8b</pre>
+  v1.1   flow/mean-flows/series/QA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:9d9af40cc49ac36ef034d6991be94dd6be51dccc</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  QA                                Moyenne annuelle du débit journalier  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -44,10 +44,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          saison ─ annuelle
           forme ─ série
           unité ─ m³·s⁻¹
-         entrée ─ Q [m³·s⁻¹]
+         entrée ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanmean(Q)
+            ├── nanmean(QJ)
             │   └─ Moyenne
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -59,8 +59,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            QA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   flow/mean-flows/series/QA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:ce627ec6e697c727ee433da3eb64db90967a7d8b</pre>
+  v1.1   flow/mean-flows/series/QA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:9d9af40cc49ac36ef034d6991be94dd6be51dccc</pre>
 
 **Variables produced**
 

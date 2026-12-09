@@ -19,10 +19,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          season ─ annual
            form ─ scalar
            unit ─ m³·s⁻¹
-          input ─ Q [m³·s⁻¹]
+          input ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanmean(Q)
+            ├── nanmean(QJ)
             │   └─ Mean
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -40,8 +40,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            mean-QA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   flow/mean-flows/scalar/mean-QA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:10d8ec1bd340e2e5f4698cb02e7b5d4a7ae2c03d</pre>
+  v1.2   flow/mean-flows/scalar/mean-QA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:204b10d5668c7c0400f9500c42d95d3113dd5b53</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  mean-QA                   Moyenne inter-annuelle du débit moyen annuel  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -50,10 +50,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          saison ─ annuelle
           forme ─ scalaire
           unité ─ m³·s⁻¹
-         entrée ─ Q [m³·s⁻¹]
+         entrée ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanmean(Q)
+            ├── nanmean(QJ)
             │   └─ Moyenne
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -71,8 +71,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            mean-QA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   flow/mean-flows/scalar/mean-QA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:10d8ec1bd340e2e5f4698cb02e7b5d4a7ae2c03d</pre>
+  v1.2   flow/mean-flows/scalar/mean-QA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:204b10d5668c7c0400f9500c42d95d3113dd5b53</pre>
 
 **Variables produced**
 

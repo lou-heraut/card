@@ -1,12 +1,12 @@
 id: CR
-version: "1.2"
+version: "1.3"
 authors: ["Louis Héraut (INRAE, UR RiverLy)"]
-date: "2026-04-26"
+date: "2026-12-09"
 
 meta:
   global:
     variable: CR
-    input_vars: "R_obs, R_sim"
+    input_vars: "RJ_obs, RJ_sim"
     is_date: false
     relative: false
     palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
@@ -61,8 +61,8 @@ meta:
 process:
   P1:
     func:
-      RA_obs: [nansum_strict, "R_obs"]
-      RA_sim: [nansum_strict, "R_sim"]
+      RA_obs: [nansum_strict, "RJ_obs"]
+      RA_sim: [nansum_strict, "RJ_sim"]
     time_step: year
     sampling_period: "09-01"
     max_na_pct: 3

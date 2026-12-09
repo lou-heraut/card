@@ -1,0 +1,71 @@
+id: fQA_gtQ99p
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: fQA_gtQ99p
+    input_vars: QJ
+    preferred_sampling_period: "09-01"
+    is_date: false
+    relative: false
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
+    unit: without unit
+    name: "Annual frequency of exceeding Q01"
+    description: >-
+      Annual frequency of exceeding Q > Q01, where Q01 is the flow exceeded
+      1 % of the time, extracted from the ranked flow curve
+    method:
+      P1:
+        Q99p: no temporal aggregation - quantile at the 1 % exceedance probability, taken as the threshold (Q99p)
+      P2:
+        fQA_gtQ99p: annual aggregation [month of minimum monthly flows] - ratio of the number of days with flow exceeding Q99p to the number of days in the year
+    sampling_period: Month of minimum monthly flows
+    classification:
+      domain: flow
+      phenomenon: high flows
+      aspect: frequency
+      statistic: threshold exceedance
+      season: annual
+      output: series
+
+  fr:
+    unit: sans unité
+    name: "Fréquence annuelle de dépassement du Q01"
+    description: >-
+      Fréquence annuelle de dépassement de Q > Q01, Q01 est le débit dépassé
+      1 % du temps, extrait de la courbe des débits classés
+    method:
+      P1:
+        Q99p: aucune agrégation temporelle - quantile à la probabilité de dépassement de 1 %, pris comme seuil (Q99p)
+      P2:
+        fQA_gtQ99p: agrégation annuelle [mois du minimum des débits mensuels] - rapport du nombre de jours où le débit dépasse Q99p par le nombre de jours dans l'année
+    sampling_period: Mois du minimum des débits mensuels
+    classification:
+      domain: débit
+      phenomenon: hautes eaux
+      aspect: fréquence
+      statistic: dépassement de seuil
+      season: annuelle
+      output: série
+
+process:
+  P1:
+    func:
+      Q99p: [exceedance_quantile, "QJ", {p: 0.01}]
+    time_step: none
+    keep: all
+    max_na_years: 10
+
+  P2:
+    func:
+      fQA_gtQ99p: [exceedance_frequency, "QJ", {threshold: Q99p}]
+    time_step: year
+    sampling_period:
+      type: adaptive
+      func: [nanmin, "QJ"]
+    max_na_pct: 3

@@ -20,11 +20,11 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          season ─ annual
            form ─ scalar
            unit ─ without unit
-         inputs ─ Q [m³·s⁻¹], ref_start, ref_end, horizon_start, horizon_end
+         inputs ─ QJ [m³·s⁻¹], ref_start, ref_end, horizon_start, horizon_end
 
             ╷
-            ├── nanmax(Q)
-            │   └─ Maximum of Q
+            ├── nanmax(QJ)
+            │   └─ Maximum of QJ
             │    ◦ One value per year
             │    ◦ At most 3 % missing
             │    ◦ Cut beyond 10 missing years
@@ -58,7 +58,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v3.0   flow/high-flows/scalar/n-QJXA-10_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:804fc3b9b03695ea1acede15011b51559614fc13</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:c6ac0fdf6efe245c66cabb546693aa29d548adc4</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  n-QJXA-10_H          Nombre d'années de l'horizon cible où le QJXA est  │
   │                           supérieur au QJXA-10 de la période historique  │
@@ -68,11 +68,11 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          saison ─ annuelle
           forme ─ scalaire
           unité ─ sans unité
-        entrées ─ Q [m³·s⁻¹], ref_start, ref_end, horizon_start, horizon_end
+        entrées ─ QJ [m³·s⁻¹], ref_start, ref_end, horizon_start, horizon_end
 
             ╷
-            ├── nanmax(Q)
-            │   └─ Maximum de Q
+            ├── nanmax(QJ)
+            │   └─ Maximum de QJ
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
             │    ◦ Coupée au-delà de 10 années manquantes
@@ -106,7 +106,7 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
 
   ──────────────────────────────────────────────────────────────────────────
   v3.0   flow/high-flows/scalar/n-QJXA-10_H.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:804fc3b9b03695ea1acede15011b51559614fc13</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:c6ac0fdf6efe245c66cabb546693aa29d548adc4</pre>
 
 **Variables produced**
 

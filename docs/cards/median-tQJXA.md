@@ -20,10 +20,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          season ─ annual
            form ─ scalar
            unit ─ yearday
-          input ─ Q [m³·s⁻¹]
+          input ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanargmax(Q)
+            ├── nanargmax(QJ)
             │   └─ Date of the maximum
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -42,8 +42,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            median-tQJXA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.2   flow/high-flows/scalar/median-tQJXA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:dbce58482bc1ad3fc386ed8fb62ccdb05045ee0e</pre>
+  v1.3   flow/high-flows/scalar/median-tQJXA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:acdbc2afabf7ccbf491a056ff425185e6a35baca</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  median-tQJXA      Médiane inter-annuelle des dates du débit journalier  │
   │                                                          maximal annuel  │
@@ -53,10 +53,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          saison ─ annuelle
           forme ─ scalaire
           unité ─ jour de l'année
-         entrée ─ Q [m³·s⁻¹]
+         entrée ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanargmax(Q)
+            ├── nanargmax(QJ)
             │   └─ Date du maximum
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -75,8 +75,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            median-tQJXA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.2   flow/high-flows/scalar/median-tQJXA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:dbce58482bc1ad3fc386ed8fb62ccdb05045ee0e</pre>
+  v1.3   flow/high-flows/scalar/median-tQJXA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:acdbc2afabf7ccbf491a056ff425185e6a35baca</pre>
 
 **Variables produced**
 

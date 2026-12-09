@@ -1,0 +1,74 @@
+id: fRl
+version: "1.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: fRl
+    input_vars: "RJ, RlJ"
+    is_date: false
+    relative: false
+
+  en:
+    unit: without unit
+    name: "Ratio of liquid to total precipitation"
+    description: ""
+    method:
+      P1:
+        RA: annual aggregation [09-01, 08-31] - sum of total precipitation
+        RlA: annual aggregation [09-01, 08-31] - sum of liquid precipitation
+      P2:
+        mean-RA: no temporal aggregation - inter-annual mean
+        mean-RlA: no temporal aggregation - inter-annual mean
+      P3:
+        fRl: no temporal aggregation - liquid/total ratio
+    sampling_period: ["09-01", "08-31"]
+    classification:
+      domain: precipitation
+      phenomenon: snow
+      aspect: magnitude
+      statistic: ratio
+      season: annual
+      output: scalar
+
+  fr:
+    unit: sans unité
+    name: "Rapport des précipitations liquides aux précipitations totales"
+    description: ""
+    method:
+      P1:
+        RA: agrégation annuelle [01-09, 31-08] - somme des précipitations totales
+        RlA: agrégation annuelle [01-09, 31-08] - somme des précipitations liquides
+      P2:
+        mean-RA: aucune agrégation temporelle - moyenne inter-annuelle
+        mean-RlA: aucune agrégation temporelle - moyenne inter-annuelle
+      P3:
+        fRl: aucune agrégation temporelle - rapport liquide/total
+    sampling_period: ["01-09", "31-08"]
+    classification:
+      domain: précipitations
+      phenomenon: neige
+      aspect: intensité
+      statistic: rapport
+      season: annuelle
+      output: scalaire
+
+process:
+  P1:
+    func:
+      RA:  [nansum_strict, "RJ"]
+      RlA: [nansum_strict, "RlJ"]
+    time_step: year
+    sampling_period: "09-01"
+    max_na_pct: 3
+    max_na_years: 10
+  P2:
+    func:
+      mean-RA:  [nanmean, "RA"]
+      mean-RlA: [nanmean, "RlA"]
+    time_step: none
+  P3:
+    func:
+      fRl: [ratio, "mean-RlA", "mean-RA"]
+    time_step: none

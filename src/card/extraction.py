@@ -205,7 +205,7 @@ def _meta_rows(card) -> pd.DataFrame:
 
         Deux variables sont de la même famille quand elles ont les MÊMES
         composants sémantiques et ne diffèrent que par un paramètre :
-        `VCN3`, `VCN10`, `VCN30` et `QNA` sont le même concept à quatre
+        `Q3JNA`, `Q10JNA`, `Q30JNA` et `QJNA` sont le même concept à quatre
         durées, la dernière valant un jour. C'est ce que `skos:broader`
         exprimera dans l'export, et ce qui permet de demander les
         variantes d'une variable sans passer par son nom.
@@ -215,9 +215,9 @@ def _meta_rows(card) -> pd.DataFrame:
         famille. Import tardif de `_slug_of` parce que `schema` importe
         déjà ce module.
 
-        À ne pas confondre avec `card.list_cards(variable="VCN")`, qui
-        est une recherche de sous-chaîne : elle rend aussi `delta-VCN10`
-        et `alpha-VCN10`, qui sont d'autres concepts, et manque `QNA`.
+        À ne pas confondre avec `card.list_cards(variable="Q10JNA")`, qui
+        est une recherche de sous-chaîne : elle rend aussi `delta-Q10JNA`
+        et `alpha-Q10JNA`, qui sont d'autres concepts, et manque `QJNA`.
         """
         from .schema import _slug_of, input_registry
         facettes = ["domain", "phenomenon", "aspect", "statistic",
@@ -225,7 +225,7 @@ def _meta_rows(card) -> pd.DataFrame:
         colonnes = {f: cfield(en, f) for f in facettes}
         # Les paramètres de période (`ref_start`, `horizon_end`…) sont des
         # bornes fournies par l'appelant, pas des grandeurs mesurées : les
-        # compter séparerait `delta-VCN10` de ses frères pour une raison
+        # compter séparerait `delta-Q10JNA` de ses frères pour une raison
         # qui n'est pas sémantique. `inputs.yaml` les marque `type: date`.
         registre = input_registry()
         dates = {k for k, v in registre.items()
@@ -476,7 +476,7 @@ def _check_input_vars(data: pd.DataFrame, loaded: dict,
             + "\n".join(problems)
             + f"\nColonnes numériques disponibles : {numeric_cols}.\n"
             "Renommez vos colonnes ou passez rename= à CARD_extraction, "
-            "ex. CARD_extraction(data, rename={'Qm3s': 'Q'})."
+            "ex. CARD_extraction(data, rename={'Qm3s': 'QJ'})."
         )
 
     if auto_msgs:
@@ -560,7 +560,7 @@ def extract(data, cards=("QA", "QJXA"), path=None,
         conditional on the columns present.
     rename : dict, optional
         `{data_column: card_variable}`, to match your columns to the
-        expected names, for instance `rename={"Qm3s": "Q"}`. When the
+        expected names, for instance `rename={"Qm3s": "QJ"}`. When the
         data holds a single numeric column and the card requires a
         single variable, the match is made automatically and a warning
         says so.
@@ -599,7 +599,7 @@ def extract(data, cards=("QA", "QJXA"), path=None,
 
     Examples
     --------
-    >>> res = card.extract(data, cards=["QA", "VCN10"])
+    >>> res = card.extract(data, cards=["QA", "Q10JNA"])
     >>> res["data"]["QA"].head(2)
     >>> res["meta"][["card", "variable", "unit_en"]]
     """

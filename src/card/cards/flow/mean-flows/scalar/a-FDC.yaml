@@ -1,12 +1,12 @@
 id: a-FDC
-version: "2.0"
+version: "2.1"
 authors: ["Louis Héraut (INRAE, UR RiverLy)"]
-date: "2026-04-26"
+date: "2026-12-09"
 
 meta:
   global:
     variable: a-FDC
-    input_vars: Q
+    input_vars: QJ
     is_date: false
     relative: false
 
@@ -47,6 +47,6 @@ meta:
 process:
   P1:
     func:
-      a-FDC: [fdc_slope, "Q", {p: [0.33, 0.66]}]
+      a-FDC: [fdc_slope, "QJ", {p: [0.33, 0.66]}]
     time_step: none
     max_na_years: 10

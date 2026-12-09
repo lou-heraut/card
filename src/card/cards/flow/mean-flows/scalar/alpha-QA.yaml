@@ -1,12 +1,12 @@
 id: alpha-QA
-version: "2.0"
+version: "2.1"
 authors: ["Louis Héraut (INRAE, UR RiverLy)"]
-date: "2026-07-18"
+date: "2026-12-09"
 
 meta:
   global:
     variable: [alpha-QA, hyp-alpha-QA]
-    input_vars: Q
+    input_vars: QJ
     source: |
       KENDALL, M. G. (1975). « Rank Correlation Methods ». Griffin, London, UK.
       MANN, H. (1945). « Nonparametric tests against trend ». Econometrica, 13(3):245–259.
@@ -64,7 +64,7 @@ meta:
 process:
   P1:
     func:
-      QA: [nanmean, "Q"]
+      QA: [nanmean, "QJ"]
     time_step: year
     sampling_period: "09-01"
     max_na_pct: 3

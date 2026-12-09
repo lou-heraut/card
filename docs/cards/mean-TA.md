@@ -19,10 +19,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          season ─ annual
            form ─ scalar
            unit ─ °C
-          input ─ T [°C]
+          input ─ TJ [°C]
 
             ╷
-            ├── nanmean(T)
+            ├── nanmean(TJ)
             │   └─ Mean
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -40,8 +40,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            mean-TA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   temperature/mean-temperatures/scalar/mean-TA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:6fb49b7bfa94b0152fd4296f0bac7f933595ed7c</pre>
+  v1.2   temperature/mean-temperatures/scalar/mean-TA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:4bd14b490b7cc723fffc39f99ad5a0162982f933</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  mean-TA      Moyenne inter-annuelle de la température moyenne annuelle  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -50,10 +50,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          saison ─ annuelle
           forme ─ scalaire
           unité ─ °C
-         entrée ─ T [°C]
+         entrée ─ TJ [°C]
 
             ╷
-            ├── nanmean(T)
+            ├── nanmean(TJ)
             │   └─ Moyenne
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -71,8 +71,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            mean-TA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   temperature/mean-temperatures/scalar/mean-TA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:6fb49b7bfa94b0152fd4296f0bac7f933595ed7c</pre>
+  v1.2   temperature/mean-temperatures/scalar/mean-TA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:4bd14b490b7cc723fffc39f99ad5a0162982f933</pre>
 
 **Variables produced**
 

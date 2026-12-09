@@ -65,6 +65,22 @@ des deux endroits.
 
 ### Modifié
 
+- **Le corpus prend les noms de la grammaire (2026-12-09). Rupture de
+  sorties.** Fiches, sorties, étapes et entrées suivent
+  `dev/nomenclature.md` : 191 fiches changent de nom (`VCN10` devient
+  `Q10JNA`, `Q90` devient `Q10p`, `startLF` devient `startxLF-Q10JNA`,
+  `BFI-Wal` devient `fBF-Wal`), et les entrées s'appellent `QJ`, `RJ`,
+  `TJ`, `ETPJ` …, si bien qu'un appel passe ses colonnes sous ces noms ou
+  par `rename=`. Trois anciens noms prennent un autre sens : `QJ` est le
+  débit journalier (le régime moyen devient `mean-QJ_yearday`), `QM` le
+  débit mensuel (le régime devient `mean-QM_month`), et `BFI-Wal` se
+  lirait comme un débit de base instantané. Les valeurs ne changent pas :
+  les empreintes de toutes les fiches, renommées, sont restées égales.
+  Toutes les fiches montent de version, majeure si le nom d'une sortie
+  change. Les anciens noms des sorties sont dans
+  `tests/data/former_names.json`, et `dev/renaming.md` recevra la table
+  à la livraison. Détail : `dev/plans/2026-12-08_nomenclature-application.md`,
+  étape B3.
 - **Le nom d'une variable s'écrit une fois, dans `meta.global`
   (2026-12-08). Rupture de sorties.** La table de métadonnées porte une
   colonne `variable` au lieu de `variable_en` et `variable_fr`, et deux

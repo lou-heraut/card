@@ -22,10 +22,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            form ─ scalar
         purpose ─ model performance
            unit ─ without unit
-         inputs ─ Q_obs [m³·s⁻¹], Q_sim [m³·s⁻¹]
+         inputs ─ QJ_obs [m³·s⁻¹], QJ_sim [m³·s⁻¹]
 
             ╷
-            ├── bias(Q_obs, Q_sim)
+            ├── bias(QJ_obs, QJ_sim)
             │   └─ Bias calculation
             │    ◦ No temporal aggregation
             │    ◦ Cut beyond 10 missing years
@@ -33,8 +33,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            Bias
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   flow/model-performance/scalar/Bias.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:cba83388a0448778c81a26949a9a52a7ea4bfb64</pre>
+  v1.1   flow/model-performance/scalar/Bias.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:79b4496c49ec1089e5b931a94d90dfc995952885</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  Bias                                                             Biais  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -46,10 +46,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
           forme ─ scalaire
        finalité ─ performance de modèle
           unité ─ sans unité
-        entrées ─ Q_obs [m³·s⁻¹], Q_sim [m³·s⁻¹]
+        entrées ─ QJ_obs [m³·s⁻¹], QJ_sim [m³·s⁻¹]
 
             ╷
-            ├── bias(Q_obs, Q_sim)
+            ├── bias(QJ_obs, QJ_sim)
             │   └─ Calcul du Biais
             │    ◦ Aucune agrégation temporelle
             │    ◦ Coupée au-delà de 10 années manquantes
@@ -57,8 +57,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            Bias
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0   flow/model-performance/scalar/Bias.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:cba83388a0448778c81a26949a9a52a7ea4bfb64</pre>
+  v1.1   flow/model-performance/scalar/Bias.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:79b4496c49ec1089e5b931a94d90dfc995952885</pre>
 
 **Variables produced**
 

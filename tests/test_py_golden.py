@@ -23,6 +23,7 @@ import pytest
 import yaml
 
 import conftest  # noqa: F401  (chemins card/stase sans installation)
+import make_test_data
 from card import extract
 from card.extraction import _DEFAULT_CARD_DIR, _find_cards
 
@@ -58,8 +59,7 @@ def test_la_fiche_rend_toujours_son_golden(nom):
     """Valeurs figées : toute dérive est un changement de résultat, donc
     une décision, donc quelque chose qui se voit et se documente."""
     warnings.filterwarnings("ignore")
-    donnees = pd.read_csv(DONNEES / "test_data.csv",
-                          parse_dates=["date"])
+    donnees = make_test_data.read()
     dossier = pathlib.Path(_find_cards(_DEFAULT_CARD_DIR, [nom])[nom]).parent
 
     if nom.endswith("_H"):

@@ -1,0 +1,96 @@
+id: BFmag-Wal
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: BFmag-Wal
+    input_vars: QJ
+    source: >-
+      Ivan Horner. Construction et évaluation de signatures hydrologiques pour
+      le diagnostic et l'amélioration d'un modèle hydrologique distribué.
+      Hydrologie. Université Grenoble Alpes [2020-..], 2020. Français.
+      ⟨NNT : 2020GRALU014⟩. ⟨tel-02928272⟩.
+    is_date: false
+    relative: false
+
+  en:
+    unit: without unit
+    name: Baseflow magnitude
+    description: >-
+      Relative amplitude of the inter-annual daily regime of base flow:
+      the gap between its maximum and its minimum, divided by the maximum.
+      It ranges from 0, for a base flow that stays the same all year, to 1,
+      for a base flow that falls to zero in the dry season. Horner (2020)
+      introduced it as a signature of how much slow flow varies between the
+      wet and the dry season, computed on base flow separated by the
+      Wallingford method (Gustard et al., 1992). In his sensitivity
+      analysis of a distributed hydrological model, a higher value is
+      linked almost only to a faster depletion of groundwater. The TOSSH
+      toolbox computes a signature of the same name as the raw gap between
+      maximum and minimum, in mm, without dividing by the maximum.
+    method:
+      P1:
+        BFJ-Wal: no temporal aggregation - extraction of the base flow (Wallingford)
+      P2:
+        mean-BFJ-Wal_yearday: aggregation by day of the year - average of the base flow mean-BFJ-Wal_yearday
+      P3:
+        BFmag-Wal: no temporal aggregation - calculation of the base flow magnitude BFmag-Wal
+    classification:
+      domain: flow
+      phenomenon: baseflow
+      aspect: magnitude
+      statistic: ratio
+      season: record
+      output: scalar
+
+  fr:
+    unit: sans unité
+    name: Magnitude du débit de base
+    description: >-
+      Amplitude relative du régime journalier inter-annuel du débit de
+      base : écart entre son maximum et son minimum, rapporté au maximum.
+      Elle va de 0, pour un débit de base constant dans l'année, à 1, pour
+      un débit de base qui s'annule en saison sèche. Horner (2020) l'a
+      introduite comme signature de la variation des écoulements lents
+      entre saison humide et saison sèche, calculée sur le débit de base
+      séparé par la méthode de Wallingford (Gustard et al., 1992). Dans son
+      analyse de sensibilité d'un modèle hydrologique distribué, une valeur
+      plus forte est liée presque seulement à une vidange plus rapide des
+      eaux souterraines. La boîte à outils TOSSH calcule une signature de
+      même nom comme l'écart brut entre maximum et minimum, en mm, sans le
+      rapporter au maximum.
+    method:
+      P1:
+        BFJ-Wal: aucune agrégation temporelle - extraction du débit de base (Wallingford)
+      P2:
+        mean-BFJ-Wal_yearday: agrégation par jour de l'année - moyenne du débit de base mean-BFJ-Wal_yearday
+      P3:
+        BFmag-Wal: aucune agrégation temporelle - calcul du BFmag-Wal
+    classification:
+      domain: débit
+      phenomenon: débit de base
+      aspect: intensité
+      statistic: rapport
+      season: chronique
+      output: scalaire
+
+process:
+  P1:
+    func:
+      BFJ-Wal: [baseflow, "QJ", {method: Wal}]
+    time_step: none
+    keep: all
+    max_na_years: 10
+
+  P2:
+    func:
+      mean-BFJ-Wal_yearday: [nanmean, "BFJ-Wal"]
+    time_step: yearday
+    max_na_pct: 3
+
+  P3:
+    func:
+      BFmag-Wal: [BFM, "mean-BFJ-Wal_yearday"]
+    time_step: none

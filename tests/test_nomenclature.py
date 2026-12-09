@@ -1,4 +1,4 @@
-"""La grammaire des noms, son registre, et le corpus qu'elle renomme.
+"""La grammaire des noms, son registre, et le corpus qu'elle nomme.
 
 Les règles sont celles de "Ce qui est décidé" dans
 `dev/plans/2026-12-06_nomenclature.md`, telles que Lou les a tranchées
@@ -11,8 +11,8 @@ le 2026-12-08. L'analyseur est encore un script
   pour éprouver l'extension (instantané, climat, seuils composés) ;
 - des noms fautifs, chacun refusé pour la raison qu'on attend : un refus
   pour une autre raison est un défaut de la grammaire ;
-- le corpus converti : chaque nom se lit, un nom désigne un seul calcul,
-  et ce que dit le nom s'accorde à l'étape qui le calcule.
+- le corpus, renommé le 2026-12-09 : chaque nom se lit, un nom désigne un
+  seul calcul, et ce que dit le nom s'accorde à l'étape qui le calcule.
 
 Rien ici ne change ce que calcule le paquet. À l'application, ces tests
 suivront l'analyseur dans `src/card/`
@@ -34,13 +34,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"
 import agreement  # noqa: E402
 import grammar  # noqa: E402
 from card.method import columns_and_entries, output_columns  # noqa: E402
-from conversion import LOCAL, card_id, convert, corpus_rows  # noqa: E402
-from inventory import corpus, signatures  # noqa: E402
+from conversion import LOCAL, convert  # noqa: E402
+from inventory import corpus, input_names, signatures  # noqa: E402
 
 G = grammar.default()
 REGISTRY = yaml.safe_load(grammar.REGISTRY.read_text(encoding="utf-8"))
 CARDS = corpus()
-ROWS, CHANGED_OUT, _ = corpus_rows(CARDS)
 
 
 # ── Le registre ─────────────────────────────────────────────────────────
@@ -346,26 +345,26 @@ def test_la_glose_dit_le_calcul(name, words):
     assert words in G.gloss(G.parse(name))
 
 
-# ── Le corpus converti ──────────────────────────────────────────────────
+# ── Le corpus ───────────────────────────────────────────────────────────
 
-CONVERTED = sorted({new for (old, new) in ROWS if old not in LOCAL})
+NAMES = sorted(({n for c in CARDS for n in input_names(c)}
+                | {col for c in CARDS for p in c["processes"]
+                   for col, _ in columns_and_entries(p)}) - LOCAL)
 
 
-@pytest.mark.parametrize("name", CONVERTED)
-def test_chaque_nom_converti_se_lit(name):
+@pytest.mark.parametrize("name", NAMES)
+def test_chaque_nom_du_corpus_se_lit(name):
     G.parse(name)
 
 
 def test_un_nom_designe_un_seul_calcul():
-    """La signature de l'inventaire, par nom décidé : deux calculs sous
-    un même nom feraient mentir l'un des deux."""
+    """La signature de l'inventaire, par nom : deux calculs sous un même
+    nom feraient mentir l'un des deux."""
     by_name = collections.defaultdict(set)
     for card in CARDS:
-        rows = {old: new for (old, new), ids in ROWS.items()
-                if card["id"] in ids}
         for col, sig in signatures(card).items():
-            if isinstance(sig, list) and col in rows and col not in LOCAL:
-                by_name[rows[col]].add(json.dumps(sig, default=str))
+            if isinstance(sig, list) and col not in LOCAL:
+                by_name[col].add(json.dumps(sig, default=str))
     several = {n: len(s) for n, s in by_name.items() if len(s) > 1}
     assert not several, several
 
@@ -373,17 +372,13 @@ def test_un_nom_designe_un_seul_calcul():
 def test_les_identifiants_des_fiches():
     """Le nom de ce qu'elle produit, suivi de _H pour une fiche à
     horizon. Aucun identifiant ne sert deux fois."""
-    ids = {c["id"]: card_id(c) for c in CARDS}
-    news = [n for n in ids.values() if n]
-    assert len(news) == len(set(news))
+    ids = [c["id"] for c in CARDS]
+    assert len(ids) == len(set(ids))
     for c in CARDS:
-        new = ids[c["id"]]
-        if new is None:
-            continue
-        outs = {convert(o) for o in output_columns(c)}
-        base = new[:-2] if new.endswith("_H") else new
+        outs = set(output_columns(c))
+        base = c["id"][:-2] if c["id"].endswith("_H") else c["id"]
         if len(outs) == 1:
-            assert base in outs, (c["id"], new, outs)
+            assert base in outs, (c["id"], outs)
         if base != "FDC":
             G.parse(base)
 
@@ -405,28 +400,26 @@ def test_le_controle_d_accord_voit_un_nom_faux():
                     return e, p
         raise KeyError(col)
 
-    cases = [("dtRA20mm", "dtRA20mm", "dtRA_gt20mm"),
-             ("dtRA20mm", "dtRA20mm", "dtRA_ge50mm"),
-             ("dtRA20mm", "dtRA20mm", "dtxRA_ge20mm"),
-             ("dtCDDA", "dtCDDA", "dtRA_lt1mm"),
-             ("Q90", "Q90", "Q90p"),
-             ("Q01A", "Q01A", "Q01pA"),
-             ("VCN10", "VC10", "Q3J"),
+    cases = [("dtRA_ge20mm", "dtRA_ge20mm", "dtRA_gt20mm"),
+             ("dtRA_ge20mm", "dtRA_ge20mm", "dtRA_ge50mm"),
+             ("dtRA_ge20mm", "dtRA_ge20mm", "dtxRA_ge20mm"),
+             ("dtxRA_lt1mm", "dtxRA_lt1mm", "dtRA_lt1mm"),
+             ("Q10p", "Q10p", "Q90p"),
+             ("Q99pA", "Q99pA", "Q01pA"),
+             ("Q10JNA", "Q10J", "Q3J"),
              ("RA", "RA", "iRA"),
-             ("tVCN10", "tVCN10", "tQ10JXA"),
-             ("startBF", "startBF", "tBFA-Wal_90p"),
-             ("startBF", "startBF", "tBFA-LH_10p")]
+             ("tQ10JNA", "tQ10JNA", "tQ10JXA"),
+             ("tBFA-Wal_10p", "tBFA-Wal_10p", "tBFA-Wal_90p"),
+             ("tBFA-Wal_10p", "tBFA-Wal_10p", "tBFA-LH_10p")]
     for name, col, wrong in cases:
         e, p = entry_of(name, col)
-        names = {a: convert(a) for _, a in e["pos_args"]
-                 if isinstance(a, str)}
-        assert agreement.check_column(wrong, e, p, names), (name, wrong)
+        assert agreement.check_column(wrong, e, p), (name, wrong)
 
 
 def test_la_forme_developpee_de_lf_renvoie_a_son_nom():
     """Chaque nom du corpus à LF se développe en une forme que la
     grammaire refuse comme doublon, en renvoyant au nom court."""
-    lf = [n for n in CONVERTED if "LF-" in n]
+    lf = [n for n in NAMES if "LF-" in n]
     assert lf
     for name in lf:
         long = G.expand(name)
@@ -437,7 +430,8 @@ def test_la_forme_developpee_de_lf_renvoie_a_son_nom():
 
 
 def test_le_renommage_change_ce_qui_est_decide():
-    """Repères de la table tenue à la main du plan de nomenclature."""
+    """Repères de la table tenue à la main du plan de nomenclature, que la
+    conversion appliquée le 2026-12-09 suivait."""
     expected = {"Q": "QJ", "VCN10": "Q10JNA", "Q90": "Q10p",
                 "Q01A": "Q99pA", "fQ01A": "fQA_gtQ99p", "QM": "mean-QM_month",
                 "QJ": "mean-QJ_yearday", "QJDC10": "median-Q10J_yearday",

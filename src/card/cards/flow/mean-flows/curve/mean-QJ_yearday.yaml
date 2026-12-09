@@ -1,0 +1,59 @@
+id: mean-QJ_yearday
+version: "3.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: mean-QJ_yearday
+    input_vars: "QJ, period_start?, period_end?"
+    is_date: false
+    relative: true
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
+    unit: "m^{3}.s^{-1}"
+    name: Inter-annual daily flow regime over {suffix.name}
+    description: >-
+      Mean flow of each calendar day over all the years of the period: the
+      365 values describe the mean hydrological regime
+    method:
+      P1:
+        mean-QJ_yearday: aggregation by day of the year over {suffix.name} - mean
+    suffix_default:
+      name: the whole record
+    classification:
+      domain: flow
+      phenomenon: mean flows
+      aspect: magnitude
+      statistic: mean
+      season: record
+      output: curve
+
+  fr:
+    unit: "m^{3}.s^{-1}"
+    name: "Régime journalier inter-annuel sur {suffix.name}"
+    description: >-
+      Débit moyen de chaque jour calendaire sur toutes les années de la
+      période : les 365 valeurs décrivent le régime hydrologique moyen
+    method:
+      P1:
+        mean-QJ_yearday: agrégation par jour de l'année sur {suffix.name} - moyenne
+    suffix_default:
+      name: la chronique entière
+    classification:
+      domain: débit
+      phenomenon: moyennes eaux
+      aspect: intensité
+      statistic: moyenne
+      season: chronique
+      output: courbe
+
+process:
+  P1:
+    func:
+      mean-QJ_yearday: [over_period, "QJ", {func: nanmean, dates: "date", period_start: "period_start", period_end: "period_end"}]
+    time_step: yearday
+    max_na_pct: 3
+    max_na_years: 10

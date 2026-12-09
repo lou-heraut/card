@@ -22,13 +22,13 @@ def test_corpus_loads_completely():
 def test_linter_catches_lost_window_bound(tmp_path):
     """Reproduit le bug historique des 29 fiches : borne de fin de fenêtre
     perdue dans le process : le linter doit le signaler."""
-    src = next(_DEFAULT_CARD_DIR.rglob("QNA_summer.yaml"))
+    src = next(_DEFAULT_CARD_DIR.rglob("QJNA_summer.yaml"))
     damaged = src.read_text().replace(
         'sampling_period: ["05-01", "11-30"]\n    max_na_pct',
         'sampling_period: "05-01"\n    max_na_pct',
     )
     assert damaged != src.read_text(), "fixture invalide"
-    bad = tmp_path / "QNA_summer.yaml"
+    bad = tmp_path / "QJNA_summer.yaml"
     bad.write_text(damaged)
     issues = validate_card(bad)
     assert any("fenêtre partielle" in i for i in issues), issues
@@ -81,7 +81,7 @@ def test_card_version_reaches_the_metadata():
     sortie : sinon un résultat ne peut pas dire avec quelle définition il
     a été calculé, et la discipline de version ne sert à rien."""
     from card.extraction import extract
-    meta = extract(None, cards=["QA", "KGE"], metadata_only=True)["meta"]
+    meta = extract(None, cards=["QA", "KGE-Gupta"], metadata_only=True)["meta"]
     assert "version" in meta.columns
     assert meta["version"].notna().all()
 
@@ -335,17 +335,17 @@ def test_linter_requires_max_na_pct_where_daily_data_is_bucketed(tmp_path):
             '  en: {unit: "m^{3}.s^{-1}",\n'
             "       classification: {aspect: magnitude}}\n"
             "  fr: {}\n"
-            # `input_vars` est ce qui rend `Q` connu comme JOURNALIER :
+            # `input_vars` est ce qui rend `QJ` connu comme JOURNALIER :
             # sans lui, aucun process ne paraît ranger du journalier.
-            "  global: {variable: X, input_vars: Q, is_date: false, relative: true}\n"
+            "  global: {variable: X, input_vars: QJ, is_date: false, relative: true}\n"
             'process:\n  P1:\n    time_step: year\n    max_na_years: 10\n'
-            f'{seuil}    func:\n      X: [nanmax, "Q"]\n'
+            f'{seuil}    func:\n      X: [nanmax, "QJ"]\n'
         )
         return validate_card(p)
 
     assert any("'max_na_pct' non écrit" in i for i in fiche(""))
     assert not any("max_na_pct" in i for i in fiche("    max_na_pct: 3\n"))
-    # un seuil délibérément absent s'ÉCRIT : `QJ` range par jour
+    # un seuil délibérément absent s'ÉCRIT : `mean-QJ_yearday` range par jour
     # calendaire, donc une case contient des années, pas des jours
     assert not any("max_na_pct" in i for i in fiche("    max_na_pct: null\n"))
 

@@ -1,0 +1,55 @@
+id: QJNA_summer
+version: "3.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: QJNA_summer
+    input_vars: QJ
+    preferred_sampling_period: "01-01"
+    is_date: false
+    relative: true
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
+    unit: "m^{3}.s^{-1}"
+    name: Summer minimum of daily discharge
+    description: ""
+    method:
+      P1:
+        QJNA_summer: annual aggregation [05-01, 11-30] - minimum
+    sampling_period: ["05-01", "11-30"]
+    classification:
+      domain: flow
+      phenomenon: low flows
+      aspect: magnitude
+      statistic: minimum
+      season: summer
+      output: series
+
+  fr:
+    unit: "m^{3}.s^{-1}"
+    name: Minimum estival du débit journalier
+    description: ""
+    method:
+      P1:
+        QJNA_summer: agrégation annuelle [01-05, 30-11] - minimum
+    sampling_period: ["01-05", "30-11"]
+    classification:
+      domain: débit
+      phenomenon: basses eaux
+      aspect: intensité
+      statistic: minimum
+      season: estivale
+      output: série
+
+process:
+  P1:
+    func:
+      QJNA_summer: [nanmin, "QJ"]
+    time_step: year
+    sampling_period: ["05-01", "11-30"]
+    max_na_pct: 3
+    max_na_years: 10

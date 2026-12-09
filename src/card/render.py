@@ -20,8 +20,8 @@ Six principes.
 **Rien qui ne soit dans la fiche.** La figure lit un fichier, elle ne
 prédit pas une exécution. Elle a un temps annoncé l'axe d'une courbe,
 deviné du nom de la variable, et une granularité déduite du pas de
-temps : mesure faite, `time_step: none` donne une ligne pour BFM, 365
-pour QJC10 et 1000 pour FDC, parce que cela dépend de ce que la fonction
+temps : mesure faite, `time_step: none` donne une ligne pour BFmag-Wal,
+365 pour mean-Q10J_yearday et 1000 pour FDC, parce que cela dépend de ce que la fonction
 retourne. Ce que la fiche ne détermine pas ne s'affiche plus, et ce qui
 reste affiché a été vérifié par extraction réelle. Mieux vaut en dire
 moins que le dire faux.
@@ -189,7 +189,7 @@ def plie(texte, tete, suite=None):
     mauvais endroit.
     """
     suite = tete if suite is None else suite
-    # Un identifiant ne se coupe pas : `delta-dtLF` scindé sur son tiret
+    # Un identifiant ne se coupe pas : `delta-dtxLF-Q10JNA` scindé sur un tiret
     # devient deux mots qui n'existent pas.
     lignes = textwrap.wrap(texte, max(LARGEUR - len(tete), 20),
                            break_on_hyphens=False, break_long_words=False) or [""]
@@ -251,8 +251,8 @@ def bande_annee(sp, lang="fr"):
 def _seuil(nom, e, kwargs, lang):
     """Une fonction à seuil se lit par sa CONDITION, pas par ses réglages.
 
-    `where='<='` plus `lim=upLim` décrivent une comparaison : l'écrire
-    `VC10 <= upLim` dit en huit caractères ce que trois kwargs cachaient,
+    `where='<='` plus `lim=max-Q10JNA` décrivent une comparaison : l'écrire
+    `Q10J <= max-Q10JNA` dit en une ligne ce que trois kwargs cachaient,
     et rend inutile la glose qui énumérait les valeurs possibles de
     `where`.
     """
@@ -277,8 +277,9 @@ def _arguments(e):
     """Les arguments positionnels de l'appel, colonnes ET littéraux.
 
     Ne montrer que les colonnes faisait disparaître le reste du calcul :
-    `[ratio_longest_run, "dQXA", 2]` s'affichait `ratio_longest_run(dQXA)`,
-    et rien ne disait plus que le seuil de crue de dtFlood vaut la MOITIÉ
+    `[ratio_longest_run, "QrJXA-Wal", 2]` s'affichait
+    `ratio_longest_run(QrJXA-Wal)`, et rien ne disait plus que le seuil de
+    crue de dtFlood-Wal vaut la MOITIÉ
     du maximum annuel. C'était l'information la plus utile de la ligne.
     Un entier s'écrit sans décimale, `2` et non `2.0`, sinon la fiche
     semble dire une précision qu'elle n'a pas.
@@ -348,8 +349,8 @@ def periodes_comparees(c):
 
 # (time_step, compress) du dernier process -> granularité des lignes.
 # Chaque entrée a été vérifiée par une extraction réelle, pas déduite :
-# QA 13 lignes pour 12 années, QM 12, QJD 365, QMA_month et
-# QSA_season une ligne par année, Bias_season une seule ligne.
+# QA 13 lignes pour 12 années, mean-QM_month 12, median-QJ_yearday 365,
+# QM_month et QS_season une ligne par année, Bias_season une seule ligne.
 _LIGNES = {
     ("year", False): "l_annee",
     ("month", False): "l_mois",
@@ -505,9 +506,9 @@ def _sans_redite(regl, note, identifiants):
     `p=0.01` sous « quantile à la probabilité de dépassement de 1 % » est
     du bruit : la phrase le dit mieux, et en toutes lettres. Les réglages
     que la phrase tait, eux, restent, car rien d'autre ne les dit
-    (`select=dQXA`, `water_type=low`).
+    (`select=QrJXA-Wal`, `water_type=low`).
 
-    Les identifiants sont retirés du texte d'abord : le « 10 » de `VC10`
+    Les identifiants sont retirés du texte d'abord : le « 10 » de `Q10J`
     n'est pas le `k=10` d'une moyenne mobile.
     """
     if not note:
@@ -610,7 +611,7 @@ def figure(nom, path=None, lang="fr"):
     Parameters
     ----------
     nom : str
-        Name of the card, such as `"QA"`, `"VCN10"`.
+        Name of the card, such as `"QA"`, `"Q10JNA"`.
     path : str or pathlib.Path, optional
         Directory of YAML cards. Defaults to the cards shipped with the
         package.

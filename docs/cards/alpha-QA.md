@@ -26,10 +26,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
      phenomenon ─ mean flows
          season ─ annual
            form ─ scalar
-          input ─ Q [m³·s⁻¹]
+          input ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanmean(Q)
+            ├── nanmean(QJ)
             │   └─ Mean
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -51,8 +51,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            alpha-QA, hyp-alpha-QA
 
   ──────────────────────────────────────────────────────────────────────────
-  v2.0   flow/mean-flows/scalar/alpha-QA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:75b3ad45fdb18ff5762301c87bd9ac958d872fda</pre>
+  v2.1   flow/mean-flows/scalar/alpha-QA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:894e95e28a5e79befd3b20dc9638246a0f503388</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  alpha-QA                                                     2 sorties  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -68,10 +68,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
       phénomène ─ moyennes eaux
          saison ─ annuelle
           forme ─ scalaire
-         entrée ─ Q [m³·s⁻¹]
+         entrée ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanmean(Q)
+            ├── nanmean(QJ)
             │   └─ Moyenne
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -93,8 +93,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            alpha-QA, hyp-alpha-QA
 
   ──────────────────────────────────────────────────────────────────────────
-  v2.0   flow/mean-flows/scalar/alpha-QA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:75b3ad45fdb18ff5762301c87bd9ac958d872fda</pre>
+  v2.1   flow/mean-flows/scalar/alpha-QA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:894e95e28a5e79befd3b20dc9638246a0f503388</pre>
 
 **Variables produced**
 

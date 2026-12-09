@@ -19,10 +19,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          season ─ annual
            form ─ scalar
            unit ─ m³·s⁻¹
-          input ─ Q [m³·s⁻¹]
+          input ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanmax(Q)
+            ├── nanmax(QJ)
             │   └─ Maximum
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -42,8 +42,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            QJXA-10
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.3   flow/high-flows/scalar/QJXA-10.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:52137c52cd8047154601fb7c8ca9209d2270781d</pre>
+  v1.4   flow/high-flows/scalar/QJXA-10.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:ee76bb90eebe6a84d16e93cc3253f06ab7783a4e</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  QJXA-10    Débit journalier maximal annuel de période de retour 10 ans  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -52,10 +52,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          saison ─ annuelle
           forme ─ scalaire
           unité ─ m³·s⁻¹
-         entrée ─ Q [m³·s⁻¹]
+         entrée ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanmax(Q)
+            ├── nanmax(QJ)
             │   └─ Maximum
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -75,8 +75,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            QJXA-10
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.3   flow/high-flows/scalar/QJXA-10.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:52137c52cd8047154601fb7c8ca9209d2270781d</pre>
+  v1.4   flow/high-flows/scalar/QJXA-10.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:ee76bb90eebe6a84d16e93cc3253f06ab7783a4e</pre>
 
 **Variables produced**
 

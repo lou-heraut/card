@@ -135,10 +135,10 @@ def test_le_site_ne_redessine_pas_les_fiches():
     from card.render import figure
 
     pages = gc.render_cards()
-    texte = pages[gc.CARTES / "VCN10.md"]
+    texte = pages[gc.CARTES / "Q10JNA.md"]
     for lang in ("en", "fr"):
-        dessin = figure("VCN10", lang=lang)
+        dessin = figure("Q10JNA", lang=lang)
         # le dessin n'a rien à échapper, mais le générateur échappe
         # quand même : on compare donc sur une ligne qui le prouve
-        assert "rollmean_center(Q)" in dessin
+        assert "rollmean_center(QJ)" in dessin
         assert dessin.splitlines()[-1] in texte

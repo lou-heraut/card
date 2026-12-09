@@ -13,14 +13,14 @@ import pandas as pd
 import conftest  # noqa: F401  (chemins card/stase sans installation)
 from card import extract
 
-CARDS = ["QA", "QJXA", "tQJXA", "VCN10", "QMNA"]
+CARDS = ["QA", "QJXA", "tQJXA", "Q10JNA", "QMNA"]
 
 
 def _chronicle():
     dates = pd.date_range("1985-01-01", "2014-12-31", freq="D")
     rng = np.random.default_rng(11)
     q = 5 + 20 * rng.gamma(2.0, 1.0, len(dates))
-    return pd.DataFrame({"date": dates, "Q": q, "id": "S1"})
+    return pd.DataFrame({"date": dates, "QJ": q, "id": "S1"})
 
 
 def test_row_gaps_equal_nan_dense_on_corpus_sample():
@@ -32,7 +32,7 @@ def test_row_gaps_equal_nan_dense_on_corpus_sample():
 
     gapped = full[~holes]
     nan_dense = full.copy()
-    nan_dense.loc[holes, "Q"] = np.nan
+    nan_dense.loc[holes, "QJ"] = np.nan
 
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")

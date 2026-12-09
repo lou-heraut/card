@@ -27,10 +27,11 @@ ne jamais recopier d'un fichier à l'autre, renvoyer.
   (principes documentaires, cadrage des placeholders, et ce qu'a coûté le
   silence d'une fiche).
 - Normes en vigueur : `dev/nomenclature.md` (nommage, règles R1-R7 ;
-  révisée le 2026-12-08, le corpus garde ses anciens noms jusqu'au
-  renommage de `dev/plans/2026-12-08_nomenclature-application.md`, ne pas
-  créer de fiche avant), `dev/topics.md` (classification à facettes),
-  `dev/renaming.md` (noms R vers Python, et sorties modifiées
+  révisée le 2026-12-08, appliquée au corpus le 2026-12-09 ; tant que le
+  linter ne lit pas les noms, étape B6 de
+  `dev/plans/2026-12-08_nomenclature-application.md`,
+  `tests/test_nomenclature.py` le fait), `dev/topics.md` (classification
+  à facettes), `dev/renaming.md` (noms R vers Python, et sorties modifiées
   volontairement), `dev/r-origin.md` (origine, validation croisée,
   divergences assumées). Les sources lues sont dans `dev/references/`
   (Oberlin, la thèse de Horner), les PDF hors git.
@@ -126,7 +127,9 @@ scripts/analyse_classification.py  # à lancer AVANT d'ajouter, retirer ou
                               #   fusionner une facette
 scripts/nomenclature/         # chantier de nomenclature : inventaire,
                               #   analyseur (lit src/card/nomenclature.yaml),
-                              #   conversion du corpus, accord nom-calcul.
+                              #   accord nom-calcul, et le renommage du
+                              #   2026-12-09 (conversion, application),
+                              #   qui ne vaut que pour les anciens noms.
                               #   Passe dans le paquet à l'étape B6 du plan
                               #   2026-12-08_nomenclature-application.md
 ```
@@ -165,7 +168,7 @@ date: "2026-04-30"
 meta:
   global:                   # zone neutre non traduite, en tête : la signature
     variable: QA            # le nom, une fois ; liste si plusieurs sorties
-    input_vars: Q           # doit exister dans inputs.yaml
+    input_vars: QJ          # doit exister dans inputs.yaml
     preferred_sampling_period: "09-01"
     palette: [...]
   en:
@@ -182,7 +185,7 @@ meta:
       phenomenon: mean flows  # scalaire/liste/absent, jamais forcé
       aspect: magnitude     # IHA ; interdit si purpose présent
       statistic: mean       # l'opération TERMINALE, orthogonale à aspect
-                            #   (VCN10 et tVCN10 sont tous deux `minimum`) ;
+                            #   (Q10JNA et tQ10JNA sont tous deux `minimum`) ;
                             #   absente si la sortie vient d'un filtre
       season: annual        # annual|summer|winter|by season|by month|record
       output: series        # series|scalar|curve, doit matcher le dossier
@@ -193,7 +196,7 @@ meta:
 process:
   P1:
     func:
-      QA: [nanmean, "Q"]    # [fonction, *colonnes, kwargs?, is_date?]
+      QA: [nanmean, "QJ"]   # [fonction, *colonnes, kwargs?, is_date?]
     sampling_period: "09-01"
     max_na_pct: 3
     max_na_years: 10
@@ -231,7 +234,7 @@ Règles clés (détail : dev/nomenclature.md) :
   delta, return_level, apply_threshold...) ; kwarg dont la valeur est
   une variable amont ({lim: upLim}) résolu dynamiquement ; littéraux
   positionnels permis ; `true` final = is_date.
-- **sampling_period adaptatif** : `{type: adaptive, func: [nanmax, "Q"]}`.
+- **sampling_period adaptatif** : `{type: adaptive, func: [nanmax, "QJ"]}`.
   Convention PAR PHÉNOMÈNE (linter) : low flows = nanmax + preferred
   01-01 ; high flows = nanmin + preferred 09-01 ; toute fiche adaptative
   doit déclarer un preferred_sampling_period. À l'exécution,
@@ -262,8 +265,8 @@ Règles clés (détail : dev/nomenclature.md) :
   a un sens, et n'être silencieux nulle part où ça en a un »**. Sur un
   process qui divise deux séries déjà annuelles, un pourcentage de jours
   manquants ne veut rien dire, et l'écrire serait du bruit. Un seuil
-  DÉLIBÉRÉMENT absent s'écrit `null` : `QJ` range par jour calendaire,
-  donc une case contient des années et non des jours, et la valeur 3 y
+  DÉLIBÉRÉMENT absent s'écrit `null` : `mean-QJ_yearday` range par jour
+  calendaire, donc une case contient des années et non des jours, et la valeur 3 y
   écarterait un jour dès qu'une seule année manque.
 
   Ce que le silence a déjà coûté : `dev/decisions.md`.

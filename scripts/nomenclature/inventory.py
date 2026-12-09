@@ -43,8 +43,8 @@ from card.method import columns_and_entries, output_columns
 
 CARDS = Path(__file__).resolve().parents[2] / "src" / "card" / "cards"
 
-ROLE = {"Q_obs": "Q", "Q_sim": "Q", "R_obs": "R", "R_sim": "R",
-        "T_obs": "T", "ET0_obs": "ETP"}
+ROLE = {"QJ_obs": "QJ", "QJ_sim": "QJ", "RJ_obs": "RJ", "RJ_sim": "RJ",
+        "TJ_obs": "TJ", "ETPJ_obs": "ETPJ"}
 PERIOD = {"ref_start", "ref_end", "horizon_start", "horizon_end",
           "period_start", "period_end", "date"}
 

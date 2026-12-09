@@ -1,0 +1,66 @@
+id: fRsA
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: fRsA
+    input_vars: "RJ, RsJ"
+    is_date: false
+    relative: false
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
+    unit: without unit
+    name: Ratio of annual solid precipitation to total annual precipitation
+    description: ""
+    method:
+      P1:
+        RA: annual aggregation [09-01, 08-31] - sum of total precipitation
+        RsA: annual aggregation [09-01, 08-31] - sum of solid precipitation
+      P2:
+        fRsA: no temporal aggregation - solid/total ratio
+    sampling_period: ["09-01", "08-31"]
+    classification:
+      domain: precipitation
+      phenomenon: snow
+      aspect: magnitude
+      statistic: ratio
+      season: annual
+      output: series
+
+  fr:
+    unit: sans unité
+    name: Ratio des précipitations annuelles solides sur les précipitations annuelles totales
+    description: ""
+    method:
+      P1:
+        RA: agrégation annuelle [01-09, 31-08] - somme des précipitations totales
+        RsA: agrégation annuelle [01-09, 31-08] - somme des précipitations solides
+      P2:
+        fRsA: aucune agrégation temporelle - rapport solide/total
+    sampling_period: ["01-09", "31-08"]
+    classification:
+      domain: précipitations
+      phenomenon: neige
+      aspect: intensité
+      statistic: rapport
+      season: annuelle
+      output: série
+
+process:
+  P1:
+    func:
+      RA:  [nansum_strict, "RJ"]
+      RsA: [nansum_strict, "RsJ"]
+    time_step: year
+    sampling_period: "09-01"
+    max_na_pct: 3
+    max_na_years: 10
+  P2:
+    func:
+      fRsA: [ratio, "RsA", "RA"]
+
+    time_step: year

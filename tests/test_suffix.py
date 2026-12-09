@@ -24,7 +24,7 @@ def _data(thresholds):
     dates = pd.date_range("1980-01-01", "2009-12-31", freq="D")
     rng = np.random.default_rng(7)
     q = 5 + 20 * rng.gamma(2.0, 1.0, len(dates))
-    df = pd.DataFrame({"date": dates, "Q": q, "id": "S1"})
+    df = pd.DataFrame({"date": dates, "QJ": q, "id": "S1"})
     for name, value in thresholds.items():
         df[name] = value
     return df
@@ -40,28 +40,28 @@ def _meta_of(res, variable):
 
 def test_multi_threshold_equals_separate_single_extractions():
     both = extract(_data({"Q_lim_DOE": 22.0, "Q_lim_DCR": 19.5}),
-                   cards=["rp-VCN10"], suffix=["DOE", "DCR"])["data"]["rp-VCN10"]
+                   cards=["rp-Q10JNA"], suffix=["DOE", "DCR"])["data"]["rp-Q10JNA"]
 
     for key, value in (("DOE", 22.0), ("DCR", 19.5)):
         one = extract(_data({"Q_lim": value}),
-                      cards=["rp-VCN10"])["data"]["rp-VCN10"]
-        assert both[f"rp-VCN10_{key}"].to_numpy() == pytest.approx(
-            one["rp-VCN10"].to_numpy(), nan_ok=True, rel=0, abs=0)
+                      cards=["rp-Q10JNA"])["data"]["rp-Q10JNA"]
+        assert both[f"rp-Q10JNA_{key}"].to_numpy() == pytest.approx(
+            one["rp-Q10JNA"].to_numpy(), nan_ok=True, rel=0, abs=0)
 
 
 def test_shared_series_is_not_fanned_out():
-    """Seule la colonne qui varie est éclatée : Q reste partagée."""
+    """Seule la colonne qui varie est éclatée : QJ reste partagée."""
     res = extract(_data({"Q_lim_DOE": 22.0, "Q_lim_DCR": 19.5}),
-                  cards=["rp-VCN10"], suffix=["DOE", "DCR"])
-    cols = set(res["data"]["rp-VCN10"].columns)
-    assert {"rp-VCN10_DOE", "rp-VCN10_DCR"} <= cols
-    assert "rp-VCN10" not in cols
+                  cards=["rp-Q10JNA"], suffix=["DOE", "DCR"])
+    cols = set(res["data"]["rp-Q10JNA"].columns)
+    assert {"rp-Q10JNA_DOE", "rp-Q10JNA_DCR"} <= cols
+    assert "rp-Q10JNA" not in cols
 
 
 def test_unsuffixed_card_in_the_same_call_stays_single():
     """Une fiche dont aucune référence ne varie sort une seule fois."""
     res = extract(_data({"Q_lim_DOE": 22.0, "Q_lim_DCR": 19.5}),
-                  cards=["rp-VCN10", "QA"], suffix=["DOE", "DCR"])
+                  cards=["rp-Q10JNA", "QA"], suffix=["DOE", "DCR"])
     assert list(res["data"]["QA"].columns).count("QA") == 1
     assert (res["meta"]["variable"] == "QA").sum() == 1
 
@@ -70,11 +70,11 @@ def test_unsuffixed_card_in_the_same_call_stays_single():
 
 def test_one_meta_row_per_suffixed_variable():
     res = extract(_data({"Q_lim_DOE": 22.0, "Q_lim_DCR": 19.5}),
-                  cards=["rp-VCN10"], suffix=["DOE", "DCR"])
+                  cards=["rp-Q10JNA"], suffix=["DOE", "DCR"])
     meta = res["meta"]
-    assert set(meta["variable"]) == {"rp-VCN10_DOE", "rp-VCN10_DCR"}
+    assert set(meta["variable"]) == {"rp-Q10JNA_DOE", "rp-Q10JNA_DCR"}
     assert set(meta["suffix"]) == {"DOE", "DCR"}
-    assert meta["alt_variable_fr"].tolist() == ["rp-VCN10_DOE", "rp-VCN10_DCR"]
+    assert meta["alt_variable_fr"].tolist() == ["rp-Q10JNA_DOE", "rp-Q10JNA_DCR"]
     # Deux lignes ne peuvent pas porter le même nom : c'est l'ambiguïté
     # que le mécanisme existe pour lever.
     assert meta["name_en"].nunique() == 2
@@ -82,11 +82,11 @@ def test_one_meta_row_per_suffixed_variable():
 
 
 def test_call_labels_win_over_the_key():
-    res = extract(_data({"Q_lim_DOE": 22.0}), cards=["rp-VCN10"], suffix={
+    res = extract(_data({"Q_lim_DOE": 22.0}), cards=["rp-Q10JNA"], suffix={
         "DOE": {"en": {"name": "low-flow target discharge"},
                 "fr": {"name": "débit objectif d'étiage"}},
     })
-    row = _meta_of(res, "rp-VCN10_DOE")
+    row = _meta_of(res, "rp-Q10JNA_DOE")
     assert row["name_en"].startswith(
         "Return period of the low-flow target discharge in the distribution")
     assert row["name_fr"].startswith(
@@ -97,9 +97,9 @@ def test_call_labels_win_over_the_key():
 
 
 def test_bare_key_is_used_when_no_label_is_given():
-    res = extract(_data({"Q_lim_DOE": 22.0}), cards=["rp-VCN10"],
+    res = extract(_data({"Q_lim_DOE": 22.0}), cards=["rp-Q10JNA"],
                   suffix=["DOE"])
-    row = _meta_of(res, "rp-VCN10_DOE")
+    row = _meta_of(res, "rp-Q10JNA_DOE")
     assert "Return period of the DOE in the distribution of" in row["name_en"]
     assert "{" not in row["name_en"] and "{" not in row["method_en"]
 
@@ -107,8 +107,8 @@ def test_bare_key_is_used_when_no_label_is_given():
 # --- Invariant : jamais d'accolade en sortie, et un défaut lisible ----
 
 def test_no_suffix_gives_the_declared_default_sentence():
-    res = extract(_data({"Q_lim": 22.0}), cards=["rp-VCN10"])
-    row = _meta_of(res, "rp-VCN10")
+    res = extract(_data({"Q_lim": 22.0}), cards=["rp-Q10JNA"])
+    row = _meta_of(res, "rp-Q10JNA")
     assert row["name_en"] == (
         "Return period of the station's regulatory threshold discharge "
         "in the distribution of the annual minima of 10-day mean flows")
@@ -119,8 +119,8 @@ def test_no_suffix_gives_the_declared_default_sentence():
 
 
 def test_metadata_only_matches_the_suffixless_extraction():
-    computed = extract(_data({"Q_lim": 22.0}), cards=["rp-VCN10"])["meta"]
-    declared = extract(_data({"Q_lim": 22.0}), cards=["rp-VCN10"],
+    computed = extract(_data({"Q_lim": 22.0}), cards=["rp-Q10JNA"])["meta"]
+    declared = extract(_data({"Q_lim": 22.0}), cards=["rp-Q10JNA"],
                        metadata_only=True)["meta"]
     pd.testing.assert_frame_equal(computed, declared)
 
@@ -245,8 +245,8 @@ def test_a_placeholder_living_only_in_method_keeps_its_default_alive(tmp_path):
         "    method:\n      P1: aucune agrégation temporelle - moyenne sur {suffix.name}\n"
         "    classification: {domain: débit, season: annuelle, output: scalaire}\n"
         "    suffix_default: {name: la chronique entière}\n"
-        "  global:\n    variable: vivant\n    input_vars: Q\n"
-        "process:\n  P1:\n    func:\n      vivant: [nanmean, \"Q\"]\n",
+        "  global:\n    variable: vivant\n    input_vars: QJ\n"
+        "process:\n  P1:\n    func:\n      vivant: [nanmean, \"QJ\"]\n",
         encoding="utf-8")
     issues = validate_card(p)
     assert not any("champ mort" in i for i in issues), issues
@@ -258,8 +258,8 @@ def test_card_without_placeholder_gets_its_name_completed():
     dates = pd.date_range("1980-01-01", "2009-12-31", freq="D")
     rng = np.random.default_rng(3)
     df = pd.DataFrame({"date": dates, "id": "S1",
-                       "Q_obs": 5 + rng.gamma(2.0, 1.0, len(dates)),
-                       "Q_sim": 5 + rng.gamma(2.0, 1.0, len(dates))})
+                       "QJ_obs": 5 + rng.gamma(2.0, 1.0, len(dates)),
+                       "QJ_sim": 5 + rng.gamma(2.0, 1.0, len(dates))})
     res = extract(df, cards=["QA"], suffix={
         "obs": "observation", "sim": "simulation"})
 
@@ -288,12 +288,12 @@ def test_missing_field_raises_a_pointed_error(tmp_path):
         "    name: Démo sur la fenêtre {suffix.period}\n"
         "    classification: {domain: débit, season: annuelle, output: scalaire}\n"
         "    suffix_default: {period: toutes périodes}\n"
-        "  global:\n    variable: demo\n    input_vars: Q\n"
-        "process:\n  P1:\n    func:\n      demo: [nanmean, \"Q\"]\n",
+        "  global:\n    variable: demo\n    input_vars: QJ\n"
+        "process:\n  P1:\n    func:\n      demo: [nanmean, \"QJ\"]\n",
         encoding="utf-8")
 
     df = _data({})
-    df["Q_H1"] = df["Q"]
+    df["QJ_H1"] = df["QJ"]
     with pytest.raises(ValueError, match="ne fournit pas 'period'"):
         extract(df, cards=["demo"], path=str(tmp_path / "cards"),
                 suffix=["H1"])
@@ -310,8 +310,8 @@ def test_lint_rejects_a_placeholder_without_default(tmp_path):
         "  fr:\n    unit: m\n"
         "    name: Période de retour du {suffix.name}\n"
         "    classification: {domain: débit, season: annuelle, output: scalaire}\n"
-        "  global:\n    variable: orphan\n    input_vars: Q\n"
-        "process:\n  P1:\n    func:\n      orphan: [nanmean, \"Q\"]\n",
+        "  global:\n    variable: orphan\n    input_vars: QJ\n"
+        "process:\n  P1:\n    func:\n      orphan: [nanmean, \"QJ\"]\n",
         encoding="utf-8")
     issues = validate_card(p)
     assert any("suffix_default" in i for i in issues)
@@ -328,8 +328,8 @@ def test_lint_rejects_a_dead_suffix_vocabulary(tmp_path):
         "    suffix_default: {name: unused}\n"
         "  fr:\n    unit: m\n    name: Nom simple\n"
         "    classification: {domain: débit, season: annuelle, output: scalaire}\n"
-        "  global:\n    variable: dead\n    input_vars: Q\n"
-        "process:\n  P1:\n    func:\n      dead: [nanmean, \"Q\"]\n",
+        "  global:\n    variable: dead\n    input_vars: QJ\n"
+        "process:\n  P1:\n    func:\n      dead: [nanmean, \"QJ\"]\n",
         encoding="utf-8")
     issues = validate_card(p)
     assert any("champ mort" in i for i in issues)

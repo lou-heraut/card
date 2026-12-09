@@ -11,7 +11,7 @@
 
 `method` dit, en langage humain, ce que fait CETTE fiche à chaque étape.
 Il est indexé par process (`P1`, `P2`, …) puis par colonne produite, si
-bien qu'un afficheur peut demander « la phrase de P4 pour startLF » au
+bien qu'un afficheur peut demander « la phrase de P4 pour startxLF-Q10JNA » au
 lieu de se rabattre sur la docstring d'une fonction, qui ne peut parler
 que du général. Conception : dev/plans/2026-08-03_method-field.md.
 
@@ -22,9 +22,9 @@ temps : la même fiche sans lui rend une colonne et une ligne par saison
 (format long), avec lui rend une colonne par saison. Vérifié par
 extraction réelle le 2026-08-03.
 
-**Pourquoi la colonne et pas la clé de `func`.** Parce que `QSA` n'est
-pas une colonne : la sortie s'appelle `QSA_DJF`, `QSA_MAM`, … et porte
-une ligne de méta par saison. Indexer par `QSA` mettrait un texte dans
+**Pourquoi la colonne et pas la clé de `func`.** Parce que `QS` n'est
+pas une colonne : la sortie s'appelle `QS_DJF`, `QS_MAM`, … et porte
+une ligne de méta par saison. Indexer par `QS` mettrait un texte dans
 la fiche pour quatre colonnes, et laisserait le code fabriquer les trois
 autres. La fiche est dimensionnée comme sa sortie.
 
@@ -79,7 +79,7 @@ def produced_columns(process):
 
     Sans `compress`, ce sont les clés de `func` telles quelles. Avec, et
     seulement si le pas de temps porte une saison ou un mois, chaque clé
-    se démultiplie : `QSA` donne `QSA_DJF`, `QSA_MAM`, … On énumère par
+    se démultiplie : `QS` donne `QS_DJF`, `QS_MAM`, … On énumère par
     fonction puis par saison, ce qui garde ensemble les colonnes d'une
     même fonction. Vérifié sur le corpus le 2026-08-03 : cet ordre
     reproduit exactement `meta.en.variable` sur les 226 fiches, donc la
@@ -116,8 +116,8 @@ def grains(card):
     d'entrée, et la colonne reste au grain de ses entrées.
 
     Cette exception n'est pas un détail : c'est elle qui distingue
-    `dtFlood` P3, qui réduit vraiment une année de lignes à une valeur,
-    de `RAl_ratio` P2, qui divise deux séries déjà annuelles. Les deux
+    `dtFlood-Wal` P3, qui réduit vraiment une année de lignes à une
+    valeur, de `fRlA` P2, qui divise deux séries déjà annuelles. Les deux
     ont `time_step: year`, et seul le premier agrège. Sans cette
     distinction, la moitié gauche de l'un des deux paraîtrait fausse.
     """
@@ -150,7 +150,7 @@ def known_names(card):
 
     Colonnes d'entrée, colonnes produites, clés de `func`, colonnes
     référencées en argument, variables de sortie. Sert à distinguer un
-    NOMBRE d'un chiffre pris dans un nom : le « 10 » de `VC10` n'est pas
+    NOMBRE d'un chiffre pris dans un nom : le « 10 » de `Q10J` n'est pas
     une durée, et le lire comme telle ferait rougir un contrôle pour
     deux cents phrases justes.
     """
@@ -170,9 +170,9 @@ def _joint(textes):
     """Plusieurs colonnes d'un même process, en une étape lisible.
 
     Les doublons partent d'abord : une même phrase posée sur plusieurs
-    colonnes est la règle, pas l'exception, et `RAT_ET0` P1 produit deux
+    colonnes est la règle, pas l'exception, et `RAT-ETP` P1 produit deux
     colonnes d'une seule opération. Reste le cas de deux gestes distincts
-    à la même maille, `epsilon_R_season` calculant un débit moyen et des
+    à la même maille, `epsilon-R_season` calculant un débit moyen et des
     précipitations moyennes sur la même fenêtre : la maille s'écrit une
     fois et les deux gestes se suivent, plutôt que de republier la
     fenêtre deux fois dans la même ligne.
@@ -205,7 +205,7 @@ def _steps_for(card, table, colonne):
 
     Les doublons sont écartés en chemin, et ce n'est pas cosmétique : une
     même phrase posée sur plusieurs colonnes est la règle, pas
-    l'exception, et `RAT_ET0` P1 produit deux colonnes d'une seule
+    l'exception, et `RAT-ETP` P1 produit deux colonnes d'une seule
     opération.
     """
     interet = {colonne}
@@ -238,7 +238,7 @@ def step_text(card, lang, process, func_name):
     réafficher « agrégation annuelle » y serait la redite que la charte
     de rédaction interdit.
 
-    La présentation finale, `… (VC10)`, tombe : elle existe pour que la
+    La présentation finale, `… (Q10J)`, tombe : elle existe pour que la
     chaîne PUBLIÉE se lise sans les clés, alors qu'une figure dessine le
     nœud produit juste en dessous. La dire deux fois à trois lignes
     d'intervalle n'apprend rien.

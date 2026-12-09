@@ -19,10 +19,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          season ─ annual
            form ─ series
            unit ─ yearday
-          input ─ Q [m³·s⁻¹]
+          input ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanargmax(Q)
+            ├── nanargmax(QJ)
             │   └─ Date of the maximum
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -34,8 +34,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            tQJXA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.2   flow/high-flows/series/tQJXA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:8d04ef6000da5db2546d33903d3914725b4ab255</pre>
+  v1.3   flow/high-flows/series/tQJXA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:fb7ca2a0db637cd8b8788c1961ff4f834c440ebc</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  tQJXA                          Date du débit journalier maximal annuel  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -44,10 +44,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          saison ─ annuelle
           forme ─ série
           unité ─ jour de l'année
-         entrée ─ Q [m³·s⁻¹]
+         entrée ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanargmax(Q)
+            ├── nanargmax(QJ)
             │   └─ Date du maximum
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -59,8 +59,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            tQJXA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.2   flow/high-flows/series/tQJXA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:8d04ef6000da5db2546d33903d3914725b4ab255</pre>
+  v1.3   flow/high-flows/series/tQJXA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:fb7ca2a0db637cd8b8788c1961ff4f834c440ebc</pre>
 
 **Variables produced**
 

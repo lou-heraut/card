@@ -1,12 +1,12 @@
 id: delta-QMNA_summer_H
-version: "1.2"
+version: "1.3"
 authors: ["Louis Héraut (INRAE, UR RiverLy)"]
-date: "2026-07-21"
+date: "2026-12-09"
 
 meta:
   global:
     variable: delta-QMNA_summer
-    input_vars: "Q, ref_start, ref_end, horizon_start, horizon_end"
+    input_vars: "QJ, ref_start, ref_end, horizon_start, horizon_end"
     preferred_sampling_period: "01-01"
     is_date: false
     relative: true
@@ -19,7 +19,7 @@ meta:
     description: ""
     method:
       P1:
-        QMA: monthly aggregation for each year - mean
+        QM: monthly aggregation for each year - mean
       P2:
         QMNA_summer: annual aggregation [05-01, 11-30] - minimum
       P3:
@@ -41,7 +41,7 @@ meta:
     description: ""
     method:
       P1:
-        QMA: agrégation mensuelle par année - moyenne
+        QM: agrégation mensuelle par année - moyenne
       P2:
         QMNA_summer: agrégation annuelle [01-05, 30-11] - minimum
       P3:
@@ -60,7 +60,7 @@ meta:
 process:
   P1:
     func:
-      QMA: [nanmean, "Q"]
+      QM: [nanmean, "QJ"]
     time_step: year-month
     max_na_pct: 3
     max_na_years: 10
@@ -68,7 +68,7 @@ process:
 
   P2:
     func:
-      QMNA_summer: [nanmin, "QMA"]
+      QMNA_summer: [nanmin, "QM"]
     time_step: year
     sampling_period: ["05-01", "11-30"]
     max_na_pct: 3

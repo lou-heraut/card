@@ -61,18 +61,18 @@ obs = pd.DataFrame(json.load(urllib.request.urlopen(url))["data"])
 
 data = pd.DataFrame({
     "date": pd.to_datetime(obs["date_obs_elab"]),
-    "Q": obs["resultat_obs_elab"] / 1000,          # Hub'Eau serves L/s
+    "QJ": obs["resultat_obs_elab"] / 1000,         # Hub'Eau serves L/s
     "id": obs["code_station"],
 })
 # 19273 daily values, 1970-01-01 to 2022-10-26
 ```
 
 Three columns are all card needs: a date, a series identifier, and the
-numeric columns the cards ask for (`Q` for discharge, `T` for
-temperature, `R` for precipitation). Then:
+numeric columns the cards ask for (`QJ` for daily discharge, `TJ` for
+temperature, `RJ` for precipitation). Then:
 
 ```python
-res = card.extract(data, cards=["QA", "VCN10"])
+res = card.extract(data, cards=["QA", "Q10JNA"])
 
 res["data"]["QA"]
 #         id       date       QA
@@ -80,8 +80,8 @@ res["data"]["QA"]
 # V301501001 1970-09-01 0.296784
 # V301501001 1971-09-01 0.278617
 
-res["data"]["VCN10"]
-#         id       date  VCN10
+res["data"]["Q10JNA"]
+#         id       date Q10JNA
 # V301501001 1969-02-01    NaN
 # V301501001 1970-02-01 0.0155
 # V301501001 1971-02-01 0.0213
@@ -89,7 +89,7 @@ res["data"]["VCN10"]
 
 One DataFrame per card. The first row is empty because the record starts
 mid-year, and the two cards do not use the same window: `QA` runs over
-the hydrological year starting in September, `VCN10` starts its year at
+the hydrological year starting in September, `Q10JNA` starts its year at
 the month of highest flows, February here. Both are explained below.
 
 The extraction also prints a warning, *19 missing time steps inserted*. A
@@ -101,9 +101,9 @@ Alongside the values, `res["meta"]` holds one row per variable produced:
 
 ```python
 res["meta"][["variable", "unit_en", "name_en", "output_en", "version"]]
-# variable      unit_en                                      name_en output_en version
-#       QA m^{3}.s^{-1}                  Annual mean daily discharge    series     1.0
-#    VCN10 m^{3}.s^{-1} Annual minimum of 10-day mean daily discharge    series     1.1
+# variable      unit_en                                       name_en output_en version
+#       QA m^{3}.s^{-1}                   Annual mean daily discharge    series     1.1
+#   Q10JNA m^{3}.s^{-1} Annual minimum of 10-day mean daily discharge    series     2.0
 ```
 
 That table is the point of the collection: the numbers never travel
@@ -111,7 +111,7 @@ alone. It carries the unit, the name in both languages, the
 classification, the method step by step, and what it takes to trace the
 computation, which the last section of this part covers.
 
-If your columns are named otherwise, pass `rename={"Qm3s": "Q"}`; with a
+If your columns are named otherwise, pass `rename={"Qm3s": "QJ"}`; with a
 single numeric column and a single-variable card, the match is automatic
 and a warning says so. A date column given as text in ISO `YYYY-MM-DD`
 format is converted automatically.
@@ -128,9 +128,9 @@ card.list_cards(phenomenon="low flows")  # by hydrological phenomenon
 card.list_cards(output="series")         # a series, versus a scalar or a curve
 card.list_cards(statistic="change")      # the change between two periods
 card.list_cards(season="summer")         # restricted sampling window
-card.list_cards(variable="VCN")          # by variable name
+card.list_cards(variable="Q10JNA")       # by variable name
 card.list_cards(search="annual minimum") # over names and descriptions
-card.info("VCN10")                       # one card, drawn
+card.info("Q10JNA")                      # one card, drawn
 ```
 
 Facets accept English as well as French (`output="series"` or
@@ -149,36 +149,44 @@ res = card.extract(data, cards=low["card"].unique())
 ```
 
 The two names differ whenever one card produces several columns:
-`mean-TMA_jan` is a variable of the card `mean-TMA_month`.
+`mean-TM_jan` is a variable of the card `mean-TM_month`.
 
-**Names are systematic, so they can be read** rather than looked up.
-Left to right:
+**Names follow a grammar, so they can be read** rather than looked up.
+At the core, a quantity, its time step, and a statistic with the period
+it is taken over:
 
 ```
-  Q      J        D          A            (+ prefix, + suffix)
-quantity time-step statistic  season
+   Q         J         X           A      (+ measure, prefix, suffix)
+quantity time step statistic over the year
 ```
 
-- **Quantity**: `Q` discharge, `R` precipitation, `T` temperature, `ETP`
-  evapotranspiration.
-- **Time step**: `A` year, `M` month, `S` season, `J` day.
-- **Order statistic**: `N` minimum, `D` median, `X` maximum, *nothing* =
-  mean, `Pq` = percentile *q* %.
-- **Prefix**, an extra operation on the output: `delta-` change between
-  two periods, `mean-`/`median-` inter-annual, `rp-` return period,
-  `alpha-` trend slope, `n-` count of years.
-- **Suffix**, a qualifier: `-10` ten-year return period,
-  `_summer`/`_winter`, `_H` projection horizon, `_month`/`_season` one
-  output per month or season.
+- **Quantity**: `Q` discharge, `BF` base flow, `R` precipitation, `T`
+  air temperature, `ETP` potential evapotranspiration.
+- **Time step**: `J` day, `M` month, `S` season, `A` year. A number
+  before `J` is a moving window: `Q10J` is the 10-day mean.
+- **Statistic**: `N` minimum, `X` maximum, followed by the period they
+  are taken over. A number followed by `p` is a percentile, in the
+  non-exceedance sense: `Q10p` is the flow exceeded 90 % of the time,
+  usually written Q90.
+- **Measure**, in lower case in front: `t` a date, `dt` a duration, `v`
+  a volume, `f` a share.
+- **Prefix**, computed over the whole record: `mean-`, `median-`,
+  `delta-` change between two periods, `alpha-` trend slope, `rp-`
+  return period, `n-` count of years.
+- **Suffix**, a qualifier: `-10` ten-year return period, `-Wal` a
+  method, `_ge20mm` a threshold, `_summer`/`_winter` a window,
+  `_month`/`_season` one output per month or season, `_H` projection
+  horizon.
 
-| Name | Reading |
-|---|---|
-| `QA` | discharge, annual, mean: annual mean discharge |
-| `QJXA` | discharge, daily, maximum, annual |
-| `QMNA` | discharge, monthly, minimum, annual |
-| `VCN10` | volume over a continuous duration, minimum, 10 days |
-| `delta-QA_H` | change of `QA` between a reference period and horizon `H` |
-| `rp-VCN10` | return period of a `VCN10` against a supplied threshold |
+| Name         | Reading                                                        |
+|--------------|----------------------------------------------------------------|
+| `QA`         | discharge, annual mean                                         |
+| `QJXA`       | daily discharge, maximum over the year                         |
+| `QMNA`       | monthly discharge, minimum over the year                       |
+| `Q10JNA`     | 10-day mean discharge, minimum over the year, known as VCN10   |
+| `tQJXA`      | date of the annual maximum of daily discharge                  |
+| `delta-QA_H` | change of `QA` between a reference period and horizon `H`      |
+| `rp-Q10JNA`  | return period of a `Q10JNA` against a supplied threshold       |
 
 The complete grammar, with its special cases, is in
 [dev/nomenclature.md](https://github.com/lou-heraut/card/blob/main/dev/nomenclature.md).
@@ -188,7 +196,7 @@ The complete grammar, with its special cases, is in
 ```python
 tr = card.trend(res)
 
-tr["data"]["VCN10"][["id", "h", "p", "a", "a_relative"]]
+tr["data"]["Q10JNA"][["id", "h", "p", "a", "a_relative"]]
 #         id    h        p         a  a_relative
 # V301501001 True 0.056716 -0.000115   -1.069519
 ```
@@ -204,13 +212,13 @@ showing it most often.
 
 Low-flow and flood cards adapt their window to each series by default:
 the year starts at the most favourable month, which avoids cutting an
-event in two. That is why `VCN10` above is dated in February. To compare
+event in two. That is why `Q10JNA` above is dated in February. To compare
 stations with one another, or to replay a computation identically, the
 same window is imposed everywhere:
 
 ```python
-card.extract(data, cards=["VCN10"], sampling_period="preferred")
-#         id       date  VCN10
+card.extract(data, cards=["Q10JNA"], sampling_period="preferred")
+#         id       date Q10JNA
 # V301501001 1970-01-01 0.0155      -> same values, January window
 ```
 
@@ -226,8 +234,8 @@ table, constant per series, rather than frozen into the card.
 
 ```python
 # a threshold: how often does the low flow fall below 10 L/s?
-card.extract(data.assign(Q_lim=0.010), cards=["rp-VCN10"])["data"]["rp-VCN10"]
-#         id  rp-VCN10
+card.extract(data.assign(Q_lim=0.010), cards=["rp-Q10JNA"])["data"]["rp-Q10JNA"]
+#         id rp-Q10JNA
 # V301501001  1.483522      -> reached about every 1.5 years
 
 # a horizon: how much did the mean flow change between two periods?
@@ -245,7 +253,7 @@ in `res["meta"]`. The shared record is read only once. Naming the
 variants makes those rows readable:
 
 ```python
-card.extract(d, cards=["rp-VCN10"], suffix={
+card.extract(d, cards=["rp-Q10JNA"], suffix={
     "DOE": {"en": {"name": "low-flow objective"}},
     "DCR": {"en": {"name": "crisis flow threshold"}},
 })
@@ -267,7 +275,7 @@ them, and say so.
 ```python
 res["meta"][["variable", "version", "swhid", "card_commit", "stase_commit"]]
 # variable version               swhid card_commit stase_commit
-#       QA     1.0 swh:1:cnt:ce627ec6e…           …            …
+#       QA     1.1 swh:1:cnt:9d9af40cc…           …            …
 ```
 
 `version` is that of the card, which changes as soon as its outputs
@@ -296,13 +304,20 @@ A card is a YAML file. Here is `QA`, the annual mean discharge:
 
 ```yaml
 id: QA
-version: "1.0"
+version: "1.1"
 authors: ["Louis Héraut (INRAE, UR RiverLy)"]
-date: "2026-04-30"
+date: "2026-12-09"
 
 meta:
-  en:
+  global:
     variable: QA
+    input_vars: QJ
+    preferred_sampling_period: "09-01"
+    is_date: false
+    relative: true
+    palette: ["#452C1A", "#7F4A23", ...]
+
+  en:
     unit: "m^{3}.s^{-1}"
     name: Annual mean daily discharge
     description: ""
@@ -314,23 +329,18 @@ meta:
       domain: flow
       phenomenon: mean flows
       aspect: magnitude
+      statistic: mean
       season: annual
       output: series
 
   fr:
-    variable: QA
     name: Moyenne annuelle du débit journalier
     ...                                    # same fields, French labels
-
-  global:
-    input_vars: Q
-    preferred_sampling_period: "09-01"
-    palette: ["#452C1A", "#7F4A23", ...]
 
 process:
   P1:
     func:
-      QA: [nanmean, "Q"]
+      QA: [nanmean, "QJ"]
     time_step: year
     sampling_period: "09-01"
     max_na_pct: 3
@@ -354,7 +364,7 @@ resolved first among card's hydrological functions then among numpy, so
 the aggregation, `max_na_pct` and `max_na_years` the tolerance to gaps.
 
 A card with several steps simply adds `P2`, taking as input the column
-`P1` produced. That is how `VCN10` works: a 10-day moving average, then
+`P1` produced. That is how `Q10JNA` works: a 10-day moving average, then
 the annual minimum of it.
 
 ### Reading a card from Python
@@ -363,24 +373,24 @@ the annual minimum of it.
 
 ```
   ╭──────────────────────────────────────────────────────────────────────────╮
-  │  VCN10                    Annual minimum of 10-day mean daily discharge  │
+  │  Q10JNA                   Annual minimum of 10-day mean daily discharge  │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
      phenomenon ─ low flows
          season ─ annual
            form ─ series
            unit ─ m³·s⁻¹
-          input ─ Q [m³·s⁻¹]
+          input ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── rollmean_center(Q)
+            ├── rollmean_center(QJ)
             │   └─ 10-day centered moving average
             │    ◦ One value per day
             │    ◦ Cut beyond 10 missing years
             ▼
-           VC10
+           Q10J
             ╷
-            ├── nanmin(VC10)
+            ├── nanmin(Q10J)
             │   └─ Minimum
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -388,11 +398,11 @@ the annual minimum of it.
             │      ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
             │      Adaptive window, specific to each series
             ▼
-           VCN10
+           Q10JNA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   flow/low-flows/series/VCN10.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:17009e1e8ed488f299499c441bd8a5a41410f28d
+  v2.0   flow/low-flows/series/Q10JNA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:38eda33a9b0ed1a85374854e43b9115283b2b510
 ```
 
 Each step carries the sentence the **card** writes for that column, and
@@ -401,22 +411,22 @@ twelve-month band, `▓` marks a month kept and `·` a month left out: a
 summer window gives `············┃▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓┃···`.
 
 ```python
-card.info("VCN10")               # prints the figure, returns the dict
-card.info("VCN10", lang="en")    # the same in English
-card.info("VCN10", quiet=True)   # print nothing: just the dict
-card.figure("VCN10")             # the figure as a STRING, to serve it
-card.load_card("VCN10")          # the card as written, both languages
+card.info("Q10JNA")               # prints the figure, returns the dict
+card.info("Q10JNA", lang="en")    # the same in English
+card.info("Q10JNA", quiet=True)   # print nothing: just the dict
+card.figure("Q10JNA")             # the figure as a STRING, to serve it
+card.load_card("Q10JNA")          # the card as written, both languages
 ```
 
 ### Writing your own
 
 ```python
-card.copy_cards(["VCN10"], dest="./my_cards")   # start from a model
+card.copy_cards(["Q10JNA"], dest="./my_cards")   # start from a model
 
-# ... edit my_cards/VCN10.yaml: rename the id AND the file,
+# ... edit my_cards/Q10JNA.yaml: rename the id AND the file,
 # adjust func, classification, metadata in both languages
 
-card.extract(data, cards=["VCN20"], path="./my_cards")      # test it
+card.extract(data, cards=["Q20JNA"], path="./my_cards")      # test it
 ```
 
 Validate before proposing a contribution:

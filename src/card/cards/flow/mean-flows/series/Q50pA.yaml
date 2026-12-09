@@ -1,0 +1,55 @@
+id: Q50pA
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: Q50pA
+    input_vars: QJ
+    preferred_sampling_period: "01-01"
+    is_date: false
+    relative: true
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
+    unit: "m^{3}.s^{-1}"
+    name: Annual median of daily flows
+    description: Annual flow with an exceedance probability of 50 % (50th percentile)
+    method:
+      P1:
+        Q50pA: annual aggregation [01-01, 12-31] - median
+    sampling_period: ["01-01", "12-31"]
+    classification:
+      domain: flow
+      phenomenon: mean flows
+      aspect: magnitude
+      statistic: quantile
+      season: annual
+      output: series
+
+  fr:
+    unit: "m^{3}.s^{-1}"
+    name: Médiane annuelle des débits journaliers
+    description: "Débit annuel avec une probabilité de dépassement de 50 % (centile 50 %)"
+    method:
+      P1:
+        Q50pA: agrégation annuelle [01-01, 31-12] - médiane
+    sampling_period: ["01-01", "31-12"]
+    classification:
+      domain: débit
+      phenomenon: moyennes eaux
+      aspect: intensité
+      statistic: quantile
+      season: annuelle
+      output: série
+
+process:
+  P1:
+    func:
+      Q50pA: [exceedance_quantile, "QJ", {p: 0.5}]
+    time_step: year
+    sampling_period: "01-01"
+    max_na_pct: 3
+    max_na_years: 10

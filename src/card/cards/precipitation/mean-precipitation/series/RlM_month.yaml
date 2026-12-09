@@ -1,0 +1,148 @@
+id: RlM_month
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable:
+      - RlM_jan
+      - RlM_feb
+      - RlM_mar
+      - RlM_apr
+      - RlM_may
+      - RlM_jun
+      - RlM_jul
+      - RlM_aug
+      - RlM_sep
+      - RlM_oct
+      - RlM_nov
+      - RlM_dec
+    input_vars: RlJ
+    is_date: false
+    relative: false
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
+    unit: mm
+    name:
+      - Cumulative daily liquid precipitation for each January
+      - Cumulative daily liquid precipitation for each February
+      - Cumulative daily liquid precipitation for each March
+      - Cumulative daily liquid precipitation for each April
+      - Cumulative daily liquid precipitation for each May
+      - Cumulative daily liquid precipitation for each June
+      - Cumulative daily liquid precipitation for each July
+      - Cumulative daily liquid precipitation for each August
+      - Cumulative daily liquid precipitation for each September
+      - Cumulative daily liquid precipitation for each October
+      - Cumulative daily liquid precipitation for each November
+      - Cumulative daily liquid precipitation for each December
+    description: ""
+    method:
+      P1:
+        RlM_jan: monthly aggregation for each year - sum
+        RlM_feb: monthly aggregation for each year - sum
+        RlM_mar: monthly aggregation for each year - sum
+        RlM_apr: monthly aggregation for each year - sum
+        RlM_may: monthly aggregation for each year - sum
+        RlM_jun: monthly aggregation for each year - sum
+        RlM_jul: monthly aggregation for each year - sum
+        RlM_aug: monthly aggregation for each year - sum
+        RlM_sep: monthly aggregation for each year - sum
+        RlM_oct: monthly aggregation for each year - sum
+        RlM_nov: monthly aggregation for each year - sum
+        RlM_dec: monthly aggregation for each year - sum
+    sampling_period:
+      - ["01-01", "01-31"]
+      - ["02-01", "02-28(29)"]
+      - ["03-01", "03-31"]
+      - ["04-01", "04-30"]
+      - ["05-01", "05-31"]
+      - ["06-01", "06-30"]
+      - ["07-01", "07-31"]
+      - ["08-01", "08-31"]
+      - ["09-01", "09-30"]
+      - ["10-01", "10-31"]
+      - ["11-01", "11-30"]
+      - ["12-01", "12-31"]
+    classification:
+      domain: precipitation
+      phenomenon: mean precipitation
+      aspect: magnitude
+      statistic: [sum, sum, sum, sum, sum, sum, sum, sum, sum, sum, sum, sum]
+      season: by month
+      output: series
+
+  fr:
+    unit: mm
+    name:
+      - Cumul des précipitations liquides journalières de chaque janvier
+      - Cumul des précipitations liquides journalières de chaque février
+      - Cumul des précipitations liquides journalières de chaque mars
+      - Cumul des précipitations liquides journalières de chaque avril
+      - Cumul des précipitations liquides journalières de chaque mai
+      - Cumul des précipitations liquides journalières de chaque juin
+      - Cumul des précipitations liquides journalières de chaque juillet
+      - Cumul des précipitations liquides journalières de chaque août
+      - Cumul des précipitations liquides journalières de chaque septembre
+      - Cumul des précipitations liquides journalières de chaque octobre
+      - Cumul des précipitations liquides journalières de chaque novembre
+      - Cumul des précipitations liquides journalières de chaque décembre
+    description: ""
+    method:
+      P1:
+        RlM_jan: agrégation mensuelle par année - somme
+        RlM_feb: agrégation mensuelle par année - somme
+        RlM_mar: agrégation mensuelle par année - somme
+        RlM_apr: agrégation mensuelle par année - somme
+        RlM_may: agrégation mensuelle par année - somme
+        RlM_jun: agrégation mensuelle par année - somme
+        RlM_jul: agrégation mensuelle par année - somme
+        RlM_aug: agrégation mensuelle par année - somme
+        RlM_sep: agrégation mensuelle par année - somme
+        RlM_oct: agrégation mensuelle par année - somme
+        RlM_nov: agrégation mensuelle par année - somme
+        RlM_dec: agrégation mensuelle par année - somme
+    sampling_period:
+      - ["01-01", "31-01"]
+      - ["01-02", "28(29)-02"]
+      - ["01-03", "31-03"]
+      - ["01-04", "30-04"]
+      - ["01-05", "31-05"]
+      - ["01-06", "30-06"]
+      - ["01-07", "31-07"]
+      - ["01-08", "31-08"]
+      - ["01-09", "30-09"]
+      - ["01-10", "31-10"]
+      - ["01-11", "30-11"]
+      - ["01-12", "31-12"]
+    classification:
+      domain: précipitations
+      phenomenon: précipitations moyennes
+      aspect: intensité
+      statistic:
+        - somme
+        - somme
+        - somme
+        - somme
+        - somme
+        - somme
+        - somme
+        - somme
+        - somme
+        - somme
+        - somme
+        - somme
+      season: par mois
+      output: série
+
+process:
+  P1:
+    func:
+      RlM: [nansum_strict, "RlJ"]
+    time_step: year-month
+    max_na_pct: 3
+    max_na_years: 10
+    compress: true

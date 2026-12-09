@@ -1,64 +1,64 @@
-delta-QNA_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python en % cohérente
+delta-QJNA_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python en % cohérente
   avec l unite, R sort de l absolu mal etiquete « % »'
-delta-QNA_summer_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python
+delta-QJNA_summer_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python
   en % cohérente avec l unite, R sort de l absolu mal etiquete « % »'
-delta-QNA_winter_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python
+delta-QJNA_winter_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python
   en % cohérente avec l unite, R sort de l absolu mal etiquete « % »'
-delta-VCN10_summer_H: 'moyenne mobile fenetre paire k=10 (pandas center=True vs RcppRoll
+delta-Q10JNA_summer_H: 'moyenne mobile fenetre paire k=10 (pandas center=True vs RcppRoll
   align=center) : le min de la fenetre saisonniere bascule d un jour au bord ; prouve
   le 2026-07-21 (decalage -1 == golden R)'
-delta-VCN30_summer_H: 'moyenne mobile fenetre paire k=10 (pandas center=True vs RcppRoll
+delta-Q30JNA_summer_H: 'moyenne mobile fenetre paire k=10 (pandas center=True vs RcppRoll
   align=center) : le min de la fenetre saisonniere bascule d un jour au bord ; prouve
   le 2026-07-21 (decalage -1 == golden R)'
-delta-VCN3_winter_H: 'moyenne mobile fenetre paire k=10 (pandas center=True vs RcppRoll
+delta-Q3JNA_winter_H: 'moyenne mobile fenetre paire k=10 (pandas center=True vs RcppRoll
   align=center) : le min de la fenetre saisonniere bascule d un jour au bord ; prouve
   le 2026-07-21 (decalage -1 == golden R)'
-delta-dtBF_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python en %
+delta-dtBFA-Wal_10p90p_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python en %
   cohérente avec l unite, R sort de l absolu mal etiquete « % » ; puis dates du debit de base cumulees sur les jours connus, le R s arretait a la premiere lacune (2026-12-08, dev/r-origin.md)'
-delta-dtFlood_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python en
+delta-dtFlood-Wal_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python en
   % cohérente avec l unite, R sort de l absolu mal etiquete « % »'
-delta-tVCN10_summer_H: 'moyenne mobile fenetre paire k=10 (pandas center=True vs RcppRoll
+delta-tQ10JNA_summer_H: 'moyenne mobile fenetre paire k=10 (pandas center=True vs RcppRoll
   align=center) : le min de la fenetre saisonniere bascule d un jour au bord ; prouve
   le 2026-07-21 (decalage -1 == golden R)'
-delta-fQ01A_H: 'denominateur de exceedance_frequency (2026-07-30, dev/r-origin.md) :
+delta-fQA_gtQ99p_H: 'denominateur de exceedance_frequency (2026-07-30, dev/r-origin.md) :
   le R compte les lacunes au denominateur alors que le numerateur les ecarte, Python
   ne compte que le temps observe'
-delta-fQ05A_H: 'denominateur de exceedance_frequency (2026-07-30, dev/r-origin.md) :
+delta-fQA_gtQ95p_H: 'denominateur de exceedance_frequency (2026-07-30, dev/r-origin.md) :
   le R compte les lacunes au denominateur alors que le numerateur les ecarte, Python
   ne compte que le temps observe'
-delta-fQ10A_H: 'denominateur de exceedance_frequency (2026-07-30, dev/r-origin.md) :
+delta-fQA_gtQ90p_H: 'denominateur de exceedance_frequency (2026-07-30, dev/r-origin.md) :
   le R compte les lacunes au denominateur alors que le numerateur les ecarte, Python
   ne compte que le temps observe'
-fQ01A: 'denominateur de exceedance_frequency (2026-07-30, dev/r-origin.md) : le R compte
+fQA_gtQ99p: 'denominateur de exceedance_frequency (2026-07-30, dev/r-origin.md) : le R compte
   les lacunes au denominateur alors que le numerateur les ecarte, Python ne compte
   que le temps observe'
-fQ05A: 'denominateur de exceedance_frequency (2026-07-30, dev/r-origin.md) : le R compte
+fQA_gtQ95p: 'denominateur de exceedance_frequency (2026-07-30, dev/r-origin.md) : le R compte
   les lacunes au denominateur alors que le numerateur les ecarte, Python ne compte
   que le temps observe'
-fQ10A: 'denominateur de exceedance_frequency (2026-07-30, dev/r-origin.md) : le R compte
+fQA_gtQ90p: 'denominateur de exceedance_frequency (2026-07-30, dev/r-origin.md) : le R compte
   les lacunes au denominateur alors que le numerateur les ecarte, Python ne compte
   que le temps observe'
-delta-centerBF_H: 'dates du debit de base cumulees sur les jours connus, le R s arretait a la premiere lacune (2026-12-08, dev/r-origin.md)'
-delta-endBF_H: 'dates du debit de base cumulees sur les jours connus, le R s arretait a la premiere lacune (2026-12-08, dev/r-origin.md)'
-delta-startBF_H: 'dates du debit de base cumulees sur les jours connus, le R s arretait a la premiere lacune (2026-12-08, dev/r-origin.md)'
-delta-vLF_H: 'deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
-median-vLF: 'deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
-vLF: 'deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
-dtRA50mm: 'un compte vaut 0 quand la case a des donnees et qu aucun jour ne passe le seuil, comme climdex.pcic et xclim, le R rend une lacune (2026-12-08, dev/r-origin.md)'
-dtRMA20mm_month: 'un compte vaut 0 quand la case a des donnees et qu aucun jour ne passe le seuil, comme climdex.pcic et xclim, le R rend une lacune (2026-12-08, dev/r-origin.md)'
-dtRMA50mm_month: 'un compte vaut 0 quand la case a des donnees et qu aucun jour ne passe le seuil, comme climdex.pcic et xclim, le R rend une lacune (2026-12-08, dev/r-origin.md)'
-dtRSA20mm_season: 'un compte vaut 0 quand la case a des donnees et qu aucun jour ne passe le seuil, comme climdex.pcic et xclim, le R rend une lacune (2026-12-08, dev/r-origin.md)'
-dtRSA50mm_season: 'un compte vaut 0 quand la case a des donnees et qu aucun jour ne passe le seuil, comme climdex.pcic et xclim, le R rend une lacune (2026-12-08, dev/r-origin.md)'
+delta-tBFA-Wal_50p_H: 'dates du debit de base cumulees sur les jours connus, le R s arretait a la premiere lacune (2026-12-08, dev/r-origin.md)'
+delta-tBFA-Wal_90p_H: 'dates du debit de base cumulees sur les jours connus, le R s arretait a la premiere lacune (2026-12-08, dev/r-origin.md)'
+delta-tBFA-Wal_10p_H: 'dates du debit de base cumulees sur les jours connus, le R s arretait a la premiere lacune (2026-12-08, dev/r-origin.md)'
+delta-vdxLF-Q10JNA_H: 'deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
+median-vdxLF-Q10JNA: 'deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
+vdxLF-Q10JNA: 'deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
+dtRA_ge50mm: 'un compte vaut 0 quand la case a des donnees et qu aucun jour ne passe le seuil, comme climdex.pcic et xclim, le R rend une lacune (2026-12-08, dev/r-origin.md)'
+dtRM_ge20mm_month: 'un compte vaut 0 quand la case a des donnees et qu aucun jour ne passe le seuil, comme climdex.pcic et xclim, le R rend une lacune (2026-12-08, dev/r-origin.md)'
+dtRM_ge50mm_month: 'un compte vaut 0 quand la case a des donnees et qu aucun jour ne passe le seuil, comme climdex.pcic et xclim, le R rend une lacune (2026-12-08, dev/r-origin.md)'
+dtRS_ge20mm_season: 'un compte vaut 0 quand la case a des donnees et qu aucun jour ne passe le seuil, comme climdex.pcic et xclim, le R rend une lacune (2026-12-08, dev/r-origin.md)'
+dtRS_ge50mm_season: 'un compte vaut 0 quand la case a des donnees et qu aucun jour ne passe le seuil, comme climdex.pcic et xclim, le R rend une lacune (2026-12-08, dev/r-origin.md)'
 n-QJXA-10_H: 'un compte vaut 0 quand la case a des donnees et qu aucun jour ne passe le seuil, comme climdex.pcic et xclim, le R rend une lacune (2026-12-08, dev/r-origin.md)'
-vLF_summer: 'deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
-delta-vLF_summer_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python en % coherente avec l unite, R sort de l absolu mal etiquete « % » ; puis deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
-delta-startLF_summer_H: 'comptage des lacunes (dev/r-origin.md) : le R garde une annee de la periode de reference que Python ecarte, S002 1990 en ete, S001 1984-1985 en hiver ; egal au R une fois cette annee remise (verifie le 2026-12-09)'
-delta-centerLF_summer_H: 'comptage des lacunes (dev/r-origin.md) : le R garde une annee de la periode de reference que Python ecarte, S002 1990 en ete, S001 1984-1985 en hiver ; egal au R une fois cette annee remise (verifie le 2026-12-09)'
-delta-endLF_summer_H: 'comptage des lacunes (dev/r-origin.md) : le R garde une annee de la periode de reference que Python ecarte, S002 1990 en ete, S001 1984-1985 en hiver ; egal au R une fois cette annee remise (verifie le 2026-12-09)'
-delta-dtLF_summer_H: 'comptage des lacunes (dev/r-origin.md) : le R garde une annee de la periode de reference que Python ecarte, S002 1990 en ete, S001 1984-1985 en hiver ; egal au R une fois cette annee remise (verifie le 2026-12-09)'
-vLF_winter: 'deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
-delta-vLF_winter_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python en % coherente avec l unite, R sort de l absolu mal etiquete « % » ; puis deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
-delta-startLF_winter_H: 'comptage des lacunes (dev/r-origin.md) : le R garde une annee de la periode de reference que Python ecarte, S002 1990 en ete, S001 1984-1985 en hiver ; egal au R une fois cette annee remise (verifie le 2026-12-09)'
-delta-centerLF_winter_H: 'comptage des lacunes (dev/r-origin.md) : le R garde une annee de la periode de reference que Python ecarte, S002 1990 en ete, S001 1984-1985 en hiver ; egal au R une fois cette annee remise (verifie le 2026-12-09)'
-delta-endLF_winter_H: 'comptage des lacunes (dev/r-origin.md) : le R garde une annee de la periode de reference que Python ecarte, S002 1990 en ete, S001 1984-1985 en hiver ; egal au R une fois cette annee remise (verifie le 2026-12-09)'
-delta-dtLF_winter_H: 'comptage des lacunes (dev/r-origin.md) : le R garde une annee de la periode de reference que Python ecarte, S002 1990 en ete, S001 1984-1985 en hiver ; egal au R une fois cette annee remise (verifie le 2026-12-09)'
+vdxLF-Q10JNA_summer: 'deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
+delta-vdxLF-Q10JNA_summer_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python en % coherente avec l unite, R sort de l absolu mal etiquete « % » ; puis deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
+delta-startxLF-Q10JNA_summer_H: 'comptage des lacunes (dev/r-origin.md) : le R garde une annee de la periode de reference que Python ecarte, S002 1990 en ete, S001 1984-1985 en hiver ; egal au R une fois cette annee remise (verifie le 2026-12-09)'
+delta-txLF-Q10JNA_summer_H: 'comptage des lacunes (dev/r-origin.md) : le R garde une annee de la periode de reference que Python ecarte, S002 1990 en ete, S001 1984-1985 en hiver ; egal au R une fois cette annee remise (verifie le 2026-12-09)'
+delta-endxLF-Q10JNA_summer_H: 'comptage des lacunes (dev/r-origin.md) : le R garde une annee de la periode de reference que Python ecarte, S002 1990 en ete, S001 1984-1985 en hiver ; egal au R une fois cette annee remise (verifie le 2026-12-09)'
+delta-dtxLF-Q10JNA_summer_H: 'comptage des lacunes (dev/r-origin.md) : le R garde une annee de la periode de reference que Python ecarte, S002 1990 en ete, S001 1984-1985 en hiver ; egal au R une fois cette annee remise (verifie le 2026-12-09)'
+vdxLF-Q10JNA_winter: 'deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
+delta-vdxLF-Q10JNA_winter_H: 'bascule relative (RENAMING 2026-07-15, B1/B3) : sortie Python en % coherente avec l unite, R sort de l absolu mal etiquete « % » ; puis deficit_volume rend le deficit, seuil moins debit, et non le debit ecoule pendant l episode (2026-12-08, dev/r-origin.md)'
+delta-startxLF-Q10JNA_winter_H: 'comptage des lacunes (dev/r-origin.md) : le R garde une annee de la periode de reference que Python ecarte, S002 1990 en ete, S001 1984-1985 en hiver ; egal au R une fois cette annee remise (verifie le 2026-12-09)'
+delta-txLF-Q10JNA_winter_H: 'comptage des lacunes (dev/r-origin.md) : le R garde une annee de la periode de reference que Python ecarte, S002 1990 en ete, S001 1984-1985 en hiver ; egal au R une fois cette annee remise (verifie le 2026-12-09)'
+delta-endxLF-Q10JNA_winter_H: 'comptage des lacunes (dev/r-origin.md) : le R garde une annee de la periode de reference que Python ecarte, S002 1990 en ete, S001 1984-1985 en hiver ; egal au R une fois cette annee remise (verifie le 2026-12-09)'
+delta-dtxLF-Q10JNA_winter_H: 'comptage des lacunes (dev/r-origin.md) : le R garde une annee de la periode de reference que Python ecarte, S002 1990 en ete, S001 1984-1985 en hiver ; egal au R une fois cette annee remise (verifie le 2026-12-09)'

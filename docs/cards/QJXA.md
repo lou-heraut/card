@@ -19,10 +19,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          season ─ annual
            form ─ series
            unit ─ m³·s⁻¹
-          input ─ Q [m³·s⁻¹]
+          input ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanmax(Q)
+            ├── nanmax(QJ)
             │   └─ Maximum
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -34,8 +34,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            QJXA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   flow/high-flows/series/QJXA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:5c4d56120f6e3a33a0850b5467ba2898f425f048</pre>
+  v1.2   flow/high-flows/series/QJXA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:ef34151f755973dbb1c1c370219b22705b9f9c15</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  QJXA                                   Débit journalier maximal annuel  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -44,10 +44,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          saison ─ annuelle
           forme ─ série
           unité ─ m³·s⁻¹
-         entrée ─ Q [m³·s⁻¹]
+         entrée ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanmax(Q)
+            ├── nanmax(QJ)
             │   └─ Maximum
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -59,8 +59,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            QJXA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   flow/high-flows/series/QJXA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:5c4d56120f6e3a33a0850b5467ba2898f425f048</pre>
+  v1.2   flow/high-flows/series/QJXA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:ef34151f755973dbb1c1c370219b22705b9f9c15</pre>
 
 **Variables produced**
 

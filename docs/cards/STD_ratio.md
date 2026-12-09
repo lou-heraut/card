@@ -23,10 +23,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            form ─ scalar
         purpose ─ model performance
            unit ─ without unit
-         inputs ─ Q_obs [m³·s⁻¹], Q_sim [m³·s⁻¹]
+         inputs ─ QJ_obs [m³·s⁻¹], QJ_sim [m³·s⁻¹]
 
             ╷
-            ├── std_ratio(Q_obs, Q_sim)
+            ├── std_ratio(QJ_obs, QJ_sim)
             │   └─ Ratio of standard deviations sd(sim)/sd(obs)
             │    ◦ No temporal aggregation
             │    ◦ Cut beyond 10 missing years
@@ -34,8 +34,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            STD_ratio
 
   ──────────────────────────────────────────────────────────────────────────
-  v3.0   flow/model-performance/scalar/STD_ratio.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:416800cb95bb255d3b4a4a60f44e36ebddffbe33</pre>
+  v3.1   flow/model-performance/scalar/STD_ratio.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:f8b79fa33f5329b4461d80ade26f7a30cda5278a</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  STD_ratio                      Rapport des écarts-types simulé/observé  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -48,10 +48,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
           forme ─ scalaire
        finalité ─ performance de modèle
           unité ─ sans unité
-        entrées ─ Q_obs [m³·s⁻¹], Q_sim [m³·s⁻¹]
+        entrées ─ QJ_obs [m³·s⁻¹], QJ_sim [m³·s⁻¹]
 
             ╷
-            ├── std_ratio(Q_obs, Q_sim)
+            ├── std_ratio(QJ_obs, QJ_sim)
             │   └─ Rapport des écarts-types sd(sim)/sd(obs)
             │    ◦ Aucune agrégation temporelle
             │    ◦ Coupée au-delà de 10 années manquantes
@@ -59,8 +59,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            STD_ratio
 
   ──────────────────────────────────────────────────────────────────────────
-  v3.0   flow/model-performance/scalar/STD_ratio.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:416800cb95bb255d3b4a4a60f44e36ebddffbe33</pre>
+  v3.1   flow/model-performance/scalar/STD_ratio.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:f8b79fa33f5329b4461d80ade26f7a30cda5278a</pre>
 
 **Variables produced**
 

@@ -1,0 +1,102 @@
+id: mean-QS_season
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: [mean-QS_DJF, mean-QS_MAM, mean-QS_JJA, mean-QS_SON]
+    input_vars: QJ
+    is_date: false
+    relative: true
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
+    unit: "m^{3}.s^{-1}"
+    name:
+      - "Inter-annual mean of winter mean daily flows (months of December, January and February)"
+      - "Inter-annual mean of spring mean daily flows (months of March, April and May)"
+      - "Inter-annual mean of summer mean daily flows (months of June, July and August)"
+      - "Inter-annual mean of fall mean daily flows (months of September, October and November)"
+    description:
+      - ""
+      - ""
+      - ""
+      - ""
+    method:
+      P1:
+        QS_DJF: seasonal annual aggregation [12-01, 02-28(29)] - mean
+        QS_MAM: seasonal annual aggregation [03-01, 05-31] - mean
+        QS_JJA: seasonal annual aggregation [06-01, 08-31] - mean
+        QS_SON: seasonal annual aggregation [09-01, 11-30] - mean
+      P2:
+        mean-QS_DJF: no temporal aggregation - inter-annual mean
+        mean-QS_MAM: no temporal aggregation - inter-annual mean
+        mean-QS_JJA: no temporal aggregation - inter-annual mean
+        mean-QS_SON: no temporal aggregation - inter-annual mean
+    sampling_period:
+      - ["12-01", "02-28(29)"]
+      - ["03-01", "05-31"]
+      - ["06-01", "08-31"]
+      - ["09-01", "11-30"]
+    classification:
+      domain: flow
+      phenomenon: mean flows
+      aspect: magnitude
+      statistic: [mean, mean, mean, mean]
+      season: by season
+      output: scalar
+
+  fr:
+    unit: "m^{3}.s^{-1}"
+    name:
+      - Moyenne inter-annuelle des débits moyens journaliers d'hiver
+      - Moyenne inter-annuelle des débits moyens journaliers de printemps
+      - Moyenne inter-annuelle des débits moyens journaliers d'été
+      - Moyenne inter-annuelle des débits moyens journaliers d'automne
+    description:
+      - "Mois de décembre, janvier et février"
+      - "Mois de mars, avril et mai"
+      - "Mois de juin, juillet et août"
+      - "Mois de septembre, octobre et novembre"
+    method:
+      P1:
+        QS_DJF: agrégation annuelle saisonnalisée [01-12, 28(29)-02] - moyenne
+        QS_MAM: agrégation annuelle saisonnalisée [01-03, 31-05] - moyenne
+        QS_JJA: agrégation annuelle saisonnalisée [01-06, 31-08] - moyenne
+        QS_SON: agrégation annuelle saisonnalisée [01-09, 30-11] - moyenne
+      P2:
+        mean-QS_DJF: aucune agrégation temporelle - moyenne inter-annuelle
+        mean-QS_MAM: aucune agrégation temporelle - moyenne inter-annuelle
+        mean-QS_JJA: aucune agrégation temporelle - moyenne inter-annuelle
+        mean-QS_SON: aucune agrégation temporelle - moyenne inter-annuelle
+    sampling_period:
+      - ["01-12", "28(29)-02"]
+      - ["01-03", "31-05"]
+      - ["01-06", "31-08"]
+      - ["01-09", "30-11"]
+    classification:
+      domain: débit
+      phenomenon: moyennes eaux
+      aspect: intensité
+      statistic: [moyenne, moyenne, moyenne, moyenne]
+      season: par saison
+      output: scalaire
+
+process:
+  P1:
+    func:
+      QS: [nanmean, "QJ"]
+    time_step: year-season
+    seasons: [DJF, MAM, JJA, SON]
+    max_na_pct: 3
+    max_na_years: 10
+    compress: true
+  P2:
+    func:
+      mean-QS_DJF: [nanmean, "QS_DJF"]
+      mean-QS_MAM: [nanmean, "QS_MAM"]
+      mean-QS_JJA: [nanmean, "QS_JJA"]
+      mean-QS_SON: [nanmean, "QS_SON"]
+    time_step: none

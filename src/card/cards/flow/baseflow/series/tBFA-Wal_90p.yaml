@@ -1,0 +1,61 @@
+id: tBFA-Wal_90p
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: tBFA-Wal_90p
+    input_vars: QJ
+    source: >-
+      TALLAKSEN, L. et H. VAN LANEN, éd. (2004). Hydrological drought. Processes
+      and estimation methods for streamflow and groundwater. Developments in water
+      science 48. Netherlands : Elsevier. ISBN : 9780444516886.
+    preferred_sampling_period: "09-01"
+    is_date: true
+    relative: false
+    palette: ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec",
+              "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
+
+  en:
+    unit: yearday
+    name: End of Base Flow
+    description: >-
+      Date when 90 % of the annual cumulative base flow is reached
+    method:
+      P1:
+        tBFA-Wal_90p: annual aggregation [09-01, 08-31] - date when the sum of base flow (Wallingford) corresponds to 90 % of the total sum
+    sampling_period: ["09-01", "08-31"]
+    classification:
+      domain: flow
+      phenomenon: baseflow
+      aspect: timing
+      statistic: quantile
+      season: annual
+      output: series
+
+  fr:
+    unit: "jour de l'année"
+    name: Fin des écoulements lents
+    description: >-
+      Date à laquelle 90 % du cumul annuel du débit de base sont atteints
+    method:
+      P1:
+        tBFA-Wal_90p: agrégation annuelle [01-09, 31-08] - date à laquelle la somme du débit de base (Wallingford) correspond à 90 % de la somme totale
+    sampling_period: ["01-09", "31-08"]
+    classification:
+      domain: débit
+      phenomenon: débit de base
+      aspect: saisonnalité
+      statistic: quantile
+      season: annuelle
+      output: série
+
+process:
+  P1:
+    func:
+      tBFA-Wal_90p: [snowmelt_timing, "QJ", {fraction: 0.9, method: Wal}, true]
+    time_step: year
+    sampling_period: "09-01"
+    max_na_pct: 3
+    max_na_years: 10

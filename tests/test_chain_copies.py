@@ -29,25 +29,25 @@ PREFIX = re.compile(r"^(delta|median|mean|alpha|n|rp)-(.*?)(_H)?$")
 RETURN_LEVEL_BY_PERIOD = ("les niveaux de retour se recalculent par "
                           "période dans les delta-")
 EXCEPTIONS = {
-    "delta-BFI-LH_H": ({"P2.-BFI-LH", "P2.+delta-BFI-LH"},
+    "delta-fBF-LH_H": ({"P2.-fBF-LH", "P2.+delta-fBF-LH"},
                        "l'indice de débit de base se recalcule par période"),
-    "delta-BFI-Wal_H": ({"P2.-BFI-Wal", "P2.+delta-BFI-Wal"},
+    "delta-fBF-Wal_H": ({"P2.-fBF-Wal", "P2.+delta-fBF-Wal"},
                         "l'indice de débit de base se recalcule par période"),
     "delta-QJXA-10_H": ({"P2.-QJXA-10", "P2.+delta-QJXA-10"},
                         RETURN_LEVEL_BY_PERIOD),
-    "delta-VCN10-5_H": ({"P3.-VCN10-5", "P3.+delta-VCN10-5"},
-                        RETURN_LEVEL_BY_PERIOD),
+    "delta-Q10JNA-5_H": ({"P3.-Q10JNA-5", "P3.+delta-Q10JNA-5"},
+                         RETURN_LEVEL_BY_PERIOD),
     "n-QJXA-10_H": ({"P2.QJXA-10", "P2.keep"},
                     "le seuil de n- est le niveau de retour de la période de "
                     "référence, gardé sur toute la chronique"),
-    "n-VCN10-5_H": ({"P3.VCN10-5", "P3.keep"},
+    "n-Q10JNA-5_H": ({"P3.Q10JNA-5", "P3.keep"},
                     "le seuil de n- est le niveau de retour de la période de "
                     "référence, gardé sur toute la chronique"),
     "rp-QMNA": ({"P1.+QlimM", "P2.+Qlim"},
                 "les rp- font passer la colonne de seuil"),
-    "rp-VCN10": ({"P2.+Qlim"}, "les rp- font passer la colonne de seuil"),
-    "rp-VCN30": ({"P2.+Qlim"}, "les rp- font passer la colonne de seuil"),
-    "median-tVCN10": ({"P1.max_na_years", "P2.max_na_years"},
+    "rp-Q10JNA": ({"P2.+Qlim"}, "les rp- font passer la colonne de seuil"),
+    "rp-Q30JNA": ({"P2.+Qlim"}, "les rp- font passer la colonne de seuil"),
+    "median-tQ10JNA": ({"P1.max_na_years", "P2.max_na_years"},
                       "deux places de max_na_years dans le corpus, que "
                       "tranchera la passe sur le seuil de lacunes "
                       "(ROADMAP.md, \"Le seuil de lacunes, à repenser\")"),
@@ -81,11 +81,20 @@ def differences(base, copy):
     return out
 
 
+# Les régimes portent un préfixe, une statistique sur la chronique, sans
+# recopier la chaîne d'une fiche. Ceux du jour de l'année réduisent une
+# série de base, qui est une entrée et non une fiche. `mean-QM_month`
+# calcule encore le régime mensuel en une étape, jusqu'à ce que l'étape B4
+# le fasse passer par `QM_month`
+# (dev/plans/2026-12-08_nomenclature-application.md).
+REGIMES = {"mean-QJ_yearday", "median-QJ_yearday", "mean-Q10J_yearday",
+           "median-Q10J_yearday", "mean-QM_month"}
 PAIRS = sorted((cid, PREFIX.match(cid).group(2)) for cid in CARDS
-               if PREFIX.match(cid))
+               if PREFIX.match(cid) and cid not in REGIMES)
 
 
 def test_chaque_fiche_a_prefixe_a_sa_base():
+    assert REGIMES <= set(CARDS)
     assert len(PAIRS) >= 80
     assert all(base in CARDS for _, base in PAIRS), [
         cid for cid, base in PAIRS if base not in CARDS]

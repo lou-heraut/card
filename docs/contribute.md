@@ -13,14 +13,14 @@ duration.
 ```python
 import card
 
-card.copy_cards(["VCN10"], dest="./my_cards")
+card.copy_cards(["Q10JNA"], dest="./my_cards")
 ```
 
 Pick the closest model rather than an empty file. Everything in a card is
 optional to *read* and mandatory to *get right*, so starting from
 something the linter already accepts saves the whole first round.
 
-Then edit `my_cards/VCN10.yaml`: **rename the `id` and the file the same
+Then edit `my_cards/Q10JNA.yaml`: **rename the `id` and the file the same
 way**, the two must match.
 
 ## The anatomy of a card
@@ -29,14 +29,20 @@ This is `QA`, the annual mean daily discharge, in full. Every card has
 these four parts, in this order.
 
 ```yaml
-id: QA                        # the symbol, and the file name
-version: "1.0"                # major if the OUTPUTS change
+id: QA                        # the name, and the file name
+version: "1.1"                # major if the OUTPUTS change
 authors: ["Louis Héraut (INRAE, UR RiverLy)"]
-date: "2026-04-30"
+date: "2026-12-09"
 
 meta:
+  global:                     # neither English nor French, read first
+    variable: QA              # the name of the variable, written once
+    input_vars: QJ            # the columns `data` must carry
+    preferred_sampling_period: "09-01"
+    is_date: false
+    relative: true
+
   en:                         # what a person reads, in English
-    variable: QA
     unit: "m^{3}.s^{-1}"
     name: Annual mean daily discharge
     description: ""           # empty when the name already says it all
@@ -55,16 +61,10 @@ meta:
   fr:                         # the same, in French, field for field
     ...
 
-  global:                     # neither English nor French
-    input_vars: Q             # the columns `data` must carry
-    preferred_sampling_period: "09-01"
-    is_date: false
-    relative: true
-
 process:                      # the calculation, step by step
   P1:
     func:
-      QA: [nanmean, "Q"]      # [function, *columns, kwargs?]
+      QA: [nanmean, "QJ"]     # [function, *columns, kwargs?]
     time_step: year
     sampling_period: "09-01"
     max_na_pct: 3             # a year with more than 3 % gaps is dropped

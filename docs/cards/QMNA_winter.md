@@ -19,18 +19,18 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          season ─ winter
            form ─ series
            unit ─ m³·s⁻¹
-          input ─ Q [m³·s⁻¹]
+          input ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanmean(Q)
+            ├── nanmean(QJ)
             │   └─ Mean
             │    ◦ One value per month of each year
             │    ◦ At most 3 % missing
             │    ◦ Cut beyond 10 missing years
             ▼
-           QMA
+           QM
             ╷
-            ├── nanmin(QMA)
+            ├── nanmin(QM)
             │   └─ Minimum
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -41,8 +41,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            QMNA_winter
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   flow/low-flows/series/QMNA_winter.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:9f40a2493c1cbea7f8ebf4725f0d2252e48a2c9b</pre>
+  v1.2   flow/low-flows/series/QMNA_winter.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:80bafb74a39f41a5200477a34143683bf349c683</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  QMNA_winter                       Minimum hivernal des débits mensuels  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -51,18 +51,18 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          saison ─ hivernale
           forme ─ série
           unité ─ m³·s⁻¹
-         entrée ─ Q [m³·s⁻¹]
+         entrée ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── nanmean(Q)
+            ├── nanmean(QJ)
             │   └─ Moyenne
             │    ◦ Une valeur par mois de chaque année
             │    ◦ Au plus 3 % de lacunes
             │    ◦ Coupée au-delà de 10 années manquantes
             ▼
-           QMA
+           QM
             ╷
-            ├── nanmin(QMA)
+            ├── nanmin(QM)
             │   └─ Minimum
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -73,8 +73,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            QMNA_winter
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1   flow/low-flows/series/QMNA_winter.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:9f40a2493c1cbea7f8ebf4725f0d2252e48a2c9b</pre>
+  v1.2   flow/low-flows/series/QMNA_winter.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:80bafb74a39f41a5200477a34143683bf349c683</pre>
 
 **Variables produced**
 

@@ -19,10 +19,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          season ─ annual
            form ─ series
            unit ─ °C
-          input ─ T [°C]
+          input ─ TJ [°C]
 
             ╷
-            ├── nanmean(T)
+            ├── nanmean(TJ)
             │   └─ Mean
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -34,8 +34,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            TA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0.1   temperature/mean-temperatures/series/TA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:8987147ca5d4d68bd0dd8c2a5a23e6e56750bfda</pre>
+  v1.1   temperature/mean-temperatures/series/TA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:83d16e511ad125a35203be262598a5cbf8bda6c2</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  TA                                        Température moyenne annuelle  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -44,10 +44,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          saison ─ annuelle
           forme ─ série
           unité ─ °C
-         entrée ─ T [°C]
+         entrée ─ TJ [°C]
 
             ╷
-            ├── nanmean(T)
+            ├── nanmean(TJ)
             │   └─ Moyenne
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -59,8 +59,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            TA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.0.1   temperature/mean-temperatures/series/TA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:8987147ca5d4d68bd0dd8c2a5a23e6e56750bfda</pre>
+  v1.1   temperature/mean-temperatures/series/TA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:83d16e511ad125a35203be262598a5cbf8bda6c2</pre>
 
 **Variables produced**
 

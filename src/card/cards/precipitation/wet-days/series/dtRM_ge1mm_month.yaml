@@ -1,0 +1,184 @@
+id: dtRM_ge1mm_month
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable:
+      - dtRM_ge1mm_jan
+      - dtRM_ge1mm_feb
+      - dtRM_ge1mm_mar
+      - dtRM_ge1mm_apr
+      - dtRM_ge1mm_may
+      - dtRM_ge1mm_jun
+      - dtRM_ge1mm_jul
+      - dtRM_ge1mm_aug
+      - dtRM_ge1mm_sep
+      - dtRM_ge1mm_oct
+      - dtRM_ge1mm_nov
+      - dtRM_ge1mm_dec
+    input_vars: RJ
+    is_date: false
+    relative: false
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
+    unit: day
+    name:
+      - Number of rainy days of each January
+      - Number of rainy days of each February
+      - Number of rainy days of each March
+      - Number of rainy days of each April
+      - Number of rainy days of each May
+      - Number of rainy days of each June
+      - Number of rainy days of each July
+      - Number of rainy days of each August
+      - Number of rainy days of each September
+      - Number of rainy days of each October
+      - Number of rainy days of each November
+      - Number of rainy days of each December
+    description:
+      - "Number of days with at least 1 mm of precipitation of each January"
+      - "Number of days with at least 1 mm of precipitation of each February"
+      - "Number of days with at least 1 mm of precipitation of each March"
+      - "Number of days with at least 1 mm of precipitation of each April"
+      - "Number of days with at least 1 mm of precipitation of each May"
+      - "Number of days with at least 1 mm of precipitation of each June"
+      - "Number of days with at least 1 mm of precipitation of each July"
+      - "Number of days with at least 1 mm of precipitation of each August"
+      - "Number of days with at least 1 mm of precipitation of each September"
+      - "Number of days with at least 1 mm of precipitation of each October"
+      - "Number of days with at least 1 mm of precipitation of each November"
+      - "Number of days with at least 1 mm of precipitation of each December"
+    method:
+      P1:
+        dtRM_ge1mm_jan: monthly aggregation for each year - number of days with precipitation of at least 1 mm
+        dtRM_ge1mm_feb: monthly aggregation for each year - number of days with precipitation of at least 1 mm
+        dtRM_ge1mm_mar: monthly aggregation for each year - number of days with precipitation of at least 1 mm
+        dtRM_ge1mm_apr: monthly aggregation for each year - number of days with precipitation of at least 1 mm
+        dtRM_ge1mm_may: monthly aggregation for each year - number of days with precipitation of at least 1 mm
+        dtRM_ge1mm_jun: monthly aggregation for each year - number of days with precipitation of at least 1 mm
+        dtRM_ge1mm_jul: monthly aggregation for each year - number of days with precipitation of at least 1 mm
+        dtRM_ge1mm_aug: monthly aggregation for each year - number of days with precipitation of at least 1 mm
+        dtRM_ge1mm_sep: monthly aggregation for each year - number of days with precipitation of at least 1 mm
+        dtRM_ge1mm_oct: monthly aggregation for each year - number of days with precipitation of at least 1 mm
+        dtRM_ge1mm_nov: monthly aggregation for each year - number of days with precipitation of at least 1 mm
+        dtRM_ge1mm_dec: monthly aggregation for each year - number of days with precipitation of at least 1 mm
+    sampling_period:
+      - ["01-01", "01-31"]
+      - ["02-01", "02-28(29)"]
+      - ["03-01", "03-31"]
+      - ["04-01", "04-30"]
+      - ["05-01", "05-31"]
+      - ["06-01", "06-30"]
+      - ["07-01", "07-31"]
+      - ["08-01", "08-31"]
+      - ["09-01", "09-30"]
+      - ["10-01", "10-31"]
+      - ["11-01", "11-30"]
+      - ["12-01", "12-31"]
+    classification:
+      domain: precipitation
+      phenomenon: wet days
+      aspect: duration
+      statistic:
+        - threshold exceedance
+        - threshold exceedance
+        - threshold exceedance
+        - threshold exceedance
+        - threshold exceedance
+        - threshold exceedance
+        - threshold exceedance
+        - threshold exceedance
+        - threshold exceedance
+        - threshold exceedance
+        - threshold exceedance
+        - threshold exceedance
+      season: by month
+      output: series
+
+  fr:
+    unit: jour
+    name:
+      - Nombre de jours pluvieux de chaque janvier
+      - Nombre de jours pluvieux de chaque février
+      - Nombre de jours pluvieux de chaque mars
+      - Nombre de jours pluvieux de chaque avril
+      - Nombre de jours pluvieux de chaque mai
+      - Nombre de jours pluvieux de chaque juin
+      - Nombre de jours pluvieux de chaque juillet
+      - Nombre de jours pluvieux de chaque août
+      - Nombre de jours pluvieux de chaque septembre
+      - Nombre de jours pluvieux de chaque octobre
+      - Nombre de jours pluvieux de chaque novembre
+      - Nombre de jours pluvieux de chaque décembre
+    description:
+      - "Nombre de jours avec au moins 1 mm de précipitations de chaque janvier"
+      - "Nombre de jours avec au moins 1 mm de précipitations de chaque février"
+      - "Nombre de jours avec au moins 1 mm de précipitations de chaque mars"
+      - "Nombre de jours avec au moins 1 mm de précipitations de chaque avril"
+      - "Nombre de jours avec au moins 1 mm de précipitations de chaque mai"
+      - "Nombre de jours avec au moins 1 mm de précipitations de chaque juin"
+      - "Nombre de jours avec au moins 1 mm de précipitations de chaque juillet"
+      - "Nombre de jours avec au moins 1 mm de précipitations de chaque août"
+      - "Nombre de jours avec au moins 1 mm de précipitations de chaque septembre"
+      - "Nombre de jours avec au moins 1 mm de précipitations de chaque octobre"
+      - "Nombre de jours avec au moins 1 mm de précipitations de chaque novembre"
+      - "Nombre de jours avec au moins 1 mm de précipitations de chaque décembre"
+    method:
+      P1:
+        dtRM_ge1mm_jan: agrégation mensuelle par année - nombre de jours avec des précipitations d'au moins 1 mm
+        dtRM_ge1mm_feb: agrégation mensuelle par année - nombre de jours avec des précipitations d'au moins 1 mm
+        dtRM_ge1mm_mar: agrégation mensuelle par année - nombre de jours avec des précipitations d'au moins 1 mm
+        dtRM_ge1mm_apr: agrégation mensuelle par année - nombre de jours avec des précipitations d'au moins 1 mm
+        dtRM_ge1mm_may: agrégation mensuelle par année - nombre de jours avec des précipitations d'au moins 1 mm
+        dtRM_ge1mm_jun: agrégation mensuelle par année - nombre de jours avec des précipitations d'au moins 1 mm
+        dtRM_ge1mm_jul: agrégation mensuelle par année - nombre de jours avec des précipitations d'au moins 1 mm
+        dtRM_ge1mm_aug: agrégation mensuelle par année - nombre de jours avec des précipitations d'au moins 1 mm
+        dtRM_ge1mm_sep: agrégation mensuelle par année - nombre de jours avec des précipitations d'au moins 1 mm
+        dtRM_ge1mm_oct: agrégation mensuelle par année - nombre de jours avec des précipitations d'au moins 1 mm
+        dtRM_ge1mm_nov: agrégation mensuelle par année - nombre de jours avec des précipitations d'au moins 1 mm
+        dtRM_ge1mm_dec: agrégation mensuelle par année - nombre de jours avec des précipitations d'au moins 1 mm
+    sampling_period:
+      - ["01-01", "31-01"]
+      - ["01-02", "28(29)-02"]
+      - ["01-03", "31-03"]
+      - ["01-04", "30-04"]
+      - ["01-05", "31-05"]
+      - ["01-06", "30-06"]
+      - ["01-07", "31-07"]
+      - ["01-08", "31-08"]
+      - ["01-09", "30-09"]
+      - ["01-10", "31-10"]
+      - ["01-11", "30-11"]
+      - ["01-12", "31-12"]
+    classification:
+      domain: précipitations
+      phenomenon: jours pluvieux
+      aspect: durée
+      statistic:
+        - dépassement de seuil
+        - dépassement de seuil
+        - dépassement de seuil
+        - dépassement de seuil
+        - dépassement de seuil
+        - dépassement de seuil
+        - dépassement de seuil
+        - dépassement de seuil
+        - dépassement de seuil
+        - dépassement de seuil
+        - dépassement de seuil
+        - dépassement de seuil
+      season: par mois
+      output: série
+
+process:
+  P1:
+    func:
+      dtRM_ge1mm: [apply_threshold, "RJ", {lim: 1, where: ">=", what: length, select: all}]
+    time_step: year-month
+    max_na_pct: 3
+    max_na_years: 10
+    compress: true

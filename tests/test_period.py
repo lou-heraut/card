@@ -18,7 +18,7 @@ def _serie(debut="1990-01-01", fin="2060-12-31"):
     dates = pd.date_range(debut, fin, freq="D")
     return pd.DataFrame({
         "date": dates, "id": "S",
-        "Q": np.random.default_rng(0).gamma(2, 5, len(dates))})
+        "QJ": np.random.default_rng(0).gamma(2, 5, len(dates))})
 
 
 def test_over_period_restreint_puis_delegue():
@@ -46,8 +46,8 @@ def test_fdc_probabilities_accepte_la_colonne_imposee():
 
 
 @pytest.mark.parametrize("fiche,variable,lignes", [
-    ("QM", "QM", 12),
-    ("QJD", "QJD", 365),
+    ("mean-QM_month", "mean-QM_month", 12),
+    ("median-QJ_yearday", "median-QJ_yearday", 365),
     ("FDC", "FDC_Q", 1000),
 ])
 def test_fiche_horizon_suit_les_bornes_fournies(fiche, variable, lignes):
@@ -67,9 +67,11 @@ def test_fiche_horizon_se_decline_par_suffixe():
     d = _serie().assign(
         period_start_H1="2001-01-01", period_end_H1="2020-12-31",
         period_start_H3="2041-01-01", period_end_H3="2060-12-31")
-    res = extract(d, cards=["QM"], suffix=["H1", "H3"])
-    assert set(res["data"]["QM"].columns) >= {"QM_H1", "QM_H3"}
-    assert set(res["meta"]["variable"]) == {"QM_H1", "QM_H3"}
+    res = extract(d, cards=["mean-QM_month"], suffix=["H1", "H3"])
+    assert set(res["data"]["mean-QM_month"].columns) >= {
+        "mean-QM_month_H1", "mean-QM_month_H3"}
+    assert set(res["meta"]["variable"]) == {"mean-QM_month_H1",
+                                            "mean-QM_month_H3"}
 
 
 def test_les_bornes_sont_facultatives():
@@ -77,15 +79,16 @@ def test_les_bornes_sont_facultatives():
     sur toute la chronique. C'est ce qui permet à une seule fiche de
     remplacer la version libre et la version restreinte."""
     d = _serie()
-    entier = extract(d, cards=["QM"])["data"]["QM"]          # colonnes absentes
+    qm = "mean-QM_month"
+    entier = extract(d, cards=[qm])["data"][qm]              # colonnes absentes
     vides = extract(d.assign(period_start=None, period_end=None),
-                    cards=["QM"])["data"]["QM"]              # colonnes vides
+                    cards=[qm])["data"][qm]                  # colonnes vides
     restreint = extract(d.assign(period_start="2001-01-01",
                                  period_end="2020-12-31"),
-                        cards=["QM"])["data"]["QM"]
-    assert entier["QM"].notna().all()
-    assert np.allclose(entier["QM"], vides["QM"])
-    assert not np.allclose(entier["QM"], restreint["QM"])
+                        cards=[qm])["data"][qm]
+    assert entier[qm].notna().all()
+    assert np.allclose(entier[qm], vides[qm])
+    assert not np.allclose(entier[qm], restreint[qm])
 
 
 def test_une_date_invalide_reste_une_erreur():
@@ -133,7 +136,7 @@ def test_info_montre_la_forme_generique_pas_l_accolade():
     telle qu'elle se lit par défaut, comme le catalogue, et non exposer
     le placeholder brut. Défaut préexistant, corrigé le 2026-07-22."""
     from card.management import info
-    for nom in ("QM", "delta-QA_H"):
+    for nom in ("mean-QM_month", "delta-QA_H"):
         for lang in ("fr", "en"):
             i = info(nom, lang=lang)
             assert "{suffix" not in i["name"], (nom, lang, i["name"])
@@ -142,5 +145,5 @@ def test_info_montre_la_forme_generique_pas_l_accolade():
 
 def test_info_signale_une_entree_facultative():
     from card.management import info
-    assert "facultatif" in info("QM", lang="fr")["input_vars"]
-    assert "optional" in info("QM", lang="en")["input_vars"]
+    assert "facultatif" in info("mean-QM_month", lang="fr")["input_vars"]
+    assert "optional" in info("mean-QM_month", lang="en")["input_vars"]

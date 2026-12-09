@@ -52,7 +52,7 @@ statistic:
   #
   # ORTHOGONALE à `aspect` : `aspect` dit quelle dimension du régime la
   # variable décrit, `statistic` dit par quelle opération on l'obtient.
-  # `VCN10` et `tVCN10` sont tous deux `statistic: minimum`, le premier
+  # `Q10JNA` et `tQ10JNA` sont tous deux `statistic: minimum`, le premier
   # `aspect: magnitude` (la valeur), le second `aspect: timing` (sa date).
   # Ne jamais dupliquer l'un dans l'autre.
   mean:      {en: mean, fr: moyenne, cf: mean}

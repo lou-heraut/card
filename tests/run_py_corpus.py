@@ -25,6 +25,7 @@ dans l'autre mode : elles sont jugées contre le R, et un écart y est une
 """
 
 import hashlib
+import json
 import os
 import sys
 import traceback
@@ -37,6 +38,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).parent))
 import conftest  # noqa: F401  (chemins card/stase sans installation)
+import make_test_data  # noqa: E402
 warnings.filterwarnings("ignore")
 
 from card import CARD_extraction  # noqa: E402
@@ -87,6 +89,19 @@ R_SOURCE = {
        for s in ("summer", "winter")},
     "Rl_ratio": "RA_ratio", "Rs_ratio": "RA_ratio",
 }
+
+# La référence R est rangée sous les noms d'avant la nomenclature. Pour
+# chaque fiche renommée le 2026-12-09, son ancien nom et ceux de ses
+# colonnes de sortie, dans la table que le renommage a écrite
+# (scripts/nomenclature/apply_renaming.py). R_SOURCE et R_COLUMNS
+# parlent de ces anciens noms.
+FORMER = json.loads((TESTS / "data" / "former_names.json").read_text(
+    encoding="utf-8"))
+
+# Colonnes que Python avait déjà renommées avant la nomenclature, et que
+# la référence R garde sous leur nom d'origine (dev/renaming.md).
+R_COLUMNS = {f"mean-RSA_{s}": f"mean-RA_{s}"
+             for s in ("DJF", "MAM", "JJA", "SON")}
 
 
 def to_float(s):
@@ -192,14 +207,15 @@ def _verifier_l_entree():
 
 def main(only=None):
     _verifier_l_entree()
-    data = pd.read_csv(TESTS / "data" / "test_data.csv", parse_dates=["date"])
+    data = make_test_data.read()
     r_status = pd.read_csv(R_ROOT / "_status.csv").set_index("card")
     yaml_cards = find_yaml_cards()
 
     rows = []
     names = sorted(yaml_cards) if only is None else only
     for name in names:
-        r_name = R_SOURCE.get(name, name)
+        former = FORMER.get(name, {"card": name, "columns": {}})
+        r_name = R_SOURCE.get(former["card"], former["card"])
         r_ok = (r_name in r_status.index
                 and r_status.loc[r_name, "status"] == "ok")
         r_dir = R_ROOT / r_name
@@ -242,7 +258,8 @@ def main(only=None):
             continue
 
         if not r_ok:
-            msg = r_status.loc[name, "message"] if name in r_status.index else "absent"
+            msg = (r_status.loc[r_name, "message"] if r_name in r_status.index
+                   else "absent")
             rows.append({"card": name, "variable": "", "status": "r_error",
                          "detail": str(msg)[:120]})
             continue
@@ -270,6 +287,8 @@ def main(only=None):
                 on = [c for c in ("id", "date") if
                       c in r_df.columns and c in other.columns]
                 r_df = r_df.merge(other, on=on, how="outer")
+        r_df = r_df.rename(columns={R_COLUMNS.get(old, old): new for new, old
+                                    in former["columns"].items()})
 
         for cmp_row in compare_frames(r_df, p_df):
             detail = ""

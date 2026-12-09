@@ -23,10 +23,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          season ─ record
            form ─ scalar
            unit ─ without unit
-          input ─ Q [m³·s⁻¹]
+          input ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── fdc_slope(Q)
+            ├── fdc_slope(QJ)
             │   │  p=[0.33, 0.66]
             │   └─ Computation of the flow duration curve and differences
             │      between quantiles
@@ -36,8 +36,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            a-FDC
 
   ──────────────────────────────────────────────────────────────────────────
-  v2.0   flow/mean-flows/scalar/a-FDC.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:fc7e02a22d15033436de78ee134a3a3f96fd1c4d</pre>
+  v2.1   flow/mean-flows/scalar/a-FDC.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:20aac4b9e612df77c705b6ad7d3f94e9e8557d1b</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  a-FDC    Pente du segment entre les quantiles des débits journaliers à  │
   │                            33 % et 66 % de la courbe des débits classés  │
@@ -50,10 +50,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          saison ─ chronique
           forme ─ scalaire
           unité ─ sans unité
-         entrée ─ Q [m³·s⁻¹]
+         entrée ─ QJ [m³·s⁻¹]
 
             ╷
-            ├── fdc_slope(Q)
+            ├── fdc_slope(QJ)
             │   │  p=[0.33, 0.66]
             │   └─ Calcul de la courbe des débits classés et des différences
             │      entre quantiles
@@ -63,8 +63,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            a-FDC
 
   ──────────────────────────────────────────────────────────────────────────
-  v2.0   flow/mean-flows/scalar/a-FDC.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:fc7e02a22d15033436de78ee134a3a3f96fd1c4d</pre>
+  v2.1   flow/mean-flows/scalar/a-FDC.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:20aac4b9e612df77c705b6ad7d3f94e9e8557d1b</pre>
 
 **Variables produced**
 

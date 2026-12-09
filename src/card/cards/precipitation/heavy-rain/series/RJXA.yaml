@@ -1,0 +1,57 @@
+id: RJXA
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: RJXA
+    input_vars: RJ
+    preferred_sampling_period: "09-01"
+    is_date: false
+    relative: false
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
+    unit: mm
+    name: Annual maximum of daily precipitation
+    description: ""
+    method:
+      P1:
+        RJXA: annual aggregation [month of minimum monthly precipitation] - maximum
+    sampling_period: Month of minimum monthly precipitation
+    classification:
+      domain: precipitation
+      phenomenon: heavy rain
+      aspect: magnitude
+      statistic: maximum
+      season: annual
+      output: series
+
+  fr:
+    unit: mm
+    name: Maximum annuel des précipitations journalières
+    description: ""
+    method:
+      P1:
+        RJXA: agrégation annuelle [mois du minimum des précipitations mensuelles] - maximum
+    sampling_period: Mois du minimum des précipitations mensuelles
+    classification:
+      domain: précipitations
+      phenomenon: pluies fortes
+      aspect: intensité
+      statistic: maximum
+      season: annuelle
+      output: série
+
+process:
+  P1:
+    func:
+      RJXA: [nanmax, "RJ"]
+    time_step: year
+    sampling_period:
+      type: adaptive
+      func: [nanmin, "RJ"]
+    max_na_pct: 3
+    max_na_years: 10

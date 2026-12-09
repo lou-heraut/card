@@ -1,0 +1,100 @@
+id: delta-endxLF-Q10JNA_winter_H
+version: "1.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: delta-endxLF-Q10JNA_winter
+    input_vars: "QJ, ref_start, ref_end, horizon_start, horizon_end"
+    preferred_sampling_period: "01-01"
+    is_date: true
+    relative: false
+    palette: ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec",
+              "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
+
+  en:
+    unit: day
+    name: "Average change of the end of winter low flows between the {suffix.name} horizon and historical period"
+    description: "In winter, date of the last 10-day mean flow value below the threshold set at the maximum of VCN10 (November to April)"
+    method:
+      P1:
+        Q10J: no temporal aggregation - 10-day centered moving average (Q10J)
+      P2:
+        Q10JNA_winter: annual aggregation [11-01, 04-30] - minimum of Q10J (Q10JNA_winter)
+      P3:
+        max-Q10JNA_winter: no temporal aggregation - maximum of Q10JNA_winter, taken as the threshold (max-Q10JNA_winter)
+      P4:
+        endxLF-Q10JNA_winter: annual aggregation [11-01, 04-30] - date of the last day of the longest period below max-Q10JNA_winter
+      P5:
+        delta-endxLF-Q10JNA_winter: no temporal aggregation - calculation of the average change between the historical period and the {suffix.name} horizon
+    sampling_period: ["11-01", "04-30"]
+    classification:
+      domain: flow
+      phenomenon: low flows
+      aspect: timing
+      statistic: change
+      season: winter
+      output: scalar
+    suffix_default:
+      name: target
+
+  fr:
+    unit: jour
+    name: "Changement moyen de la fin des basses eaux hivernales entre l'horizon {suffix.name} et la période historique"
+    description: "En hiver, date de la dernière valeur de débits moyens sur 10 jours sous le seuil fixé au maximum des VCN10 (mois de novembre à avril)"
+    method:
+      P1:
+        Q10J: aucune agrégation temporelle - moyenne mobile centrée sur 10 jours (Q10J)
+      P2:
+        Q10JNA_winter: agrégation annuelle [01-11, 30-04] - minimum de Q10J (Q10JNA_winter)
+      P3:
+        max-Q10JNA_winter: aucune agrégation temporelle - maximum de Q10JNA_winter, pris comme seuil (max-Q10JNA_winter)
+      P4:
+        endxLF-Q10JNA_winter: agrégation annuelle [01-11, 30-04] - date du dernier jour de la plus longue période sous max-Q10JNA_winter
+      P5:
+        delta-endxLF-Q10JNA_winter: aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon {suffix.name}
+    sampling_period: ["01-11", "30-04"]
+    classification:
+      domain: débit
+      phenomenon: basses eaux
+      aspect: saisonnalité
+      statistic: écart
+      season: hivernale
+      output: scalaire
+    suffix_default:
+      name: cible
+
+process:
+  P1:
+    func:
+      Q10J: [rollmean_center, "QJ", {k: 10}]
+    time_step: none
+    keep: all
+
+  P2:
+    func:
+      Q10JNA_winter: [nanmin, "Q10J"]
+    time_step: year
+    sampling_period: ["11-01", "04-30"]
+    max_na_pct: 3
+    max_na_years: 10
+    keep: all
+
+  P3:
+    func:
+      max-Q10JNA_winter: [nanmax, "Q10JNA_winter"]
+    time_step: none
+    keep: all
+
+  P4:
+    func:
+      endxLF-Q10JNA_winter: [apply_threshold, "Q10J", {lim: max-Q10JNA_winter, where: "<=", what: last, select: longest}, true]
+    time_step: year
+    sampling_period: ["11-01", "04-30"]
+    max_na_pct: 3
+
+  P5:
+    func:
+      delta-endxLF-Q10JNA_winter: [delta, "endxLF-Q10JNA_winter", "date", {ref_start: "ref_start", ref_end: "ref_end", horizon_start: "horizon_start", horizon_end: "horizon_end", relative: false}]
+    time_step: none

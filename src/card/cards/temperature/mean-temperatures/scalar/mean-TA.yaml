@@ -1,12 +1,12 @@
 id: mean-TA
-version: "1.1"
+version: "1.2"
 authors: ["Louis Héraut (INRAE, UR RiverLy)"]
-date: "2026-04-26"
+date: "2026-12-09"
 
 meta:
   global:
     variable: mean-TA
-    input_vars: T
+    input_vars: TJ
     is_date: false
     relative: false
     palette: ["#053061", "#2166AC", "#4393C3", "#92C5DE", "#D1E5F0",
@@ -51,7 +51,7 @@ meta:
 process:
   P1:
     func:
-      TA: [nanmean, "T"]
+      TA: [nanmean, "TJ"]
     time_step: year
     sampling_period: "09-01"
     max_na_pct: 3

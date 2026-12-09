@@ -1,12 +1,12 @@
 id: FDC
-version: "2.0"
+version: "2.1"
 authors: ["Louis Héraut (INRAE, UR RiverLy)"]
-date: "2026-07-18"
+date: "2026-12-09"
 
 meta:
   global:
     variable: [FDC_p, FDC_Q]
-    input_vars: "Q, period_start?, period_end?"
+    input_vars: "QJ, period_start?, period_end?"
     is_date: false
     relative: [false, true]
     palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
@@ -58,7 +58,7 @@ meta:
 process:
   P1:
     func:
-      FDC_p: [fdc_probabilities, "Q", {n: 1000, norm_spacing: true}]
-      FDC_Q: [over_period, "Q", {func: fdc_quantiles, n: 1000, norm_spacing: true, dates: "date", period_start: "period_start", period_end: "period_end"}]
+      FDC_p: [fdc_probabilities, "QJ", {n: 1000, norm_spacing: true}]
+      FDC_Q: [over_period, "QJ", {func: fdc_quantiles, n: 1000, norm_spacing: true, dates: "date", period_start: "period_start", period_end: "period_end"}]
     time_step: none
     max_na_years: 10

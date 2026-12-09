@@ -1,12 +1,12 @@
 id: RA
-version: "1.1"
+version: "1.2"
 authors: ["Louis Héraut (INRAE, UR RiverLy)"]
-date: "2026-04-26"
+date: "2026-12-09"
 
 meta:
   global:
     variable: RA
-    input_vars: R
+    input_vars: RJ
     is_date: false
     relative: false
     palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
@@ -47,7 +47,7 @@ meta:
 process:
   P1:
     func:
-      RA: [nansum_strict, "R"]
+      RA: [nansum_strict, "RJ"]
     time_step: year
     sampling_period: "09-01"
     max_na_pct: 3

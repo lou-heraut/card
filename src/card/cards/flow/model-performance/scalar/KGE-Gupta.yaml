@@ -1,0 +1,63 @@
+id: KGE-Gupta
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: KGE-Gupta
+    input_vars: "QJ_obs, QJ_sim"
+    source: |
+      GUPTA, H. V. et al. (2009). « Decomposition of the mean squared error and NSE performance criteria :
+      Implications for improving hydrological modelling ». In : Journal of Hydrology 377, p. 80-91.
+    is_date: false
+    relative: false
+
+  en:
+    unit: "without unit"
+    name: Kling-Gupta Performance Coefficient
+    description: >-
+      It measures the proximity between reference and simulated data series
+      based on three sub-criteria with equal weights: the correlation r, the
+      ratio of standard deviations alpha and the ratio of means beta. This is
+      the version of Gupta et al. (2009). The version of Kling et al. (2012)
+      replaces alpha with the ratio of coefficients of variation. The
+      coefficient gives strong weight to the reconstruction of high values of
+      the examined variable.
+    method:
+      P1:
+        KGE-Gupta: no temporal aggregation - calculation of KGE-Gupta
+    classification:
+      domain: flow
+      statistic: efficiency
+      season: record
+      output: scalar
+      purpose: model performance
+
+  fr:
+    unit: "sans unité"
+    name: Coefficient de performance de Kling-Gupta
+    description: >-
+      Il mesure la proximité entre les séries de données de référence et
+      celles simulées, sur la base de trois sous-critères aux pondérations
+      identiques : la corrélation r, le rapport des écarts-types alpha et le
+      rapport des moyennes beta. C'est la version de Gupta et al. (2009).
+      Celle de Kling et al. (2012) remplace alpha par le rapport des
+      coefficients de variation. Le coefficient donne un poids fort à la
+      reconstitution des valeurs fortes de la variable examinée.
+    method:
+      P1:
+        KGE-Gupta: aucune agrégation temporelle - calcul du KGE-Gupta
+    classification:
+      domain: débit
+      statistic: efficience
+      season: chronique
+      output: scalaire
+      purpose: performance de modèle
+
+process:
+  P1:
+    func:
+      KGE-Gupta: [KGE, "QJ_obs", "QJ_sim"]
+    time_step: none
+    max_na_years: 10

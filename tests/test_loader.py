@@ -13,7 +13,7 @@ def path_of(name):
 def test_simple_card_structure():
     card = load_card(path_of("QA"))
     assert card["id"] == "QA"
-    assert card["meta"]["global"]["input_vars"] == "Q"
+    assert card["meta"]["global"]["input_vars"] == "QJ"
     (p1,) = card["processes"]
     assert p1["name"] == "P1"
     assert p1["time_step"] == "year"          # défaut appliqué
@@ -22,7 +22,7 @@ def test_simple_card_structure():
     (entry,) = p1["func"]
     assert entry["name"] == "QA"
     assert entry["fn_name"] == "nanmean"
-    assert entry["cols"] == ["Q"]
+    assert entry["cols"] == ["QJ"]
     assert entry["is_date"] is False
 
 
@@ -39,7 +39,7 @@ def test_adaptive_sampling_parsed():
     sp = card["processes"][1]["sampling_period"]
     assert sp["type"] == "adaptive"
     assert sp["func"]["fn_name"] == "nanmax"
-    assert sp["func"]["cols"] == ["QMA"]
+    assert sp["func"]["cols"] == ["QM"]
 
 
 def test_is_date_flag():
@@ -50,10 +50,10 @@ def test_is_date_flag():
 
 
 def test_positional_literal():
-    card = load_card(path_of("delta-dtFlood_H"))
+    card = load_card(path_of("delta-dtFlood-Wal_H"))
     entries = [e for p in card["processes"] for e in p["func"]
                if any(t == "lit" for t, _ in e["pos_args"])]
-    assert entries, "littéral positionnel attendu (ratio, 'dQXA', 2)"
+    assert entries, "littéral positionnel attendu (ratio, 'QrJXA-Wal', 2)"
     assert ("lit", 2) in entries[0]["pos_args"]
 
 

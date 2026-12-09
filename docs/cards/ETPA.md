@@ -19,10 +19,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          season ─ annual
            form ─ series
            unit ─ mm
-          input ─ ETP [mm]
+          input ─ ETPJ [mm]
 
             ╷
-            ├── nansum_strict(ETP)
+            ├── nansum_strict(ETPJ)
             │   └─ Sum
             │    ◦ One value per year
             │    ◦ At most 3 % missing
@@ -34,8 +34,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            ETPA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1.1   evapotranspiration/evaporative-demand/series/ETPA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:561afa97e21792edb750f6bbe87628c33ccfe8e3</pre>
+  v1.2   evapotranspiration/evaporative-demand/series/ETPA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:08e583bb25422b7d30936f1541cb78a8736ddbb3</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  ETPA                  Cumul annuel de l'évapotranspiration potentielle  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -44,10 +44,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
          saison ─ annuelle
           forme ─ série
           unité ─ mm
-         entrée ─ ETP [mm]
+         entrée ─ ETPJ [mm]
 
             ╷
-            ├── nansum_strict(ETP)
+            ├── nansum_strict(ETPJ)
             │   └─ Somme
             │    ◦ Une valeur par année
             │    ◦ Au plus 3 % de lacunes
@@ -59,8 +59,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            ETPA
 
   ──────────────────────────────────────────────────────────────────────────
-  v1.1.1   evapotranspiration/evaporative-demand/series/ETPA.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:561afa97e21792edb750f6bbe87628c33ccfe8e3</pre>
+  v1.2   evapotranspiration/evaporative-demand/series/ETPA.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:08e583bb25422b7d30936f1541cb78a8736ddbb3</pre>
 
 **Variables produced**
 

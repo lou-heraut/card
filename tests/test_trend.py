@@ -14,7 +14,7 @@ def _daily():
     years = dates.year.to_numpy()
     rng = np.random.default_rng(7)
     q = 10 + 0.05 * (years - 1980) + rng.gamma(2.0, 2.0, len(dates))
-    return pd.DataFrame({"date": dates, "Q": q, "id": "S1"})
+    return pd.DataFrame({"date": dates, "QJ": q, "id": "S1"})
 
 
 def test_trend_on_series_card():
@@ -37,8 +37,8 @@ def test_trend_uses_meta_relative():
 
 
 def test_trend_refuses_non_series_card():
-    res = extract(_daily(), cards=["QA", "BFI-LH"], verbose=False)
-    with pytest.raises(ValueError, match="BFI-LH"):
+    res = extract(_daily(), cards=["QA", "fBF-LH"], verbose=False)
+    with pytest.raises(ValueError, match="fBF-LH"):
         trend(res)
 
 
@@ -59,7 +59,7 @@ def test_trend_lets_the_point_count_through():
     test ne prouverait rien.
     """
     daily = _daily()
-    daily.loc[daily["date"].dt.year.between(1995, 2002), "Q"] = np.nan
+    daily.loc[daily["date"].dt.year.between(1995, 2002), "QJ"] = np.nan
     res = extract(daily, cards=["QA"], verbose=False)
     df = trend(res, dependency="INDE")["data"]["QA"]
 
@@ -84,8 +84,8 @@ def _obs_sim():
     n = len(dates)
     return pd.DataFrame({
         "date": dates, "id": "S1",
-        "Q_obs": 5 + 20 * rng.gamma(2.0, 1.0, n) + 0.001 * np.arange(n),
-        "Q_sim": 5 + 20 * rng.gamma(2.0, 1.0, n) + 0.002 * np.arange(n),
+        "QJ_obs": 5 + 20 * rng.gamma(2.0, 1.0, n) + 0.001 * np.arange(n),
+        "QJ_sim": 5 + 20 * rng.gamma(2.0, 1.0, n) + 0.002 * np.arange(n),
     })
 
 

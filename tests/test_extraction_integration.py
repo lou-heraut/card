@@ -17,13 +17,13 @@ def data():
     for sid, phase in {"A": 0.0, "B": 60.0}.items():
         q = 12 * (1 + 0.7 * np.sin(2 * np.pi * (doy - 120 + phase) / 365.25)) \
             * np.exp(rng.normal(0, 0.2, len(dates)))
-        frames.append(pd.DataFrame({"date": dates, "Q": q, "id": sid}))
+        frames.append(pd.DataFrame({"date": dates, "QJ": q, "id": sid}))
     return pd.concat(frames, ignore_index=True)
 
 
 @pytest.fixture(scope="module")
 def result(data):
-    return CARD_extraction(data, cards=["QA", "tQJXA", "dtLF", "QMNA"])
+    return CARD_extraction(data, cards=["QA", "tQJXA", "dtxLF-Q10JNA", "QMNA"])
 
 
 def station_a(result, name):
@@ -45,7 +45,7 @@ def test_tqjxa_golden(result):
 
 def test_dtlf_golden(result):
     # chaîne 4 processus : rolling + adaptatif + colonne creuse + seuil
-    dt = station_a(result, "dtLF")
+    dt = station_a(result, "dtxLF-Q10JNA")
     assert dt.iloc[1] == pytest.approx(1.0)
     assert dt.iloc[3] == pytest.approx(2.0)
 
@@ -59,7 +59,7 @@ def test_qmna_golden(result):
 
 def test_metaex_structure(result):
     meta = result["meta"]
-    assert set(meta.variable) >= {"QA", "tQJXA", "dtLF", "QMNA"}
+    assert set(meta.variable) >= {"QA", "tQJXA", "dtxLF-Q10JNA", "QMNA"}
     assert (meta[meta.variable == "QA"].unit_en == "m^{3}.s^{-1}").all()
 
 
@@ -70,10 +70,10 @@ def test_extract_only_metadata(data):
 
 
 def test_rp_card_roundtrip(data):
-    """rp-VCN10 (mono-seuil) : le seuil égal au VCN10-5 de la même
+    """rp-Q10JNA (mono-seuil) : le seuil égal au Q10JNA-5 de la même
     série doit rendre exactement 5 ans."""
-    lvl = CARD_extraction(data, cards=["VCN10-5"])["data"]["VCN10-5"]
-    lvl_a = float(lvl[lvl.id == "A"]["VCN10-5"].iloc[0])
+    lvl = CARD_extraction(data, cards=["Q10JNA-5"])["data"]["Q10JNA-5"]
+    lvl_a = float(lvl[lvl.id == "A"]["Q10JNA-5"].iloc[0])
     d = data[data.id == "A"].assign(Q_lim=lvl_a)
-    res = CARD_extraction(d, cards=["rp-VCN10"])
-    assert res["data"]["rp-VCN10"]["rp-VCN10"].iloc[0] == pytest.approx(5.0)
+    res = CARD_extraction(d, cards=["rp-Q10JNA"])
+    assert res["data"]["rp-Q10JNA"]["rp-Q10JNA"].iloc[0] == pytest.approx(5.0)

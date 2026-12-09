@@ -1,0 +1,53 @@
+id: KGEsqrt-Gupta
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: KGEsqrt-Gupta
+    input_vars: "QJ_obs, QJ_sim"
+    source: |
+      GUPTA, H. V. et al. (2009). « Decomposition of the mean squared error and NSE performance criteria :
+      Implications for improving hydrological modelling ». In : Journal of Hydrology 377, p. 80-91.
+    is_date: false
+    relative: false
+
+  en:
+    unit: "without unit"
+    name: Kling-Gupta Efficiency of the square root of data
+    description: >-
+      Similar to KGE (version of Gupta et al. 2009), this score gives equivalent weight across the entire
+      range of the evaluated variable.
+    method:
+      P1:
+        KGEsqrt-Gupta: no temporal aggregation - square root of simulated and reference data, then KGE calculation
+    classification:
+      domain: flow
+      statistic: efficiency
+      season: record
+      output: scalar
+      purpose: model performance
+
+  fr:
+    unit: "sans unité"
+    name: Coefficient d'efficience de Kling-Gupta de la racine carrée des données
+    description: >-
+      Identique au KGE (version de Gupta et al. 2009), ce score donne cependant un poids équivalent sur
+      l'ensemble de la plage de variation de la variable évaluée.
+    method:
+      P1:
+        KGEsqrt-Gupta: aucune agrégation temporelle - racine carrée des données simulées et de référence puis KGE
+    classification:
+      domain: débit
+      statistic: efficience
+      season: chronique
+      output: scalaire
+      purpose: performance de modèle
+
+process:
+  P1:
+    func:
+      KGEsqrt-Gupta: [KGE_sqrt, "QJ_obs", "QJ_sim"]
+    time_step: none
+    max_na_years: 10

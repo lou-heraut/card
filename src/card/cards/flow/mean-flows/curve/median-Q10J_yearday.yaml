@@ -1,0 +1,69 @@
+id: median-Q10J_yearday
+version: "5.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: median-Q10J_yearday
+    input_vars: "QJ, period_start?, period_end?"
+    is_date: false
+    relative: true
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
+    unit: "m^{3}.s^{-1}"
+    name: Inter-annual median daily flow regime over {suffix.name} smoothed over 10 days
+    description: >-
+      Median flow of each day of the year over {suffix.name}, then
+      10-day centered moving average (365 values)
+    method:
+      P1:
+        median-QJ_yearday: aggregation by day of the year over {suffix.name} - median
+      P2:
+        median-Q10J_yearday: no temporal aggregation - 10-day centered moving average
+    suffix_default:
+      name: the whole record
+    classification:
+      domain: flow
+      phenomenon: mean flows
+      aspect: magnitude
+      statistic: mean
+      season: record
+      output: curve
+
+  fr:
+    unit: "m^{3}.s^{-1}"
+    name: Régime journalier médian inter-annuel sur {suffix.name} lissé sur 10 jours
+    description: >-
+      Médiane des débits de chaque jour de l'année sur {suffix.name},
+      puis moyenne mobile centrée sur 10 jours (365 valeurs)
+    method:
+      P1:
+        median-QJ_yearday: agrégation par jour de l'année sur {suffix.name} - médiane
+      P2:
+        median-Q10J_yearday: aucune agrégation temporelle - moyenne mobile centrée sur 10 jours
+    suffix_default:
+      name: la chronique entière
+    classification:
+      domain: débit
+      phenomenon: moyennes eaux
+      aspect: intensité
+      statistic: moyenne
+      season: chronique
+      output: courbe
+
+process:
+  P1:
+    func:
+      median-QJ_yearday: [over_period, "QJ", {func: nanmedian, dates: "date", period_start: "period_start", period_end: "period_end"}]
+    time_step: yearday
+    max_na_pct: 3
+    max_na_years: 10
+
+  P2:
+    func:
+      median-Q10J_yearday: [rollmean_center, "median-QJ_yearday", {k: 10, cyclical: true}]
+    time_step: none
+    keep: [median-Q10J_yearday]

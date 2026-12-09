@@ -140,7 +140,7 @@ def schema(g, version):
         g.add((CARD[""], DCTERMS.language, Literal(lang)))
     # `vann:` est le vocabulaire d'annotation des vocabulaires : ces deux
     # lignes disent à un outil tiers comment nous nommer, et sans elles
-    # il affiche une URI nue là où on lit `card:VCN10`.
+    # il affiche une URI nue là où on lit `card:Q10JNA`.
     g.add((CARD[""], VANN.preferredNamespacePrefix, Literal("card")))
     g.add((CARD[""], VANN.preferredNamespaceUri, Literal(BASE)))
 
@@ -355,7 +355,7 @@ def parametres_de(carte):
     """(famille, valeur, unité) des paramètres SÉMANTIQUES d'une fiche.
 
     Seuls les LITTÉRAUX comptent : `lim: 20` est une contrainte, `lim:
-    upLim` est une référence à une colonne amont que le loader a laissée
+    max-Q10JNA` est une référence à une colonne amont que le loader a laissée
     en chaîne. Un identifiant Python est donc écarté.
     """
     table = ALIGNEMENTS["parameters"]
@@ -449,7 +449,7 @@ FORME = {
     # (fenêtre, forme) : combien de valeurs, et sur quoi elles portent.
     # `annual` et `record` ne disent PAS la même chose sur un scalaire :
     # le premier réduit une série déjà annuelle, le second la chronique
-    # journalière entière, et c'est ce qui sépare `median-VCN10` de `Q90`.
+    # journalière entière, et c'est ce qui sépare `median-Q10JNA` de `Q10p`.
     ("annual", "series"): ("one value per year", "une valeur par année"),
     ("annual", "scalar"): ("a single value, from the annual series",
                            "une valeur unique, sur la série annuelle"),
@@ -535,7 +535,7 @@ def tableaux(g, meta):
     """Les familles, comme des TABLEAUX de thésaurus et non des concepts.
 
     Une famille regroupe les variables qui ne diffèrent que par un
-    paramètre : `QNA`, `VCN3`, `VCN10`, `VCN30`. C'est une construction
+    paramètre : `QJNA`, `Q3JNA`, `Q10JNA`, `Q30JNA`. C'est une construction
     classique et normalisée, le *tableau* de l'ISO 25964, avec son
     *libellé de nœud* qui dit par quel caractère on divise. L'exemple
     canonique du guide SKOS est « lait par animal d'origine », qui
@@ -544,7 +544,7 @@ def tableaux(g, meta):
     **Un libellé de nœud n'est PAS un concept**, et c'est tout l'objet de
     ce passage. Le guide SKOS le dit : le modéliser en concept est plus
     intuitif mais fait perdre de la justesse. Personne n'indexe une
-    donnée avec « Minimum (annuelle, série) », on l'indexe avec `VCN10`.
+    donnée avec « Minimum (annuelle, série) », on l'indexe avec `Q10JNA`.
     Jusqu'au 2026-08-14 la famille était un `skos:Concept` dans la chaîne
     `skos:broader`, ce qui affirmait « VCN10 est une sorte de Minimum
     (annuelle, série) ». C'était faux : un casier n'est pas un genre.
@@ -560,7 +560,7 @@ def tableaux(g, meta):
     - le décompte des concepts devient honnête, 133 casiers en sortant ;
     - la hiérarchie ne passe plus par du CALCULÉ. Les familles se
       recalculent à chaque génération : tant qu'elles portaient la
-      chaîne, une recompilation pouvait déplacer `VCN10` dans l'arbre.
+      chaîne, une recompilation pouvait déplacer `Q10JNA` dans l'arbre.
 
     **Un tableau d'un seul membre ne subdivise rien** et n'est donc pas
     émis. Mesuré le 2026-08-14 : 65 des 133 familles sont dans ce cas, et
@@ -767,8 +767,8 @@ def agregation(fiche, colonne):
 
     On prend le DERNIER process qui produit la colonne, et on ne retient
     que s'il AGRÈGE vraiment. `method.aggregates` sait faire la
-    différence, et elle n'est pas cosmétique : `dtFlood` P3 résume une
-    année de lignes en une valeur, `RAl_ratio` P2 divise deux séries déjà
+    différence, et elle n'est pas cosmétique : `dtFlood-Wal` P3 résume
+    une année de lignes en une valeur, `fRlA` P2 divise deux séries déjà
     annuelles, et les deux portent `time_step: year`.
     """
     from card import method
@@ -820,8 +820,8 @@ def entrees(g):
     Le registre `inputs.yaml` les décrit depuis toujours, dans les deux
     langues et avec leur unité, et le thésaurus n'en disait rien : les
     variables pointaient directement chez Theia, si bien qu'aucun endroit
-    ne portait ce que card entend par `Q`. C'est aussi le seul endroit
-    où l'alignement vers un `standard_name` CF a un sens : `VCN10` n'est
+    ne portait ce que card entend par `QJ`. C'est aussi le seul endroit
+    où l'alignement vers un `standard_name` CF a un sens : `Q10JNA` n'est
     pas un débit, c'est une statistique d'un débit.
 
     Les paramètres de période (`ref_start`, `horizon_end`…) sont exclus :

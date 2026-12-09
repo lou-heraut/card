@@ -112,9 +112,9 @@ def trend(extraction, level=0.1, dependency="AR1", period=None,
 
     Examples
     --------
-    >>> res = card.extract(data, cards=["VCN10"])
+    >>> res = card.extract(data, cards=["Q10JNA"])
     >>> tr = card.trend(res)
-    >>> tr["data"]["VCN10"][["id", "h", "p", "a"]]
+    >>> tr["data"]["Q10JNA"][["id", "h", "p", "a"]]
     """
     if not (isinstance(extraction, dict)
             and "data" in extraction and "meta" in extraction):

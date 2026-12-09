@@ -1,0 +1,78 @@
+id: delta-tQ10JNA_summer_H
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: delta-tQ10JNA_summer
+    input_vars: "QJ, ref_start, ref_end, horizon_start, horizon_end"
+    preferred_sampling_period: "01-01"
+    is_date: true
+    relative: false
+    palette: ["#60265e", "#893687", "#c05fbe", "#dba3da", "#edd1ec",
+              "#f6ddd3", "#edbaa7", "#e08765", "#CD5629", "#8f3c1d"]
+
+  en:
+    unit: day
+    name: "Average change of the date of the summer minimum of 10-day mean flows between the {suffix.name} horizon and historical period"
+    description: Months from May to November
+    method:
+      P1:
+        Q10J: no temporal aggregation - 10-day centered moving average
+      P2:
+        tQ10JNA_summer: annual aggregation [05-01, 11-30] - date of the minimum
+      P3:
+        delta-tQ10JNA_summer: no temporal aggregation - calculation of the average change between the historical period and the {suffix.name} horizon
+    sampling_period: ["05-01", "11-30"]
+    classification:
+      domain: flow
+      phenomenon: low flows
+      aspect: timing
+      statistic: change
+      season: summer
+      output: scalar
+    suffix_default:
+      name: target
+
+  fr:
+    unit: jour
+    name: "Changement moyen de la date du minimum estival des débits moyens sur 10 jours entre l'horizon {suffix.name} et la période historique"
+    description: Mois de mai à novembre
+    method:
+      P1:
+        Q10J: aucune agrégation temporelle - moyenne mobile centrée sur 10 jours
+      P2:
+        tQ10JNA_summer: agrégation annuelle [01-05, 30-11] - date du minimum
+      P3:
+        delta-tQ10JNA_summer: aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon {suffix.name}
+    sampling_period: ["01-05", "30-11"]
+    classification:
+      domain: débit
+      phenomenon: basses eaux
+      aspect: saisonnalité
+      statistic: écart
+      season: estivale
+      output: scalaire
+    suffix_default:
+      name: cible
+
+process:
+  P1:
+    func:
+      Q10J: [rollmean_center, "QJ", {k: 10}]
+    time_step: none
+    keep: all
+
+  P2:
+    func:
+      tQ10JNA_summer: [nanargmin, "Q10J", true]
+    time_step: year
+    sampling_period: ["05-01", "11-30"]
+    max_na_pct: 3
+    max_na_years: 10
+
+  P3:
+    func:
+      delta-tQ10JNA_summer: [delta, "tQ10JNA_summer", "date", {ref_start: "ref_start", ref_end: "ref_end", horizon_start: "horizon_start", horizon_end: "horizon_end", relative: false}]
+    time_step: none

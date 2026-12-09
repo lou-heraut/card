@@ -1,0 +1,68 @@
+id: delta-QJNA_summer_H
+version: "4.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: delta-QJNA_summer
+    input_vars: "QJ, ref_start, ref_end, horizon_start, horizon_end"
+    preferred_sampling_period: "01-01"
+    is_date: false
+    relative: true
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
+    unit: "%"
+    name: "Average change of summer minimum of daily discharge between the historical period and the {suffix.name} horizon"
+    description: ""
+    method:
+      P1:
+        QJNA_summer: annual aggregation [05-01, 11-30] - minimum
+      P2:
+        delta-QJNA_summer: no temporal aggregation - average change between the historical period and the {suffix.name} horizon
+    sampling_period: ["05-01", "11-30"]
+    classification:
+      domain: flow
+      phenomenon: low flows
+      aspect: magnitude
+      statistic: change
+      season: summer
+      output: scalar
+    suffix_default:
+      name: target
+
+  fr:
+    unit: "%"
+    name: "Changement moyen du minimum estival du débit journalier entre la période historique et l'horizon {suffix.name}"
+    description: ""
+    method:
+      P1:
+        QJNA_summer: agrégation annuelle [01-05, 30-11] - minimum
+      P2:
+        delta-QJNA_summer: aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon {suffix.name}
+    sampling_period: ["01-05", "30-11"]
+    classification:
+      domain: débit
+      phenomenon: basses eaux
+      aspect: intensité
+      statistic: écart
+      season: estivale
+      output: scalaire
+    suffix_default:
+      name: cible
+
+process:
+  P1:
+    func:
+      QJNA_summer: [nanmin, "QJ"]
+    time_step: year
+    sampling_period: ["05-01", "11-30"]
+    max_na_pct: 3
+    max_na_years: 10
+
+  P2:
+    func:
+      delta-QJNA_summer: [delta, "QJNA_summer", "date", {ref_start: "ref_start", ref_end: "ref_end", horizon_start: "horizon_start", horizon_end: "horizon_end", relative: true}]
+    time_step: none

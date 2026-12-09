@@ -1,12 +1,12 @@
 id: QR_ratio
-version: "2.0"
+version: "2.1"
 authors: ["Louis Héraut (INRAE, UR RiverLy)"]
-date: "2026-04-26"
+date: "2026-12-09"
 
 meta:
   global:
     variable: QR_ratio
-    input_vars: "Q, R"
+    input_vars: "QJ, RJ"
     is_date: false
     relative: true
 
@@ -51,6 +51,6 @@ meta:
 process:
   P1:
     func:
-      QR_ratio: [runoff_coefficient, "Q", "R"]
+      QR_ratio: [runoff_coefficient, "QJ", "RJ"]
     time_step: none
     max_na_years: 10

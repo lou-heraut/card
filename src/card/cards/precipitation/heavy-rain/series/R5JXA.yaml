@@ -1,0 +1,66 @@
+id: R5JXA
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: R5JXA
+    input_vars: RJ
+    preferred_sampling_period: "09-01"
+    is_date: false
+    relative: false
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
+    unit: mm
+    name: Annual maximum of 5-day cumulative daily precipitation
+    description: ""
+    method:
+      P1:
+        R5J: no temporal aggregation - 5-day centered moving sum
+      P2:
+        R5JXA: annual aggregation [month of minimum monthly precipitation] - maximum
+    sampling_period: Month of minimum monthly precipitation
+    classification:
+      domain: precipitation
+      phenomenon: heavy rain
+      aspect: magnitude
+      statistic: maximum
+      season: annual
+      output: series
+
+  fr:
+    unit: mm
+    name: Maximum annuel du cumul sur 5 jours des précipitations journalières
+    description: ""
+    method:
+      P1:
+        R5J: aucune agrégation temporelle - somme mobile centrée sur 5 jours
+      P2:
+        R5JXA: agrégation annuelle [mois du minimum des précipitations mensuelles] - maximum
+    sampling_period: Mois du minimum des précipitations mensuelles
+    classification:
+      domain: précipitations
+      phenomenon: pluies fortes
+      aspect: intensité
+      statistic: maximum
+      season: annuelle
+      output: série
+
+process:
+  P1:
+    func:
+      R5J: [rollsum_center, "RJ", {k: 5}]
+    time_step: none
+    keep: all
+    max_na_years: 10
+  P2:
+    func:
+      R5JXA: [nanmax, "R5J"]
+    time_step: year
+    sampling_period:
+      type: adaptive
+      func: [nanmin, "RJ"]
+    max_na_pct: 3

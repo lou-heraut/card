@@ -1,0 +1,68 @@
+id: fBF-LH
+version: "2.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: fBF-LH
+    input_vars: QJ
+    source: >-
+      LYNE, V. et M. HOLLICK (1979). Stochastic time-variable rainfall-runoff
+      modelling. Institute of Engineers Australia National Conference,
+      p. 89-93.
+    is_date: false
+    relative: false
+
+  en:
+    unit: without unit
+    name: Baseflow index (Lyne and Hollick)
+    description: >-
+      Ratio between mean inter-annual base flow and mean inter-annual
+      flow, the base flow being separated from the hydrograph by the Lyne
+      and Hollick recursive filter
+    method:
+      P1:
+        BFJ-LH: no temporal aggregation - extraction of the base flow (Lyne and Hollick)
+      P2:
+        fBF-LH: no temporal aggregation - calculation of the Base Flow Index (BFI)
+    classification:
+      domain: flow
+      phenomenon: baseflow
+      aspect: magnitude
+      statistic: ratio
+      season: record
+      output: scalar
+
+  fr:
+    unit: sans unité
+    name: Indice de débit de base (Lyne et Hollick)
+    description: >-
+      Rapport entre débit de base moyen inter-annuel et débit moyen
+      inter-annuel, le débit de base étant séparé de l'hydrogramme par le
+      filtre récursif de Lyne et Hollick
+    method:
+      P1:
+        BFJ-LH: aucune agrégation temporelle - extraction du débit de base (Lyne et Hollick)
+      P2:
+        fBF-LH: aucune agrégation temporelle - calcul du BFI
+    classification:
+      domain: débit
+      phenomenon: débit de base
+      aspect: intensité
+      statistic: rapport
+      season: chronique
+      output: scalaire
+
+process:
+  P1:
+    func:
+      BFJ-LH: [baseflow, "QJ", {method: LH}]
+    time_step: none
+    keep: all
+    max_na_years: 10
+
+  P2:
+    func:
+      fBF-LH: [BFI, "QJ", "BFJ-LH"]
+    time_step: none

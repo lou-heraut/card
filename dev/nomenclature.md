@@ -1,12 +1,14 @@
-> **Statut : norme révisée le 2026-12-08, appliquée au corpus avec le
-> renommage.** Seule référence pour nommer une variable de card et
-> rédiger ses métadonnées. Elle remplace la norme du 2026-07-15. Les
-> décisions qui la fondent, leur ordre et leurs raisons sont dans
-> `dev/plans/2026-12-06_nomenclature.md` ("Ce qui est décidé"), la
-> recherche dans `dev/plans/2026-12-07_grammar-review.md`. **Tant que
-> l'étape B3 de `dev/plans/2026-12-08_nomenclature-application.md` n'est
-> pas faite, le corpus porte encore les anciens noms**, et
-> `python scripts/nomenclature/trial.py --table` donne la correspondance.
+> **Statut : norme révisée le 2026-12-08, appliquée au corpus le
+> 2026-12-09** (étape B3 de
+> `dev/plans/2026-12-08_nomenclature-application.md`). Seule référence
+> pour nommer une variable de card et rédiger ses métadonnées. Elle
+> remplace la norme du 2026-07-15. Les décisions qui la fondent, leur
+> ordre et leurs raisons sont dans `dev/plans/2026-12-06_nomenclature.md`
+> ("Ce qui est décidé"), la recherche dans
+> `dev/plans/2026-12-07_grammar-review.md`. Les anciens noms des sorties
+> sont dans `tests/data/former_names.json`, et la table entière se
+> régénère au commit 34bf875, qui précède le renommage
+> (`python scripts/nomenclature/trial.py --table`).
 > Le vocabulaire lisible par une machine est `src/card/nomenclature.yaml`
 > : ce fichier-ci dit les règles, celui-là les jetons. Toute correction
 > de fiche cite la règle qu'elle applique.

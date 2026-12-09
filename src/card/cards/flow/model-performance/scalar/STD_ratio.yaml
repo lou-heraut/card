@@ -1,12 +1,12 @@
 id: STD_ratio
-version: "3.0"
+version: "3.1"
 authors: ["Louis Héraut (INRAE, UR RiverLy)"]
-date: "2026-04-26"
+date: "2026-12-09"
 
 meta:
   global:
     variable: STD_ratio
-    input_vars: "Q_obs, Q_sim"
+    input_vars: "QJ_obs, QJ_sim"
     is_date: false
     relative: false
 
@@ -47,6 +47,6 @@ meta:
 process:
   P1:
     func:
-      STD_ratio: [std_ratio, "Q_obs", "Q_sim"]
+      STD_ratio: [std_ratio, "QJ_obs", "QJ_sim"]
     time_step: none
     max_na_years: 10

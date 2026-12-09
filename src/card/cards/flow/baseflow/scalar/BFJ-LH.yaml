@@ -1,0 +1,55 @@
+id: BFJ-LH
+version: "3.0"
+authors: ["Louis Héraut (INRAE, UR RiverLy)"]
+date: "2026-12-09"
+
+meta:
+  global:
+    variable: BFJ-LH
+    input_vars: QJ
+    is_date: false
+    relative: true
+    palette: ["#452C1A", "#7F4A23", "#B3762A", "#D4B86A", "#EFE0B0",
+              "#BCE6DB", "#7ACEB9", "#449C93", "#2A6863", "#193830"]
+
+  en:
+    unit: "m^{3}.s^{-1}"
+    name: Base flow (Lyne and Hollick)
+    description: >-
+      Base flow separated from the hydrograph by the Lyne and Hollick
+      recursive filter, in three passes with a parameter of 0.925
+    method:
+      P1:
+        BFJ-LH: no temporal aggregation - extraction of the base flow (Lyne and Hollick)
+    classification:
+      domain: flow
+      phenomenon: baseflow
+      aspect: magnitude
+      statistic: filter
+      season: record
+      output: scalar
+
+  fr:
+    unit: "m^{3}.s^{-1}"
+    name: Débit de base (Lyne et Hollick)
+    description: >-
+      Débit de base séparé de l'hydrogramme par le filtre récursif de Lyne
+      et Hollick, en trois passes avec un paramètre de 0,925
+    method:
+      P1:
+        BFJ-LH: aucune agrégation temporelle - extraction du débit de base (Lyne et Hollick)
+    classification:
+      domain: débit
+      phenomenon: débit de base
+      aspect: intensité
+      statistic: filtre
+      season: chronique
+      output: scalaire
+
+process:
+  P1:
+    func:
+      BFJ-LH: [baseflow, "QJ", {method: LH}]
+    time_step: none
+    keep: all
+    max_na_years: 10

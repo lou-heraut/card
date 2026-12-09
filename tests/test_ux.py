@@ -10,7 +10,7 @@ import card
 from card import extract, info, list_cards
 
 
-def _daily(colname="Q"):
+def _daily(colname="QJ"):
     dates = pd.date_range("2000-01-01", "2009-12-31", freq="D")
     q = np.random.default_rng(0).gamma(2.0, 5.0, len(dates))
     return pd.DataFrame({"date": dates, colname: q, "id": "S1"})
@@ -20,14 +20,14 @@ def _daily(colname="Q"):
 
 def test_rename_maps_columns():
     res = extract(_daily("Qm3s"), cards=["QA"],
-                  rename={"Qm3s": "Q"}, verbose=False)
+                  rename={"Qm3s": "QJ"}, verbose=False)
     assert len(res["data"]["QA"]) > 0
 
 
 def test_rename_unknown_column_raises():
     with pytest.raises(ValueError, match="introuvables"):
         extract(_daily(), cards=["QA"],
-                rename={"debit": "Q"}, verbose=False)
+                rename={"debit": "QJ"}, verbose=False)
 
 
 def test_auto_assign_single_numeric_column():
@@ -39,7 +39,7 @@ def test_auto_assign_single_numeric_column():
 
 def test_missing_input_vars_clear_error():
     data = _daily("Qm3s")
-    data["T"] = 15.0     # 2 colonnes numériques → pas d'affectation auto
+    data["TJ"] = 15.0    # 2 colonnes numériques → pas d'affectation auto
     with pytest.raises(ValueError, match="rename="):
         extract(data, cards=["QA"], verbose=False)
 
@@ -52,25 +52,25 @@ def test_list_all_filters():
     by_phen_en = list_cards(phenomenon="low flows")
     by_out = list_cards(output="curve")
     by_op = list_cards(statistic="change")
-    by_var = list_cards(variable="VCN10")
+    by_var = list_cards(variable="Q10JNA")
     assert 0 < len(by_phen) < len(full)
     assert len(by_phen) == len(by_phen_en)
     assert set(by_out.variable.str.replace(r"_(p|Q)$", "", regex=True))
     assert 0 < len(by_op) < len(full)
     assert (by_op.statistic_en == "change").all()
     assert 0 < len(by_var) < len(by_phen)
-    assert by_var.variable.str.contains("VCN10").all()
+    assert by_var.variable.str.contains("Q10JNA").all()
 
 
 def test_card_info(capsys):
     meta = info("QA")
     out = capsys.readouterr().out
-    assert meta["input_vars"].startswith("Q [m^{3}.s^{-1}]")
+    assert meta["input_vars"].startswith("QJ [m^{3}.s^{-1}]")
     assert meta["id"] == "QA"
     # info() imprime désormais une FIGURE (la chaîne de calcul et sa
     # fenêtre) et non plus une liste de champs ; le dict, lui, ne change
     # pas et reste ce que consomme le code appelant.
-    assert "QA" in out and "nanmean(Q)" in out and "swh:1:cnt:" in out
+    assert "QA" in out and "nanmean(QJ)" in out and "swh:1:cnt:" in out
 
 
 def test_card_info_unknown_raises():
@@ -113,7 +113,7 @@ def test_le_slug_du_vocabulaire_est_celui_des_dossiers():
     assert _slug_of("phenomenon", "basses eaux") == "low-flows"   # par le fr
     assert _slug_of("purpose", "model performance") == "model-performance"
     assert _slug_of("phenomenon", "pas un concept") is None
-    p = next(_DEFAULT_CARD_DIR.rglob("VCN10.yaml"))
+    p = next(_DEFAULT_CARD_DIR.rglob("Q10JNA.yaml"))
     assert p.parent.parent.name == "low-flows"
 
 

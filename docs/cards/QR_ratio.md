@@ -24,10 +24,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            form ─ scalar
         purpose ─ climate sensitivity
            unit ─ m³·s⁻¹·mm⁻¹
-         inputs ─ Q [m³·s⁻¹], R [mm]
+         inputs ─ QJ [m³·s⁻¹], RJ [mm]
 
             ╷
-            ├── runoff_coefficient(Q, R)
+            ├── runoff_coefficient(QJ, RJ)
             │   └─ Sum of flows divided by sum of precipitation
             │    ◦ No temporal aggregation
             │    ◦ Cut beyond 10 missing years
@@ -35,8 +35,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            QR_ratio
 
   ──────────────────────────────────────────────────────────────────────────
-  v2.0   flow/climate-sensitivity/scalar/QR_ratio.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:3285b92d49450e3cd69b81f40bc97ac13f33116b</pre>
+  v2.1   flow/climate-sensitivity/scalar/QR_ratio.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:de3322d5e0da3c24c9628ceaca70b615ac600b7d</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  QR_ratio                   Rapport des cumuls débit sur précipitations  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -50,10 +50,10 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
           forme ─ scalaire
        finalité ─ sensibilité climatique
           unité ─ m³·s⁻¹·mm⁻¹
-        entrées ─ Q [m³·s⁻¹], R [mm]
+        entrées ─ QJ [m³·s⁻¹], RJ [mm]
 
             ╷
-            ├── runoff_coefficient(Q, R)
+            ├── runoff_coefficient(QJ, RJ)
             │   └─ Somme des débits divisée par la somme des précipitations
             │    ◦ Aucune agrégation temporelle
             │    ◦ Coupée au-delà de 10 années manquantes
@@ -61,8 +61,8 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
            QR_ratio
 
   ──────────────────────────────────────────────────────────────────────────
-  v2.0   flow/climate-sensitivity/scalar/QR_ratio.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:3285b92d49450e3cd69b81f40bc97ac13f33116b</pre>
+  v2.1   flow/climate-sensitivity/scalar/QR_ratio.yaml
+  https://archive.softwareheritage.org/swh:1:cnt:de3322d5e0da3c24c9628ceaca70b615ac600b7d</pre>
 
 **Variables produced**
 
