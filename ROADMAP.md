@@ -6,7 +6,7 @@
 > fichier renvoie tant qu'il est en cours. Les sections portent des titres
 > et non des numéros : un numéro ne se cite pas durablement.
 
-# Feuille de route de card (mise à jour 2026-12-08)
+# Feuille de route de card (mise à jour 2026-12-14)
 
 ## Une nomenclature qui tienne (en cours depuis le 2026-12-06)
 
@@ -31,7 +31,9 @@ observations dont la grandeur est nommée par un concept de card, et ne
 peuvent pas citer une adresse qui changera
 (`dev/messages/2026-12-06_card-api-lab.md`). Les décisions sont prises,
 et la mise en œuvre est suivie dans
-`dev/plans/2026-12-06_stable-identifiers.md`.
+`dev/plans/2026-12-06_stable-identifiers.md`. Ses étapes techniques se
+font sur la branche `nomenclature` avant la fusion (2026-12-14), et qui
+fait quoi jusque-là est dans le plan d'application de la nomenclature.
 
 ## Ne rien calculer deux fois (après le renommage)
 

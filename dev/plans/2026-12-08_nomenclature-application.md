@@ -3,7 +3,8 @@
 > ("Ce qui est décidé"), dans l'ordre, avec ce qui garde chaque étape.
 > **État au 2026-12-14** : phase A faite et poussée sur `main`. Sur la
 > branche `nomenclature`, B1, B2, B3 et B5 sont faites et poussées.
-> **Reprendre par** les doutes ci-dessous, puis B4.
+> **Reprendre par** B4, puis la suite de "Qui fait quoi d'ici la
+> fusion" : aucun doute n'attend Lou avant sa passe de B8.
 > Les décisions
 > vivent dans le plan de nomenclature et dans `dev/nomenclature.md`,
 > révisé à l'étape A5. Ce fichier porte
@@ -169,26 +170,62 @@ Rien ici ne change ce que calcule le paquet.
 - [x] **B5. Le retrait des regroupements** et les douze fiches créées.
   Le linter refuse qu'une variable sorte de deux fiches.
 - [ ] **B6. Le registre lu par le paquet.** `inputs.yaml` s'y fond,
-  l'analyseur passe dans `src/card/`, le linter lit chaque nom.
-- [ ] **B7. Ce que l'audit du 2026-12-08 demande avec le renommage** :
-  `snowmelt_*` et `runoff_coefficient` renommées, les `method` et
-  libellés qui taisent une part du calcul.
-- [ ] **B8. La relecture de Lou en une passe** : sens des jetons,
-  notations d'affichage françaises, libellés réécrits.
+  l'analyseur passe dans `src/card/`, le linter lit chaque nom. Le
+  linter refuse aussi `keep: all` sur la dernière étape d'une fiche
+  (`dev/decisions.md`, "Une fiche ne rend que ce qu'elle déclare").
+- [ ] **B6 bis. Les adresses préparées sur la branche** (2026-12-14,
+  pour que la fusion apporte tout d'un coup) : les étapes 1, 3 et 4 de
+  `dev/plans/2026-12-06_stable-identifiers.md`, récrites sur B6, et le
+  `.htaccess` de son étape 7, préparé et vérifié avec l'outil de contrôle
+  de w3id. La base (étape 6) et la demande à w3id attendent la fusion.
+- [ ] **B7. Ce que l'audit du 2026-12-08 demande avec le renommage.**
+  Les noms des fonctions sont laissés à Claude par Lou (2026-12-14), et
+  arrêtés suivant la règle de `dev/renaming.md` (la quantité calculée,
+  sans faux ami ni collision avec le vocabulaire du domaine) :
+  `snowmelt_volume` devient `baseflow_volume`, `snowmelt_timing`
+  `baseflow_volume_date`, `snowmelt_duration` `baseflow_volume_duration`,
+  et `runoff_coefficient` devient `ratio_of_sums(a, b)`, générique comme
+  `ratio`, puisque ses deux séries ne lui sont pas propres. "fraction"
+  est écarté à côté de "baseflow" : *base flow fraction* est un autre nom
+  du BFI. Valeurs inchangées, trace dans `dev/renaming.md`. Si la
+  séparation passe un jour sur toute la chronique (`ROADMAP.md`, "La
+  séparation du débit de base"), les trois fonctions se scindent en
+  `baseflow` et une fonction générale, et ces noms disparaissent. Les
+  `method` et libellés qui taisent une part du calcul sont réécrits en
+  brouillon, pour B8.
+- [ ] **B8. La relecture de Lou en une passe**, présentée en entier :
+  sens des jetons du registre, notations d'affichage françaises, textes
+  réécrits en B7, libellé d'`ETPJ_obs`, textes publiés de "Doutes", et
+  la promesse des adresses (étape 5 du plan des adresses).
 - [ ] **B9. La livraison** : `dev/renaming.md` reçoit la table,
-  `CHANGELOG.md`, la version, les messages à card-api, à card4r et au
-  lab, puis la fusion dans `main` quand ils sont prêts.
+  `CHANGELOG.md`, les messages à card-api, à card4r et au lab, déposés
+  dès B7 (les identifiants ne bougent plus en B8) pour qu'ils avancent
+  pendant la relecture. Puis, avec Lou, la fusion dans `main` quand
+  card-api et card4r sont prêts, la version le jour même, et les étapes
+  6 à 9 du plan des adresses.
+
+### Qui fait quoi d'ici la fusion (2026-12-14)
+
+- **Claude, en autonomie, dans cet ordre** : B4, B6, B6 bis, B7, les
+  messages de B9, puis le dossier de B8, prêt à relire.
+- **Lou, en une passe** : B8. Aucune autre question ne l'attend avant.
+- **Ailleurs** : card-api et card4r suivent les nouveaux noms, chacun
+  dans sa session, d'après son message.
+- **Lou, le jour de la fusion** : la fusion dans `main`, en même temps
+  que card-api, puisque la production suit `main` ; le site mis en ligne
+  (`site.yml`, lancé à la main) ; la demande à w3id depuis son compte
+  GitHub, avec Jean-Philippe Vidal en second contact. Puis Claude écrit
+  au lab, et les mainteneurs de w3id décident à leur rythme.
 
 ### Après
 
-Le partage des étapes communes, les adresses stables
-(`dev/plans/2026-12-06_stable-identifiers.md`), les versions du KGE :
-`ROADMAP.md`.
+Le partage des étapes communes, les versions du KGE : `ROADMAP.md`.
 
 ## Doutes à remonter à Lou
 
 Rempli au fil du travail. Un doute levé en chemin sort d'ici et va dans
-le journal, avec ce qui l'a levé.
+le journal, avec ce qui l'a levé. Au 2026-12-14, ceux qui restent se
+règlent dans la passe de B8.
 
 - **`ETPJ_obs`** : son libellé dans `src/card/inputs.yaml` disait
   "reference evapotranspiration", contredit par le nom. Il dit désormais
@@ -509,3 +546,10 @@ le journal, avec ce qui l'a levé.
   consulte la nature de la fonction que sous `keep: all`, puisque quatre
   étapes sans ce réglage (`CR`, `CRS_season`, `fRl`, `fRs`, P3)
   transforment une valeur déjà unique.
+- 2026-12-14, la marche à suivre jusqu'à la fusion, fixée avec Lou :
+  Claude enchaîne seul tout ce qui est décidé, et Lou ne voit les
+  questions qu'en une passe, en B8. Les étapes techniques des adresses
+  passent sur la branche (B6 bis) au lieu d'attendre la fusion : la
+  relecture de B8 couvre aussi leur promesse, et la demande à w3id peut
+  partir le jour de la fusion. Les noms des fonctions de B7 sont laissés
+  à Claude, et arrêtés à l'étape B7.

@@ -275,3 +275,20 @@ règle. `deficit_volume` rend encore une lacune sans épisode, ce qui
 n'arrive dans aucune fiche aujourd'hui : un volume de déficit sans
 épisode vaut aussi 0, à corriger le jour où une fiche y arrive.
 
+
+## Une fiche ne rend que ce qu'elle déclare (2026-12-14)
+
+La table de sortie d'une fiche porte l'identifiant, la date et les
+variables que déclare son `meta`, rien de plus. `BFJ-LH` recopiait chaque
+colonne passée à `extract`, parce que sa dernière étape gardait tout le
+tableau d'entrée (`keep: all`). Le réglage venait du paquet R, qui
+perdait la date d'une étape sans agrégation sans lui. stase la garde
+toujours. Lou se demandait si stase devait garder par défaut les colonnes
+inutilisées quand le pas de temps ne change pas. Non : card-api aurait
+servi `QJ` à côté du résultat comme s'il en faisait partie, et
+l'empreinte d'une fiche aurait dépendu de ce que l'appelant lui donne.
+Qui veut ses colonnes à côté du résultat les joint par `id` et `date`, et
+`keep="all"` reste dans stase pour qui le demande. `keep: all` sur la
+dernière étape d'une fiche est donc à proscrire. Le linter le refusera à
+l'étape B6 de `dev/plans/2026-12-08_nomenclature-application.md`, où se
+trouve aussi la mesure.

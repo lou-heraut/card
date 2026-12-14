@@ -1,5 +1,9 @@
 > **Statut : en attente de la nomenclature
-> (`dev/plans/2026-12-06_nomenclature.md`), ouvert le 2026-12-06.** Les
+> (`dev/plans/2026-12-06_nomenclature.md`), ouvert le 2026-12-06.**
+> Depuis le 2026-12-14, les étapes 1, 3 et 4 et la préparation de la 7 se
+> font sur la branche `nomenclature`, juste après son étape B6 (B6 bis
+> de `dev/plans/2026-12-08_nomenclature-application.md`), l'étape 5 passe
+> dans la relecture de B8, et les étapes 6 à 9 suivent la fusion. Les
 > étapes 1 et 3 sont à récrire une fois les noms fixés : la famille
 > `input/` disparaît dans `variable/` (`dev/decisions.md`), et
 > `inputs.yaml` dans le registre de la nomenclature,
