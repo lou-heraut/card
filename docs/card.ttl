@@ -2674,11 +2674,11 @@
     skos:topConceptOf <https://example.invalid/card/scheme/aspect> .
 
 <https://example.invalid/card/card/BFJ-LH> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
-    dcterms:identifier "swh:1:cnt:acd368fdd8c0fa76ebb2108f9ed9489dee54ce8e" ;
-    dcterms:modified "2026-12-09" ;
+    dcterms:identifier "swh:1:cnt:c408cfb7f06777f673c0aff02cf7a4bd7106d646" ;
+    dcterms:modified "2026-12-14" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/scalar/BFJ-LH.yaml> ;
     dcterms:title "BFJ-LH" ;
-    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:acd368fdd8c0fa76ebb2108f9ed9489dee54ce8e> ;
+    rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:c408cfb7f06777f673c0aff02cf7a4bd7106d646> ;
     owl:versionInfo "3.0" ;
     card:method "1. no temporal aggregation - extraction of the base flow (Lyne and Hollick)"@en,
         "1. aucune agrégation temporelle - extraction du débit de base (Lyne et Hollick)"@fr .

@@ -65,6 +65,14 @@ des deux endroits.
 
 ### Modifié
 
+- **`BFJ-LH` ne rend que sa variable (2026-12-14).** Son étape gardait
+  toutes les lignes des données (`keep: all`), si bien que sa sortie
+  recopiait chaque colonne passée à `extract`, `QJ`, `RJ` ou `TJ`
+  comprises. Le réglage venait du paquet R, où une étape sans agrégation
+  perdait sa date sans lui. stase la garde toujours : la sortie se réduit
+  à `id`, `date` et `BFJ-LH`, aux mêmes valeurs. La figure dit désormais
+  "aucune agrégation temporelle", comme son `method`. Version 3.0
+  inchangée, déjà majeure sur cette branche.
 - **Le corpus prend les noms de la grammaire (2026-12-09). Rupture de
   sorties.** Fiches, sorties, étapes et entrées suivent
   `dev/nomenclature.md` : 191 fiches changent de nom (`VCN10` devient

@@ -28,14 +28,14 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
             ├── baseflow(QJ)
             │   │  method=LH
             │   └─ Extraction of the base flow (Lyne and Hollick)
-            │    ◦ One value per day
+            │    ◦ No temporal aggregation
             │    ◦ Cut beyond 10 missing years
             ▼
            BFJ-LH
 
   ──────────────────────────────────────────────────────────────────────────
   v3.0   flow/baseflow/scalar/BFJ-LH.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:acd368fdd8c0fa76ebb2108f9ed9489dee54ce8e</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:c408cfb7f06777f673c0aff02cf7a4bd7106d646</pre>
 <pre class="fig" lang="fr" data-search-exclude>  ╭──────────────────────────────────────────────────────────────────────────╮
   │  BFJ-LH                                 Débit de base (Lyne et Hollick)  │
   ╰──────────────────────────────────────────────────────────────────────────╯
@@ -53,14 +53,14 @@ The card as `card.info()` prints it, as `card4r` prints it, and as card-api serv
             ├── baseflow(QJ)
             │   │  method=LH
             │   └─ Extraction du débit de base (Lyne et Hollick)
-            │    ◦ Une valeur par jour
+            │    ◦ Aucune agrégation temporelle
             │    ◦ Coupée au-delà de 10 années manquantes
             ▼
            BFJ-LH
 
   ──────────────────────────────────────────────────────────────────────────
   v3.0   flow/baseflow/scalar/BFJ-LH.yaml
-  https://archive.softwareheritage.org/swh:1:cnt:acd368fdd8c0fa76ebb2108f9ed9489dee54ce8e</pre>
+  https://archive.softwareheritage.org/swh:1:cnt:c408cfb7f06777f673c0aff02cf7a4bd7106d646</pre>
 
 **Variables produced**
 

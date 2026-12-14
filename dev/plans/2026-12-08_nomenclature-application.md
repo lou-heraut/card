@@ -193,20 +193,6 @@ le journal, avec ce qui l'a levé.
 - **`ETPJ_obs`** : son libellé dans `src/card/inputs.yaml` disait
   "reference evapotranspiration", contredit par le nom. Il dit désormais
   "observed daily potential evapotranspiration", brouillon pour B8.
-- **`BFJ-LH` rend toutes les colonnes des données** : seule fiche dont la
-  dernière étape garde toutes les lignes sans agréger, sa sortie reprend
-  chaque colonne passée à `extract`. Antérieur au renommage, constaté en
-  renommant les empreintes. Voulu ou non ? Mesuré le 2026-12-14 sur
-  S001 : sans `keep: all`, mêmes lignes, mêmes valeurs, mêmes lacunes,
-  et la sortie se réduit à `id`, `date`, `BFJ-LH`. Le réglage ne sert
-  donc qu'à recopier les entrées. Il vient du R : EXstat ne garde la date
-  d'une étape `time_step: none` que si `keep` est donné
-  (`keepDate`, `EXstat/R/process_extraction.R`, vers la ligne 1929),
-  stase la garde toujours. Lou se demandait si stase devait garder par
-  défaut les colonnes inutilisées quand le pas de temps ne change pas.
-  Proposé : non, retirer `keep: all` de la fiche, qui ne rend alors que
-  la variable qu'elle déclare (version déjà majeure sur la branche,
-  empreinte de la seule `BFJ-LH` à re-figer). En attente de Lou.
 - **Textes publiés à relire en B8** : la légende du catalogue
   (`scripts/generate_catalog.py`), la section des noms du README,
   `docs/symbols.md` réécrit pour la grammaire, `docs/index.md`.
@@ -505,3 +491,21 @@ le journal, avec ce qui l'a levé.
   `delta-endxLF-Q10JNA_H`), les trouve égales au R sur toutes les lignes
   communes, sans ligne d'un seul côté. Hors de ce script, le CI garde les
   résultats de référence Python et les empreintes de tout le corpus.
+- 2026-12-14, `BFJ-LH` ne rend que sa variable, accord de Lou. Sa
+  sortie recopiait chaque colonne passée à `extract` : son unique étape
+  portait `keep: all`, qui rend le tableau d'entrée complet. Le réglage
+  vient du R, où EXstat ne garde la date d'une étape `time_step: none`
+  que si `keep` est donné (`keepDate`, `EXstat/R/process_extraction.R`,
+  vers la ligne 1929). stase la garde toujours. Mesuré sur S001 : sans
+  le réglage, mêmes lignes, mêmes valeurs, mêmes lacunes, et la sortie se
+  réduit à `id`, `date`, `BFJ-LH`. Seule fiche du corpus à recopier des
+  colonnes qu'elle ne déclare pas (empreintes comparées aux variables
+  déclarées). `tests/fingerprints.py` ne voit bouger que ses colonnes,
+  re-figées. Lou se demandait si stase devait garder par défaut les
+  colonnes inutilisées quand le pas de temps ne change pas : non, le
+  résultat d'une fiche porte ce qu'elle déclare, et `keep="all"` reste
+  à qui le demande. La figure dit "aucune agrégation temporelle" au lieu
+  de "une valeur par jour" : `decoupe()` (`src/card/render.py`) ne
+  consulte la nature de la fonction que sous `keep: all`, puisque quatre
+  étapes sans ce réglage (`CR`, `CRS_season`, `fRl`, `fRs`, P3)
+  transforment une valeur déjà unique.

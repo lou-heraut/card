@@ -1,7 +1,7 @@
 id: BFJ-LH
 version: "3.0"
 authors: ["Louis Héraut (INRAE, UR RiverLy)"]
-date: "2026-12-09"
+date: "2026-12-14"
 
 meta:
   global:
@@ -51,5 +51,4 @@ process:
     func:
       BFJ-LH: [baseflow, "QJ", {method: LH}]
     time_step: none
-    keep: all
     max_na_years: 10
