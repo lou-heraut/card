@@ -1,8 +1,8 @@
 > **Statut : en cours, ouvert le 2026-12-08.** Les étapes qui appliquent
 > la nomenclature décidée dans `dev/plans/2026-12-06_nomenclature.md`
 > ("Ce qui est décidé"), dans l'ordre, avec ce qui garde chaque étape.
-> **État au 2026-12-09** : phase A faite et poussée sur `main`. Sur la
-> branche `nomenclature`, B1, B2, B3 et B5 sont faites (B3 non poussée).
+> **État au 2026-12-14** : phase A faite et poussée sur `main`. Sur la
+> branche `nomenclature`, B1, B2, B3 et B5 sont faites et poussées.
 > **Reprendre par** les doutes ci-dessous, puis B4.
 > Les décisions
 > vivent dans le plan de nomenclature et dans `dev/nomenclature.md`,
@@ -190,12 +190,6 @@ Le partage des étapes communes, les adresses stables
 Rempli au fil du travail. Un doute levé en chemin sort d'ici et va dans
 le journal, avec ce qui l'a levé.
 
-- **Versions au renommage** : comptées depuis `main`, où rien de la
-  branche n'est publié. Une fiche déjà montée d'un majeur en B1 ne monte
-  pas une seconde fois, une fiche née en B5 garde sa 1.0. La `date` de
-  toutes les fiches est celle du 2026-12-09, comme en B1. Or
-  `generate_skos.py` publie ce champ en `dcterms:created` : date de
-  version ou de création, à trancher.
 - **`ETPJ_obs`** : son libellé dans `src/card/inputs.yaml` disait
   "reference evapotranspiration", contredit par le nom. Il dit désormais
   "observed daily potential evapotranspiration", brouillon pour B8.
@@ -485,3 +479,11 @@ le journal, avec ce qui l'a levé.
   La comparaison au R, dans les deux modes, rend le rapport d'avant le
   renommage ligne par ligne à travers la table, et compare pour la
   première fois `mean-RSA_season`, égal au R sur ses quatre saisons.
+- 2026-12-14, le doute des versions au renommage, réglé par Lou. Les
+  versions se comptent depuis `main`, comme écrit. La `date` d'une fiche
+  change avec sa version : c'est le jour de sa dernière modification, et
+  le thésaurus la publie désormais en `dcterms:modified` ("Date on which
+  the resource was changed", vocabulaire DCMI) au lieu de
+  `dcterms:created`. Le test de fraîcheur de `tests/test_skos.py`
+  n'ignore plus que la date du vocabulaire, et voit donc une date de
+  fiche en retard ; un test refuse toute date de création.

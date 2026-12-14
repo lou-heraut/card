@@ -2673,9 +2673,9 @@
         "taux de variation"@fr ;
     skos:topConceptOf <https://example.invalid/card/scheme/aspect> .
 
-<https://example.invalid/card/card/BFJ-LH> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/BFJ-LH> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:acd368fdd8c0fa76ebb2108f9ed9489dee54ce8e" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/scalar/BFJ-LH.yaml> ;
     dcterms:title "BFJ-LH" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:acd368fdd8c0fa76ebb2108f9ed9489dee54ce8e> ;
@@ -2683,9 +2683,9 @@
     card:method "1. no temporal aggregation - extraction of the base flow (Lyne and Hollick)"@en,
         "1. aucune agrégation temporelle - extraction du débit de base (Lyne et Hollick)"@fr .
 
-<https://example.invalid/card/card/BFmag-Wal> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/BFmag-Wal> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:fb6b9318192de600b966081f36cbcc4f48dcadea" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/scalar/BFmag-Wal.yaml> ;
     dcterms:title "BFmag-Wal" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:fb6b9318192de600b966081f36cbcc4f48dcadea> ;
@@ -2697,9 +2697,9 @@
 2. agrégation par jour de l'année - moyenne du débit de base mean-BFJ-Wal_yearday
 3. aucune agrégation temporelle - calcul du BFmag-Wal"""@fr .
 
-<https://example.invalid/card/card/Bias> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Bias> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:79b4496c49ec1089e5b931a94d90dfc995952885" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/model-performance/scalar/Bias.yaml> ;
     dcterms:title "Bias" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:79b4496c49ec1089e5b931a94d90dfc995952885> ;
@@ -2707,9 +2707,9 @@
     card:method "1. no temporal aggregation - Bias calculation"@en,
         "1. aucune agrégation temporelle - calcul du Biais"@fr .
 
-<https://example.invalid/card/card/CR> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/CR> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:e6e2d76798d78ee3cf049a535b8f12ae81a781ed" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/model-performance/scalar/CR.yaml> ;
     dcterms:title "CR" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:e6e2d76798d78ee3cf049a535b8f12ae81a781ed> ;
@@ -2721,9 +2721,9 @@
 2. aucune agrégation temporelle - moyenne inter-annuelle
 3. aucune agrégation temporelle - rapport simulé/observé"""@fr .
 
-<https://example.invalid/card/card/ETPA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/ETPA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:08e583bb25422b7d30936f1541cb78a8736ddbb3" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/evapotranspiration/evaporative-demand/series/ETPA.yaml> ;
     dcterms:title "ETPA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:08e583bb25422b7d30936f1541cb78a8736ddbb3> ;
@@ -2731,9 +2731,9 @@
     card:method "1. annual aggregation [09-01, 08-31] - sum"@en,
         "1. agrégation annuelle [01-09, 31-08] - somme"@fr .
 
-<https://example.invalid/card/card/KGE-Gupta> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/KGE-Gupta> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:fd554a3331127a9f19571296a211b6a1b3ac965e" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/model-performance/scalar/KGE-Gupta.yaml> ;
     dcterms:title "KGE-Gupta" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:fd554a3331127a9f19571296a211b6a1b3ac965e> ;
@@ -2741,9 +2741,9 @@
     card:method "1. no temporal aggregation - calculation of KGE-Gupta"@en,
         "1. aucune agrégation temporelle - calcul du KGE-Gupta"@fr .
 
-<https://example.invalid/card/card/KGEsqrt-Gupta> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/KGEsqrt-Gupta> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:e00a6ab8ccc9d0ed18164842b6c943ef5f0607f4" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/model-performance/scalar/KGEsqrt-Gupta.yaml> ;
     dcterms:title "KGEsqrt-Gupta" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:e00a6ab8ccc9d0ed18164842b6c943ef5f0607f4> ;
@@ -2751,9 +2751,9 @@
     card:method "1. no temporal aggregation - square root of simulated and reference data, then KGE calculation"@en,
         "1. aucune agrégation temporelle - racine carrée des données simulées et de référence puis KGE"@fr .
 
-<https://example.invalid/card/card/NSE> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/NSE> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:b074fea2bd5f99b3fc3c7df53670a869641454e9" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/model-performance/scalar/NSE.yaml> ;
     dcterms:title "NSE" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:b074fea2bd5f99b3fc3c7df53670a869641454e9> ;
@@ -2761,9 +2761,9 @@
     card:method "1. no temporal aggregation - NSE calculation"@en,
         "1. aucune agrégation temporelle - calcul du NSE"@fr .
 
-<https://example.invalid/card/card/NSEinv> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/NSEinv> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:ed4732b3ebef251c635ab48a4cac964440327f3a" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/model-performance/scalar/NSEinv.yaml> ;
     dcterms:title "NSEinv" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:ed4732b3ebef251c635ab48a4cac964440327f3a> ;
@@ -2771,9 +2771,9 @@
     card:method "1. no temporal aggregation - inverse of daily data, then NSE"@en,
         "1. aucune agrégation temporelle - inverse des données journalières puis NSE"@fr .
 
-<https://example.invalid/card/card/NSElog> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/NSElog> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:2c4f3c66c0f439dbb2ea2668e2e85eeecf09798e" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/model-performance/scalar/NSElog.yaml> ;
     dcterms:title "NSElog" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:2c4f3c66c0f439dbb2ea2668e2e85eeecf09798e> ;
@@ -2781,9 +2781,9 @@
     card:method "1. no temporal aggregation - logarithm of daily data, then NSE"@en,
         "1. aucune agrégation temporelle - logarithme des données journalières puis NSE"@fr .
 
-<https://example.invalid/card/card/NSEsqrt> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/NSEsqrt> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:f1466bfe1b072eaec58c006c23be26086e5ebe2d" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/model-performance/scalar/NSEsqrt.yaml> ;
     dcterms:title "NSEsqrt" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:f1466bfe1b072eaec58c006c23be26086e5ebe2d> ;
@@ -2791,9 +2791,9 @@
     card:method "1. no temporal aggregation - square root of simulated and reference data, then NSE"@en,
         "1. aucune agrégation temporelle - racine carrée des données simulées et de référence puis NSE"@fr .
 
-<https://example.invalid/card/card/Q01pA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q01pA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:dd538e681c4924f4424a7cdac818af3112f68e82" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/Q01pA.yaml> ;
     dcterms:title "Q01pA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:dd538e681c4924f4424a7cdac818af3112f68e82> ;
@@ -2801,9 +2801,9 @@
     card:method "1. annual aggregation [01-01, 12-31] - quantile at the exceedance probability of 99 %"@en,
         "1. agrégation annuelle [01-01, 31-12] - quantile à la probabilité de dépassement de 99 %"@fr .
 
-<https://example.invalid/card/card/Q05pA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q05pA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:b4aae34c1f9d06d24077de22eda9b434983a32dd" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/Q05pA.yaml> ;
     dcterms:title "Q05pA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:b4aae34c1f9d06d24077de22eda9b434983a32dd> ;
@@ -2811,9 +2811,9 @@
     card:method "1. annual aggregation [01-01, 12-31] - quantile at the exceedance probability of 95 %"@en,
         "1. agrégation annuelle [01-01, 31-12] - quantile à la probabilité de dépassement de 95 %"@fr .
 
-<https://example.invalid/card/card/Q10JNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q10JNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:38eda33a9b0ed1a85374854e43b9115283b2b510" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/Q10JNA.yaml> ;
     dcterms:title "Q10JNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:38eda33a9b0ed1a85374854e43b9115283b2b510> ;
@@ -2823,9 +2823,9 @@
         """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours
 2. agrégation annuelle [mois du maximum des débits mensuels] - minimum"""@fr .
 
-<https://example.invalid/card/card/Q10JNA-5> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q10JNA-5> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:ef8a92a60573310752bc9d707d103f38746c6f10" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/Q10JNA-5.yaml> ;
     dcterms:title "Q10JNA-5" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:ef8a92a60573310752bc9d707d103f38746c6f10> ;
@@ -2837,9 +2837,9 @@
 2. agrégation annuelle [mois du maximum des débits mensuels] - minimum
 3. aucune agrégation temporelle - calcul du débit de période de retour 5 ans avec la loi log-normale"""@fr .
 
-<https://example.invalid/card/card/Q10JNA_summer> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q10JNA_summer> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:2c2976f318e3026fe5879349269ec5ba8f9487d4" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/Q10JNA_summer.yaml> ;
     dcterms:title "Q10JNA_summer" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:2c2976f318e3026fe5879349269ec5ba8f9487d4> ;
@@ -2849,9 +2849,9 @@
         """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours
 2. agrégation annuelle [01-05, 30-11] - minimum"""@fr .
 
-<https://example.invalid/card/card/Q10JNA_winter> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q10JNA_winter> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:851b7207c8073f749347d4a208c25396fdc19f32" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/Q10JNA_winter.yaml> ;
     dcterms:title "Q10JNA_winter" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:851b7207c8073f749347d4a208c25396fdc19f32> ;
@@ -2861,9 +2861,9 @@
         """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours
 2. agrégation annuelle [01-11, 30-04] - minimum"""@fr .
 
-<https://example.invalid/card/card/Q10JXA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q10JXA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:05fc351d1546368edd7fe58d5b387ea300a2838f" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/series/Q10JXA.yaml> ;
     dcterms:title "Q10JXA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:05fc351d1546368edd7fe58d5b387ea300a2838f> ;
@@ -2873,9 +2873,9 @@
         """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours
 2. agrégation annuelle [mois du minimum des débits mensuels] - maximum"""@fr .
 
-<https://example.invalid/card/card/Q10p> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q10p> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:151c5c5ee987027aee745ade17a47680af8b1f10" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/Q10p.yaml> ;
     dcterms:title "Q10p" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:151c5c5ee987027aee745ade17a47680af8b1f10> ;
@@ -2883,9 +2883,9 @@
     card:method "1. no temporal aggregation - quantile at the exceedance probability of 90 %"@en,
         "1. aucune agrégation temporelle - quantile à la probabilité de dépassement de 90 %"@fr .
 
-<https://example.invalid/card/card/Q10pA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q10pA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:ad70cdbd23144faa5ca2db3ae8e4743644b1c185" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/Q10pA.yaml> ;
     dcterms:title "Q10pA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:ad70cdbd23144faa5ca2db3ae8e4743644b1c185> ;
@@ -2893,9 +2893,9 @@
     card:method "1. annual aggregation [01-01, 12-31] - quantile at the exceedance probability of 90 %"@en,
         "1. agrégation annuelle [01-01, 31-12] - quantile à la probabilité de dépassement de 90 %"@fr .
 
-<https://example.invalid/card/card/Q25pA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q25pA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:487444bf81ee84492582c57ca3172de4cb4ccdac" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/series/Q25pA.yaml> ;
     dcterms:title "Q25pA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:487444bf81ee84492582c57ca3172de4cb4ccdac> ;
@@ -2903,9 +2903,9 @@
     card:method "1. annual aggregation [01-01, 12-31] - quantile at the exceedance probability of 75 %"@en,
         "1. agrégation annuelle [01-01, 31-12] - quantile à la probabilité de dépassement de 75 %"@fr .
 
-<https://example.invalid/card/card/Q30JNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q30JNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:51da5730f5f4edcba81f33cb30cbc61e475acd47" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/Q30JNA.yaml> ;
     dcterms:title "Q30JNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:51da5730f5f4edcba81f33cb30cbc61e475acd47> ;
@@ -2915,9 +2915,9 @@
         """1. aucune agrégation temporelle - moyenne mobile centrée sur 30 jours
 2. agrégation annuelle [mois du maximum des débits mensuels] - minimum"""@fr .
 
-<https://example.invalid/card/card/Q30JNA-2> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q30JNA-2> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:887eaaa56352bf01c2457c240e60a15aab9861d2" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/Q30JNA-2.yaml> ;
     dcterms:title "Q30JNA-2" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:887eaaa56352bf01c2457c240e60a15aab9861d2> ;
@@ -2929,9 +2929,9 @@
 2. agrégation annuelle [mois du maximum des débits mensuels] - minimum
 3. aucune agrégation temporelle - calcul du débit de période de retour 2 ans avec la loi log-normal"""@fr .
 
-<https://example.invalid/card/card/Q30JNA_summer> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q30JNA_summer> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:99db7a59f3cbf6f9f47a45adfadd86b31ed4190b" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/Q30JNA_summer.yaml> ;
     dcterms:title "Q30JNA_summer" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:99db7a59f3cbf6f9f47a45adfadd86b31ed4190b> ;
@@ -2941,9 +2941,9 @@
         """1. aucune agrégation temporelle - moyenne mobile centrée sur 30 jours
 2. agrégation annuelle [01-05, 30-11] - minimum"""@fr .
 
-<https://example.invalid/card/card/Q30JNA_winter> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q30JNA_winter> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:587602ef3601502199473d63e44509043b76f28d" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/Q30JNA_winter.yaml> ;
     dcterms:title "Q30JNA_winter" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:587602ef3601502199473d63e44509043b76f28d> ;
@@ -2953,9 +2953,9 @@
         """1. aucune agrégation temporelle - moyenne mobile centrée sur 30 jours
 2. agrégation annuelle [01-11, 30-04] - minimum"""@fr .
 
-<https://example.invalid/card/card/Q3JNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q3JNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:a774043ae9d32d0450e99f761b95855583b8cdff" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/Q3JNA.yaml> ;
     dcterms:title "Q3JNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:a774043ae9d32d0450e99f761b95855583b8cdff> ;
@@ -2965,9 +2965,9 @@
         """1. aucune agrégation temporelle - moyenne mobile centrée sur 3 jours
 2. agrégation annuelle [mois du maximum des débits mensuels] - minimum"""@fr .
 
-<https://example.invalid/card/card/Q3JNA_summer> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q3JNA_summer> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:0051dcc239ab56877f11b99e5fc9351a526d05f7" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/Q3JNA_summer.yaml> ;
     dcterms:title "Q3JNA_summer" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:0051dcc239ab56877f11b99e5fc9351a526d05f7> ;
@@ -2977,9 +2977,9 @@
         """1. aucune agrégation temporelle - moyenne mobile centrée sur 3 jours
 2. agrégation annuelle [01-05, 30-11] - minimum"""@fr .
 
-<https://example.invalid/card/card/Q3JNA_winter> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q3JNA_winter> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:7d74fa455512cf7e1127e58faf176c28ddc404c7" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/Q3JNA_winter.yaml> ;
     dcterms:title "Q3JNA_winter" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:7d74fa455512cf7e1127e58faf176c28ddc404c7> ;
@@ -2989,9 +2989,9 @@
         """1. aucune agrégation temporelle - moyenne mobile centrée sur 3 jours
 2. agrégation annuelle [01-11, 30-04] - minimum"""@fr .
 
-<https://example.invalid/card/card/Q3JXA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q3JXA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:3f5c60154b27b8951184574207528cdf28edf04e" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/series/Q3JXA.yaml> ;
     dcterms:title "Q3JXA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:3f5c60154b27b8951184574207528cdf28edf04e> ;
@@ -3001,9 +3001,9 @@
         """1. aucune agrégation temporelle - moyenne mobile centrée sur 3 jours
 2. agrégation annuelle [mois du minimum des débits mensuels] - maximum"""@fr .
 
-<https://example.invalid/card/card/Q50p> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q50p> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:d0c56b0d8e6efe2e67cf7cbe70ee03f5c59cfe5b" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/scalar/Q50p.yaml> ;
     dcterms:title "Q50p" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:d0c56b0d8e6efe2e67cf7cbe70ee03f5c59cfe5b> ;
@@ -3011,9 +3011,9 @@
     card:method "1. no temporal aggregation - quantile at the exceedance probability of 50 %"@en,
         "1. aucune agrégation temporelle - quantile à la probabilité de dépassement de 50 %"@fr .
 
-<https://example.invalid/card/card/Q50pA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q50pA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:223f82ade66cf4c8f2897a465c3b9977f683bafd" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/series/Q50pA.yaml> ;
     dcterms:title "Q50pA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:223f82ade66cf4c8f2897a465c3b9977f683bafd> ;
@@ -3021,9 +3021,9 @@
     card:method "1. annual aggregation [01-01, 12-31] - median"@en,
         "1. agrégation annuelle [01-01, 31-12] - médiane"@fr .
 
-<https://example.invalid/card/card/Q75pA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q75pA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:88e1e137b4dde78b0684de87c3cf911afbb56dbd" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/series/Q75pA.yaml> ;
     dcterms:title "Q75pA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:88e1e137b4dde78b0684de87c3cf911afbb56dbd> ;
@@ -3031,9 +3031,9 @@
     card:method "1. annual aggregation [01-01, 12-31] - quantile at the exceedance probability of 25 %"@en,
         "1. agrégation annuelle [01-01, 31-12] - quantile à la probabilité de dépassement de 25 %"@fr .
 
-<https://example.invalid/card/card/Q90p> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q90p> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:0cdaedac129dfc93d15cb04255270e9c844b2401" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/Q90p.yaml> ;
     dcterms:title "Q90p" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:0cdaedac129dfc93d15cb04255270e9c844b2401> ;
@@ -3041,9 +3041,9 @@
     card:method "1. no temporal aggregation - quantile at the exceedance probability of 10 %"@en,
         "1. aucune agrégation temporelle - quantile à la probabilité de dépassement de 10 %"@fr .
 
-<https://example.invalid/card/card/Q90pA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q90pA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:65153fb70506508a6f9af1e60780f4284d3f0a33" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/series/Q90pA.yaml> ;
     dcterms:title "Q90pA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:65153fb70506508a6f9af1e60780f4284d3f0a33> ;
@@ -3051,9 +3051,9 @@
     card:method "1. annual aggregation [01-01, 12-31] - quantile at the exceedance probability of 10 %"@en,
         "1. agrégation annuelle [01-01, 31-12] - quantile à la probabilité de dépassement de 10 %"@fr .
 
-<https://example.invalid/card/card/Q95pA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q95pA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:8cef1902e2abdd0f59a20f1f5a8edde01109b80a" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/series/Q95pA.yaml> ;
     dcterms:title "Q95pA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:8cef1902e2abdd0f59a20f1f5a8edde01109b80a> ;
@@ -3061,9 +3061,9 @@
     card:method "1. annual aggregation [01-01, 12-31] - quantile at the exceedance probability of 5 %"@en,
         "1. agrégation annuelle [01-01, 31-12] - quantile à la probabilité de dépassement de 5 %"@fr .
 
-<https://example.invalid/card/card/Q99pA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Q99pA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:73016926cbdf7ce00c01bdd72ac119ca10e95123" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/series/Q99pA.yaml> ;
     dcterms:title "Q99pA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:73016926cbdf7ce00c01bdd72ac119ca10e95123> ;
@@ -3071,9 +3071,9 @@
     card:method "1. annual aggregation [01-01, 12-31] - quantile at the exceedance probability of 1 %"@en,
         "1. agrégation annuelle [01-01, 31-12] - quantile à la probabilité de dépassement de 1 %"@fr .
 
-<https://example.invalid/card/card/QA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/QA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:9d9af40cc49ac36ef034d6991be94dd6be51dccc" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/series/QA.yaml> ;
     dcterms:title "QA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:9d9af40cc49ac36ef034d6991be94dd6be51dccc> ;
@@ -3081,9 +3081,9 @@
     card:method "1. annual aggregation [09-01, 08-31] - mean"@en,
         "1. agrégation annuelle [01-09, 31-08] - moyenne"@fr .
 
-<https://example.invalid/card/card/QJNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/QJNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:183e76ff443353c61f6f10fa031ad276defb1a9e" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/QJNA.yaml> ;
     dcterms:title "QJNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:183e76ff443353c61f6f10fa031ad276defb1a9e> ;
@@ -3091,9 +3091,9 @@
     card:method "1. annual aggregation [month of maximum monthly flows] - minimum"@en,
         "1. agrégation annuelle [mois du maximum des débits mensuels] - minimum"@fr .
 
-<https://example.invalid/card/card/QJNA_summer> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/QJNA_summer> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:19bc20da42392f383b10c8d8b1ad021b8d6d3a17" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/QJNA_summer.yaml> ;
     dcterms:title "QJNA_summer" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:19bc20da42392f383b10c8d8b1ad021b8d6d3a17> ;
@@ -3101,9 +3101,9 @@
     card:method "1. annual aggregation [05-01, 11-30] - minimum"@en,
         "1. agrégation annuelle [01-05, 30-11] - minimum"@fr .
 
-<https://example.invalid/card/card/QJNA_winter> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/QJNA_winter> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:d640c0e3e5635aaa6e54b4540f50c40a4fcc1267" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/QJNA_winter.yaml> ;
     dcterms:title "QJNA_winter" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:d640c0e3e5635aaa6e54b4540f50c40a4fcc1267> ;
@@ -3111,9 +3111,9 @@
     card:method "1. annual aggregation [11-01, 04-30] - minimum"@en,
         "1. agrégation annuelle [01-11, 30-04] - minimum"@fr .
 
-<https://example.invalid/card/card/QJXA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/QJXA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:ef34151f755973dbb1c1c370219b22705b9f9c15" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/series/QJXA.yaml> ;
     dcterms:title "QJXA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:ef34151f755973dbb1c1c370219b22705b9f9c15> ;
@@ -3121,9 +3121,9 @@
     card:method "1. annual aggregation [month of minimum monthly flows] - maximum"@en,
         "1. agrégation annuelle [mois du minimum des débits mensuels] - maximum"@fr .
 
-<https://example.invalid/card/card/QJXA-10> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/QJXA-10> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:ee76bb90eebe6a84d16e93cc3253f06ab7783a4e" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/QJXA-10.yaml> ;
     dcterms:title "QJXA-10" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:ee76bb90eebe6a84d16e93cc3253f06ab7783a4e> ;
@@ -3133,9 +3133,9 @@
         """1. agrégation annuelle [mois du minimum des débits mensuels] - maximum
 2. aucune agrégation temporelle - calcul du débit de période de retour 10 ans avec la loi de Gumbel"""@fr .
 
-<https://example.invalid/card/card/QMNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/QMNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:c81069e415b0654b592614ec6d2dbf7bd7e64790" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/QMNA.yaml> ;
     dcterms:title "QMNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:c81069e415b0654b592614ec6d2dbf7bd7e64790> ;
@@ -3145,9 +3145,9 @@
         """1. agrégation mensuelle par année - moyenne
 2. agrégation annuelle [mois du maximum des débits mensuels] - minimum"""@fr .
 
-<https://example.invalid/card/card/QMNA-5> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/QMNA-5> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:76658afdede699f90a5e92a0c7a5e7a9468a91f1" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/QMNA-5.yaml> ;
     dcterms:title "QMNA-5" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:76658afdede699f90a5e92a0c7a5e7a9468a91f1> ;
@@ -3159,9 +3159,9 @@
 2. agrégation annuelle [mois du maximum des débits mensuels] - minimum
 3. aucune agrégation temporelle - calcul du débit de période de retour 5 ans avec la loi log-normale"""@fr .
 
-<https://example.invalid/card/card/QMNA_summer> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/QMNA_summer> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:9bb71c53b92b53241ceb3aa05b8f3e9f8fcdd3a7" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/QMNA_summer.yaml> ;
     dcterms:title "QMNA_summer" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:9bb71c53b92b53241ceb3aa05b8f3e9f8fcdd3a7> ;
@@ -3171,9 +3171,9 @@
         """1. agrégation mensuelle par année - moyenne
 2. agrégation annuelle [01-05, 30-11] - minimum"""@fr .
 
-<https://example.invalid/card/card/QMNA_winter> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/QMNA_winter> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:80bafb74a39f41a5200477a34143683bf349c683" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/QMNA_winter.yaml> ;
     dcterms:title "QMNA_winter" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:80bafb74a39f41a5200477a34143683bf349c683> ;
@@ -3183,9 +3183,9 @@
         """1. agrégation mensuelle par année - moyenne
 2. agrégation annuelle [01-11, 30-04] - minimum"""@fr .
 
-<https://example.invalid/card/card/QR_ratio> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/QR_ratio> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:de3322d5e0da3c24c9628ceaca70b615ac600b7d" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/climate-sensitivity/scalar/QR_ratio.yaml> ;
     dcterms:title "QR_ratio" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:de3322d5e0da3c24c9628ceaca70b615ac600b7d> ;
@@ -3193,9 +3193,9 @@
     card:method "1. no temporal aggregation - sum of flows divided by sum of precipitation"@en,
         "1. aucune agrégation temporelle - somme des débits divisée par la somme des précipitations"@fr .
 
-<https://example.invalid/card/card/QS_JJASO> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/QS_JJASO> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:fd4c542a78fc2ba7afdd263462d712b3732d5593" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/series/QS_JJASO.yaml> ;
     dcterms:title "QS_JJASO" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:fd4c542a78fc2ba7afdd263462d712b3732d5593> ;
@@ -3203,9 +3203,9 @@
     card:method "1. annual aggregation [06-01, 10-31] - mean"@en,
         "1. agrégation annuelle [01-06, 31-10] - moyenne"@fr .
 
-<https://example.invalid/card/card/R5JXA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/R5JXA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:38c501f00eeff38451ca21eb98518a1a30344c1c" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/heavy-rain/series/R5JXA.yaml> ;
     dcterms:title "R5JXA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:38c501f00eeff38451ca21eb98518a1a30344c1c> ;
@@ -3215,9 +3215,9 @@
         """1. aucune agrégation temporelle - somme mobile centrée sur 5 jours
 2. agrégation annuelle [mois du minimum des précipitations mensuelles] - maximum"""@fr .
 
-<https://example.invalid/card/card/RA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/RA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:16867a078c1fbd7f88f91fb04a6cb99d8fb325d6" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/mean-precipitation/series/RA.yaml> ;
     dcterms:title "RA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:16867a078c1fbd7f88f91fb04a6cb99d8fb325d6> ;
@@ -3225,9 +3225,9 @@
     card:method "1. annual aggregation [09-01, 08-31] - sum"@en,
         "1. agrégation annuelle [01-09, 31-08] - somme"@fr .
 
-<https://example.invalid/card/card/RAT-ETP> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/RAT-ETP> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:b6f3263ef65f2b1817bb7530d661c99b5eaa707c" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/climate-sensitivity/scalar/RAT-ETP.yaml> ;
     dcterms:title "RAT-ETP" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:b6f3263ef65f2b1817bb7530d661c99b5eaa707c> ;
@@ -3237,9 +3237,9 @@
         """1. agrégation annuelle [01-09, 31-08] - biais relatif entre débits simulés et observés ; évapotranspiration de référence moyenne
 2. aucune agrégation temporelle - RAT avec un seuil de significativité de 5 %"""@fr .
 
-<https://example.invalid/card/card/RAT-R> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/RAT-R> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:66afece52c4a70ff5f90ef548698cd3afc569484" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/climate-sensitivity/scalar/RAT-R.yaml> ;
     dcterms:title "RAT-R" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:66afece52c4a70ff5f90ef548698cd3afc569484> ;
@@ -3249,9 +3249,9 @@
         """1. agrégation annuelle [01-09, 31-08] - biais relatif entre débits simulés et observés ; précipitations moyennes
 2. aucune agrégation temporelle - RAT avec un seuil de significativité de 5 %"""@fr .
 
-<https://example.invalid/card/card/RAT-T> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/RAT-T> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:29125a3bf1dee39512f15853db2953f77e73712e" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/climate-sensitivity/scalar/RAT-T.yaml> ;
     dcterms:title "RAT-T" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:29125a3bf1dee39512f15853db2953f77e73712e> ;
@@ -3261,9 +3261,9 @@
         """1. agrégation annuelle [01-09, 31-08] - biais relatif entre débits simulés et observés ; température moyenne de l'air
 2. aucune agrégation temporelle - RAT avec un seuil de significativité de 5 %"""@fr .
 
-<https://example.invalid/card/card/RJXA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/RJXA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:cf5debb0d5f6a19ebba78892385515e2b3a00a51" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/heavy-rain/series/RJXA.yaml> ;
     dcterms:title "RJXA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:cf5debb0d5f6a19ebba78892385515e2b3a00a51> ;
@@ -3271,9 +3271,9 @@
     card:method "1. annual aggregation [month of minimum monthly precipitation] - maximum"@en,
         "1. agrégation annuelle [mois du minimum des précipitations mensuelles] - maximum"@fr .
 
-<https://example.invalid/card/card/RlA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/RlA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:cbcac0266a93ee9d779d1d9f29aee2e71a939a8d" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/mean-precipitation/series/RlA.yaml> ;
     dcterms:title "RlA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:cbcac0266a93ee9d779d1d9f29aee2e71a939a8d> ;
@@ -3281,9 +3281,9 @@
     card:method "1. annual aggregation [09-01, 08-31] - sum"@en,
         "1. agrégation annuelle [01-09, 31-08] - somme"@fr .
 
-<https://example.invalid/card/card/RsA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/RsA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:efb5e58078c60c69f7679cb7f0a20992a9ece55c" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/snow/series/RsA.yaml> ;
     dcterms:title "RsA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:efb5e58078c60c69f7679cb7f0a20992a9ece55c> ;
@@ -3291,9 +3291,9 @@
     card:method "1. annual aggregation [09-01, 08-31] - sum"@en,
         "1. agrégation annuelle [01-09, 31-08] - somme"@fr .
 
-<https://example.invalid/card/card/STD_ratio> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/STD_ratio> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:f8b79fa33f5329b4461d80ade26f7a30cda5278a" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/model-performance/scalar/STD_ratio.yaml> ;
     dcterms:title "STD_ratio" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:f8b79fa33f5329b4461d80ade26f7a30cda5278a> ;
@@ -3301,9 +3301,9 @@
     card:method "1. no temporal aggregation - ratio of standard deviations sd(sim)/sd(obs)"@en,
         "1. aucune agrégation temporelle - rapport des écarts-types sd(sim)/sd(obs)"@fr .
 
-<https://example.invalid/card/card/TA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/TA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:83d16e511ad125a35203be262598a5cbf8bda6c2" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/temperature/mean-temperatures/series/TA.yaml> ;
     dcterms:title "TA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:83d16e511ad125a35203be262598a5cbf8bda6c2> ;
@@ -3311,9 +3311,9 @@
     card:method "1. annual aggregation [09-01, 08-31] - mean"@en,
         "1. agrégation annuelle [01-09, 31-08] - moyenne"@fr .
 
-<https://example.invalid/card/card/a-FDC> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/a-FDC> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:20aac4b9e612df77c705b6ad7d3f94e9e8557d1b" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/scalar/a-FDC.yaml> ;
     dcterms:title "a-FDC" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:20aac4b9e612df77c705b6ad7d3f94e9e8557d1b> ;
@@ -3321,9 +3321,9 @@
     card:method "1. no temporal aggregation - computation of the flow duration curve and differences between quantiles"@en,
         "1. aucune agrégation temporelle - calcul de la courbe des débits classés et des différences entre quantiles"@fr .
 
-<https://example.invalid/card/card/delta-Q01pA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q01pA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:b4d8d01e7960b00e815c2550c872cd222646e0e7" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-Q01pA_H.yaml> ;
     dcterms:title "delta-Q01pA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:b4d8d01e7960b00e815c2550c872cd222646e0e7> ;
@@ -3333,9 +3333,9 @@
         """1. agrégation annuelle [01-01, 31-12] - quantile à la probabilité de dépassement de 99 %
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-Q05pA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q05pA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:dfa8d5a490bcf6a1cfc193ad3687d7f762245699" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-Q05pA_H.yaml> ;
     dcterms:title "delta-Q05pA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:dfa8d5a490bcf6a1cfc193ad3687d7f762245699> ;
@@ -3345,9 +3345,9 @@
         """1. agrégation annuelle [01-01, 31-12] - quantile à la probabilité de dépassement de 95 %
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-Q10JNA-5_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q10JNA-5_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:4dbc2c3cb31ea8b18f0c19a9711d76af9431ecab" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-Q10JNA-5_H.yaml> ;
     dcterms:title "delta-Q10JNA-5_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:4dbc2c3cb31ea8b18f0c19a9711d76af9431ecab> ;
@@ -3359,9 +3359,9 @@
 2. agrégation annuelle [mois du maximum des débits mensuels] - minimum
 3. aucune agrégation temporelle - calcul du débit de période de retour 5 ans avec la loi log-normal sur la période historique et en horizon cible puis calcul du changement moyen"""@fr .
 
-<https://example.invalid/card/card/delta-Q10JNA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q10JNA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:46c57c8c0830435ad020e7c498300fe1566244d4" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-Q10JNA_H.yaml> ;
     dcterms:title "delta-Q10JNA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:46c57c8c0830435ad020e7c498300fe1566244d4> ;
@@ -3373,9 +3373,9 @@
 2. agrégation annuelle [mois du maximum des débits mensuels] - minimum
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-Q10JNA_summer_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q10JNA_summer_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:338f32f12f4f53a4bf66ab9f66230cb4969b6a48" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-Q10JNA_summer_H.yaml> ;
     dcterms:title "delta-Q10JNA_summer_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:338f32f12f4f53a4bf66ab9f66230cb4969b6a48> ;
@@ -3387,9 +3387,9 @@
 2. agrégation annuelle [01-05, 30-11] - minimum
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-Q10JNA_winter_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q10JNA_winter_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:e6321ca29fb2eb444adca7b6364c2791dc23c94a" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-Q10JNA_winter_H.yaml> ;
     dcterms:title "delta-Q10JNA_winter_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:e6321ca29fb2eb444adca7b6364c2791dc23c94a> ;
@@ -3401,9 +3401,9 @@
 2. agrégation annuelle [01-11, 30-04] - minimum
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-Q10JXA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q10JXA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:494f6ebafd0dc84d7bd55b788e7925fd135b3e0c" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/delta-Q10JXA_H.yaml> ;
     dcterms:title "delta-Q10JXA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:494f6ebafd0dc84d7bd55b788e7925fd135b3e0c> ;
@@ -3415,9 +3415,9 @@
 2. agrégation annuelle [mois du minimum des débits mensuels] - maximum
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-Q10pA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q10pA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:ff9cbce10e6a7af22dd0d6b479ce627edbcb3f87" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-Q10pA_H.yaml> ;
     dcterms:title "delta-Q10pA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:ff9cbce10e6a7af22dd0d6b479ce627edbcb3f87> ;
@@ -3427,9 +3427,9 @@
         """1. agrégation annuelle [01-01, 31-12] - quantile à la probabilité de dépassement de 90 %
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-Q25pA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q25pA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:362dfc1eb1f2fb6576cc2b88eb2a3809e8e84053" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/scalar/delta-Q25pA_H.yaml> ;
     dcterms:title "delta-Q25pA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:362dfc1eb1f2fb6576cc2b88eb2a3809e8e84053> ;
@@ -3439,9 +3439,9 @@
         """1. agrégation annuelle [01-01, 31-12] - quantile à la probabilité de dépassement de 75 %
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-Q30JNA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q30JNA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:9bb1cae09c43d41f10599fc25cb8e2ec82c81932" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-Q30JNA_H.yaml> ;
     dcterms:title "delta-Q30JNA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:9bb1cae09c43d41f10599fc25cb8e2ec82c81932> ;
@@ -3453,9 +3453,9 @@
 2. agrégation annuelle [mois du maximum des débits mensuels] - minimum
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-Q30JNA_summer_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q30JNA_summer_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:ee4d79e8f2677990849d6bc9f9093f8734458ec0" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-Q30JNA_summer_H.yaml> ;
     dcterms:title "delta-Q30JNA_summer_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:ee4d79e8f2677990849d6bc9f9093f8734458ec0> ;
@@ -3467,9 +3467,9 @@
 2. agrégation annuelle [01-05, 30-11] - minimum
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-Q30JNA_winter_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q30JNA_winter_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:e7355eb5dbc1634e3c70a767a3500bfba7a2b20b" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-Q30JNA_winter_H.yaml> ;
     dcterms:title "delta-Q30JNA_winter_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:e7355eb5dbc1634e3c70a767a3500bfba7a2b20b> ;
@@ -3481,9 +3481,9 @@
 2. agrégation annuelle [01-11, 30-04] - minimum
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-Q3JNA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q3JNA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:3063716f7062f3fd26b4e2dc1b481dde015ea0c0" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-Q3JNA_H.yaml> ;
     dcterms:title "delta-Q3JNA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:3063716f7062f3fd26b4e2dc1b481dde015ea0c0> ;
@@ -3495,9 +3495,9 @@
 2. agrégation annuelle [mois du maximum des débits mensuels] - minimum
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-Q3JNA_summer_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q3JNA_summer_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:25ed93bede037b5230d094e4d1e6010e9c592400" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-Q3JNA_summer_H.yaml> ;
     dcterms:title "delta-Q3JNA_summer_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:25ed93bede037b5230d094e4d1e6010e9c592400> ;
@@ -3509,9 +3509,9 @@
 2. agrégation annuelle [01-05, 30-11] - minimum
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-Q3JNA_winter_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q3JNA_winter_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:1c4a8b460a4aa7b4cf4f1f76a6de60706e476d12" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-Q3JNA_winter_H.yaml> ;
     dcterms:title "delta-Q3JNA_winter_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:1c4a8b460a4aa7b4cf4f1f76a6de60706e476d12> ;
@@ -3523,9 +3523,9 @@
 2. agrégation annuelle [01-11, 30-04] - minimum
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-Q3JXA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q3JXA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:1215e4b01bece7316a4afcdca1124d930abfef78" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/delta-Q3JXA_H.yaml> ;
     dcterms:title "delta-Q3JXA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:1215e4b01bece7316a4afcdca1124d930abfef78> ;
@@ -3537,9 +3537,9 @@
 2. agrégation annuelle [mois du minimum des débits mensuels] - maximum
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-Q50pA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q50pA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:86612ff0ec849f8967032461bef4897e89559485" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/scalar/delta-Q50pA_H.yaml> ;
     dcterms:title "delta-Q50pA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:86612ff0ec849f8967032461bef4897e89559485> ;
@@ -3549,9 +3549,9 @@
         """1. agrégation annuelle [01-01, 31-12] - médiane
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-Q75pA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q75pA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:75d6d637cc2e8c80e29b079b3ed1076e780a0a4d" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/scalar/delta-Q75pA_H.yaml> ;
     dcterms:title "delta-Q75pA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:75d6d637cc2e8c80e29b079b3ed1076e780a0a4d> ;
@@ -3561,9 +3561,9 @@
         """1. agrégation annuelle [01-01, 31-12] - quantile à la probabilité de dépassement de 25 %
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-Q90pA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q90pA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:9bd0d544810e0d754442519ff1c8334777413591" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/delta-Q90pA_H.yaml> ;
     dcterms:title "delta-Q90pA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:9bd0d544810e0d754442519ff1c8334777413591> ;
@@ -3573,9 +3573,9 @@
         """1. agrégation annuelle [01-01, 31-12] - quantile à la probabilité de dépassement de 10 %
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-Q95pA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q95pA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:7122f84ebc3efddb031848f68f356e511662ec3e" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/delta-Q95pA_H.yaml> ;
     dcterms:title "delta-Q95pA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:7122f84ebc3efddb031848f68f356e511662ec3e> ;
@@ -3585,9 +3585,9 @@
         """1. agrégation annuelle [01-01, 31-12] - quantile à la probabilité de dépassement de 5 %
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-Q99pA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-Q99pA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:72afbcc7f3ff61f6197009045e6652f9d0aa0639" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/delta-Q99pA_H.yaml> ;
     dcterms:title "delta-Q99pA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:72afbcc7f3ff61f6197009045e6652f9d0aa0639> ;
@@ -3597,9 +3597,9 @@
         """1. agrégation annuelle [01-01, 31-12] - quantile à la probabilité de dépassement de 1 %
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-QA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-QA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:b4e3e6de8942e77b60df3b05be84ce49fcfcd523" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/scalar/delta-QA_H.yaml> ;
     dcterms:title "delta-QA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:b4e3e6de8942e77b60df3b05be84ce49fcfcd523> ;
@@ -3609,9 +3609,9 @@
         """1. agrégation annuelle [01-09, 31-08] - moyenne
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-QJNA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-QJNA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:072557f24bf64d72292427923b430333537f4cb5" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-QJNA_H.yaml> ;
     dcterms:title "delta-QJNA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:072557f24bf64d72292427923b430333537f4cb5> ;
@@ -3621,9 +3621,9 @@
         """1. agrégation annuelle [mois du maximum des débits mensuels] - minimum
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-QJNA_summer_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-QJNA_summer_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:384c389f40bb6e37370b851fb732f1627ddc426e" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-QJNA_summer_H.yaml> ;
     dcterms:title "delta-QJNA_summer_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:384c389f40bb6e37370b851fb732f1627ddc426e> ;
@@ -3633,9 +3633,9 @@
         """1. agrégation annuelle [01-05, 30-11] - minimum
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-QJNA_winter_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-QJNA_winter_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:7e03fb00f53539513a44722bf258ba438afc183d" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-QJNA_winter_H.yaml> ;
     dcterms:title "delta-QJNA_winter_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:7e03fb00f53539513a44722bf258ba438afc183d> ;
@@ -3645,9 +3645,9 @@
         """1. agrégation annuelle [01-11, 30-04] - minimum
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-QJXA-10_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-QJXA-10_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:6b28dbd5d089c42fdfc8176b86735d1d440d5884" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/delta-QJXA-10_H.yaml> ;
     dcterms:title "delta-QJXA-10_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:6b28dbd5d089c42fdfc8176b86735d1d440d5884> ;
@@ -3657,9 +3657,9 @@
         """1. agrégation annuelle [mois du minimum des débits mensuels] - maximum
 2. aucune agrégation temporelle - calcul du débit de période de retour 10 ans avec la loi de Gumbel sur la période historique et en horizon cible puis calcul du changement moyen"""@fr .
 
-<https://example.invalid/card/card/delta-QJXA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-QJXA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:8c85acf3c71027ab76ddb34004bb02705d1f2781" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/delta-QJXA_H.yaml> ;
     dcterms:title "delta-QJXA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:8c85acf3c71027ab76ddb34004bb02705d1f2781> ;
@@ -3669,9 +3669,9 @@
         """1. agrégation annuelle [mois du minimum des débits mensuels] - maximum
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-QMNA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-QMNA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:ad3955a97c56102966063546036864c9c95432d8" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-QMNA_H.yaml> ;
     dcterms:title "delta-QMNA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:ad3955a97c56102966063546036864c9c95432d8> ;
@@ -3683,9 +3683,9 @@
 2. agrégation annuelle [mois du maximum des débits mensuels] - minimum
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-QMNA_summer_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-QMNA_summer_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:a450b2e1163aeb40d365920bd937cc7583cc983e" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-QMNA_summer_H.yaml> ;
     dcterms:title "delta-QMNA_summer_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:a450b2e1163aeb40d365920bd937cc7583cc983e> ;
@@ -3697,9 +3697,9 @@
 2. agrégation annuelle [01-05, 30-11] - minimum
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-QMNA_winter_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-QMNA_winter_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:61cb2178db0d897a5d0b3e4d5db5bba52091ac03" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-QMNA_winter_H.yaml> ;
     dcterms:title "delta-QMNA_winter_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:61cb2178db0d897a5d0b3e4d5db5bba52091ac03> ;
@@ -3711,9 +3711,9 @@
 2. agrégation annuelle [01-11, 30-04] - minimum
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-dtBFA-Wal_10p90p_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-dtBFA-Wal_10p90p_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:89fbe30298e5c27a0e87f60dfcbdaf1b3d0ae952" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/scalar/delta-dtBFA-Wal_10p90p_H.yaml> ;
     dcterms:title "delta-dtBFA-Wal_10p90p_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:89fbe30298e5c27a0e87f60dfcbdaf1b3d0ae952> ;
@@ -3723,9 +3723,9 @@
         """1. agrégation annuelle [01-09, 31-08] - nombre de jours entre les dates auxquelles la somme du débit de base (Wallingford) correspond à 10 % et 90 % de la somme totale
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-dtFlood-Wal_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-dtFlood-Wal_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:ea42fe54870e21f2e2d8386cdfbd7a4059e34ac5" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/delta-dtFlood-Wal_H.yaml> ;
     dcterms:title "delta-dtFlood-Wal_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:ea42fe54870e21f2e2d8386cdfbd7a4059e34ac5> ;
@@ -3741,9 +3741,9 @@
 4. agrégation annuelle [mois du minimum des débits mensuels] - nombre de jours où QrJ-Wal dépasse lowLim
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-dtxLF-Q10JNA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-dtxLF-Q10JNA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:81b770d91ddbcf50d983ed77573281243d6ddade" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-dtxLF-Q10JNA_H.yaml> ;
     dcterms:title "delta-dtxLF-Q10JNA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:81b770d91ddbcf50d983ed77573281243d6ddade> ;
@@ -3759,9 +3759,9 @@
 4. agrégation annuelle [mois du maximum des débits mensuels] - nombre de jours de la plus longue période sous max-Q10JNA
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-dtxLF-Q10JNA_summer_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-dtxLF-Q10JNA_summer_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:2ffdc0550070ff058db2c2a2065bceb14943ed86" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-dtxLF-Q10JNA_summer_H.yaml> ;
     dcterms:title "delta-dtxLF-Q10JNA_summer_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:2ffdc0550070ff058db2c2a2065bceb14943ed86> ;
@@ -3777,9 +3777,9 @@
 4. agrégation annuelle [01-05, 30-11] - nombre de jours de la plus longue période sous max-Q10JNA_summer
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-dtxLF-Q10JNA_winter_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-dtxLF-Q10JNA_winter_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:796d96a54a5b3bb171c32b12645f2c1fbff5aa3a" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-dtxLF-Q10JNA_winter_H.yaml> ;
     dcterms:title "delta-dtxLF-Q10JNA_winter_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:796d96a54a5b3bb171c32b12645f2c1fbff5aa3a> ;
@@ -3795,9 +3795,9 @@
 4. agrégation annuelle [01-11, 30-04] - nombre de jours de la plus longue période sous max-Q10JNA_winter
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-endxLF-Q10JNA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-endxLF-Q10JNA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:703c26b66f1d1556270b03bcbc70bf4fecbdc1f6" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-endxLF-Q10JNA_H.yaml> ;
     dcterms:title "delta-endxLF-Q10JNA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:703c26b66f1d1556270b03bcbc70bf4fecbdc1f6> ;
@@ -3813,9 +3813,9 @@
 4. agrégation annuelle [mois du maximum des débits mensuels] - date du dernier jour de la plus longue période sous max-Q10JNA
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-endxLF-Q10JNA_summer_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-endxLF-Q10JNA_summer_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:0d23bc265c65998df4e8c78f5e70104e3d1160e0" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-endxLF-Q10JNA_summer_H.yaml> ;
     dcterms:title "delta-endxLF-Q10JNA_summer_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:0d23bc265c65998df4e8c78f5e70104e3d1160e0> ;
@@ -3831,9 +3831,9 @@
 4. agrégation annuelle [01-05, 30-11] - date du dernier jour de la plus longue période sous max-Q10JNA_summer
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-endxLF-Q10JNA_winter_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-endxLF-Q10JNA_winter_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:4c19d5dbeb256e3ad03964e5117bff04c3fc9446" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-endxLF-Q10JNA_winter_H.yaml> ;
     dcterms:title "delta-endxLF-Q10JNA_winter_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:4c19d5dbeb256e3ad03964e5117bff04c3fc9446> ;
@@ -3849,9 +3849,9 @@
 4. agrégation annuelle [01-11, 30-04] - date du dernier jour de la plus longue période sous max-Q10JNA_winter
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-fBF-LH_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-fBF-LH_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:d25108152654280e54b98a8518c17b32fdab0ebe" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/scalar/delta-fBF-LH_H.yaml> ;
     dcterms:title "delta-fBF-LH_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:d25108152654280e54b98a8518c17b32fdab0ebe> ;
@@ -3861,9 +3861,9 @@
         """1. aucune agrégation temporelle - extraction du débit de base (Lyne et Hollick)
 2. aucune agrégation temporelle - calcul du changement de BFI entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-fBF-Wal_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-fBF-Wal_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:ae379f700d5344a5ff93617a34df715d6ec04cd9" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/scalar/delta-fBF-Wal_H.yaml> ;
     dcterms:title "delta-fBF-Wal_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:ae379f700d5344a5ff93617a34df715d6ec04cd9> ;
@@ -3873,9 +3873,9 @@
         """1. aucune agrégation temporelle - extraction du débit de base (Wallingford)
 2. aucune agrégation temporelle - calcul du changement de BFI entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-fQA_gtQ90p_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-fQA_gtQ90p_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:6c17fd6d8ba66ddd5e0f33276499c72152de96f1" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/delta-fQA_gtQ90p_H.yaml> ;
     dcterms:title "delta-fQA_gtQ90p_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:6c17fd6d8ba66ddd5e0f33276499c72152de96f1> ;
@@ -3887,9 +3887,9 @@
 2. agrégation annuelle [mois du minimum des débits mensuels] - rapport du nombre de jours où le débit dépasse Q90p par le nombre de jours dans l'année
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-fQA_gtQ95p_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-fQA_gtQ95p_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:a8e1d2061637dea6f06512c8f640ba3ec2bdd0d9" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/delta-fQA_gtQ95p_H.yaml> ;
     dcterms:title "delta-fQA_gtQ95p_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:a8e1d2061637dea6f06512c8f640ba3ec2bdd0d9> ;
@@ -3901,9 +3901,9 @@
 2. agrégation annuelle [mois du minimum des débits mensuels] - rapport du nombre de jours où le débit dépasse Q95p par le nombre de jours dans l'année
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-fQA_gtQ99p_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-fQA_gtQ99p_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:8625b2d81ca0bea92a5ce3fd6c6a9cfc9d9cc6a0" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/delta-fQA_gtQ99p_H.yaml> ;
     dcterms:title "delta-fQA_gtQ99p_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:8625b2d81ca0bea92a5ce3fd6c6a9cfc9d9cc6a0> ;
@@ -3915,9 +3915,9 @@
 2. agrégation annuelle [mois du minimum des débits mensuels] - rapport du nombre de jours où le débit dépasse Q99p par le nombre de jours dans l'année
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-startxLF-Q10JNA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-startxLF-Q10JNA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:89a9ec3c85edf9e9d2511944871c34b152af9fc8" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-startxLF-Q10JNA_H.yaml> ;
     dcterms:title "delta-startxLF-Q10JNA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:89a9ec3c85edf9e9d2511944871c34b152af9fc8> ;
@@ -3933,9 +3933,9 @@
 4. agrégation annuelle [mois du maximum des débits mensuels] - date du premier jour de la plus longue période sous max-Q10JNA
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-startxLF-Q10JNA_summer_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-startxLF-Q10JNA_summer_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:bfd3d344fcf7763da552756a00ec20bbeede6478" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-startxLF-Q10JNA_summer_H.yaml> ;
     dcterms:title "delta-startxLF-Q10JNA_summer_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:bfd3d344fcf7763da552756a00ec20bbeede6478> ;
@@ -3951,9 +3951,9 @@
 4. agrégation annuelle [01-05, 30-11] - date du premier jour de la plus longue période sous max-Q10JNA_summer
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-startxLF-Q10JNA_winter_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-startxLF-Q10JNA_winter_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:3cd7b88712c571e2adaecc7f0e403ce2ee077bc6" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-startxLF-Q10JNA_winter_H.yaml> ;
     dcterms:title "delta-startxLF-Q10JNA_winter_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:3cd7b88712c571e2adaecc7f0e403ce2ee077bc6> ;
@@ -3969,9 +3969,9 @@
 4. agrégation annuelle [01-11, 30-04] - date du premier jour de la plus longue période sous max-Q10JNA_winter
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-tBFA-Wal_10p_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-tBFA-Wal_10p_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:ecb91df2d32b63adeeb05d7009be6d56f50931b7" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/scalar/delta-tBFA-Wal_10p_H.yaml> ;
     dcterms:title "delta-tBFA-Wal_10p_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:ecb91df2d32b63adeeb05d7009be6d56f50931b7> ;
@@ -3981,9 +3981,9 @@
         """1. agrégation annuelle [01-09, 31-08] - date à laquelle la somme du débit de base (Wallingford) correspond à 10 % de la somme totale
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-tBFA-Wal_50p_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-tBFA-Wal_50p_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:43874fd6572c05a2114be0b4eac89774b8185351" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/scalar/delta-tBFA-Wal_50p_H.yaml> ;
     dcterms:title "delta-tBFA-Wal_50p_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:43874fd6572c05a2114be0b4eac89774b8185351> ;
@@ -3993,9 +3993,9 @@
         """1. agrégation annuelle [01-09, 31-08] - date à laquelle la somme du débit de base (Wallingford) correspond à 50 % de la somme totale
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-tBFA-Wal_90p_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-tBFA-Wal_90p_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:3a31611e04261cabc123feb9dd02ff8bdb117882" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/scalar/delta-tBFA-Wal_90p_H.yaml> ;
     dcterms:title "delta-tBFA-Wal_90p_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:3a31611e04261cabc123feb9dd02ff8bdb117882> ;
@@ -4005,9 +4005,9 @@
         """1. agrégation annuelle [01-09, 31-08] - date à laquelle la somme du débit de base (Wallingford) correspond à 90 % de la somme totale
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-tQ10JNA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-tQ10JNA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:c09808ebef1f44c4791744d646b081c9dd0645e7" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-tQ10JNA_H.yaml> ;
     dcterms:title "delta-tQ10JNA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:c09808ebef1f44c4791744d646b081c9dd0645e7> ;
@@ -4019,9 +4019,9 @@
 2. agrégation annuelle [mois du maximum des débits mensuels] - date du minimum
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-tQ10JNA_summer_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-tQ10JNA_summer_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:4632898b7139934f8444246824f13f582bf071da" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-tQ10JNA_summer_H.yaml> ;
     dcterms:title "delta-tQ10JNA_summer_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:4632898b7139934f8444246824f13f582bf071da> ;
@@ -4033,9 +4033,9 @@
 2. agrégation annuelle [01-05, 30-11] - date du minimum
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-tQ10JNA_winter_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-tQ10JNA_winter_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:7dbf83eb01aea2197cdd1ea02ffbda60d8fcc189" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-tQ10JNA_winter_H.yaml> ;
     dcterms:title "delta-tQ10JNA_winter_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:7dbf83eb01aea2197cdd1ea02ffbda60d8fcc189> ;
@@ -4047,9 +4047,9 @@
 2. agrégation annuelle [01-11, 30-04] - date du minimum
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-tQ10JXA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-tQ10JXA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:cbc2f301c3fbb1f9c60c16318a15f8ad78a018c0" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/delta-tQ10JXA_H.yaml> ;
     dcterms:title "delta-tQ10JXA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:cbc2f301c3fbb1f9c60c16318a15f8ad78a018c0> ;
@@ -4061,9 +4061,9 @@
 2. agrégation annuelle [mois du minimum des débits mensuels] - date du maximum
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-tQ3JXA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-tQ3JXA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:57ae8411da865519b31f7bd364e63860158e4def" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/delta-tQ3JXA_H.yaml> ;
     dcterms:title "delta-tQ3JXA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:57ae8411da865519b31f7bd364e63860158e4def> ;
@@ -4075,9 +4075,9 @@
 2. agrégation annuelle [mois du minimum des débits mensuels] - date du maximum
 3. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-tQJXA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-tQJXA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:06299620cab224a4cd414b4cee1d7832a7d64dc6" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/delta-tQJXA_H.yaml> ;
     dcterms:title "delta-tQJXA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:06299620cab224a4cd414b4cee1d7832a7d64dc6> ;
@@ -4087,9 +4087,9 @@
         """1. agrégation annuelle [mois du minimum des débits mensuels] - date du maximum
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-txLF-Q10JNA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-txLF-Q10JNA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:28de5b5ee33cafd93bee86f179f3006829875291" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-txLF-Q10JNA_H.yaml> ;
     dcterms:title "delta-txLF-Q10JNA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:28de5b5ee33cafd93bee86f179f3006829875291> ;
@@ -4105,9 +4105,9 @@
 4. agrégation annuelle [mois du maximum des débits mensuels] - date du minimum de Q10J sur la plus longue période sous max-Q10JNA
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-txLF-Q10JNA_summer_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-txLF-Q10JNA_summer_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:7d94d6be48f10362acc6d9e1059837e3fd14664c" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-txLF-Q10JNA_summer_H.yaml> ;
     dcterms:title "delta-txLF-Q10JNA_summer_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:7d94d6be48f10362acc6d9e1059837e3fd14664c> ;
@@ -4123,9 +4123,9 @@
 4. agrégation annuelle [01-05, 30-11] - date du minimum de Q10J sur la plus longue période sous max-Q10JNA_summer
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-txLF-Q10JNA_winter_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-txLF-Q10JNA_winter_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:b2ac72b2fb9422b9e45f5bc8df3ef0f0c158f5e9" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-txLF-Q10JNA_winter_H.yaml> ;
     dcterms:title "delta-txLF-Q10JNA_winter_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:b2ac72b2fb9422b9e45f5bc8df3ef0f0c158f5e9> ;
@@ -4141,9 +4141,9 @@
 4. agrégation annuelle [01-11, 30-04] - date du minimum de Q10J sur la plus longue période sous max-Q10JNA_winter
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-vBFA-Wal_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-vBFA-Wal_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:cac79e98d4c2c8716a765ba4f9a60daf3f177687" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/scalar/delta-vBFA-Wal_H.yaml> ;
     dcterms:title "delta-vBFA-Wal_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:cac79e98d4c2c8716a765ba4f9a60daf3f177687> ;
@@ -4153,9 +4153,9 @@
         """1. agrégation annuelle [01-09, 31-08] - somme des volumes écoulés chaque jour pour le débit de base (Wallingford)
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-vdxLF-Q10JNA_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-vdxLF-Q10JNA_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:9d518a66bf5c5ea73a78fecb663c9c981123c8e4" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-vdxLF-Q10JNA_H.yaml> ;
     dcterms:title "delta-vdxLF-Q10JNA_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:9d518a66bf5c5ea73a78fecb663c9c981123c8e4> ;
@@ -4171,9 +4171,9 @@
 4. agrégation annuelle [mois du maximum des débits mensuels] - somme des écarts entre max-Q10JNA et Q10J sur la plus longue période sous max-Q10JNA
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-vdxLF-Q10JNA_summer_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-vdxLF-Q10JNA_summer_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:48a44e2d23d907483fb3c80bb49b27a88760f686" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-vdxLF-Q10JNA_summer_H.yaml> ;
     dcterms:title "delta-vdxLF-Q10JNA_summer_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:48a44e2d23d907483fb3c80bb49b27a88760f686> ;
@@ -4189,9 +4189,9 @@
 4. agrégation annuelle [01-05, 30-11] - somme des écarts entre max-Q10JNA_summer et Q10J sur la plus longue période sous max-Q10JNA_summer
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/delta-vdxLF-Q10JNA_winter_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-vdxLF-Q10JNA_winter_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:45ba3fb92d3150e18714875f31b73e508795c3f4" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/delta-vdxLF-Q10JNA_winter_H.yaml> ;
     dcterms:title "delta-vdxLF-Q10JNA_winter_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:45ba3fb92d3150e18714875f31b73e508795c3f4> ;
@@ -4207,9 +4207,9 @@
 4. agrégation annuelle [01-11, 30-04] - somme des écarts entre max-Q10JNA_winter et Q10J sur la plus longue période sous max-Q10JNA_winter
 5. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/dtBFA-Wal_10p90p> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/dtBFA-Wal_10p90p> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:c2676a4d7a31afb00c31c3d054597ae6f9459f14" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/series/dtBFA-Wal_10p90p.yaml> ;
     dcterms:title "dtBFA-Wal_10p90p" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:c2676a4d7a31afb00c31c3d054597ae6f9459f14> ;
@@ -4217,9 +4217,9 @@
     card:method "1. annual aggregation [09-01, 08-31] - number of days between the dates when the baseflow (Wallingford) sum corresponds to 10 % and 90 % of the total sum"@en,
         "1. agrégation annuelle [01-09, 31-08] - nombre de jours entre les dates auxquelles la somme du débit de base (Wallingford) correspond à 10 % et 90 % de la somme totale"@fr .
 
-<https://example.invalid/card/card/dtFlood-Wal> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/dtFlood-Wal> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:410a66f8623565c762c9cfcdc3395d1a3dcbf4d4" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/series/dtFlood-Wal.yaml> ;
     dcterms:title "dtFlood-Wal" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:410a66f8623565c762c9cfcdc3395d1a3dcbf4d4> ;
@@ -4233,9 +4233,9 @@
 3. agrégation annuelle [mois du minimum des débits mensuels] - division par deux de QrJXA-Wal pour obtenir un seuil (lowLim)
 4. agrégation annuelle [mois du minimum des débits mensuels] - nombre de jours où QrJ-Wal dépasse lowLim"""@fr .
 
-<https://example.invalid/card/card/dtRA_ge1mm> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/dtRA_ge1mm> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:9433d75c5e9e977c67dcfd1f6b9b920dca53ff5f" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/wet-days/series/dtRA_ge1mm.yaml> ;
     dcterms:title "dtRA_ge1mm" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:9433d75c5e9e977c67dcfd1f6b9b920dca53ff5f> ;
@@ -4243,9 +4243,9 @@
     card:method "1. annual aggregation [09-01, 08-31] - number of days with precipitation of at least 1 mm"@en,
         "1. agrégation annuelle [01-09, 31-08] - nombre de jours avec des précipitations d'au moins 1 mm"@fr .
 
-<https://example.invalid/card/card/dtRA_ge20mm> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/dtRA_ge20mm> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:a8ef74a63b8e9b1465247e77d569d6e7427dd35f" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/heavy-rain/series/dtRA_ge20mm.yaml> ;
     dcterms:title "dtRA_ge20mm" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:a8ef74a63b8e9b1465247e77d569d6e7427dd35f> ;
@@ -4253,9 +4253,9 @@
     card:method "1. annual aggregation [09-01, 08-31] - number of days with precipitation of at least 20 mm"@en,
         "1. agrégation annuelle [01-09, 31-08] - nombre de jours avec des précipitations d'au moins 20 mm"@fr .
 
-<https://example.invalid/card/card/dtRA_ge50mm> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/dtRA_ge50mm> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:12feaa4af1c58880ea5a427d5b50cff0ea2896cd" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/heavy-rain/series/dtRA_ge50mm.yaml> ;
     dcterms:title "dtRA_ge50mm" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:12feaa4af1c58880ea5a427d5b50cff0ea2896cd> ;
@@ -4263,9 +4263,9 @@
     card:method "1. annual aggregation [09-01, 08-31] - number of days with precipitation of at least 50 mm"@en,
         "1. agrégation annuelle [01-09, 31-08] - nombre de jours avec des précipitations d'au moins 50 mm"@fr .
 
-<https://example.invalid/card/card/dtxLF-Q10JNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/dtxLF-Q10JNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:c1ee53ff3df57782fa918099ffb594b8f8701bdd" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/dtxLF-Q10JNA.yaml> ;
     dcterms:title "dtxLF-Q10JNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:c1ee53ff3df57782fa918099ffb594b8f8701bdd> ;
@@ -4279,9 +4279,9 @@
 3. aucune agrégation temporelle - maximum de Q10JNA, pris comme seuil (max-Q10JNA)
 4. agrégation annuelle [mois du maximum des débits mensuels] - nombre de jours de la plus longue période sous max-Q10JNA"""@fr .
 
-<https://example.invalid/card/card/dtxLF-Q10JNA_summer> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/dtxLF-Q10JNA_summer> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:006240c15969deac0bc35dde42541d843b8d4915" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/dtxLF-Q10JNA_summer.yaml> ;
     dcterms:title "dtxLF-Q10JNA_summer" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:006240c15969deac0bc35dde42541d843b8d4915> ;
@@ -4295,9 +4295,9 @@
 3. aucune agrégation temporelle - maximum de Q10JNA_summer, pris comme seuil (max-Q10JNA_summer)
 4. agrégation annuelle [01-05, 30-11] - nombre de jours de la plus longue période sous max-Q10JNA_summer"""@fr .
 
-<https://example.invalid/card/card/dtxLF-Q10JNA_winter> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/dtxLF-Q10JNA_winter> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:ec1c30c97ea4e45647f74a2ef3ebc0dff4cf1179" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/dtxLF-Q10JNA_winter.yaml> ;
     dcterms:title "dtxLF-Q10JNA_winter" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:ec1c30c97ea4e45647f74a2ef3ebc0dff4cf1179> ;
@@ -4311,9 +4311,9 @@
 3. aucune agrégation temporelle - maximum de Q10JNA_winter, pris comme seuil (max-Q10JNA_winter)
 4. agrégation annuelle [01-11, 30-04] - nombre de jours de la plus longue période sous max-Q10JNA_winter"""@fr .
 
-<https://example.invalid/card/card/dtxRA_ge1mm> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/dtxRA_ge1mm> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:97c15af7df269c153177013bcf78388078ef782a" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/wet-days/series/dtxRA_ge1mm.yaml> ;
     dcterms:title "dtxRA_ge1mm" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:97c15af7df269c153177013bcf78388078ef782a> ;
@@ -4321,9 +4321,9 @@
     card:method "1. annual aggregation [09-01, 08-31] - length of the longest period with precipitation of at least 1 mm"@en,
         "1. agrégation annuelle [01-09, 31-08] - durée de la plus longue période avec des précipitations d'au moins 1 mm"@fr .
 
-<https://example.invalid/card/card/dtxRA_lt1mm> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/dtxRA_lt1mm> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:2f81e0fc3d489f5138c44cd7588a7a63400bde6f" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/dry-spells/series/dtxRA_lt1mm.yaml> ;
     dcterms:title "dtxRA_lt1mm" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:2f81e0fc3d489f5138c44cd7588a7a63400bde6f> ;
@@ -4331,9 +4331,9 @@
     card:method "1. annual aggregation [09-01, 08-31] - length of the longest period with precipitation below 1 mm"@en,
         "1. agrégation annuelle [01-09, 31-08] - durée de la plus longue période avec des précipitations inférieures à 1 mm"@fr .
 
-<https://example.invalid/card/card/endxLF-Q10JNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/endxLF-Q10JNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:1f665317fa876c6fc41856f0c8856e4b0c20f8c7" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/endxLF-Q10JNA.yaml> ;
     dcterms:title "endxLF-Q10JNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:1f665317fa876c6fc41856f0c8856e4b0c20f8c7> ;
@@ -4347,9 +4347,9 @@
 3. aucune agrégation temporelle - maximum de Q10JNA, pris comme seuil (max-Q10JNA)
 4. agrégation annuelle [mois du maximum des débits mensuels] - date du dernier jour de la plus longue période sous max-Q10JNA"""@fr .
 
-<https://example.invalid/card/card/endxLF-Q10JNA_summer> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/endxLF-Q10JNA_summer> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:d9f2a7941e683cdb5342eff5bc3ed0c5d2e7e1fd" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/endxLF-Q10JNA_summer.yaml> ;
     dcterms:title "endxLF-Q10JNA_summer" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:d9f2a7941e683cdb5342eff5bc3ed0c5d2e7e1fd> ;
@@ -4363,9 +4363,9 @@
 3. aucune agrégation temporelle - maximum de Q10JNA_summer, pris comme seuil (max-Q10JNA_summer)
 4. agrégation annuelle [01-05, 30-11] - date du dernier jour de la plus longue période sous max-Q10JNA_summer"""@fr .
 
-<https://example.invalid/card/card/endxLF-Q10JNA_winter> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/endxLF-Q10JNA_winter> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:7e8af92990c478c7e8118ee6379827ee15c839a1" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/endxLF-Q10JNA_winter.yaml> ;
     dcterms:title "endxLF-Q10JNA_winter" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:7e8af92990c478c7e8118ee6379827ee15c839a1> ;
@@ -4379,9 +4379,9 @@
 3. aucune agrégation temporelle - maximum de Q10JNA_winter, pris comme seuil (max-Q10JNA_winter)
 4. agrégation annuelle [01-11, 30-04] - date du dernier jour de la plus longue période sous max-Q10JNA_winter"""@fr .
 
-<https://example.invalid/card/card/epsilon-R> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/epsilon-R> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:3760f56c71a2e2b1344017859f8353bf4d223b38" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/climate-sensitivity/scalar/epsilon-R.yaml> ;
     dcterms:title "epsilon-R" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:3760f56c71a2e2b1344017859f8353bf4d223b38> ;
@@ -4391,9 +4391,9 @@
         """1. agrégation annuelle [mois du minimum des débits mensuels] - débit moyen ; précipitations totales moyennes
 2. aucune agrégation temporelle - calcul de l'élasticité ε"""@fr .
 
-<https://example.invalid/card/card/epsilon-T> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/epsilon-T> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:a39750ecb5ff384a317203cee7fb1ad21e14412f" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/climate-sensitivity/scalar/epsilon-T.yaml> ;
     dcterms:title "epsilon-T" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:a39750ecb5ff384a317203cee7fb1ad21e14412f> ;
@@ -4403,9 +4403,9 @@
         """1. agrégation annuelle [mois du minimum des débits mensuels] - débit moyen ; températures moyennes
 2. aucune agrégation temporelle - calcul de l'élasticité ε"""@fr .
 
-<https://example.invalid/card/card/fBF-LH> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/fBF-LH> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:23dca77b385649e1051545cafa171c9996dd53c2" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/scalar/fBF-LH.yaml> ;
     dcterms:title "fBF-LH" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:23dca77b385649e1051545cafa171c9996dd53c2> ;
@@ -4415,9 +4415,9 @@
         """1. aucune agrégation temporelle - extraction du débit de base (Lyne et Hollick)
 2. aucune agrégation temporelle - calcul du BFI"""@fr .
 
-<https://example.invalid/card/card/fBF-Wal> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/fBF-Wal> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:128dc91025e2b61b7d3352bdb9d361fc85c9e01d" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/scalar/fBF-Wal.yaml> ;
     dcterms:title "fBF-Wal" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:128dc91025e2b61b7d3352bdb9d361fc85c9e01d> ;
@@ -4427,9 +4427,9 @@
         """1. aucune agrégation temporelle - extraction du débit de base (Wallingford)
 2. aucune agrégation temporelle - calcul du BFI"""@fr .
 
-<https://example.invalid/card/card/fQA_gtQ90p> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/fQA_gtQ90p> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:d7de61ca935058b94be55e6d07721452c2704055" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/series/fQA_gtQ90p.yaml> ;
     dcterms:title "fQA_gtQ90p" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:d7de61ca935058b94be55e6d07721452c2704055> ;
@@ -4439,9 +4439,9 @@
         """1. aucune agrégation temporelle - quantile à la probabilité de dépassement de 10 %, pris comme seuil (Q90p)
 2. agrégation annuelle [mois du minimum des débits mensuels] - rapport du nombre de jours où le débit dépasse Q90p par le nombre de jours dans l'année"""@fr .
 
-<https://example.invalid/card/card/fQA_gtQ95p> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/fQA_gtQ95p> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:091489b8d86a2ba34f1e20e663af2e1eba0d50f3" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/series/fQA_gtQ95p.yaml> ;
     dcterms:title "fQA_gtQ95p" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:091489b8d86a2ba34f1e20e663af2e1eba0d50f3> ;
@@ -4451,9 +4451,9 @@
         """1. aucune agrégation temporelle - quantile à la probabilité de dépassement de 5 %, pris comme seuil (Q95p)
 2. agrégation annuelle [mois du minimum des débits mensuels] - rapport du nombre de jours où le débit dépasse Q95p par le nombre de jours dans l'année"""@fr .
 
-<https://example.invalid/card/card/fQA_gtQ99p> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/fQA_gtQ99p> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:e43a0347b8b36e8a29ca6fd1c3ba02920a3a730f" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/series/fQA_gtQ99p.yaml> ;
     dcterms:title "fQA_gtQ99p" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:e43a0347b8b36e8a29ca6fd1c3ba02920a3a730f> ;
@@ -4463,9 +4463,9 @@
         """1. aucune agrégation temporelle - quantile à la probabilité de dépassement de 1 %, pris comme seuil (Q99p)
 2. agrégation annuelle [mois du minimum des débits mensuels] - rapport du nombre de jours où le débit dépasse Q99p par le nombre de jours dans l'année"""@fr .
 
-<https://example.invalid/card/card/fRl> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/fRl> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:6f3b6f00c39779c7fd58857f1850bbdb7336f457" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/snow/scalar/fRl.yaml> ;
     dcterms:title "fRl" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:6f3b6f00c39779c7fd58857f1850bbdb7336f457> ;
@@ -4477,9 +4477,9 @@
 2. aucune agrégation temporelle - moyenne inter-annuelle
 3. aucune agrégation temporelle - rapport liquide/total"""@fr .
 
-<https://example.invalid/card/card/fRlA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/fRlA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:dea7c7d65747852db2eb22ff7abf52278528dca8" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/snow/series/fRlA.yaml> ;
     dcterms:title "fRlA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:dea7c7d65747852db2eb22ff7abf52278528dca8> ;
@@ -4489,9 +4489,9 @@
         """1. agrégation annuelle [01-09, 31-08] - somme des précipitations totales ; somme des précipitations liquides
 2. aucune agrégation temporelle - rapport liquide/total"""@fr .
 
-<https://example.invalid/card/card/fRs> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/fRs> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:1b65fcf97a08c610a4df585dc965347fce5dd9e7" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/snow/scalar/fRs.yaml> ;
     dcterms:title "fRs" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:1b65fcf97a08c610a4df585dc965347fce5dd9e7> ;
@@ -4503,9 +4503,9 @@
 2. aucune agrégation temporelle - moyenne inter-annuelle
 3. aucune agrégation temporelle - rapport solide/total"""@fr .
 
-<https://example.invalid/card/card/fRsA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/fRsA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:709326a637f812761746d87a7959a31f11c10c0d" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/snow/series/fRsA.yaml> ;
     dcterms:title "fRsA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:709326a637f812761746d87a7959a31f11c10c0d> ;
@@ -4515,9 +4515,9 @@
         """1. agrégation annuelle [01-09, 31-08] - somme des précipitations totales ; somme des précipitations solides
 2. aucune agrégation temporelle - rapport solide/total"""@fr .
 
-<https://example.invalid/card/card/mean-Q10J_yearday> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/mean-Q10J_yearday> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:029f338a413c22fa4e4487aba1d46266c742d165" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/curve/mean-Q10J_yearday.yaml> ;
     dcterms:title "mean-Q10J_yearday" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:029f338a413c22fa4e4487aba1d46266c742d165> ;
@@ -4527,9 +4527,9 @@
         """1. agrégation par jour de l'année sur la chronique entière - moyenne
 2. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours"""@fr .
 
-<https://example.invalid/card/card/mean-QA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/mean-QA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:204b10d5668c7c0400f9500c42d95d3113dd5b53" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/scalar/mean-QA.yaml> ;
     dcterms:title "mean-QA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:204b10d5668c7c0400f9500c42d95d3113dd5b53> ;
@@ -4539,9 +4539,9 @@
         """1. agrégation annuelle [01-09, 31-08] - moyenne
 2. aucune agrégation temporelle - moyenne inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/mean-QJ_yearday> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/mean-QJ_yearday> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:17daff185cb82ac22d7b71abed17400a583e489c" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/curve/mean-QJ_yearday.yaml> ;
     dcterms:title "mean-QJ_yearday" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:17daff185cb82ac22d7b71abed17400a583e489c> ;
@@ -4549,9 +4549,9 @@
     card:method "1. aggregation by day of the year over the whole record - mean"@en,
         "1. agrégation par jour de l'année sur la chronique entière - moyenne"@fr .
 
-<https://example.invalid/card/card/mean-QM_month> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/mean-QM_month> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:1fac3b377841ba607fc88a061c3df8831b2eff8b" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/curve/mean-QM_month.yaml> ;
     dcterms:title "mean-QM_month" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:1fac3b377841ba607fc88a061c3df8831b2eff8b> ;
@@ -4559,9 +4559,9 @@
     card:method "1. monthly aggregation over the whole record - mean"@en,
         "1. agrégation mensuelle sur la chronique entière - moyenne"@fr .
 
-<https://example.invalid/card/card/mean-RA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/mean-RA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:303b22433cb46738b6baf27c1afa714a8cf84504" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/mean-precipitation/scalar/mean-RA.yaml> ;
     dcterms:title "mean-RA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:303b22433cb46738b6baf27c1afa714a8cf84504> ;
@@ -4571,9 +4571,9 @@
         """1. agrégation annuelle [01-09, 31-08] - somme
 2. aucune agrégation temporelle - moyenne inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/mean-TA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/mean-TA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:4bd14b490b7cc723fffc39f99ad5a0162982f933" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/temperature/mean-temperatures/scalar/mean-TA.yaml> ;
     dcterms:title "mean-TA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:4bd14b490b7cc723fffc39f99ad5a0162982f933> ;
@@ -4583,9 +4583,9 @@
         """1. agrégation annuelle [01-09, 31-08] - moyenne
 2. aucune agrégation temporelle - moyenne inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/median-Q10J_yearday> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/median-Q10J_yearday> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:4acbd610e7335131c65a4512c55fc381dfe56566" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/curve/median-Q10J_yearday.yaml> ;
     dcterms:title "median-Q10J_yearday" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:4acbd610e7335131c65a4512c55fc381dfe56566> ;
@@ -4595,9 +4595,9 @@
         """1. agrégation par jour de l'année sur la chronique entière - médiane
 2. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours"""@fr .
 
-<https://example.invalid/card/card/median-QJ_yearday> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/median-QJ_yearday> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:f62b3f91af47e3bef1b8ec0d4c54bc4543b5240b" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/curve/median-QJ_yearday.yaml> ;
     dcterms:title "median-QJ_yearday" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:f62b3f91af47e3bef1b8ec0d4c54bc4543b5240b> ;
@@ -4605,9 +4605,9 @@
     card:method "1. aggregation by day of the year over the whole record - median"@en,
         "1. agrégation par jour de l'année sur la chronique entière - médiane"@fr .
 
-<https://example.invalid/card/card/median-dtBFA-Wal_10p90p> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/median-dtBFA-Wal_10p90p> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:4db713fee729ad689c1eab90c6f0ff85b99af359" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/scalar/median-dtBFA-Wal_10p90p.yaml> ;
     dcterms:title "median-dtBFA-Wal_10p90p" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:4db713fee729ad689c1eab90c6f0ff85b99af359> ;
@@ -4617,9 +4617,9 @@
         """1. agrégation annuelle [01-09, 31-08] - nombre de jours entre les dates auxquelles la somme du débit de base (Wallingford) correspond à 10 % et 90 % de la somme totale
 2. aucune agrégation temporelle - médiane inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/median-dtFlood-Wal> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/median-dtFlood-Wal> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:e368f07a51a0203e1eb42ec006b0bb9b391e9976" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/median-dtFlood-Wal.yaml> ;
     dcterms:title "median-dtFlood-Wal" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:e368f07a51a0203e1eb42ec006b0bb9b391e9976> ;
@@ -4635,9 +4635,9 @@
 4. agrégation annuelle [mois du minimum des débits mensuels] - nombre de jours où QrJ-Wal dépasse lowLim
 5. aucune agrégation temporelle - médiane inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/median-dtxLF-Q10JNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/median-dtxLF-Q10JNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:bf34506ba1e34b2773f373556f054eecde03e36e" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/median-dtxLF-Q10JNA.yaml> ;
     dcterms:title "median-dtxLF-Q10JNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:bf34506ba1e34b2773f373556f054eecde03e36e> ;
@@ -4653,9 +4653,9 @@
 4. agrégation annuelle [mois du maximum des débits mensuels] - nombre de jours de la plus longue période sous max-Q10JNA
 5. aucune agrégation temporelle - médiane inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/median-endxLF-Q10JNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/median-endxLF-Q10JNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:00e5d2da54e2fd3b7ebff6900f5d8915fb889466" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/median-endxLF-Q10JNA.yaml> ;
     dcterms:title "median-endxLF-Q10JNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:00e5d2da54e2fd3b7ebff6900f5d8915fb889466> ;
@@ -4671,9 +4671,9 @@
 4. agrégation annuelle [mois du maximum des débits mensuels] - date du dernier jour de la plus longue période sous max-Q10JNA
 5. aucune agrégation temporelle - médiane inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/median-startxLF-Q10JNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/median-startxLF-Q10JNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:ae7463bb8794274b52a8309a07435193dbb744aa" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/median-startxLF-Q10JNA.yaml> ;
     dcterms:title "median-startxLF-Q10JNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:ae7463bb8794274b52a8309a07435193dbb744aa> ;
@@ -4689,9 +4689,9 @@
 4. agrégation annuelle [mois du maximum des débits mensuels] - date du premier jour de la plus longue période sous max-Q10JNA
 5. aucune agrégation temporelle - médiane inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/median-tBFA-Wal_10p> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/median-tBFA-Wal_10p> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:630c2beaf1f9eea10b124e14f1500baa51921e42" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/scalar/median-tBFA-Wal_10p.yaml> ;
     dcterms:title "median-tBFA-Wal_10p" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:630c2beaf1f9eea10b124e14f1500baa51921e42> ;
@@ -4701,9 +4701,9 @@
         """1. agrégation annuelle [01-09, 31-08] - date à laquelle la somme du débit de base (Wallingford) correspond à 10 % de la somme totale
 2. aucune agrégation temporelle - médiane inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/median-tBFA-Wal_50p> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/median-tBFA-Wal_50p> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:c6175063e7dd366e34cd879fd37855602c6835a2" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/scalar/median-tBFA-Wal_50p.yaml> ;
     dcterms:title "median-tBFA-Wal_50p" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:c6175063e7dd366e34cd879fd37855602c6835a2> ;
@@ -4713,9 +4713,9 @@
         """1. agrégation annuelle [01-09, 31-08] - date à laquelle la somme du débit de base (Wallingford) correspond à 50 % de la somme totale
 2. aucune agrégation temporelle - médiane inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/median-tBFA-Wal_90p> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/median-tBFA-Wal_90p> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:fc9e148ded2986041314d95aa074969b42840025" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/scalar/median-tBFA-Wal_90p.yaml> ;
     dcterms:title "median-tBFA-Wal_90p" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:fc9e148ded2986041314d95aa074969b42840025> ;
@@ -4725,9 +4725,9 @@
         """1. agrégation annuelle [01-09, 31-08] - date à laquelle la somme du débit de base (Wallingford) correspond à 90 % de la somme totale
 2. aucune agrégation temporelle - médiane inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/median-tQ10JNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/median-tQ10JNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:570d5d6f1d132be7fec26fac369db4782a0b93d3" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/median-tQ10JNA.yaml> ;
     dcterms:title "median-tQ10JNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:570d5d6f1d132be7fec26fac369db4782a0b93d3> ;
@@ -4739,9 +4739,9 @@
 2. agrégation annuelle [mois du maximum des débits mensuels] - date du minimum
 3. aucune agrégation temporelle - médiane inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/median-tQ10JXA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/median-tQ10JXA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:ffd0cc2cf26f6a1488ad7c241b3daf7e03d230fb" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/median-tQ10JXA.yaml> ;
     dcterms:title "median-tQ10JXA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:ffd0cc2cf26f6a1488ad7c241b3daf7e03d230fb> ;
@@ -4753,9 +4753,9 @@
 2. agrégation annuelle [mois du minimum des débits mensuels] - date du maximum
 3. aucune agrégation temporelle - médiane inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/median-tQ3JXA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/median-tQ3JXA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:138db51e457fe5e0fe4f81984b8ab3b27e032660" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/median-tQ3JXA.yaml> ;
     dcterms:title "median-tQ3JXA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:138db51e457fe5e0fe4f81984b8ab3b27e032660> ;
@@ -4767,9 +4767,9 @@
 2. agrégation annuelle [mois du minimum des débits mensuels] - date du maximum
 3. aucune agrégation temporelle - médiane inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/median-tQJXA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/median-tQJXA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:acdbc2afabf7ccbf491a056ff425185e6a35baca" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/median-tQJXA.yaml> ;
     dcterms:title "median-tQJXA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:acdbc2afabf7ccbf491a056ff425185e6a35baca> ;
@@ -4779,9 +4779,9 @@
         """1. agrégation annuelle [mois du minimum des débits mensuels] - date du maximum
 2. aucune agrégation temporelle - médiane inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/median-txLF-Q10JNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/median-txLF-Q10JNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:03b52fedca1e8bea320dc161a0616cfc5f12ddb6" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/median-txLF-Q10JNA.yaml> ;
     dcterms:title "median-txLF-Q10JNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:03b52fedca1e8bea320dc161a0616cfc5f12ddb6> ;
@@ -4797,9 +4797,9 @@
 4. agrégation annuelle [mois du maximum des débits mensuels] - date du minimum de Q10J sur la plus longue période sous max-Q10JNA
 5. aucune agrégation temporelle - médiane inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/median-vBFA-Wal> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/median-vBFA-Wal> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:4cf068f27b62b0e93fe5b24cc917f13f63954b59" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/scalar/median-vBFA-Wal.yaml> ;
     dcterms:title "median-vBFA-Wal" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:4cf068f27b62b0e93fe5b24cc917f13f63954b59> ;
@@ -4809,9 +4809,9 @@
         """1. agrégation annuelle [01-09, 31-08] - somme des volumes écoulés chaque jour pour le débit de base (Wallingford)
 2. aucune agrégation temporelle - médiane inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/median-vdxLF-Q10JNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/median-vdxLF-Q10JNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:40086cdfe6782babaa4ca85b295b50344c8847c0" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/median-vdxLF-Q10JNA.yaml> ;
     dcterms:title "median-vdxLF-Q10JNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:40086cdfe6782babaa4ca85b295b50344c8847c0> ;
@@ -4827,9 +4827,9 @@
 4. agrégation annuelle [mois du maximum des débits mensuels] - somme des écarts entre max-Q10JNA et Q10J sur la plus longue période sous max-Q10JNA
 5. aucune agrégation temporelle - médiane inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/n-Q10JNA-5_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/n-Q10JNA-5_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:9c0cc03cacf61ff1037e329ef86a6ed06539dcbc" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/n-Q10JNA-5_H.yaml> ;
     dcterms:title "n-Q10JNA-5_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:9c0cc03cacf61ff1037e329ef86a6ed06539dcbc> ;
@@ -4843,9 +4843,9 @@
 3. aucune agrégation temporelle - calcul du débit de période de retour 5 ans avec la loi log-normal sur la période historique (Q10JNA-5)
 4. aucune agrégation temporelle - décompte du nombre de Q10JNA de l'horizon cible inférieurs ou égaux au Q10JNA-5"""@fr .
 
-<https://example.invalid/card/card/n-QJXA-10_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/n-QJXA-10_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:c6ac0fdf6efe245c66cabb546693aa29d548adc4" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/n-QJXA-10_H.yaml> ;
     dcterms:title "n-QJXA-10_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:c6ac0fdf6efe245c66cabb546693aa29d548adc4> ;
@@ -4857,9 +4857,9 @@
 2. aucune agrégation temporelle - calcul du débit de période de retour 10 ans avec la loi de Gumbel sur la période historique (QJXA-10)
 3. aucune agrégation temporelle - décompte du nombre de QJXA de l'horizon cible au dessus du QJXA-10"""@fr .
 
-<https://example.invalid/card/card/rp-Q10JNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/rp-Q10JNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:5dfe50c2b3927c6568961c20ecc29f3b211fa5a9" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/rp-Q10JNA.yaml> ;
     dcterms:title "rp-Q10JNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:5dfe50c2b3927c6568961c20ecc29f3b211fa5a9> ;
@@ -4871,9 +4871,9 @@
 2. agrégation annuelle [mois du maximum des débits mensuels] - minimum de Q10J ; moyenne du seuil Q_lim
 3. aucune agrégation temporelle - période de retour du seuil Q_lim avec la loi log-normale"""@fr .
 
-<https://example.invalid/card/card/rp-Q30JNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/rp-Q30JNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:acc18d051f5198d5e0fce25afa321812c1a18dfa" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/rp-Q30JNA.yaml> ;
     dcterms:title "rp-Q30JNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:acc18d051f5198d5e0fce25afa321812c1a18dfa> ;
@@ -4885,9 +4885,9 @@
 2. agrégation annuelle [mois du maximum des débits mensuels] - minimum de Q30J ; moyenne du seuil Q_lim
 3. aucune agrégation temporelle - période de retour du seuil Q_lim avec la loi log-normale"""@fr .
 
-<https://example.invalid/card/card/rp-QMNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/rp-QMNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:fa215ba2486a6738f46613e3ad606808f68f98df" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/rp-QMNA.yaml> ;
     dcterms:title "rp-QMNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:fa215ba2486a6738f46613e3ad606808f68f98df> ;
@@ -4899,9 +4899,9 @@
 2. agrégation annuelle [mois du maximum des débits mensuels] - minimum de QM ; moyenne du seuil Q_lim
 3. aucune agrégation temporelle - période de retour du seuil Q_lim avec la loi log-normale"""@fr .
 
-<https://example.invalid/card/card/startxLF-Q10JNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/startxLF-Q10JNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:8cc105aaefed3d349bff0fedea98c8ee22287758" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/startxLF-Q10JNA.yaml> ;
     dcterms:title "startxLF-Q10JNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:8cc105aaefed3d349bff0fedea98c8ee22287758> ;
@@ -4915,9 +4915,9 @@
 3. aucune agrégation temporelle - maximum de Q10JNA, pris comme seuil (max-Q10JNA)
 4. agrégation annuelle [mois du maximum des débits mensuels] - date du premier jour de la plus longue période sous max-Q10JNA"""@fr .
 
-<https://example.invalid/card/card/startxLF-Q10JNA_summer> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/startxLF-Q10JNA_summer> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:57b94f86faa453c62f9a49a93f64a2cbba1b4c6f" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/startxLF-Q10JNA_summer.yaml> ;
     dcterms:title "startxLF-Q10JNA_summer" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:57b94f86faa453c62f9a49a93f64a2cbba1b4c6f> ;
@@ -4931,9 +4931,9 @@
 3. aucune agrégation temporelle - maximum de Q10JNA_summer, pris comme seuil (max-Q10JNA_summer)
 4. agrégation annuelle [01-05, 30-11] - date du premier jour de la plus longue période sous max-Q10JNA_summer"""@fr .
 
-<https://example.invalid/card/card/startxLF-Q10JNA_winter> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/startxLF-Q10JNA_winter> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:3dc6737af237d7cadba380fc51d8832192ad8174" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/startxLF-Q10JNA_winter.yaml> ;
     dcterms:title "startxLF-Q10JNA_winter" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:3dc6737af237d7cadba380fc51d8832192ad8174> ;
@@ -4947,9 +4947,9 @@
 3. aucune agrégation temporelle - maximum de Q10JNA_winter, pris comme seuil (max-Q10JNA_winter)
 4. agrégation annuelle [01-11, 30-04] - date du premier jour de la plus longue période sous max-Q10JNA_winter"""@fr .
 
-<https://example.invalid/card/card/tBFA-Wal_10p> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/tBFA-Wal_10p> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:c967dad3d7991bf282707ab5e931be7f520bd049" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/series/tBFA-Wal_10p.yaml> ;
     dcterms:title "tBFA-Wal_10p" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:c967dad3d7991bf282707ab5e931be7f520bd049> ;
@@ -4957,9 +4957,9 @@
     card:method "1. annual aggregation [09-01, 08-31] - date when the baseflow (Wallingford) sum corresponds to 10 % of the total sum"@en,
         "1. agrégation annuelle [01-09, 31-08] - date à laquelle la somme du débit de base (Wallingford) correspond à 10 % de la somme totale"@fr .
 
-<https://example.invalid/card/card/tBFA-Wal_50p> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/tBFA-Wal_50p> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:99d5f64db809005dcd0e3454e118b539b089c6b5" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/series/tBFA-Wal_50p.yaml> ;
     dcterms:title "tBFA-Wal_50p" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:99d5f64db809005dcd0e3454e118b539b089c6b5> ;
@@ -4967,9 +4967,9 @@
     card:method "1. annual aggregation [09-01, 08-31] - date when the baseflow (Wallingford) sum corresponds to 50 % of the total sum"@en,
         "1. agrégation annuelle [01-09, 31-08] - date à laquelle la somme du débit de base (Wallingford) correspond à 50 % de la somme totale"@fr .
 
-<https://example.invalid/card/card/tBFA-Wal_90p> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/tBFA-Wal_90p> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:07a8639e835dd0fde575bf9e7b281cac13ac25ab" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/series/tBFA-Wal_90p.yaml> ;
     dcterms:title "tBFA-Wal_90p" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:07a8639e835dd0fde575bf9e7b281cac13ac25ab> ;
@@ -4977,9 +4977,9 @@
     card:method "1. annual aggregation [09-01, 08-31] - date when the sum of base flow (Wallingford) corresponds to 90 % of the total sum"@en,
         "1. agrégation annuelle [01-09, 31-08] - date à laquelle la somme du débit de base (Wallingford) correspond à 90 % de la somme totale"@fr .
 
-<https://example.invalid/card/card/tQ10JNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/tQ10JNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:7bb5ca231699bc2ead67f15f11d2e874fabead91" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/tQ10JNA.yaml> ;
     dcterms:title "tQ10JNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:7bb5ca231699bc2ead67f15f11d2e874fabead91> ;
@@ -4989,9 +4989,9 @@
         """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours
 2. agrégation annuelle [mois du maximum des débits mensuels] - date du minimum"""@fr .
 
-<https://example.invalid/card/card/tQ10JNA_summer> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/tQ10JNA_summer> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:26b5127ebe4a806b96096dd18850801de8098984" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/tQ10JNA_summer.yaml> ;
     dcterms:title "tQ10JNA_summer" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:26b5127ebe4a806b96096dd18850801de8098984> ;
@@ -5001,9 +5001,9 @@
         """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours
 2. agrégation annuelle [01-05, 30-11] - date du minimum"""@fr .
 
-<https://example.invalid/card/card/tQ10JNA_winter> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/tQ10JNA_winter> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:982e053d3672a20e62b83e208d3aa7160b84407d" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/tQ10JNA_winter.yaml> ;
     dcterms:title "tQ10JNA_winter" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:982e053d3672a20e62b83e208d3aa7160b84407d> ;
@@ -5013,9 +5013,9 @@
         """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours
 2. agrégation annuelle [01-11, 30-04] - date du minimum"""@fr .
 
-<https://example.invalid/card/card/tQ10JXA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/tQ10JXA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:a4ca244e86fccd807258b85aea29d73900be9e14" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/series/tQ10JXA.yaml> ;
     dcterms:title "tQ10JXA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:a4ca244e86fccd807258b85aea29d73900be9e14> ;
@@ -5025,9 +5025,9 @@
         """1. aucune agrégation temporelle - moyenne mobile centrée sur 10 jours
 2. agrégation annuelle [mois du minimum des débits mensuels] - date du maximum"""@fr .
 
-<https://example.invalid/card/card/tQ3JXA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/tQ3JXA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:81c32727991a514e62a47007047d2042cc071a96" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/series/tQ3JXA.yaml> ;
     dcterms:title "tQ3JXA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:81c32727991a514e62a47007047d2042cc071a96> ;
@@ -5037,9 +5037,9 @@
         """1. aucune agrégation temporelle - moyenne mobile centrée sur 3 jours
 2. agrégation annuelle [mois du minimum des débits mensuels] - date du maximum"""@fr .
 
-<https://example.invalid/card/card/tQJXA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/tQJXA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:fb7ca2a0db637cd8b8788c1961ff4f834c440ebc" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/series/tQJXA.yaml> ;
     dcterms:title "tQJXA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:fb7ca2a0db637cd8b8788c1961ff4f834c440ebc> ;
@@ -5047,9 +5047,9 @@
     card:method "1. annual aggregation [month of minimum monthly flows] - date of the maximum"@en,
         "1. agrégation annuelle [mois du minimum des débits mensuels] - date du maximum"@fr .
 
-<https://example.invalid/card/card/txLF-Q10JNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/txLF-Q10JNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:74d3ea7aa7c177d1dced27850cf86586484cf3e6" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/txLF-Q10JNA.yaml> ;
     dcterms:title "txLF-Q10JNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:74d3ea7aa7c177d1dced27850cf86586484cf3e6> ;
@@ -5063,9 +5063,9 @@
 3. aucune agrégation temporelle - maximum de Q10JNA, pris comme seuil (max-Q10JNA)
 4. agrégation annuelle [mois du maximum des débits mensuels] - date du minimum de Q10J sur la plus longue période sous max-Q10JNA"""@fr .
 
-<https://example.invalid/card/card/txLF-Q10JNA_summer> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/txLF-Q10JNA_summer> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:6a11b29a9083fe22e69b8586b8e5dcba3eaea771" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/txLF-Q10JNA_summer.yaml> ;
     dcterms:title "txLF-Q10JNA_summer" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:6a11b29a9083fe22e69b8586b8e5dcba3eaea771> ;
@@ -5079,9 +5079,9 @@
 3. aucune agrégation temporelle - maximum de Q10JNA_summer, pris comme seuil (max-Q10JNA_summer)
 4. agrégation annuelle [01-05, 30-11] - date du minimum de Q10J sur la plus longue période sous max-Q10JNA_summer"""@fr .
 
-<https://example.invalid/card/card/txLF-Q10JNA_winter> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/txLF-Q10JNA_winter> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:9e3ae8b9bd314ab960fe98ed64257dc9a97a79e3" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/txLF-Q10JNA_winter.yaml> ;
     dcterms:title "txLF-Q10JNA_winter" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:9e3ae8b9bd314ab960fe98ed64257dc9a97a79e3> ;
@@ -5095,9 +5095,9 @@
 3. aucune agrégation temporelle - maximum de Q10JNA_winter, pris comme seuil (max-Q10JNA_winter)
 4. agrégation annuelle [01-11, 30-04] - date du minimum de Q10J sur la plus longue période sous max-Q10JNA_winter"""@fr .
 
-<https://example.invalid/card/card/vBFA-Wal> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/vBFA-Wal> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:6cf0532a73a2ffaa0626ea5c9db59ccac11f5648" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/baseflow/series/vBFA-Wal.yaml> ;
     dcterms:title "vBFA-Wal" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:6cf0532a73a2ffaa0626ea5c9db59ccac11f5648> ;
@@ -5105,9 +5105,9 @@
     card:method "1. annual aggregation [09-01, 08-31] - sum of volumes discharged each day for base flow (Wallingford)"@en,
         "1. agrégation annuelle [01-09, 31-08] - somme des volumes écoulés chaque jour pour le débit de base (Wallingford)"@fr .
 
-<https://example.invalid/card/card/vdxLF-Q10JNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/vdxLF-Q10JNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:14e0c0a4cc4a424784c01c5d9d048d1e83a6f80b" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/vdxLF-Q10JNA.yaml> ;
     dcterms:title "vdxLF-Q10JNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:14e0c0a4cc4a424784c01c5d9d048d1e83a6f80b> ;
@@ -5121,9 +5121,9 @@
 3. aucune agrégation temporelle - maximum de Q10JNA, pris comme seuil (max-Q10JNA)
 4. agrégation annuelle [mois du maximum des débits mensuels] - somme des écarts entre max-Q10JNA et Q10J sur la plus longue période sous max-Q10JNA"""@fr .
 
-<https://example.invalid/card/card/vdxLF-Q10JNA_summer> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/vdxLF-Q10JNA_summer> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:81efa41107edfbea564ed6eafb1bbd020325f779" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/vdxLF-Q10JNA_summer.yaml> ;
     dcterms:title "vdxLF-Q10JNA_summer" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:81efa41107edfbea564ed6eafb1bbd020325f779> ;
@@ -5137,9 +5137,9 @@
 3. aucune agrégation temporelle - maximum de Q10JNA_summer, pris comme seuil (max-Q10JNA_summer)
 4. agrégation annuelle [01-05, 30-11] - somme des écarts entre max-Q10JNA_summer et Q10J sur la plus longue période sous max-Q10JNA_summer"""@fr .
 
-<https://example.invalid/card/card/vdxLF-Q10JNA_winter> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/vdxLF-Q10JNA_winter> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:6c7219862c75773b6a181a5a033d3700091ff038" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/series/vdxLF-Q10JNA_winter.yaml> ;
     dcterms:title "vdxLF-Q10JNA_winter" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:6c7219862c75773b6a181a5a033d3700091ff038> ;
@@ -13394,9 +13394,9 @@
     iop:hasProperty theia:c_7742e5f0 ;
     iop:hasStatisticalModifier <https://example.invalid/card/statistic/threshold-exceedance> .
 
-<https://example.invalid/card/card/FDC> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/FDC> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:48cb3c9cc4212aba56ddf9f654616df5f62b7d75" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/curve/FDC.yaml> ;
     dcterms:title "FDC" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:48cb3c9cc4212aba56ddf9f654616df5f62b7d75> ;
@@ -13404,9 +13404,9 @@
     card:method "1. no temporal aggregation over the whole record - exceedance probabilities of the 1000 points of the flow duration curve, spaced according to a centered reduced normal distribution"@en,
         "1. aucune agrégation temporelle sur la chronique entière - probabilités de dépassement des 1000 points de la courbe des débits classés, espacés selon une loi normale centrée réduite"@fr .
 
-<https://example.invalid/card/card/alpha-Q10JNA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/alpha-Q10JNA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:73ecc3c17d761e5bc080c54c5e7c6e3f6d4532ac" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/low-flows/scalar/alpha-Q10JNA.yaml> ;
     dcterms:title "alpha-Q10JNA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:73ecc3c17d761e5bc080c54c5e7c6e3f6d4532ac> ;
@@ -13418,9 +13418,9 @@
 2. agrégation annuelle [mois du maximum des débits mensuels] - minimum
 3. aucune agrégation temporelle - pente de Sen de la tendance"""@fr .
 
-<https://example.invalid/card/card/alpha-QA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/alpha-QA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:894e95e28a5e79befd3b20dc9638246a0f503388" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/scalar/alpha-QA.yaml> ;
     dcterms:title "alpha-QA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:894e95e28a5e79befd3b20dc9638246a0f503388> ;
@@ -13430,9 +13430,9 @@
         """1. agrégation annuelle [01-09, 31-08] - moyenne
 2. aucune agrégation temporelle - pente de Sen de la tendance"""@fr .
 
-<https://example.invalid/card/card/alpha-QJXA> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/alpha-QJXA> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:2621c10ebd5048bc80cf09601dd6c3849898f442" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/high-flows/scalar/alpha-QJXA.yaml> ;
     dcterms:title "alpha-QJXA" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:2621c10ebd5048bc80cf09601dd6c3849898f442> ;
@@ -13601,9 +13601,9 @@
     rdfs:label "m³·s⁻¹·year⁻¹" ;
     qudt:ucumCode "m3.s-1.a-1" .
 
-<https://example.invalid/card/card/Bias_season> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/Bias_season> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:3c87811f3f60a8137507d2e6ab5bbb16c6454682" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/model-performance/scalar/Bias_season.yaml> ;
     dcterms:title "Bias_season" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:3c87811f3f60a8137507d2e6ab5bbb16c6454682> ;
@@ -13611,9 +13611,9 @@
     card:method "1. seasonal aggregation [12-01, 02-28(29)] - Bias calculation"@en,
         "1. agrégation saisonnière [01-12, 28(29)-02] - calcul du Biais"@fr .
 
-<https://example.invalid/card/card/CRS_season> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/CRS_season> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:c341fd30f97b35ccd80914f166492cdd63f2d19e" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/model-performance/scalar/CRS_season.yaml> ;
     dcterms:title "CRS_season" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:c341fd30f97b35ccd80914f166492cdd63f2d19e> ;
@@ -13625,9 +13625,9 @@
 2. aucune agrégation temporelle - moyenne inter-annuelle
 3. aucune agrégation temporelle - rapport simulé/observé pour chaque saison"""@fr .
 
-<https://example.invalid/card/card/ETPS_season> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/ETPS_season> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:6eb286d7b9eb939f3353d21a6821974f6d2b58f1" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/evapotranspiration/evaporative-demand/series/ETPS_season.yaml> ;
     dcterms:title "ETPS_season" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:6eb286d7b9eb939f3353d21a6821974f6d2b58f1> ;
@@ -13635,9 +13635,9 @@
     card:method "1. seasonal annual aggregation [12-01, 02-28(29)] - sum"@en,
         "1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - somme"@fr .
 
-<https://example.invalid/card/card/QS_season> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/QS_season> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:1970dfe979a85b08d64754f2921495f910247d50" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/series/QS_season.yaml> ;
     dcterms:title "QS_season" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:1970dfe979a85b08d64754f2921495f910247d50> ;
@@ -13645,9 +13645,9 @@
     card:method "1. seasonal annual aggregation [12-01, 02-28(29)] - mean"@en,
         "1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - moyenne"@fr .
 
-<https://example.invalid/card/card/RS_season> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/RS_season> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:d37b2f2b0a8968dca267dce2b6ac42a633c02d94" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/mean-precipitation/series/RS_season.yaml> ;
     dcterms:title "RS_season" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:d37b2f2b0a8968dca267dce2b6ac42a633c02d94> ;
@@ -13655,9 +13655,9 @@
     card:method "1. seasonal annual aggregation [12-01, 02-28(29)] - sum"@en,
         "1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - somme"@fr .
 
-<https://example.invalid/card/card/RlS_season> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/RlS_season> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:17ecfe8527d1106e6f0fd00d8b69f9e99fa849bb" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/mean-precipitation/series/RlS_season.yaml> ;
     dcterms:title "RlS_season" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:17ecfe8527d1106e6f0fd00d8b69f9e99fa849bb> ;
@@ -13665,9 +13665,9 @@
     card:method "1. seasonal annual aggregation [12-01, 02-28(29)] - sum"@en,
         "1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - somme"@fr .
 
-<https://example.invalid/card/card/RsS_season> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/RsS_season> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:f7caf8441872ef48e098e878c0572c44cf3f0f35" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/snow/series/RsS_season.yaml> ;
     dcterms:title "RsS_season" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:f7caf8441872ef48e098e878c0572c44cf3f0f35> ;
@@ -13675,9 +13675,9 @@
     card:method "1. seasonal annual aggregation [12-01, 02-28(29)] - sum"@en,
         "1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - somme"@fr .
 
-<https://example.invalid/card/card/TS_season> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/TS_season> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:8464bfbddc5cef940f297ce3835e0751d190fa21" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/temperature/mean-temperatures/series/TS_season.yaml> ;
     dcterms:title "TS_season" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:8464bfbddc5cef940f297ce3835e0751d190fa21> ;
@@ -13685,9 +13685,9 @@
     card:method "1. seasonal annual aggregation [12-01, 02-28(29)] - mean"@en,
         "1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - moyenne"@fr .
 
-<https://example.invalid/card/card/delta-QS_season_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-QS_season_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:733f24f1eea02763585648a2a5690990f730d1bc" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/scalar/delta-QS_season_H.yaml> ;
     dcterms:title "delta-QS_season_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:733f24f1eea02763585648a2a5690990f730d1bc> ;
@@ -13697,9 +13697,9 @@
         """1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - moyenne
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/dtRS_ge1mm_season> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/dtRS_ge1mm_season> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:add3254f535725533fa8d7ae51a86413891fc469" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/wet-days/series/dtRS_ge1mm_season.yaml> ;
     dcterms:title "dtRS_ge1mm_season" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:add3254f535725533fa8d7ae51a86413891fc469> ;
@@ -13707,9 +13707,9 @@
     card:method "1. seasonal annual aggregation [12-01, 02-28(29)] - number of days with precipitation of at least 1 mm"@en,
         "1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - nombre de jours avec des précipitations d'au moins 1 mm"@fr .
 
-<https://example.invalid/card/card/dtRS_ge20mm_season> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/dtRS_ge20mm_season> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:0e9d094137bf08ca585a37c3d1b955da8479fe5b" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/heavy-rain/series/dtRS_ge20mm_season.yaml> ;
     dcterms:title "dtRS_ge20mm_season" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:0e9d094137bf08ca585a37c3d1b955da8479fe5b> ;
@@ -13717,9 +13717,9 @@
     card:method "1. seasonal annual aggregation [12-01, 02-28(29)] - number of days with precipitation of at least 20 mm"@en,
         "1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - nombre de jours avec des précipitations d'au moins 20 mm"@fr .
 
-<https://example.invalid/card/card/dtRS_ge50mm_season> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/dtRS_ge50mm_season> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:a5ccda232402c0fc2a7556bb60f21de2e3fb2e0f" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/heavy-rain/series/dtRS_ge50mm_season.yaml> ;
     dcterms:title "dtRS_ge50mm_season" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:a5ccda232402c0fc2a7556bb60f21de2e3fb2e0f> ;
@@ -13727,9 +13727,9 @@
     card:method "1. seasonal annual aggregation [12-01, 02-28(29)] - number of days with precipitation of at least 50 mm"@en,
         "1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - nombre de jours avec des précipitations d'au moins 50 mm"@fr .
 
-<https://example.invalid/card/card/dtxRS_ge1mm_season> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/dtxRS_ge1mm_season> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:6da92c13bd18ff7c936f410380468c9070190e25" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/wet-days/series/dtxRS_ge1mm_season.yaml> ;
     dcterms:title "dtxRS_ge1mm_season" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:6da92c13bd18ff7c936f410380468c9070190e25> ;
@@ -13737,9 +13737,9 @@
     card:method "1. seasonal annual aggregation [12-01, 02-28(29)] - length of the longest period with precipitation of at least 1 mm"@en,
         "1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - durée de la plus longue période avec des précipitations d'au moins 1 mm"@fr .
 
-<https://example.invalid/card/card/dtxRS_lt1mm_season> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/dtxRS_lt1mm_season> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:5830382ba634e8db698ef85cd5f6cfc73b448369" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/dry-spells/series/dtxRS_lt1mm_season.yaml> ;
     dcterms:title "dtxRS_lt1mm_season" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:5830382ba634e8db698ef85cd5f6cfc73b448369> ;
@@ -13747,9 +13747,9 @@
     card:method "1. seasonal annual aggregation [12-01, 02-28(29)] - length of the longest period with precipitation below 1 mm"@en,
         "1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - durée de la plus longue période avec des précipitations inférieures à 1 mm"@fr .
 
-<https://example.invalid/card/card/epsilon-R_season> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/epsilon-R_season> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:9737ef901a907a55323813289721d0a088fe6bc4" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/climate-sensitivity/scalar/epsilon-R_season.yaml> ;
     dcterms:title "epsilon-R_season" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:9737ef901a907a55323813289721d0a088fe6bc4> ;
@@ -13759,9 +13759,9 @@
         """1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - débit moyen ; précipitations totales moyennes
 2. aucune agrégation temporelle - calcul de l'élasticité ε"""@fr .
 
-<https://example.invalid/card/card/epsilon-T_season> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/epsilon-T_season> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:f89146c3050074a9ed58afff84c75fb0153bf946" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/climate-sensitivity/scalar/epsilon-T_season.yaml> ;
     dcterms:title "epsilon-T_season" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:f89146c3050074a9ed58afff84c75fb0153bf946> ;
@@ -13771,9 +13771,9 @@
         """1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - débit moyen ; températures moyennes
 2. aucune agrégation temporelle - calcul de l'élasticité ε"""@fr .
 
-<https://example.invalid/card/card/mean-QS_season> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/mean-QS_season> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:89d8e38ece634632ea062a7becb8c3fb63583a4b" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/scalar/mean-QS_season.yaml> ;
     dcterms:title "mean-QS_season" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:89d8e38ece634632ea062a7becb8c3fb63583a4b> ;
@@ -13783,9 +13783,9 @@
         """1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - moyenne
 2. aucune agrégation temporelle - moyenne inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/mean-RS_season> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/mean-RS_season> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:25f8a3a2155e12589fb1369902ac2d89ee3ae5c9" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/mean-precipitation/scalar/mean-RS_season.yaml> ;
     dcterms:title "mean-RS_season" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:25f8a3a2155e12589fb1369902ac2d89ee3ae5c9> ;
@@ -13795,9 +13795,9 @@
         """1. agrégation annuelle saisonnalisée [01-12, 28(29)-02] - moyenne
 2. aucune agrégation temporelle - moyenne inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/mean-TS_season> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/mean-TS_season> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:a23dbe68e8585292348b16d6c083130f36104df1" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/temperature/mean-temperatures/scalar/mean-TS_season.yaml> ;
     dcterms:title "mean-TS_season" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:a23dbe68e8585292348b16d6c083130f36104df1> ;
@@ -14178,9 +14178,9 @@
         "fréquence"@fr ;
     skos:topConceptOf <https://example.invalid/card/scheme/aspect> .
 
-<https://example.invalid/card/card/ETPM_month> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/ETPM_month> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:c4f9c518dbd05362f58955ccda8bbcac23f1ba01" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/evapotranspiration/evaporative-demand/series/ETPM_month.yaml> ;
     dcterms:title "ETPM_month" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:c4f9c518dbd05362f58955ccda8bbcac23f1ba01> ;
@@ -14188,9 +14188,9 @@
     card:method "1. monthly aggregation for each year - sum"@en,
         "1. agrégation mensuelle par année - somme"@fr .
 
-<https://example.invalid/card/card/QM_month> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/QM_month> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:c5961b3295085724a61040f7e738ea82a4863f60" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/series/QM_month.yaml> ;
     dcterms:title "QM_month" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:c5961b3295085724a61040f7e738ea82a4863f60> ;
@@ -14198,9 +14198,9 @@
     card:method "1. monthly aggregation for each year - mean"@en,
         "1. agrégation mensuelle par année - moyenne"@fr .
 
-<https://example.invalid/card/card/RM_month> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/RM_month> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:4577f0a236f7408a39acaf3ba5a6a2788b4ea64d" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/mean-precipitation/series/RM_month.yaml> ;
     dcterms:title "RM_month" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:4577f0a236f7408a39acaf3ba5a6a2788b4ea64d> ;
@@ -14208,9 +14208,9 @@
     card:method "1. monthly aggregation for each year - sum"@en,
         "1. agrégation mensuelle par année - somme"@fr .
 
-<https://example.invalid/card/card/RlM_month> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/RlM_month> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:4927d6a8a31b7d9be27c95ef230bd8629d10e075" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/mean-precipitation/series/RlM_month.yaml> ;
     dcterms:title "RlM_month" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:4927d6a8a31b7d9be27c95ef230bd8629d10e075> ;
@@ -14218,9 +14218,9 @@
     card:method "1. monthly aggregation for each year - sum"@en,
         "1. agrégation mensuelle par année - somme"@fr .
 
-<https://example.invalid/card/card/RsM_month> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/RsM_month> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:ff7645b97f972fd9b37c8a220d93901dd9340e35" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/snow/series/RsM_month.yaml> ;
     dcterms:title "RsM_month" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:ff7645b97f972fd9b37c8a220d93901dd9340e35> ;
@@ -14228,9 +14228,9 @@
     card:method "1. monthly aggregation for each year - sum"@en,
         "1. agrégation mensuelle par année - somme"@fr .
 
-<https://example.invalid/card/card/TM_month> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/TM_month> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:41e22294a6157dde636c3eb39576c51cf033019b" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/temperature/mean-temperatures/series/TM_month.yaml> ;
     dcterms:title "TM_month" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:41e22294a6157dde636c3eb39576c51cf033019b> ;
@@ -14238,9 +14238,9 @@
     card:method "1. monthly aggregation for each year - mean"@en,
         "1. agrégation mensuelle par année - moyenne"@fr .
 
-<https://example.invalid/card/card/delta-QM_month_H> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/delta-QM_month_H> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:7886a1a7985efd20bb1b1b2ee1063cdf34df31ea" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/flow/mean-flows/scalar/delta-QM_month_H.yaml> ;
     dcterms:title "delta-QM_month_H" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:7886a1a7985efd20bb1b1b2ee1063cdf34df31ea> ;
@@ -14250,9 +14250,9 @@
         """1. agrégation mensuelle par année - moyenne
 2. aucune agrégation temporelle - calcul du changement moyen entre la période historique et l'horizon cible"""@fr .
 
-<https://example.invalid/card/card/dtRM_ge1mm_month> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/dtRM_ge1mm_month> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:7398595fbb80daf1a282ce2f6dc204b1dd2f74e9" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/wet-days/series/dtRM_ge1mm_month.yaml> ;
     dcterms:title "dtRM_ge1mm_month" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:7398595fbb80daf1a282ce2f6dc204b1dd2f74e9> ;
@@ -14260,9 +14260,9 @@
     card:method "1. monthly aggregation for each year - number of days with precipitation of at least 1 mm"@en,
         "1. agrégation mensuelle par année - nombre de jours avec des précipitations d'au moins 1 mm"@fr .
 
-<https://example.invalid/card/card/dtRM_ge20mm_month> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/dtRM_ge20mm_month> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:3f2ddf06c6ebdb90d50ab5f77813a0f0b6684c17" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/heavy-rain/series/dtRM_ge20mm_month.yaml> ;
     dcterms:title "dtRM_ge20mm_month" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:3f2ddf06c6ebdb90d50ab5f77813a0f0b6684c17> ;
@@ -14270,9 +14270,9 @@
     card:method "1. monthly aggregation for each year - number of days with precipitation of at least 20 mm"@en,
         "1. agrégation mensuelle par année - nombre de jours avec des précipitations d'au moins 20 mm"@fr .
 
-<https://example.invalid/card/card/dtRM_ge50mm_month> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/dtRM_ge50mm_month> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:0f6ffdbf5d39fb34e8224d1a9e9487a7989492a9" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/heavy-rain/series/dtRM_ge50mm_month.yaml> ;
     dcterms:title "dtRM_ge50mm_month" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:0f6ffdbf5d39fb34e8224d1a9e9487a7989492a9> ;
@@ -14280,9 +14280,9 @@
     card:method "1. monthly aggregation for each year - number of days with precipitation of at least 50 mm"@en,
         "1. agrégation mensuelle par année - nombre de jours avec des précipitations d'au moins 50 mm"@fr .
 
-<https://example.invalid/card/card/dtxRM_ge1mm_month> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/dtxRM_ge1mm_month> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:377565bdb2b14d771bdb75a6bed408229898b2fd" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/wet-days/series/dtxRM_ge1mm_month.yaml> ;
     dcterms:title "dtxRM_ge1mm_month" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:377565bdb2b14d771bdb75a6bed408229898b2fd> ;
@@ -14290,9 +14290,9 @@
     card:method "1. monthly aggregation for each year - length of the longest period with precipitation of at least 1 mm"@en,
         "1. agrégation mensuelle par année - durée de la plus longue période avec des précipitations d'au moins 1 mm"@fr .
 
-<https://example.invalid/card/card/dtxRM_lt1mm_month> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/dtxRM_lt1mm_month> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:56a93938be26ebda95e7cf563e815f5b8ab7332d" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/dry-spells/series/dtxRM_lt1mm_month.yaml> ;
     dcterms:title "dtxRM_lt1mm_month" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:56a93938be26ebda95e7cf563e815f5b8ab7332d> ;
@@ -14300,9 +14300,9 @@
     card:method "1. monthly aggregation for each year - length of the longest period with precipitation below 1 mm"@en,
         "1. agrégation mensuelle par année - durée de la plus longue période avec des précipitations inférieures à 1 mm"@fr .
 
-<https://example.invalid/card/card/mean-RM_month> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/mean-RM_month> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:d02fe51a05aafad14e78818396b0b8ef34497989" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/precipitation/mean-precipitation/scalar/mean-RM_month.yaml> ;
     dcterms:title "mean-RM_month" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:d02fe51a05aafad14e78818396b0b8ef34497989> ;
@@ -14312,9 +14312,9 @@
         """1. agrégation mensuelle par année - somme
 2. aucune agrégation temporelle - moyenne inter-annuelle"""@fr .
 
-<https://example.invalid/card/card/mean-TM_month> dcterms:created "2026-12-09" ;
-    dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
+<https://example.invalid/card/card/mean-TM_month> dcterms:creator "Louis Héraut (INRAE, UR RiverLy)" ;
     dcterms:identifier "swh:1:cnt:1e02fd0f07a353d20128b5227dd89101e958e648" ;
+    dcterms:modified "2026-12-09" ;
     dcterms:source <https://github.com/lou-heraut/card/blob/main/src/card/cards/temperature/mean-temperatures/scalar/mean-TM_month.yaml> ;
     dcterms:title "mean-TM_month" ;
     rdfs:seeAlso <https://archive.softwareheritage.org/swh:1:cnt:1e02fd0f07a353d20128b5227dd89101e958e648> ;
@@ -14813,7 +14813,7 @@ card: a skos:ConceptScheme ;
     dcterms:language "en",
         "fr" ;
     dcterms:license <https://www.etalab.gouv.fr/licence-ouverte-open-licence> ;
-    dcterms:modified "2026-12-09" ;
+    dcterms:modified "2026-12-14" ;
     dcterms:publisher "INRAE, UR RiverLy" ;
     dcterms:rights "Licence Ouverte 2.0 (Etalab), compatible CC-BY 4.0"@en,
         "Licence Ouverte 2.0 (Etalab), compatible CC-BY 4.0"@fr ;

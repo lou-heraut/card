@@ -227,7 +227,8 @@ def load_card(path):
         # Qui a écrit cette définition, et quand. Le YAML les porte depuis
         # toujours, le loader les jetait : une fiche est de la donnée, et
         # une donnée sans auteur ni date se cite mal. L'export SKOS les
-        # publie en `dcterms:creator` et `dcterms:created`.
+        # publie en `dcterms:creator` et `dcterms:modified`, la date
+        # changeant avec la version de la fiche.
         "authors": list(raw.get("authors") or []),
         "date": raw.get("date"),
         "swhid": swhid,

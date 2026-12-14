@@ -60,11 +60,16 @@ def test_the_file_is_up_to_date_with_the_corpus():
         # l'a trouvé. Il récrivait `apres`, si bien que chaque passage un
         # nouveau jour laissait `card.ttl` modifié pour sa seule date.
         TTL.write_text(avant, encoding="utf-8")
-    # `dcterms:modified` porte la date du jour : la ligne change chaque
-    # jour sans que le corpus bouge, et la comparer n'apprendrait rien.
+    # Le `dcterms:modified` du vocabulaire porte la date du jour : la ligne
+    # change chaque jour sans que le corpus bouge, et la comparer
+    # n'apprendrait rien. Celui d'une fiche, lui, vient de son YAML et se
+    # compare : seul le bloc du vocabulaire perd sa date.
     def sans_date(texte):
-        return "\n".join(ligne for ligne in texte.splitlines()
-                         if "dcterms:modified" not in ligne)
+        return "\n\n".join(
+            "\n".join(ligne for ligne in bloc.splitlines()
+                      if "dcterms:modified" not in ligne)
+            if bloc.startswith("card: a skos:ConceptScheme") else bloc
+            for bloc in texte.split("\n\n"))
     assert sans_date(avant) == sans_date(apres), (
         f"{TTL} n'est plus à jour : {RELANCE}")
 
@@ -230,13 +235,33 @@ def test_a_card_can_be_cited_and_opened(graphe):
     identifiant se résout.
     """
     fiche = CARD["card/Q10JNA"]
-    for propriete in (DCTERMS.creator, DCTERMS.created, DCTERMS.source,
+    for propriete in (DCTERMS.creator, DCTERMS.modified, DCTERMS.source,
                       DCTERMS.identifier, RDFS.seeAlso):
         assert next(graphe.objects(fiche, propriete), None) is not None, (
             f"la fiche Q10JNA ne dit pas {propriete}")
     for propriete in (DCTERMS.source, RDFS.seeAlso):
         assert str(next(graphe.objects(fiche, propriete))).startswith("http"), (
             f"{propriete} doit être une adresse, pas une chaîne")
+
+
+def test_a_card_date_is_its_last_change(graphe):
+    """La `date` d'une fiche change avec sa version (2026-12-14).
+
+    Publiée en `dcterms:created`, elle disait d'une fiche de juillet,
+    révisée en décembre, qu'elle était née en décembre. C'est le jour de
+    sa dernière modification, et rien dans le corpus ne garde celui de
+    sa création.
+    """
+    import yaml
+
+    assert not list(graphe.subject_objects(DCTERMS.created)), (
+        "une date de fiche est publiée comme date de création")
+    for chemin in (RACINE / "src" / "card" / "cards").rglob("*.yaml"):
+        fiche = yaml.safe_load(chemin.read_text(encoding="utf-8"))
+        publiee = {str(d) for d in graphe.objects(CARD[f"card/{fiche['id']}"],
+                                                  DCTERMS.modified)}
+        assert publiee == {str(fiche["date"])}, (
+            f"{fiche['id']} : {publiee} publié pour la date {fiche['date']}")
 
 
 def test_the_scheme_says_how_to_name_it(graphe):

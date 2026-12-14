@@ -131,6 +131,15 @@ des deux endroits.
 
 ### Corrigé
 
+- **Le thésaurus date une fiche de sa dernière modification
+  (2026-12-14).** La `date` d'une fiche change avec sa version, et
+  `docs/card.ttl` la publiait comme date de création
+  (`dcterms:created`) : une fiche de juillet révisée en décembre s'y
+  disait née en décembre. Elle passe en `dcterms:modified`, la date à
+  laquelle la ressource a changé selon le vocabulaire DCMI. Rien dans le
+  corpus ne garde le jour de création. Un test refuse désormais toute
+  date de création et vérifie que chaque fiche publie la date de son
+  YAML.
 - **`BFM` cite sa source (2026-12-08).** La fiche citait Tallaksen et van
   Lanen (2004), repris du paquet R. La signature vient de la thèse
   d'Ivan Horner (2020), qui la définit comme card la calcule

@@ -1050,11 +1050,13 @@ def variables(g, meta):
                 g.add((noeud, DCTERMS.source,
                        URIRef(DEPOT + str(ligne["script_path"]))))
             # Qui a écrit cette définition, et quand. Une fiche est de la
-            # donnée : elle se cite comme telle.
+            # donnée : elle se cite comme telle. Sa `date` change avec sa
+            # version : c'est le jour de sa dernière modification, pas
+            # celui de sa création, que la fiche ne garde pas (2026-12-14).
             for auteur in fiche_source.get("authors") or []:
                 g.add((noeud, DCTERMS.creator, Literal(auteur)))
             if fiche_source.get("date"):
-                g.add((noeud, DCTERMS.created,
+                g.add((noeud, DCTERMS.modified,
                        Literal(str(fiche_source["date"]))))
             for lang in ("en", "fr"):
                 if str(ligne.get(f"method_{lang}", "")):
