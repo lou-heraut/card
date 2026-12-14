@@ -196,10 +196,17 @@ le journal, avec ce qui l'a levé.
 - **`BFJ-LH` rend toutes les colonnes des données** : seule fiche dont la
   dernière étape garde toutes les lignes sans agréger, sa sortie reprend
   chaque colonne passée à `extract`. Antérieur au renommage, constaté en
-  renommant les empreintes. Voulu ou non ?
-- **`tests/validate_py.py` est cassé** depuis que les horizons sont des
-  colonnes d'entrée (il appelle `delta-endLF_H` sans elles), et
-  `run_py_corpus.py` fait mieux ce qu'il faisait. Le retirer ?
+  renommant les empreintes. Voulu ou non ? Mesuré le 2026-12-14 sur
+  S001 : sans `keep: all`, mêmes lignes, mêmes valeurs, mêmes lacunes,
+  et la sortie se réduit à `id`, `date`, `BFJ-LH`. Le réglage ne sert
+  donc qu'à recopier les entrées. Il vient du R : EXstat ne garde la date
+  d'une étape `time_step: none` que si `keep` est donné
+  (`keepDate`, `EXstat/R/process_extraction.R`, vers la ligne 1929),
+  stase la garde toujours. Lou se demandait si stase devait garder par
+  défaut les colonnes inutilisées quand le pas de temps ne change pas.
+  Proposé : non, retirer `keep: all` de la fiche, qui ne rend alors que
+  la variable qu'elle déclare (version déjà majeure sur la branche,
+  empreinte de la seule `BFJ-LH` à re-figer). En attente de Lou.
 - **Textes publiés à relire en B8** : la légende du catalogue
   (`scripts/generate_catalog.py`), la section des noms du README,
   `docs/symbols.md` réécrit pour la grammaire, `docs/index.md`.
@@ -487,3 +494,14 @@ le journal, avec ce qui l'a levé.
   `dcterms:created`. Le test de fraîcheur de `tests/test_skos.py`
   n'ignore plus que la date du vocabulaire, et voit donc une date de
   fiche en retard ; un test refuse toute date de création.
+- 2026-12-14, `tests/validate_py.py` retiré, accord de Lou "tant que les
+  choses sont proprement testées". Il comparait quatre fiches au R
+  (`QA`, `tQJXA`, `dtLF`, `delta-endLF_H`) et ne tournait plus : anciens
+  noms, et horizons absents des données. Ses fichiers R,
+  `tests/data/R_out/`, étaient identiques à l'octet à ceux de
+  `tests/data/R_corpus/`, et `tests/validate_R.R`, qui les écrivait, n'a
+  plus de lecteur : les deux partent avec lui. `run_py_corpus.py` sur
+  ces quatre fiches, sous leurs noms actuels (`dtxLF-Q10JNA`,
+  `delta-endxLF-Q10JNA_H`), les trouve égales au R sur toutes les lignes
+  communes, sans ligne d'un seul côté. Hors de ce script, le CI garde les
+  résultats de référence Python et les empreintes de tout le corpus.

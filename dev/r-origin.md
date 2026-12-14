@@ -77,8 +77,8 @@ tout le corpus pour retrouver le rapport entier.
 
 ### La référence R est GELÉE dans le dépôt (2026-08-05)
 
-`tests/data/R_corpus/` (206 fiches) et `R_out/` sont désormais versionnés.
-Ils ne l'étaient pas, et se régénéraient par les commandes ci-dessus,
+`tests/data/R_corpus/` (206 fiches) est désormais versionné. Il ne
+l'était pas, et se régénérait par les commandes ci-dessus,
 **tant que le paquet R s'installe et tourne**. Or dplyr en casse déjà 11
 sur 217, et l'écart ne fera que croître : le jour où R ne tourne plus,
 cette preuve extérieure du portage serait perdue, et il faudrait
@@ -90,6 +90,12 @@ référence gelée n'est jamais réécrite. **Rien n'en part dans le paquet
 distribué** : mesuré le même jour, la roue ne contient aucun test et la
 sdist ne prend que les `.py` de `tests/` ; `MANIFEST.in` rend cette
 exclusion explicite plutôt que dépendante d'un défaut de setuptools.
+
+`tests/data/R_out/`, gelé le même jour, est retiré le 2026-12-14 avec les
+deux scripts qui l'écrivaient et le lisaient (`validate_R.R`,
+`validate_py.py`) : ses cinq fichiers étaient identiques à l'octet à
+ceux de `R_corpus/`, et `run_py_corpus.py` compare ces cinq fiches avec
+toutes les autres.
 
 L'entrée, elle, reste hors git : `test_data.csv` pèse 18 Mo et
 `make_test_data.py` le refabrique à l'octet près depuis la graine 42.
