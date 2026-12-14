@@ -179,8 +179,8 @@ Rien ici ne change ce que calcule le paquet.
   `.htaccess` de son étape 7, préparé et vérifié avec l'outil de contrôle
   de w3id. La base (étape 6) et la demande à w3id attendent la fusion.
 - [ ] **B7. Ce que l'audit du 2026-12-08 demande avec le renommage.**
-  Les noms des fonctions sont laissés à Claude par Lou (2026-12-14), et
-  arrêtés suivant la règle de `dev/renaming.md` (la quantité calculée,
+  Les noms des fonctions, proposés par Claude et validés par Lou le
+  2026-12-14, suivent la règle de `dev/renaming.md` (la quantité calculée,
   sans faux ami ni collision avec le vocabulaire du domaine) :
   `snowmelt_volume` devient `baseflow_volume`, `snowmelt_timing`
   `baseflow_volume_date`, `snowmelt_duration` `baseflow_volume_duration`,
@@ -551,5 +551,5 @@ règlent dans la passe de B8.
   questions qu'en une passe, en B8. Les étapes techniques des adresses
   passent sur la branche (B6 bis) au lieu d'attendre la fusion : la
   relecture de B8 couvre aussi leur promesse, et la demande à w3id peut
-  partir le jour de la fusion. Les noms des fonctions de B7 sont laissés
-  à Claude, et arrêtés à l'étape B7.
+  partir le jour de la fusion. Les noms des fonctions de B7, proposés par
+  Claude, sont validés par Lou, et écrits à l'étape B7.
